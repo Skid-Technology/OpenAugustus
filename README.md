@@ -34,6 +34,8 @@
   <img src="assets/divider.svg" alt="" width="720" />
 </p>
 
+Credits to d810182ab5f400fa609efacbb382b288 in .gg/skidsolutions for providing all aug configs & visuals
+
 ## How to build
 
 ### Prerequisites
