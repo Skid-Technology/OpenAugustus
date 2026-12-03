@@ -54,7 +54,7 @@ public class Hotbar extends Module implements RenderListener, PacketListener, Ti
    public float blocksPerSecond;
 
    public Hotbar() {
-       super("Hotbar", "Schnellzugriffsleiste", new Color(235, 64, 52), Categorys.RENDER);
+      super("Hotbar", "Schnellzugriffsleiste", new Color(235, 64, 52), Categorys.RENDER);
       this.hotbarScale = new DoubleValue(this, "HotbarScale", 2.0, 1.0, 4.0, 2);
       this.armor = new BooleanValue(this, "Armor", true);
       this.armorDurability = (BooleanValue)new BooleanValue(this, "ArmorDurability", true).withVisibility(() -> this.isArmorDurabilityVisible());
@@ -214,8 +214,7 @@ public class Hotbar extends Module implements RenderListener, PacketListener, Ti
             CustomFontUtil esp44 = FontManager.esp44;
             double d = (double)(n2 - 20);
             int rgb = Color.white.getRGB();
-            double d3 = 1.5;
-            esp44.drawStringWithShadow("A", d3, d, rgb);
+            esp44.drawStringWithShadow("A", 1.5, d, rgb);
          }
 
          GL11.glScaled(1.0 / value, 1.0 / value, 1.0);
@@ -303,5 +302,4 @@ public class Hotbar extends Module implements RenderListener, PacketListener, Ti
    private boolean isArmorDurabilityVisible() {
       return this.armor.isVisible() && this.armor.getValue();
    }
-
 }

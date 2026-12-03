@@ -46,7 +46,7 @@ public class AdvancedClickPatternMode extends AbstractClickPatternMode {
    private long nextDropDelayMs;
 
    public AdvancedClickPatternMode(Module module, SettingGroup doubleValue) {
-       super(module, doubleValue, "Advanced");
+      super(module, doubleValue, "Advanced");
       this.actionRateAccumulator = new ActionRateAccumulator(20, 0.0);
       this.cpsRecalcTimer = new TimeHelper();
       this.dropTimer = new TimeHelper();
@@ -161,18 +161,17 @@ public class AdvancedClickPatternMode extends AbstractClickPatternMode {
 
       if (ClientManagers.moduleManager.smartClicking.isSuppressingClicks()) {
          return 0;
-      } else {
-         int n11 = ((ClickModuleContext)this.parentModule).getTarget() != null ? ((ClickModuleContext)this.parentModule).getTarget().hurtTime : 11;
-         if (n11 < 11 && n11 > -1 && !this.hurtTimeOptions[n11].selected) {
-            return 0;
-         } else {
-            return ((ClickModuleContext)this.parentModule).applyHitReduction(this.actionRateAccumulator.accumulate(lastIntValue2));
-         }
       }
+
+      int n11 = ((ClickModuleContext)this.parentModule).getTarget() != null ? ((ClickModuleContext)this.parentModule).getTarget().hurtTime : 11;
+      if (n11 < 11 && n11 > -1 && !this.hurtTimeOptions[n11].selected) {
+         return 0;
+      }
+
+      return ((ClickModuleContext)this.parentModule).applyHitReduction(this.actionRateAccumulator.accumulate(lastIntValue2));
    }
 
    private void initHurtTimeOptions() {
-
       for (int i = 0; i < this.hurtTimeOptions.length; i++) {
          this.hurtTimeOptions[i] = new AdvancedClickHurtTimeOption(i);
       }
@@ -231,5 +230,4 @@ public class AdvancedClickPatternMode extends AbstractClickPatternMode {
    private boolean isSpikeDelayVisible() {
       return this.isSelected() && this.spikes.getValue();
    }
-
 }

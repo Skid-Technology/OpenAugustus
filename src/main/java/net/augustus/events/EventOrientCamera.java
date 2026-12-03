@@ -48,7 +48,6 @@ public class EventOrientCamera extends AbstractEvent<OrientCameraListener> {
       event.reset(f, f2, f3);
    }
 
-
    public boolean isOverrideRotation() {
       return this.overrideRotation;
    }

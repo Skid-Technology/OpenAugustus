@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum PulseBlinkFlushConditionOption implements SelectableOption {
    STANDING_STILL("StandingStill", true),
@@ -18,9 +17,9 @@ public enum PulseBlinkFlushConditionOption implements SelectableOption {
    SLOT_SWITCH("SlotSwitch", false),
    WORLD_CHANGE("WorldChange", false);
 
-private final String name;
+   private final String name;
    private boolean selected = true;
-private PulseBlinkFlushConditionOption(String str, boolean flag) {
+   private PulseBlinkFlushConditionOption(String str, boolean flag) {
       this.name = str;
       this.selected = flag;
    }

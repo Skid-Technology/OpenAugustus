@@ -8,7 +8,7 @@ import java.util.ArrayList;
 
 public class BlurShadowRenderQueue {
    private int queuedCount;
-   private final ArrayList snapshots = new ArrayList();
+   private final ArrayList<GlStateSnapshot> snapshots = new ArrayList<>();
 
    public void enqueue(RenderPassTask renderPassTask) {
       if (this.queuedCount >= this.snapshots.size()) {
@@ -16,7 +16,7 @@ public class BlurShadowRenderQueue {
          glStateSnapshot.capture(renderPassTask);
          this.snapshots.add(glStateSnapshot);
       } else {
-         ((GlStateSnapshot)this.snapshots.get(this.queuedCount)).capture(renderPassTask);
+         this.snapshots.get(this.queuedCount).capture(renderPassTask);
       }
 
       this.queuedCount++;
@@ -27,10 +27,9 @@ public class BlurShadowRenderQueue {
    }
 
    public void flush(ShaderRenderPass shaderRenderPass) {
-
       try {
          for (int i = 0; i < this.queuedCount; i++) {
-            ((GlStateSnapshot)this.snapshots.get(i)).restore(shaderRenderPass);
+            this.snapshots.get(i).restore(shaderRenderPass);
          }
 
          this.queuedCount = 0;

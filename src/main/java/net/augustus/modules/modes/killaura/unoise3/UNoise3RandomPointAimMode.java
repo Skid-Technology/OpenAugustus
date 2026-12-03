@@ -32,7 +32,7 @@ public class UNoise3RandomPointAimMode extends UNoise3AimMode {
    }
 
    public UNoise3RandomPointAimMode(UNoise3SettingContext uNoise3SettingContext2, UNoise3RandomForceTicker uNoise3RandomForceTicker, boolean flag) {
-       super(uNoise3SettingContext2, "Randompoint", UNoise3AimConstraintType.SURFACE_LIMITER, true, flag);
+      super(uNoise3SettingContext2, "Randompoint", UNoise3AimConstraintType.SURFACE_LIMITER, true, flag);
       this.globalTicker = uNoise3RandomForceTicker;
       this.synchronize = (BooleanValue)new BooleanValue(uNoise3SettingContext2.getModule(), this.getSettingsGroup().getName() + "_synchronize", false, this.getSettingsGroup()).withDisplayName("Synchronize with global ticker");
       this.localTicker = new UNoise3RandomForceTicker();
@@ -43,5 +43,4 @@ public class UNoise3RandomPointAimMode extends UNoise3AimMode {
       };
       localTicker2.initSettings(uNoise3SettingContext2, settingsGroup2, condition);
    }
-
 }

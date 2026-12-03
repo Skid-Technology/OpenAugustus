@@ -8,7 +8,7 @@ import net.minecraft.item.ItemStack;
 public class SilentSlotManager {
    private static Module activeModule = null;
    private static int activePriority = 0;
-   private static ArrayList scheduledSwitches = new ArrayList();
+   private static ArrayList<ScheduledSlotSwitch> scheduledSwitches = new ArrayList<>();
    private static int serverSlot;
    private static boolean silentMode = false;
    public static int clientHotbarSlot = 0;
@@ -29,9 +29,8 @@ public class SilentSlotManager {
    }
 
    public static void scheduleSlotSwitch(Module module, int n, int n2, int n3, boolean flag) {
-
       for (int i = scheduledSwitches.size() - 1; i > 0; i--) {
-         if (ScheduledSlotSwitch.getOwnerModule((ScheduledSlotSwitch)scheduledSwitches.get(i)) == module) {
+         if (ScheduledSlotSwitch.getOwnerModule(scheduledSwitches.get(i)) == module) {
             scheduledSwitches.remove(i);
          }
       }
@@ -63,9 +62,8 @@ public class SilentSlotManager {
    }
 
    public static int tickAndResolveSlot() {
-
       for (int i = scheduledSwitches.size() - 1; i > 0; i--) {
-         ScheduledSlotSwitch scheduledSlotSwitch = (ScheduledSlotSwitch)scheduledSwitches.get(i);
+         ScheduledSlotSwitch scheduledSlotSwitch = scheduledSwitches.get(i);
          if (ScheduledSlotSwitch.getRemainingTicks(scheduledSlotSwitch) <= 0) {
             scheduledSwitches.remove(i);
          } else {

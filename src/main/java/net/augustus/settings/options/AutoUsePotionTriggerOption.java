@@ -60,7 +60,6 @@ public enum AutoUsePotionTriggerOption implements SelectableOption {
    }
 
    public static void initSettings(Module module) {
-
       for (AutoUsePotionTriggerOption option : values()) {
          SettingGroup settingGroup = new SettingGroup(module, option.getName(), true).visibleWhen(option::isSelected);
          option.minDurationSetting = new DoubleValue(module, option.getName() + "Minimum effect duration left in seconds", 5.0, 0.0, 100.0, 0, settingGroup).named("Minimum effect duration left");
@@ -74,5 +73,4 @@ public enum AutoUsePotionTriggerOption implements SelectableOption {
    public static DoubleValue getMinDurationSetting(AutoUsePotionTriggerOption option) {
       return option.minDurationSetting;
    }
-
 }

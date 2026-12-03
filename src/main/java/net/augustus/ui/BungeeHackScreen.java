@@ -62,5 +62,4 @@ public class BungeeHackScreen extends AugustusGuiScreen {
       n2 = this.height / 2 + 40;
       this.addButton(n7, n2, (short)200, (byte)20, this.getToggleButtonLabel(), button -> this.onToggleButtonClicked(button));
    }
-
 }

@@ -29,18 +29,14 @@ public class Fixes extends Module implements DownloadTerrainListener, PacketList
    public final TimeHelper lastTeleportTimer;
 
    public Fixes() {
-       super("Fixes", "Reparieren", new Color(169, 66, 237), Categorys.MISC);
+      super("Fixes", "Reparieren", new Color(169, 66, 237), Categorys.MISC);
       this.intave = new BooleanValue(this, "Intave", false);
       this.intaveBlocking = new BooleanValue(this, "IntaveBlocking", false);
       this.mouseDelayFix = new BooleanValue(this, "MouseDelayFix", true);
       this.hitDelayFixMode = new StringValue(
          this, "HitDelayFixMode", "Default", new String[]{"None", "Default", "WithoutDoubleClick", "OnlyAtTarget", "OnlyAtTargetLite"}
       );
-      IntervalNoiseSetting intervalNoiseSetting = new IntervalNoiseSetting(this, "hitdelayfix_nonlite_chance", null, true);
-      double d = 100.0;
-      double d2 = 100.0;
-      double d3 = 100.0;
-      this.hitdelayfixNonliteChance = intervalNoiseSetting.withInterval(0.0, d3, d2, d, (byte)1).named("Chance").visibleWhen(() -> this.isHitDelayChanceVisible());
+      this.hitdelayfixNonliteChance = new IntervalNoiseSetting(this, "hitdelayfix_nonlite_chance", null, true).withInterval(0.0, 100.0, 100.0, 100.0, (byte)1).named("Chance").visibleWhen(() -> this.isHitDelayChanceVisible());
       this.alwaysFixUrgentHits = (BooleanValue)((BooleanValue)new BooleanValue(this, "AlwaysFixUrgentHits", true).withDisplayName("Always Fix Urgent Hits")).withVisibility(() -> this.isAlwaysFixUrgentHitsVisible());
       this.memoryFix = new BooleanValue(this, "MemoryFix", false);
       this.placeWhileBreak = new BooleanValue(this, "PlaceWhileBreak", true);
@@ -120,19 +116,21 @@ public class Fixes extends Module implements DownloadTerrainListener, PacketList
    public boolean shouldApplyHitDelayFix(boolean flag) {
       if (!this.hitDelayFixMode.getSelectedValue().equals("OnlyAtTarget")) {
          return true;
-      } else if (flag && this.alwaysFixUrgentHits.getValue()) {
-         return true;
-      } else {
-         if (this.hitdelayfixNonliteChance.intervalRange.getMaxValue(true) == 100.0) {
-            if (this.hitdelayfixNonliteChance.intervalRange.getMinValue(true) == 100.0) {
-               return true;
-            }
-         }
-
-         this.hitdelayfixNonliteChance.update();
-         double d = this.hitdelayfixNonliteChance.sample();
-         return Math.random() < d;
       }
+
+      if (flag && this.alwaysFixUrgentHits.getValue()) {
+         return true;
+      }
+
+      if (this.hitdelayfixNonliteChance.intervalRange.getMaxValue(true) == 100.0) {
+         if (this.hitdelayfixNonliteChance.intervalRange.getMinValue(true) == 100.0) {
+            return true;
+         }
+      }
+
+      this.hitdelayfixNonliteChance.update();
+      double d = this.hitdelayfixNonliteChance.sample();
+      return Math.random() < d;
    }
 
    private boolean isAlwaysFixUrgentHitsVisible() {
@@ -142,6 +140,4 @@ public class Fixes extends Module implements DownloadTerrainListener, PacketList
    private boolean isHitDelayChanceVisible() {
       return this.hitDelayFixMode.getSelectedValue().equals("OnlyAtTarget");
    }
-
-
 }

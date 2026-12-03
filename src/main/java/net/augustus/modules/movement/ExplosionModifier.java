@@ -21,7 +21,7 @@ public class ExplosionModifier extends Module implements PacketListener {
    private final TimeHelper timeHelper;
 
    public ExplosionModifier() {
-       super("ExplosionModifier", "ExplosionModifizierer", new Color(235, 91, 52), Categorys.MOVEMENT);
+      super("ExplosionModifier", "ExplosionModifizierer", new Color(235, 91, 52), Categorys.MOVEMENT);
       this.xzMultiplierExplosion = new DoubleValue(this, "XZMultiplierExplosion", 1.0, 0.0, 10.0, 4);
       this.yMultiplierExplosion = new DoubleValue(this, "YMultiplierExplosion", 1.0, 0.0, 10.0, 4);
       this.modifyVelocityAfterExplosion = new BooleanValue(this, "ModifyVelocityAfterExplosion", true);
@@ -62,5 +62,4 @@ public class ExplosionModifier extends Module implements PacketListener {
          }
       }
    }
-
 }

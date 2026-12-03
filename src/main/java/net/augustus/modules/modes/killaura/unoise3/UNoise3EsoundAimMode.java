@@ -21,7 +21,7 @@ public class UNoise3EsoundAimMode extends UNoise3AimMode {
       if (flag) {
          d2 = esoundAimAxisState.startAngle + (esoundAimAxisState.targetAngle - esoundAimAxisState.startAngle) * d;
       } else {
-         double d3 = (double)MathHelper.wrapAngleTo180_float((float)esoundAimAxisState.startAngle);
+         double d3 = MathHelper.wrapAngleTo180_float((float)esoundAimAxisState.startAngle);
          double d5 = ((double)MathHelper.wrapAngleTo180_float((float)esoundAimAxisState.targetAngle)) - d3;
          if (d5 > 180.0) {
             d5 -= 360.0;
@@ -114,9 +114,9 @@ public class UNoise3EsoundAimMode extends UNoise3AimMode {
    private double computeNormalizedPosition(UNoise3AimContext uNoise3AimContext, double[] doubles) {
       if (uNoise3AimContext.vertical) {
          return HitboxAngleUtil.inverseLerpRange(doubles, uNoise3AimContext.currentAngle);
-      } else {
-         return HitboxAngleUtil.getNormalizedYawPosition(doubles[0], doubles[1], uNoise3AimContext.currentAngle);
       }
+
+      return HitboxAngleUtil.getNormalizedYawPosition(doubles[0], doubles[1], uNoise3AimContext.currentAngle);
    }
 
    private double computeVerticalAngle(UNoise3AimContext uNoise3AimContext) {
@@ -125,35 +125,26 @@ public class UNoise3EsoundAimMode extends UNoise3AimMode {
 
    private double sampleTargetOffset(UNoise3AimContext uNoise3AimContext, double[] doubles) {
       if (uNoise3AimContext.vertical) {
-         double d = 0.1;
-         double d2 = -0.1;
-         return DefaultRandomGenerator.instance.nextDouble(d2, d);
-      } else {
-         double d3 = this.computeNormalizedPosition(uNoise3AimContext, doubles);
-         double d4;
-         if (d3 < 0.1) {
-            double d5 = 0.15;
-            double d6 = 0.0;
-            d4 = 0.7 + DefaultRandomGenerator.instance.nextDouble(d6, d5);
-         } else if (d3 > 0.9) {
-            double d7 = 0.15;
-            double d8 = 0.0;
-            d4 = 0.15 + DefaultRandomGenerator.instance.nextDouble(d8, d7);
-         } else {
-            double d9 = 0.35;
-            double d10 = -0.35;
-            d4 = 0.5 + DefaultRandomGenerator.instance.nextDouble(d10, d9);
-         }
-
-         return d4;
+         return DefaultRandomGenerator.instance.nextDouble(-0.1, 0.1);
       }
+
+      double d3 = this.computeNormalizedPosition(uNoise3AimContext, doubles);
+      double d4;
+      if (d3 < 0.1) {
+         d4 = 0.7 + DefaultRandomGenerator.instance.nextDouble(0.0, 0.15);
+      } else if (d3 > 0.9) {
+         d4 = 0.15 + DefaultRandomGenerator.instance.nextDouble(0.0, 0.15);
+      } else {
+         d4 = 0.5 + DefaultRandomGenerator.instance.nextDouble(-0.35, 0.35);
+      }
+
+      return d4;
    }
 
    public UNoise3EsoundAimMode(UNoise3SettingContext uNoise3SettingContext2, boolean flag) {
-       super(uNoise3SettingContext2, "Esound", UNoise3AimConstraintType.SURFACE_LIMITER, true, flag);
+      super(uNoise3SettingContext2, "Esound", UNoise3AimConstraintType.SURFACE_LIMITER, true, flag);
       this.lockTolerance = new DoubleValue(uNoise3SettingContext2.getModule(), uNoise3SettingContext2.getParentGroup().getName() + "_lock_tolerance", 1.5, 0.5, 3.0, 2, this.getSettingsGroup()).named("Lock Tolerance");
       this.horizontalState = new EsoundAimAxisState(null);
       this.verticalState = new EsoundAimAxisState(null);
    }
-
 }

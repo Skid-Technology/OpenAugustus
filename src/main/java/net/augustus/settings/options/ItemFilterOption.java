@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.ItemFilterSetting;
 import net.augustus.settings.SelectableOption;
 public class ItemFilterOption implements SelectableOption {

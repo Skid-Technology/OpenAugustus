@@ -87,7 +87,7 @@ public final class AiRotationFeatureState {
    }
 
    public AiRotationFeatureState() {
-       super();
+      super();
       this.reset();
    }
 

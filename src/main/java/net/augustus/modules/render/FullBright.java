@@ -17,7 +17,7 @@ public class FullBright extends Module implements NightVisionListener {
    private float savedGamma;
 
    public FullBright() {
-       super("FullBright", "VolleHelligkeit", new Color(188, 213, 25), Categorys.RENDER);
+      super("FullBright", "VolleHelligkeit", new Color(188, 213, 25), Categorys.RENDER);
       this.mode = (StringValue)new StringValue(this, "Mode", "NightVision", new String[]{"NightVision", "Gamma"}).withChangeListener(() -> this.onModeChanged());
       this.other = (BooleanValue)new BooleanValue(this, "Other", true).withVisibility(() -> this.isOtherNightVisionVisible());
       this.savedGamma = 1.0F;
@@ -70,5 +70,4 @@ public class FullBright extends Module implements NightVisionListener {
          mc.gameSettings.gammaSetting = Math.min(this.savedGamma, 1.0F);
       }
    }
-
 }

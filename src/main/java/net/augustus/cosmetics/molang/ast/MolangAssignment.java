@@ -1,6 +1,5 @@
 package net.augustus.cosmetics.molang.ast;
 
-
 import net.augustus.cosmetics.molang.MolangParser;
 public class MolangAssignment extends MolangExpression {
    public MolangVariable variable;

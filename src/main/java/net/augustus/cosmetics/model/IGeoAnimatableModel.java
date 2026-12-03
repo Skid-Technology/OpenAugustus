@@ -7,9 +7,9 @@ public interface IGeoAnimatableModel {
       IGeoBone bone = this.getAnimationProcessor().getBone(str);
       if (bone == null) {
          throw new RuntimeException(d + str);
-      } else {
-         return bone;
       }
+
+      return bone;
    }
 
    default void setLivingAnimations(Object obj, Integer num) {
@@ -27,5 +27,4 @@ public interface IGeoAnimatableModel {
    default double getCurrentTick() {
       return (double)(System.nanoTime() / 1000000L) / 50.0;
    }
-
 }

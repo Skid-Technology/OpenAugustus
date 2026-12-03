@@ -17,7 +17,7 @@ public class QuickTurn extends Module implements MouseMoveListener, TickListener
    private final RandomizedRangeSettings pitchOffset;
 
    public QuickTurn() {
-       super("QuickTurn", "SchnellDrehung", new Color(209, 171, 59), Categorys.PLAYER);
+      super("QuickTurn", "SchnellDrehung", new Color(209, 171, 59), Categorys.PLAYER);
       this.yawOffset = new RandomizedRangeSettings(this, "Yaw offset", 180.0, 180.0, -190.0, 190.0, 2);
       this.pitchOffset = new RandomizedRangeSettings(this, "pitch offset", 0.0, 0.0, -90.0, 90.0, 1);
    }

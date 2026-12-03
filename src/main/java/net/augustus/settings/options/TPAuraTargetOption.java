@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum TPAuraTargetOption implements SelectableOption {
    PLAYER("Player", true),
@@ -10,9 +9,9 @@ public enum TPAuraTargetOption implements SelectableOption {
    INVISIBLE("Invisible"),
    DEAD("Dead");
 
-private final String name;
+   private final String name;
    private boolean selected;
-private TPAuraTargetOption(String str) {
+   private TPAuraTargetOption(String str) {
       this.name = str;
    }
 

@@ -12,10 +12,9 @@ import net.minecraft.init.Blocks;
 import net.minecraft.util.Vec3;
 
 public class BlockTracePathFinder {
-
    public static BlockTraceNode findPath(TraceBlockPos traceBlockPos, TraceBlockPos traceBlockPos2, int n) {
       HashMap map = new HashMap();
-      PriorityQueue priorityQueue = new PriorityQueue();
+      PriorityQueue<BlockTraceNode> priorityQueue = new PriorityQueue<>();
       BlockTraceNode blockTraceNode = new BlockTraceNode(
          traceBlockPos,
          0.0F,
@@ -30,7 +29,7 @@ public class BlockTracePathFinder {
       priorityQueue.add(blockTraceNode);
 
       for (int i = 0; !priorityQueue.isEmpty(); i++) {
-         BlockTraceNode blockTraceNode2 = (BlockTraceNode)priorityQueue.poll();
+         BlockTraceNode blockTraceNode2 = priorityQueue.poll();
          if (blockTraceNode2.getTraceBlockPos().getBlockPos().equalsPos(traceBlockPos2.getBlockPos())) {
             return blockTraceNode2;
          }
@@ -72,5 +71,4 @@ public class BlockTracePathFinder {
       System.err.println("No Way Found");
       return null;
    }
-
 }

@@ -9,8 +9,8 @@ public class DisablerOutgoingPacketCancelSetting extends MultiOptionSetting {
    public final Disabler disabler;
 
    public DisablerOutgoingPacketCancelSetting(Disabler disabler2, Module module, String str, SelectableOption[] selectableOptions, SettingGroup doubleValue) {
-       super(module, str, selectableOptions, doubleValue);
-       this.disabler = disabler2;
+      super(module, str, selectableOptions, doubleValue);
+      this.disabler = disabler2;
    }
 
    @Override

@@ -12,7 +12,7 @@ public class MotionSpiderMode extends AbstractSpiderMode implements TickListener
    public final DoubleValue tickDelay;
 
    public MotionSpiderMode(Spider spider, SettingGroup doubleValue) {
-       super(spider, doubleValue, "Motion");
+      super(spider, doubleValue, "Motion");
       this.customMotion = new DoubleValue(this.parentModule, "CustomMotion", 0.3, 0.0, 2.0, 3, this.modeSetting).visibleWhen(() -> this.isSelected());
       this.tickDelay = new DoubleValue(this.parentModule, "TickDelay", 0.0, 0.0, 20.0, 0, this.modeSetting).visibleWhen(() -> this.isSelected());
    }
@@ -42,5 +42,4 @@ public class MotionSpiderMode extends AbstractSpiderMode implements TickListener
          }
       }
    }
-
 }

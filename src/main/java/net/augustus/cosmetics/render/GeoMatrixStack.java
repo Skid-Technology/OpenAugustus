@@ -12,21 +12,21 @@ import java.util.Stack;
 public class GeoMatrixStack implements MatrixTransformBridge {
    private GeoMatrix3f tempNormalMatrix;
    private GeoMatrix4f tempModelMatrix;
-   private Stack modelStack = new Stack();
+   private Stack<GeoMatrix4f> modelStack = new Stack<>();
    private GeoMatrix4f tempMulMatrix4f;
    private GeoMatrix3f tempMulMatrix3f;
-   private Stack normalStack = new Stack();
+   private Stack<GeoMatrix3f> normalStack = new Stack<>();
 
    public void transformNormal(GeoQuad geoQuad) {
-      GeoMatrix3f geoMatrix3f = (GeoMatrix3f)this.normalStack.peek();
+      GeoMatrix3f geoMatrix3f = this.normalStack.peek();
       geoQuad.transformedNormal.x = geoMatrix3f.m00 * (float)geoQuad.normal.getX() + geoMatrix3f.m01 * (float)geoQuad.normal.getY() + geoMatrix3f.m02 * (float)geoQuad.normal.getZ();
       geoQuad.transformedNormal.y = geoMatrix3f.m10 * (float)geoQuad.normal.getX() + geoMatrix3f.m11 * (float)geoQuad.normal.getY() + geoMatrix3f.m12 * (float)geoQuad.normal.getZ();
       geoQuad.transformedNormal.z = geoMatrix3f.m20 * (float)geoQuad.normal.getX() + geoMatrix3f.m21 * (float)geoQuad.normal.getY() + geoMatrix3f.m22 * (float)geoQuad.normal.getZ();
    }
 
    public void push() {
-      this.modelStack.add(new GeoMatrix4f((GeoMatrix4f)this.modelStack.peek()));
-      this.normalStack.add(new GeoMatrix3f((GeoMatrix3f)this.normalStack.peek()));
+      this.modelStack.add(new GeoMatrix4f(this.modelStack.peek()));
+      this.normalStack.add(new GeoMatrix3f(this.normalStack.peek()));
    }
 
    public void moveToPivot(GeoBone geoBone) {
@@ -40,10 +40,10 @@ public class GeoMatrixStack implements MatrixTransformBridge {
    public void pop() {
       if (this.modelStack.size() == 1) {
          throw new IllegalStateException("A one level stack can't be popped!");
-      } else {
-         this.modelStack.pop();
-         this.normalStack.pop();
       }
+
+      this.modelStack.pop();
+      this.normalStack.pop();
    }
 
    public void scale(GeoBone geoBone) {
@@ -111,9 +111,9 @@ public class GeoMatrixStack implements MatrixTransformBridge {
       this.tempMulMatrix3f.rotX(rotation.getX());
       GeoMatrix3f tempMulMatrix3f7 = this.tempMulMatrix3f;
       this.tempNormalMatrix.mul(tempMulMatrix3f7);
-      tempMulMatrix4f2 = (GeoMatrix4f)this.modelStack.peek();
+      tempMulMatrix4f2 = this.modelStack.peek();
       tempMulMatrix4f2.mul(this.tempModelMatrix);
-      ((GeoMatrix3f)this.normalStack.peek()).mul(this.tempNormalMatrix);
+      this.normalStack.peek().mul(this.tempNormalMatrix);
    }
 
    public void rotateZ(float f) {
@@ -121,8 +121,8 @@ public class GeoMatrixStack implements MatrixTransformBridge {
       this.tempModelMatrix.rotZ(f);
       this.tempNormalMatrix.setIdentity();
       this.tempNormalMatrix.rotZ(f);
-      ((GeoMatrix4f)this.modelStack.peek()).mul(this.tempModelMatrix);
-      ((GeoMatrix3f)this.normalStack.peek()).mul(this.tempNormalMatrix);
+      this.modelStack.peek().mul(this.tempModelMatrix);
+      this.normalStack.peek().mul(this.tempNormalMatrix);
    }
 
    public void scale(float f, float f2, float f3) {
@@ -130,7 +130,7 @@ public class GeoMatrixStack implements MatrixTransformBridge {
       this.tempModelMatrix.setM00(f);
       this.tempModelMatrix.setM11(f2);
       this.tempModelMatrix.setM22(f3);
-      ((GeoMatrix4f)this.modelStack.peek()).mul(this.tempModelMatrix);
+      this.modelStack.peek().mul(this.tempModelMatrix);
       if (f < 0.0F || f2 < 0.0F || f3 < 0.0F) {
          this.tempNormalMatrix.setIdentity();
          float f4 = f < 0.0F ? -1.0F : 1.0F;
@@ -139,7 +139,7 @@ public class GeoMatrixStack implements MatrixTransformBridge {
          this.tempNormalMatrix.setM11(f5);
          float f6 = f3 < 0.0F ? -1.0F : 1.0F;
          this.tempNormalMatrix.setM22(f6);
-         ((GeoMatrix3f)this.normalStack.peek()).mul(this.tempNormalMatrix);
+         this.normalStack.peek().mul(this.tempNormalMatrix);
       }
    }
 
@@ -158,7 +158,7 @@ public class GeoMatrixStack implements MatrixTransformBridge {
    }
 
    public GeoMatrix4f getModelMatrix() {
-      return (GeoMatrix4f)this.modelStack.peek();
+      return this.modelStack.peek();
    }
 
    public void moveToPivot(GeoCube geoCube) {
@@ -169,14 +169,14 @@ public class GeoMatrixStack implements MatrixTransformBridge {
    }
 
    public void transformVertex(GeoVertex geoVertex) {
-      GeoMatrix4f geoMatrix4f = (GeoMatrix4f)this.modelStack.peek();
+      GeoMatrix4f geoMatrix4f = this.modelStack.peek();
       geoVertex.transformedPosition.x = geoMatrix4f.m00 * geoVertex.position.getX() + geoMatrix4f.m01 * geoVertex.position.getY() + geoMatrix4f.m02 * geoVertex.position.getZ() + geoMatrix4f.m03;
       geoVertex.transformedPosition.y = geoMatrix4f.m10 * geoVertex.position.getX() + geoMatrix4f.m11 * geoVertex.position.getY() + geoMatrix4f.m12 * geoVertex.position.getZ() + geoMatrix4f.m13;
       geoVertex.transformedPosition.z = geoMatrix4f.m20 * geoVertex.position.getX() + geoMatrix4f.m21 * geoVertex.position.getY() + geoMatrix4f.m22 * geoVertex.position.getZ() + geoMatrix4f.m23;
    }
 
    public GeoMatrix3f getNormalMatrix() {
-      return (GeoMatrix3f)this.normalStack.peek();
+      return this.normalStack.peek();
    }
 
    public void translate(GeoBone geoBone) {
@@ -190,8 +190,8 @@ public class GeoMatrixStack implements MatrixTransformBridge {
       this.tempModelMatrix.rotX(f);
       this.tempNormalMatrix.setIdentity();
       this.tempNormalMatrix.rotX(f);
-      ((GeoMatrix4f)this.modelStack.peek()).mul(this.tempModelMatrix);
-      ((GeoMatrix3f)this.normalStack.peek()).mul(this.tempNormalMatrix);
+      this.modelStack.peek().mul(this.tempModelMatrix);
+      this.normalStack.peek().mul(this.tempNormalMatrix);
    }
 
    public void rotateY(float f) {
@@ -199,8 +199,8 @@ public class GeoMatrixStack implements MatrixTransformBridge {
       this.tempModelMatrix.rotY(f);
       this.tempNormalMatrix.setIdentity();
       this.tempNormalMatrix.rotY(f);
-      ((GeoMatrix4f)this.modelStack.peek()).mul(this.tempModelMatrix);
-      ((GeoMatrix3f)this.normalStack.peek()).mul(this.tempNormalMatrix);
+      this.modelStack.peek().mul(this.tempModelMatrix);
+      this.normalStack.peek().mul(this.tempNormalMatrix);
    }
 
    public void translate(float f, float f2, float f3) {
@@ -208,7 +208,6 @@ public class GeoMatrixStack implements MatrixTransformBridge {
       this.tempModelMatrix.m03 = f;
       this.tempModelMatrix.m13 = f2;
       this.tempModelMatrix.m23 = f3;
-      ((GeoMatrix4f)this.modelStack.peek()).mul(this.tempModelMatrix);
+      this.modelStack.peek().mul(this.tempModelMatrix);
    }
-
 }

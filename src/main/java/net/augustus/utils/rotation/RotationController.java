@@ -65,44 +65,38 @@ public class RotationController implements MC {
          }
 
          if (this.returningYaw || this.returningPitch) {
-if (mc.isNotInGui()) {
-if (mc.getTicksWithoutScreen() > ClientManagers.moduleManager.rotationHandler.smoothBackRotateTickDelayAfterClosingInventory.getLastIntValue()) {
-if (ClientManagers.moduleManager.rotationHandler.smoothBackRotate.getSelectedValue().equals("Default")) {
-if (Math.abs(realYaw - this.previousRotation.yaw) > f || Math.abs(realPitch - this.previousRotation.pitch) > f2) {
-                        double d = 1.4999;
-                        double d2 = -1.4999;
-                        mc.thePlayer.rotationYaw = RotationUtil.updateYawWithGcd(this.previousRotation.yaw, realYaw + DefaultRandomGenerator.instance.nextFloat(d2, d), f);
-                        double d3 = 1.4999;
-                        double d4 = -1.4999;
-                        mc.thePlayer.rotationPitch = RotationUtil.updatePitchWithGcd(this.previousRotation.pitch, realPitch + DefaultRandomGenerator.instance.nextFloat(d4, d3), f2);
+            if (mc.isNotInGui()) {
+               if (mc.getTicksWithoutScreen() > ClientManagers.moduleManager.rotationHandler.smoothBackRotateTickDelayAfterClosingInventory.getLastIntValue()) {
+                  if (ClientManagers.moduleManager.rotationHandler.smoothBackRotate.getSelectedValue().equals("Default")) {
+                     if (Math.abs(realYaw - this.previousRotation.yaw) > f || Math.abs(realPitch - this.previousRotation.pitch) > f2) {
+                        mc.thePlayer.rotationYaw = RotationUtil.updateYawWithGcd(this.previousRotation.yaw, realYaw + DefaultRandomGenerator.instance.nextFloat(-1.4999, 1.4999), f);
+                        mc.thePlayer.rotationPitch = RotationUtil.updatePitchWithGcd(this.previousRotation.pitch, realPitch + DefaultRandomGenerator.instance.nextFloat(-1.4999, 1.4999), f2);
                      }
-} else if (ClientManagers.moduleManager.rotationHandler.smoothBackRotate.getSelectedValue().equals("New")) {
+                  } else if (ClientManagers.moduleManager.rotationHandler.smoothBackRotate.getSelectedValue().equals("New")) {
                      f = 5.0F;
                      f2 = 5.0F;
                      RotationUtil rotationUtil2 = this.rotationUtil;
-                     double d5 = (double)MathHelper.wrapAngleTo180_float(this.previousRotation.yaw);
-                     double pitch = (double)this.previousRotation.pitch;
-                     double d6 = (double)MathHelper.wrapAngleTo180_float(realYaw + SimplexNoise.noise((float)mc.thePlayer.ticksExisted / 20.0F, -1.0F) * 2.0F);
+                     double d5 = MathHelper.wrapAngleTo180_float(this.previousRotation.yaw);
+                     double pitch = this.previousRotation.pitch;
+                     double d6 = MathHelper.wrapAngleTo180_float(realYaw + SimplexNoise.noise((float)mc.thePlayer.ticksExisted / 20.0F, -1.0F) * 2.0F);
                      double d7 = (double)(realPitch + SimplexNoise.noise((float)mc.thePlayer.ticksExisted / 20.0F, -1.0F) * 2.0F);
                      double d8 = ClientManagers.moduleManager.rotationHandler.rotationSpeed.getValue(true) / 100.0 * 8.0 + 2.0;
-                     double d9 = 0.0;
-                     double d10 = 1.0;
-                     Rotation rotation = rotationUtil2.stepKinematicAngles(d5, pitch, d6, d7, d8, 1.0, d10, d9);
+                     Rotation rotation = rotationUtil2.stepKinematicAngles(d5, pitch, d6, d7, d8, 1.0, 1.0, 0.0);
                      rotation.yaw = RotationUtil.updateAngle(this.previousRotation.yaw, rotation.yaw, 180.0F);
                      rotation.pitch = RotationUtil.updateAngle(this.previousRotation.pitch, rotation.pitch, 180.0F);
                      rotation = RotationUtil.applyGcdFix(rotation.yaw, rotation.pitch, this.previousRotation.yaw, this.previousRotation.pitch);
                      mc.thePlayer.rotationYaw = rotation.yaw;
                      mc.thePlayer.rotationPitch = rotation.pitch;
                   }
-} else {
-mc.thePlayer.rotationYaw = this.previousRotation.yaw;
-            mc.thePlayer.rotationPitch = this.previousRotation.pitch;
-}
-} else {
-mc.thePlayer.rotationYaw = this.previousRotation.yaw;
-            mc.thePlayer.rotationPitch = this.previousRotation.pitch;
-}
-}
+               } else {
+                  mc.thePlayer.rotationYaw = this.previousRotation.yaw;
+                  mc.thePlayer.rotationPitch = this.previousRotation.pitch;
+               }
+            } else {
+               mc.thePlayer.rotationYaw = this.previousRotation.yaw;
+               mc.thePlayer.rotationPitch = this.previousRotation.pitch;
+            }
+         }
 
          if (Math.abs(EntityBoundsUtil.getShortestSignedAngleDelta((double)MathHelper.wrapAngleTo180_float(realYaw), (double)MathHelper.wrapAngleTo180_float(mc.thePlayer.rotationYaw)))
             < (double)Math.max(f / 2.0F, 5.0F)) {
@@ -189,7 +183,7 @@ mc.thePlayer.rotationYaw = this.previousRotation.yaw;
       }
    }
 
-public void requestRotation(Rotation rotation, int n, Module module, int n2) {
+   public void requestRotation(Rotation rotation, int n, Module module, int n2) {
       if (this.canAcceptRotation()) {
          if (this.currentPriority > n) {
             this.activeOwnerClass = module.getClass();
@@ -203,7 +197,7 @@ public void requestRotation(Rotation rotation, int n, Module module, int n2) {
    }
 
    public RotationController(String str) {
-       super();
+      super();
       this.rotationHistory = new BoundedHistoryList(10);
       this.currentRotation = new Rotation();
       this.previousRotation = new Rotation();
@@ -225,8 +219,6 @@ public void requestRotation(Rotation rotation, int n, Module module, int n2) {
    public Rotation applyMouseLookDelta(float f, float f2) {
       YawPitchHelper yawPitchHelper = Augustus.getInstance().getYawPitchHelper();
       if (this.cameraSyncPending) {
-         float cameraPitch2 = this.cameraPitch;
-         float cameraYaw2 = this.cameraYaw;
          float cameraYaw3 = this.cameraYaw;
          int[] ints = RotationUtil.computeMouseDeltas(yawPitchHelper.alignYawToReference(yawPitchHelper.realYaw, cameraYaw3), yawPitchHelper.realPitch, this.cameraYaw, this.cameraPitch);
          float cameraPitch3 = this.cameraPitch;
@@ -236,8 +228,6 @@ public void requestRotation(Rotation rotation, int n, Module module, int n2) {
          this.cameraSyncPending = false;
       }
 
-      float cameraPitch4 = this.cameraPitch;
-      float cameraYaw5 = this.cameraYaw;
       this.cameraYaw = (float)((double)this.cameraYaw + (double)f * 0.15);
       this.cameraPitch = (float)((double)this.cameraPitch - (double)f2 * 0.15);
       this.cameraPitch = MathHelper.clamp_float(this.cameraPitch, -90.0F, 90.0F);
@@ -295,5 +285,4 @@ public void requestRotation(Rotation rotation, int n, Module module, int n2) {
    public Rotation getCurrentRotation() {
       return this.currentRotation;
    }
-
 }

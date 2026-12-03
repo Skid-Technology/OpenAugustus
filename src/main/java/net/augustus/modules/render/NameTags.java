@@ -55,7 +55,7 @@ public class NameTags extends Module {
    public FormattedUnicodeFontRenderer customFontRenderer;
 
    public NameTags() {
-       super("NameTags", "Namensschilder", new Color(21, 35, 81), Categorys.RENDER);
+      super("NameTags", "Namensschilder", new Color(21, 35, 81), Categorys.RENDER);
       this.mode = new StringValue(this, "Mode", "Custom", new String[]{"None", "Vanilla", "Custom"});
       this.scale = new DoubleValue(this, "Scale", 1.2, 0.0, 3.0, 2).visibleWhen(() -> this.isScaleVisible());
       this.height = new DoubleValue(this, "Height", 0.0, -3.0, 3.0, 2).visibleWhen(() -> this.isHeightVisible());
@@ -192,6 +192,4 @@ public class NameTags extends Module {
    private boolean isScaleVisible() {
       return !this.mode.getSelectedValue().equals("None");
    }
-
-
 }

@@ -12,7 +12,6 @@ import net.minecraft.network.play.client.C17PacketCustomPayload;
 import org.apache.commons.lang3.RandomStringUtils;
 
 public class CrashCommand extends Command {
-
    public CrashCommand() {
       super("crashxd");
    }
@@ -71,5 +70,4 @@ public class CrashCommand extends Command {
    public void helpMessage() {
       this.sendChat("§c" + this.getCommand() + "§7 (Crashes the server)");
    }
-
 }

@@ -60,7 +60,7 @@ public class SkeletonESP extends Module implements RenderListener {
    private final Map skeletonRenderers;
 
    public SkeletonESP() {
-       super("SkeletonESP", "SkelettESP", new Color(235, 183, 52), Categorys.RENDER);
+      super("SkeletonESP", "SkelettESP", new Color(235, 183, 52), Categorys.RENDER);
       this.entities = new TargetSelectionSettings(this, TargetFilterPresets.createRenderFilterWithSelf()).withTargetsDisplayName("Entities");
       this.headLengthAdd = new DoubleValue(this, "HeadLengthAdd", 0.2, -1.0, 1.0, 3);
       this.armLengthAdd = new DoubleValue(this, "ArmLengthAdd", -0.1, -1.0, 1.0, 3);
@@ -68,15 +68,9 @@ public class SkeletonESP extends Module implements RenderListener {
       this.lineWidth = new DoubleValue(this, "LineWidth", 2.0, 0.1, 10.0, 2);
       this.color2 = new ColorSetting(this, "Color", Color.white);
       this.hurtColorBoolean = (BooleanValue)new BooleanValue(this, "HurtColorBoolean", false).withDisplayName("HurtColor");
-      ColorSetting colorSetting = new ColorSetting(this, "HurtColor", Color.white);
-      BooleanValue hurtColorBoolean2 = this.hurtColorBoolean;
-      BooleanValue booleanValue2 = hurtColorBoolean2;
-      this.hurtColor = (ColorSetting)colorSetting.withVisibility(() -> booleanValue2.getValue());
+      this.hurtColor = (ColorSetting)new ColorSetting(this, "HurtColor", Color.white).withVisibility(this.hurtColorBoolean::getValue);
       this.markMurderer = new BooleanValue(this, "MarkMurderer", true);
-      BooleanValue booleanValue3 = new BooleanValue(this, "Custom Murderer Alpha", false);
-      hurtColorBoolean2 = this.markMurderer;
-      BooleanValue booleanValue4 = hurtColorBoolean2;
-      this.customMurdererAlpha = (BooleanValue)booleanValue3.withVisibility(() -> booleanValue4.getValue());
+      this.customMurdererAlpha = (BooleanValue)new BooleanValue(this, "Custom Murderer Alpha", false).withVisibility(this.markMurderer::getValue);
       this.murdererAlpha = new DoubleValue(this, "Murderer Alpha", 65.0, 0.0, 255.0, 0).visibleWhen(() -> this.isMurdererAlphaVisible());
       this.blurShadowSettings = (new BlurShadowSettings(this)).disableBlurByDefault();
       this.shadowColorBoolean = (BooleanValue)((BooleanValue)new BooleanValue(this, "ShadowColorBoolean", false).withDisplayName("ShadowColor")).withVisibility(() -> this.isShadowColorVisible());
@@ -86,8 +80,7 @@ public class SkeletonESP extends Module implements RenderListener {
       };
       this.shadowColor = (ColorSetting)colorSetting2.withVisibility(condition5);
       BooleanValue booleanValue8 = (BooleanValue)new BooleanValue(this, "HurtShadowColorBoolean", false).withDisplayName("HurtShadowColor");
-      ColorSetting shadowColor2 = this.shadowColor;
-      this.hurtShadowColorBoolean = (BooleanValue)booleanValue8.withVisibility(() -> shadowColor2.isVisible());
+      this.hurtShadowColorBoolean = (BooleanValue)booleanValue8.withVisibility(this.shadowColor::isVisible);
       ColorSetting colorSetting4 = new ColorSetting(this, "HurtShadowColor", Color.white);
       SettingVisibilityCondition condition7 = () -> {
          return this.shadowColor.isVisible() && this.hurtShadowColorBoolean.getValue();
@@ -147,15 +140,15 @@ public class SkeletonESP extends Module implements RenderListener {
          }
 
          n++;
-if (shaderRenderPass == ShaderRenderPass.SHADOW) {
-if (this.blurShadowSettings.isShadowActive() && this.shadowColorBoolean.getValue()) {
-RenderUtil.setGlColor(entity.hurtTime != 0 && this.hurtShadowColorBoolean.getValue() ? this.hurtShadowColor.getColorInt(n) : this.shadowColor.getColorInt(n));
-} else {
-RenderUtil.setGlColor(ColorUtil.resolvePassColor(shaderRenderPass, n2));
-}
-} else {
-RenderUtil.setGlColor(ColorUtil.resolvePassColor(shaderRenderPass, n2));
-}
+         if (shaderRenderPass == ShaderRenderPass.SHADOW) {
+            if (this.blurShadowSettings.isShadowActive() && this.shadowColorBoolean.getValue()) {
+               RenderUtil.setGlColor(entity.hurtTime != 0 && this.hurtShadowColorBoolean.getValue() ? this.hurtShadowColor.getColorInt(n) : this.shadowColor.getColorInt(n));
+            } else {
+               RenderUtil.setGlColor(ColorUtil.resolvePassColor(shaderRenderPass, n2));
+            }
+         } else {
+            RenderUtil.setGlColor(ColorUtil.resolvePassColor(shaderRenderPass, n2));
+         }
 
          GL11.glLineWidth((float)this.lineWidth.getValue());
          skeletonRenderer.renderSkeleton(modelBase, this.headLengthAdd.getValue(), this.armLengthAdd.getValue(), this.legLengthAdd.getValue());
@@ -201,5 +194,4 @@ RenderUtil.setGlColor(ColorUtil.resolvePassColor(shaderRenderPass, n2));
    private boolean isMurdererAlphaVisible() {
       return this.markMurderer.getValue() && this.customMurdererAlpha.getValue();
    }
-
 }

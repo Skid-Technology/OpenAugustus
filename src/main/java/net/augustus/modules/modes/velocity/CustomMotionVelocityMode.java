@@ -19,7 +19,7 @@ public class CustomMotionVelocityMode extends VelocityMode implements PacketList
    private boolean pendingVelocity;
 
    public CustomMotionVelocityMode(Velocity velocity, SettingGroup doubleValue) {
-       super(velocity, doubleValue, "CustomMotion");
+      super(velocity, doubleValue, "CustomMotion");
       this.xzMotionInAir = new DoubleValue(this.parentModule, "XZMotionInAir", 0.2, 0.0, 1.0, 4, this.modeSetting).visibleWhen(() -> this.isSelected());
       this.xzMotionOnGround = new DoubleValue(this.parentModule, "XZMotionOnGround", 0.2, 0.0, 1.0, 4, this.modeSetting).visibleWhen(() -> this.isSelected());
       this.pendingVelocity = true;
@@ -63,5 +63,4 @@ public class CustomMotionVelocityMode extends VelocityMode implements PacketList
          event.setZ(Math.cos(direction) * d);
       }
    }
-
 }

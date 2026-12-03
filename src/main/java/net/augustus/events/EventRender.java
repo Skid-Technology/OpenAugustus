@@ -24,7 +24,6 @@ public class EventRender extends AbstractEvent<RenderListener> {
       return this.partialTicks;
    }
 
-
    @Override
    public void call(RenderListener listener) {
       switch (this.passType) {

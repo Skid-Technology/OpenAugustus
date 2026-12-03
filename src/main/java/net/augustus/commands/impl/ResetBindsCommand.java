@@ -5,9 +5,7 @@ import net.augustus.commands.Command;
 import net.augustus.modules.Module;
 
 public class ResetBindsCommand extends Command {
-
    public void commandAction(String[] args, String rawMessage) {
-
       for (Module module : (Iterable<Module>)(Augustus.getInstance().getModuleManager().getModules())) {
          module.setKeyCode((byte)0);
       }
@@ -22,5 +20,4 @@ public class ResetBindsCommand extends Command {
    public void helpMessage() {
       this.sendChat("§c" + this.getCommand() + "§7 (resets all module binds)");
    }
-
 }

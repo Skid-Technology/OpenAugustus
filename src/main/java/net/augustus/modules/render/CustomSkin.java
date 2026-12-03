@@ -31,7 +31,7 @@ public class CustomSkin extends Module {
    public final HashMap skinTextures;
 
    public CustomSkin() {
-       super("CustomSkin", "KundenspezifischeHaut", new Color(67, 209, 174), Categorys.RENDER);
+      super("CustomSkin", "KundenspezifischeHaut", new Color(67, 209, 174), Categorys.RENDER);
       this.customSkinsDir = ClientPaths.CLIENT_DIR + File.separator + "customskins";
       this.skinMode = new StringValue(this, "SkinMode", "default", new String[]{"default", "slim"});
       this.skins = (StringValue)new StringValue(this, "Skins", "", new String[0]).withChangeListener(() -> this.reloadPlayerTextures());
@@ -145,5 +145,4 @@ public class CustomSkin extends Module {
    private void openCustomSkinsFolder() {
       ClientFileUtil.openFolder(this.customSkinsDir);
    }
-
 }

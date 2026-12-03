@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum StorageEspRenderModeOption implements SelectableOption {
    BOX("Box", true),
@@ -9,9 +8,9 @@ public enum StorageEspRenderModeOption implements SelectableOption {
    REAL_2D("Real2D", false),
    CORNER("Corner", false);
 
-private final String name;
+   private final String name;
    private boolean selected;
-private StorageEspRenderModeOption(String str, boolean flag) {
+   private StorageEspRenderModeOption(String str, boolean flag) {
       this.name = str;
       this.selected = flag;
    }

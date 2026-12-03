@@ -53,7 +53,7 @@ public class Trajectories extends Module implements RenderListener {
    private java.util.ArrayList trajectoryPoints;
 
    public Trajectories() {
-       super("Trajectories", "Flugbahnen", new Color(29, 202, 103), Categorys.RENDER);
+      super("Trajectories", "Flugbahnen", new Color(29, 202, 103), Categorys.RENDER);
       this.calculateColor = new BooleanValue(this, "CalculateColor", false);
       ColorSetting colorSetting = new ColorSetting(this, "Color", new Color(21, 121, 230));
       SettingVisibilityCondition condition = () -> {
@@ -122,9 +122,9 @@ public class Trajectories extends Module implements RenderListener {
                   f2 = ClientManagers.rotationController.getPreviousRotation().yaw + (ClientManagers.rotationController.getCurrentRotation().yaw - ClientManagers.rotationController.getPreviousRotation().yaw) * mc.getTimer().renderPartialTicks;
                }
 
-               d += (double)(MathHelper.cos(f2 / 180.0F * (float) Math.PI) * 0.16F * -1.0F);
+               d += (double)(MathHelper.cos(f2 / 180.0F * (float)Math.PI) * 0.16F * -1.0F);
                d2 -= 0.1F;
-               d3 += (double)(MathHelper.sin(f2 / 180.0F * (float) Math.PI) * 0.16F * -1.0F);
+               d3 += (double)(MathHelper.sin(f2 / 180.0F * (float)Math.PI) * 0.16F * -1.0F);
                this.trajectoryPoints.add(new Vec3(d, d2, d3));
                MovingObjectPosition hit2 = RayTraceUtil.rayTrace(
                   partialTicks, mc.thePlayer.rotationYaw, mc.thePlayer.rotationPitch, 200.0, 200.0, 0.0
@@ -314,5 +314,4 @@ public class Trajectories extends Module implements RenderListener {
          }
       }
    }
-
 }

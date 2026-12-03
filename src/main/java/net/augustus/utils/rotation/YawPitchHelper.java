@@ -33,7 +33,6 @@ public class YawPitchHelper {
    }
 
    public float wrapRelativeYaw(float f, float f2) {
-
       while (f - f2 >= 360.0F) {
          f2 += 360.0F;
       }
@@ -61,7 +60,4 @@ public class YawPitchHelper {
          ClientManagers.rotationController.syncCameraAngles(rotationYaw, rotationPitch);
       }
    }
-
-
-
 }

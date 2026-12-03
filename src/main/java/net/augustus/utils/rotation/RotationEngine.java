@@ -101,17 +101,17 @@ public class RotationEngine {
    public Rotation computeCurvedRotation(float f, float f2, float f3, float f4, float f5, float f6, int n, float f7, float f8) {
       double d;
       f = RotationUtil.updateAngle(f3, f, 180.0F);
-         f2 = RotationUtil.updateAngle(f4, f2, 180.0F);
-         d = computeMaxLinearStep(f, f2, f3, f4, f5, f6);
-         double d2 = (double)f - this.curveStartYaw;
-         double d3 = (double)f2 - this.curveStartPitch;
-if (!(this.curveIntervalTicks > 0 && haveSameSign(d2, this.curveDeltaYaw) && haveSameSign(d3, this.curveDeltaPitch))) {
-this.curveIntervalTicks = n;
+      f2 = RotationUtil.updateAngle(f4, f2, 180.0F);
+      d = computeMaxLinearStep(f, f2, f3, f4, f5, f6);
+      double d2 = (double)f - this.curveStartYaw;
+      double d3 = (double)f2 - this.curveStartPitch;
+      if (!(this.curveIntervalTicks > 0 && haveSameSign(d2, this.curveDeltaYaw) && haveSameSign(d3, this.curveDeltaPitch))) {
+         this.curveIntervalTicks = n;
          this.curveStartYaw = (double)f3;
          this.curveStartPitch = (double)f4;
          this.curveDeltaYaw = (double)(f - f3);
          this.curveDeltaPitch = (double)(f2 - f4);
-}
+      }
 
       this.curveIntervalTicks--;
       double d4 = distance2D(this.curveStartYaw, this.curveStartPitch, (double)f3, (double)f4);
@@ -120,7 +120,7 @@ this.curveIntervalTicks = n;
    }
 
    public RotationEngine(Module module, SettingGroup doubleValue, Supplier supplier) {
-       super();
+      super();
       this.previousTargetYaw = Float.NaN;
       this.previousTargetPitch = 0.0F;
       this.curveIntervalTicks = 0;
@@ -163,37 +163,13 @@ this.curveIntervalTicks = n;
       };
       this.rotationEngineBetterAcceleration = (BooleanValue)booleanValue4.withVisibility(condition11);
       UNoise3SettingContext uNoise3SettingContext = new UNoise3SettingContext(module, doubleValue, condition);
-      IntervalNoiseSetting intervalNoiseSetting2 = new IntervalNoiseSetting(uNoise3SettingContext.getModule(), "UNoise3Aimspeed", doubleValue, true).named("Aim speed");
-      double d = 20.0;
-      double d2 = 15.0;
-      double d3 = 100.0;
-      this.uNoise3Aimspeed = intervalNoiseSetting2.withInterval(1.0, d3, d2, d, (byte)1).visibleWhen(condition);
-      IntervalNoiseSetting intervalNoiseSetting5 = new IntervalNoiseSetting(uNoise3SettingContext.getModule(), "UNoise3DecelerationFactorPre", doubleValue, false).named("Decelerationfactor Pre");
-      double d5 = 1.0;
-      double d6 = 1.0;
-      double d7 = 2.0;
-      this.uNoise3DecelerationFactorPre = intervalNoiseSetting5.withInterval(0.5, d7, d6, d5, (byte)2).visibleWhen(condition);
-      IntervalNoiseSetting intervalNoiseSetting8 = new IntervalNoiseSetting(uNoise3SettingContext.getModule(), "UNoise3DecelerationFactorPost", doubleValue, false).named("Decelerationfactor Post");
-      double d9 = 1.0;
-      double d10 = 1.0;
-      double d11 = 8.0;
-      this.uNoise3DecelerationFactorPost = intervalNoiseSetting8.withInterval(0.5, d11, d10, d9, (byte)2).visibleWhen(condition);
-      IntervalNoiseSetting intervalNoiseSetting11 = new IntervalNoiseSetting(uNoise3SettingContext.getModule(), "UNoise3DecelerationFactorPostHighspeed", doubleValue, false).named("Decelerationfactor Post at highspeed");
-      double d13 = 2.0;
-      double d14 = 2.0;
-      double d15 = 8.0;
-      this.uNoise3DecelerationFactorPostHighspeed = intervalNoiseSetting11.withInterval(0.5, d15, d14, d13, (byte)2).visibleWhen(condition);
+      this.uNoise3Aimspeed = new IntervalNoiseSetting(uNoise3SettingContext.getModule(), "UNoise3Aimspeed", doubleValue, true).named("Aim speed").withInterval(1.0, 100.0, 15.0, 20.0, (byte)1).visibleWhen(condition);
+      this.uNoise3DecelerationFactorPre = new IntervalNoiseSetting(uNoise3SettingContext.getModule(), "UNoise3DecelerationFactorPre", doubleValue, false).named("Decelerationfactor Pre").withInterval(0.5, 2.0, 1.0, 1.0, (byte)2).visibleWhen(condition);
+      this.uNoise3DecelerationFactorPost = new IntervalNoiseSetting(uNoise3SettingContext.getModule(), "UNoise3DecelerationFactorPost", doubleValue, false).named("Decelerationfactor Post").withInterval(0.5, 8.0, 1.0, 1.0, (byte)2).visibleWhen(condition);
+      this.uNoise3DecelerationFactorPostHighspeed = new IntervalNoiseSetting(uNoise3SettingContext.getModule(), "UNoise3DecelerationFactorPostHighspeed", doubleValue, false).named("Decelerationfactor Post at highspeed").withInterval(0.5, 8.0, 2.0, 2.0, (byte)2).visibleWhen(condition);
       this.uNoise3highspeed = new DoubleValue(uNoise3SettingContext.getModule(), "UNoise3highspeed", 10.0, 5.0, 20.0, 1, doubleValue).named("How many degrees per tick is high speed?").visibleWhen(condition);
-      IntervalNoiseSetting intervalNoiseSetting14 = new IntervalNoiseSetting(uNoise3SettingContext.getModule(), "UNoise3SpeedAtLargeRotation", doubleValue, true).named("Speed at large rotation");
-      double d17 = 40.0;
-      double d18 = 30.0;
-      double d19 = 100.0;
-      this.uNoise3SpeedAtLargeRotation = intervalNoiseSetting14.withInterval(1.0, d19, d18, d17, (byte)1).visibleWhen(condition);
-      IntervalNoiseSetting intervalNoiseSetting17 = new IntervalNoiseSetting(uNoise3SettingContext.getModule(), "UNoise3SpeedAtInitialRotation", doubleValue, true).named("Speed at initial rotation");
-      double d21 = 40.0;
-      double d22 = 30.0;
-      double d23 = 100.0;
-      this.uNoise3SpeedAtInitialRotation = intervalNoiseSetting17.withInterval(1.0, d23, d22, d21, (byte)1).visibleWhen(condition);
+      this.uNoise3SpeedAtLargeRotation = new IntervalNoiseSetting(uNoise3SettingContext.getModule(), "UNoise3SpeedAtLargeRotation", doubleValue, true).named("Speed at large rotation").withInterval(1.0, 100.0, 30.0, 40.0, (byte)1).visibleWhen(condition);
+      this.uNoise3SpeedAtInitialRotation = new IntervalNoiseSetting(uNoise3SettingContext.getModule(), "UNoise3SpeedAtInitialRotation", doubleValue, true).named("Speed at initial rotation").withInterval(1.0, 100.0, 30.0, 40.0, (byte)1).visibleWhen(condition);
       this.uNoise3LargeRotation = new DoubleValue(uNoise3SettingContext.getModule(), "UNoise3LargeRotation", 30.0, 20.0, 180.0, 1, doubleValue).named("How many degrees difference do count as large rotation?").visibleWhen(condition);
       this.uNoise3MouseSimulator = new UNoise3MouseSimulator(uNoise3SettingContext.withParentGroup(doubleValue));
       this.uNoise3Aimspeed.addDefaultLayer();
@@ -350,14 +326,13 @@ this.curveIntervalTicks = n;
             double d6 = MathHelper.wrapAngleTo180_double((double)f);
             MutableDoubleRef mutableDoubleRef = new MutableDoubleRef(EntityBoundsUtil.getShortestSignedAngleDelta(this.simulatedYaw, d6));
             MutableDoubleRef mutableDoubleRef2 = new MutableDoubleRef((double)f2 - this.simulatedPitch);
-            double d7 = 0.0;
             if (Math.sqrt(mutableDoubleRef.getValue() * mutableDoubleRef.getValue() + mutableDoubleRef2.getValue() * mutableDoubleRef2.getValue()) > this.uNoise3LargeRotation.getValue(true)) {
                double largeRotationSpeed2 = this.largeRotationSpeed;
                this.uNoise3MouseSimulator.setAcceleration(largeRotationSpeed2, false);
             }
 
             UNoise3MouseSimulator uNoise3MouseSimulator3 = this.uNoise3MouseSimulator;
-            double d9 = d7 / 0.15;
+            double d9 = 0.0 / 0.15;
             float var3f = f2;
             MouseSimulationDelta mouseSimulationDelta = uNoise3MouseSimulator3.simulateTickSubsteps(mutableDoubleRef, mutableDoubleRef2, d9, (byte)3, (n2, d10, d11) -> this.onMouseSimulationSubstep(mutableDoubleRef, d6, mutableDoubleRef2, var3f, n2, d10, d11));
             this.uNoise3Aimspeed.stepLayers();
@@ -411,7 +386,7 @@ this.curveIntervalTicks = n;
       double d2 = randomizedRangeSettings.getMinValue() + (randomizedRangeSettings.getMaxValue() - randomizedRangeSettings.getMinValue()) / 2.0;
       float f7 = f - f2;
       double d3 = flag ? (double)Math.abs(f4 - f) : 0.0;
-      double d4 = (double)Math.abs(f7 / Math.max(f3, 1.0F));
+      double d4 = Math.abs(f7 / Math.max(f3, 1.0F));
       double d5 = Math.abs(((double)f3 - d3) / d2);
       return MathHelper.clamp_float(Math.abs(f3) + (d4 > d5 ? f6 : -f6), 0.0F, f5);
    }
@@ -434,7 +409,7 @@ this.curveIntervalTicks = n;
    }
 
    public RotationEngine(Module module, SettingGroup doubleValue) {
-       this(module, doubleValue, () -> false);
+      this(module, doubleValue, () -> false);
    }
 
    private void triggerResync() {
@@ -465,5 +440,4 @@ this.curveIntervalTicks = n;
          this.resyncDelayTicks--;
       }
    }
-
 }

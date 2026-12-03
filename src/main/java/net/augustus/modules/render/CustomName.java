@@ -19,7 +19,7 @@ public class CustomName extends Module implements LoadWorldListener {
    public String customDisplayName;
 
    public CustomName() {
-       super("CustomName", "KundenspezifischerName", new Color(63, 21, 21), Categorys.RENDER);
+      super("CustomName", "KundenspezifischerName", new Color(63, 21, 21), Categorys.RENDER);
       this.modes = (StringValue)new StringValue(this, "Modes", "AugustusName", new String[]{"AugustusName", "IngameName", "PCName", "Custom"}).withChangeListener(() -> this.refreshCustomName());
       this.nameFormatting = (StringValue)new StringValue(
          this, "Name-Formatting", "Xanax", new String[]{"Xanax", "Xanax2", "Centaurus", "Centaurus2", "Skid", "Simple"}
@@ -65,5 +65,4 @@ public class CustomName extends Module implements LoadWorldListener {
    private boolean isCustomNameVisible() {
       return this.modes.getSelectedValue().equals("Custom");
    }
-
 }

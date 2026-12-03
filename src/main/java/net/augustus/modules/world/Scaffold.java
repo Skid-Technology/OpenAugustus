@@ -447,8 +447,7 @@ public class Scaffold
       this.customBlockClutchRotationSpeeds = new BooleanValue(this, "CustomBlockClutchRotationSpeeds", false, this.rotationSpeed);
       SettingGroup blockClutchRotationSpeed2 = new SettingGroup(this, "BlockClutchRotationSpeed", true, this.rotationSpeed);
       BooleanValue booleanValue2 = this.customBlockClutchRotationSpeeds;
-      BooleanValue booleanValue3 = booleanValue2;
-      this.blockClutchRotationSpeed = blockClutchRotationSpeed2.visibleWhen(() -> booleanValue3.getValue());
+      this.blockClutchRotationSpeed = blockClutchRotationSpeed2.visibleWhen(this.customBlockClutchRotationSpeeds::getValue);
       this.blockClutchModeNew = (BooleanValue)((BooleanValue)new BooleanValue(this, "BlockClutchModeNew", false, this.blockClutchRotationSpeed).withDisplayName("ModeNew")).withVisibility(() -> this.isBlockClutchModeNewVisible());
       this.blockClutchAimSpeed = new DoubleValue(this, "BlockClutchAimSpeed", 50.0, 0.0, 100.0, 0, this.blockClutchRotationSpeed).named("AimSpeed").visibleWhen(() -> this.isBlockClutchAimSpeedVisible());
       RandomizedRangeSettings randomizedRangeSettings6 = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "BlockClutchYawSpeed", 30.0, 50.0, 0.0, 180.0, 1, this.blockClutchRotationSpeed)).withoutNotInARow().withDisplayNamePrefix("YawSpeed");
@@ -503,39 +502,29 @@ public class Scaffold
       this.staticPitchBool = (BooleanValue)new BooleanValue(this, "StaticPitchBool", false, this.staticPitchSettings).withDisplayName("StaticPitch");
       BooleanValue booleanValue9 = new BooleanValue(this, "StaticPitchAtJump", false, this.staticPitchSettings);
       booleanValue2 = this.staticPitchBool;
-      BooleanValue booleanValue10 = booleanValue2;
-      this.staticPitchAtJump = (BooleanValue)booleanValue9.withVisibility(() -> booleanValue10.getValue());
+      this.staticPitchAtJump = (BooleanValue)booleanValue9.withVisibility(this.staticPitchBool::getValue);
       BooleanValue booleanValue11 = new BooleanValue(this, "StaticPitchRandomizeOnlyAtStart", false, this.staticPitchSettings);
       booleanValue2 = this.staticPitchBool;
-      BooleanValue booleanValue12 = booleanValue2;
-      this.staticPitchRandomizeOnlyAtStart = (BooleanValue)booleanValue11.withVisibility(() -> booleanValue12.getValue());
+      this.staticPitchRandomizeOnlyAtStart = (BooleanValue)booleanValue11.withVisibility(this.staticPitchBool::getValue);
       BooleanValue booleanValue13 = new BooleanValue(this, "IgnoreStaticPitchForBlockClutches", false, this.staticPitchSettings);
       booleanValue2 = this.staticPitchBool;
-      BooleanValue booleanValue14 = booleanValue2;
-      this.ignoreStaticPitchForBlockClutches = (BooleanValue)booleanValue13.withVisibility(() -> booleanValue14.getValue());
-      RandomizedRangeSettings randomizedRangeSettings18 = (new RandomizedRangeSettings(this, "StaticPitch", 80.0, 80.0, 0.0, 90.0, 2, this.staticPitchSettings)).withoutNotInARow();
-      String str8 = "MaxStaticPitchForward";
-      RandomizedRangeSettings randomizedRangeSettings19 = randomizedRangeSettings18.withRangeNames("MinStaticPitchForward", str8);
+      this.ignoreStaticPitchForBlockClutches = (BooleanValue)booleanValue13.withVisibility(this.staticPitchBool::getValue);
+      RandomizedRangeSettings randomizedRangeSettings19 = (new RandomizedRangeSettings(this, "StaticPitch", 80.0, 80.0, 0.0, 90.0, 2, this.staticPitchSettings)).withoutNotInARow().withRangeNames("MinStaticPitchForward", "MaxStaticPitchForward");
       booleanValue2 = this.staticPitchBool;
-      BooleanValue booleanValue15 = booleanValue2;
-      this.staticPitch = (RandomizedRangeSettings)randomizedRangeSettings19.withVisibility(() -> booleanValue15.getValue());
+      this.staticPitch = (RandomizedRangeSettings)randomizedRangeSettings19.withVisibility(this.staticPitchBool::getValue);
       this.staticPitchBoolDiagonal = (BooleanValue)new BooleanValue(this, "StaticPitchBoolDiagonal", false, this.staticPitchSettings).withDisplayName("StaticPitchDiagonal");
       BooleanValue booleanValue17 = new BooleanValue(this, "StaticPitchAtJumpDiagonal", false, this.staticPitchSettings);
       booleanValue2 = this.staticPitchBoolDiagonal;
-      BooleanValue booleanValue18 = booleanValue2;
-      this.staticPitchAtJumpDiagonal = (BooleanValue)booleanValue17.withVisibility(() -> booleanValue18.getValue());
+      this.staticPitchAtJumpDiagonal = (BooleanValue)booleanValue17.withVisibility(this.staticPitchBoolDiagonal::getValue);
       BooleanValue booleanValue19 = new BooleanValue(this, "StaticPitchRandomizeOnlyAtStartDiagonal", false, this.staticPitchSettings);
       booleanValue2 = this.staticPitchBoolDiagonal;
-      BooleanValue booleanValue20 = booleanValue2;
-      this.staticPitchRandomizeOnlyAtStartDiagonal = (BooleanValue)booleanValue19.withVisibility(() -> booleanValue20.getValue());
+      this.staticPitchRandomizeOnlyAtStartDiagonal = (BooleanValue)booleanValue19.withVisibility(this.staticPitchBoolDiagonal::getValue);
       BooleanValue booleanValue21 = new BooleanValue(this, "IgnoreStaticPitchForBlockClutchesDiagonal", false, this.staticPitchSettings);
       booleanValue2 = this.staticPitchBoolDiagonal;
-      BooleanValue booleanValue22 = booleanValue2;
-      this.ignoreStaticPitchForBlockClutchesDiagonal = (BooleanValue)booleanValue21.withVisibility(() -> booleanValue22.getValue());
+      this.ignoreStaticPitchForBlockClutchesDiagonal = (BooleanValue)booleanValue21.withVisibility(this.staticPitchBoolDiagonal::getValue);
       RandomizedRangeSettings randomizedRangeSettings20 = (new RandomizedRangeSettings(this, "StaticPitchDiagonal", 80.0, 80.0, 0.0, 90.0, 2, this.staticPitchSettings)).withoutNotInARow();
       booleanValue2 = this.staticPitchBoolDiagonal;
-      BooleanValue booleanValue23 = booleanValue2;
-      this.staticPitchDiagonal = (RandomizedRangeSettings)randomizedRangeSettings20.withVisibility(() -> booleanValue23.getValue());
+      this.staticPitchDiagonal = (RandomizedRangeSettings)randomizedRangeSettings20.withVisibility(this.staticPitchBoolDiagonal::getValue);
       BooleanValue booleanValue24 = new BooleanValue(this, "MinimalMouseMovement", false, this.staticPitchSettings);
       SettingVisibilityCondition condition35 = () -> {
          return this.staticPitchBool.getValue() || this.staticPitchBoolDiagonal.getValue();
@@ -545,45 +534,37 @@ public class Scaffold
       this.strictYaw = new BooleanValue(this, "StrictYaw", false, this.rotations);
       RandomizedRangeSettings randomizedRangeSettings21 = (new RandomizedRangeSettings(this, "StrictYawIncorrectFactor", 1.5, 3.0, 0.0, 6.0, 2, this.rotations)).withoutNotInARow();
       booleanValue2 = this.strictYaw;
-      BooleanValue booleanValue25 = booleanValue2;
-      this.strictYawIncorrectFactor = (RandomizedRangeSettings)randomizedRangeSettings21.withVisibility(() -> booleanValue25.getValue());
+      this.strictYawIncorrectFactor = (RandomizedRangeSettings)randomizedRangeSettings21.withVisibility(this.strictYaw::getValue);
       RandomizedRangeSettings randomizedRangeSettings22 = (new RandomizedRangeSettings(this, "StartDelayAfterDirectionChange", 0.0, 0.0, 0.0, 20.0, 0, this.rotations)).withoutNotInARow();
       booleanValue2 = this.strictYaw;
-      BooleanValue booleanValue26 = booleanValue2;
-      this.startDelayAfterDirectionChange = (RandomizedRangeSettings)randomizedRangeSettings22.withVisibility(() -> booleanValue26.getValue());
+      this.startDelayAfterDirectionChange = (RandomizedRangeSettings)randomizedRangeSettings22.withVisibility(this.strictYaw::getValue);
       this.ignoreStartDelayAfterDirectionChangeAtBlockClutch = (BooleanValue)new BooleanValue(this, "IgnoreStartDelayAfterDirectionChangeAtBlockClutch", false, this.rotations).withVisibility(() -> this.isIgnoreDirChangeDelayClutchVisible());
       BooleanValue booleanValue28 = new BooleanValue(this, "ChangeDirectionOnlyIfBlockUnderYou", false, this.rotations);
       booleanValue2 = this.strictYaw;
-      BooleanValue booleanValue29 = booleanValue2;
-      this.changeDirectionOnlyIfBlockUnderYou = (BooleanValue)booleanValue28.withVisibility(() -> booleanValue29.getValue());
+      this.changeDirectionOnlyIfBlockUnderYou = (BooleanValue)booleanValue28.withVisibility(this.strictYaw::getValue);
       this.rotateWithMovement = new BooleanValue(this, "RotateWithMovement", true, this.rotations);
       booleanValue2 = new BooleanValue(this, "RotateWithMovementOnlyOrthogonal", false, this.rotations);
-      BooleanValue rotateWithMovement2 = this.rotateWithMovement;
-      this.rotateWithMovementOnlyOrthogonal = (BooleanValue)booleanValue2.withVisibility(() -> rotateWithMovement2.getValue());
+      this.rotateWithMovementOnlyOrthogonal = (BooleanValue)booleanValue2.withVisibility(this.rotateWithMovement::getValue);
       this.improve = new BooleanValue(this, "Improve", true, this.rotations);
       booleanValue2 = new BooleanValue(this, "ImproveOnlyAtClutch", false, this.rotations);
       this.improveOnlyAtClutch = (BooleanValue)booleanValue2.withVisibility(() -> this.isImproveOnlyAtClutchVisible());
       this.extraBlockSearch = new BooleanValue(this, "ExtraBlockSearch", true, this.rotations);
       booleanValue2 = new BooleanValue(this, "ExtraBlockSearchOnlyAtClutch", false, this.rotations);
-      BooleanValue extraBlockSearch2 = this.extraBlockSearch;
-      this.extraBlockSearchOnlyAtClutch = (BooleanValue)booleanValue2.withVisibility(() -> extraBlockSearch2.getValue());
+      this.extraBlockSearchOnlyAtClutch = (BooleanValue)booleanValue2.withVisibility(this.extraBlockSearch::getValue);
       this.strafeSettings = new SettingGroup(this, "StrafeSettings", true, this.rotations);
       this.strafe = new BooleanValue(this, "Strafe", false, this.strafeSettings);
       booleanValue2 = new BooleanValue(this, "StrafeOnlyWhileJump", false, this.strafeSettings);
       this.strafeOnlyWhileJump = (BooleanValue)booleanValue2.withVisibility(() -> this.isStrafeOnlyWhileJumpVisible());
       RandomizedRangeSettings randomizedRangeSettings23 = (new RandomizedRangeSettings(this, "StrafeDegree", 40.0, 45.0, 1.0, 50.0, 2, this.strafeSettings)).withoutNotInARow();
       booleanValue2 = this.strafe;
-      BooleanValue booleanValue32 = booleanValue2;
-      this.strafeDegree = (RandomizedRangeSettings)randomizedRangeSettings23.withVisibility(() -> booleanValue32.getValue());
+      this.strafeDegree = (RandomizedRangeSettings)randomizedRangeSettings23.withVisibility(this.strafe::getValue);
       this.strafeWidth = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "StrafeWidth", 0.35, 0.39, 0.0, 0.4, 2, this.strafeSettings)).withoutNotInARow().withVisibility(() -> this.isStrafeWidthVisible());
       BooleanValue booleanValue33 = new BooleanValue(this, "CorrectRotationWhileBuilding", true, this.strafeSettings);
       booleanValue2 = this.strafe;
-      BooleanValue booleanValue34 = booleanValue2;
-      this.correctRotationWhileBuilding = (BooleanValue)booleanValue33.withVisibility(() -> booleanValue34.getValue());
+      this.correctRotationWhileBuilding = (BooleanValue)booleanValue33.withVisibility(this.strafe::getValue);
       BooleanValue booleanValue35 = new BooleanValue(this, "CorrectStrafeWithKeyBinds", true, this.strafeSettings);
       booleanValue2 = this.strafe;
-      BooleanValue booleanValue36 = booleanValue2;
-      this.correctStrafeWithKeyBinds = (BooleanValue)booleanValue35.withVisibility(() -> booleanValue36.getValue());
+      this.correctStrafeWithKeyBinds = (BooleanValue)booleanValue35.withVisibility(this.strafe::getValue);
       this.correctStrafeWithKeyBindsCage = (BooleanValue)new BooleanValue(this, "CorrectStrafeWithKeyBindsCage", false, this.strafeSettings).withVisibility(() -> this.isStrafeKeyBindCageVisible());
       this.correctStrafeWithKeyBindsWidth = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "CorrectStrafeWithKeyBindsWidth", -0.05, 0.05, -0.3, 0.3, 2, this.strafeSettings))
          .withoutNotInARow()
@@ -601,14 +582,12 @@ public class Scaffold
       this.startAtEdge = new BooleanValue(this, "StartAtEdge", false, this.rotations);
       RandomizedRangeSettings randomizedRangeSettings30 = (new RandomizedRangeSettings(this, "StartAtEdgeDelay", 2.0, 4.0, 0.0, 10.0, 0, this.rotations)).withoutNotInARow();
       booleanValue2 = this.startAtEdge;
-      BooleanValue booleanValue38 = booleanValue2;
-      this.startAtEdgeDelay = (RandomizedRangeSettings)randomizedRangeSettings30.withVisibility(() -> booleanValue38.getValue());
+      this.startAtEdgeDelay = (RandomizedRangeSettings)randomizedRangeSettings30.withVisibility(this.startAtEdge::getValue);
       this.ignoreStartAtEdgeAtBlockClutch = (BooleanValue)new BooleanValue(this, "IgnoreStartAtEdgeAtBlockClutch", false, this.rotations).withVisibility(() -> this.isIgnoreStartAtEdgeClutchVisible());
       this.edgeRotateCheck = new BooleanValue(this, "EdgeRotateCheck", false, this.rotations);
       BooleanValue booleanValue40 = new BooleanValue(this, "EdgePlaceCheck", false, this.rotations);
       booleanValue2 = this.edgeRotateCheck;
-      BooleanValue booleanValue41 = booleanValue2;
-      this.edgePlaceCheck = (BooleanValue)booleanValue40.withVisibility(() -> booleanValue41.getValue());
+      this.edgePlaceCheck = (BooleanValue)booleanValue40.withVisibility(this.edgeRotateCheck::getValue);
       this.flickMode = new StringValue(this, "FlickMode", "None", new String[]{"None", "Simple", "Jump"}, this.rotations);
       this.flickUserStrafeSettingForForwardLooking = (BooleanValue)new BooleanValue(this, "FlickUserStrafeSettingForForwardLooking", false, this.rotations).withVisibility(() -> this.isFlickForwardStrafeVisible());
       this.otherRotation = new BooleanValue(this, "OtherRotation", true, this.rotations);
@@ -616,12 +595,10 @@ public class Scaffold
       this.intave = new BooleanValue(this, "Intave", true, this.rotations);
       BooleanValue booleanValue43 = new BooleanValue(this, "IntaveSafe", true, this.rotations);
       booleanValue2 = this.intave;
-      BooleanValue booleanValue44 = booleanValue2;
-      this.intaveSafe = (BooleanValue)booleanValue43.withVisibility(() -> booleanValue44.getValue());
+      this.intaveSafe = (BooleanValue)booleanValue43.withVisibility(this.intave::getValue);
       BooleanValue booleanValue45 = new BooleanValue(this, "IntaveFast", false, this.rotations);
       booleanValue2 = this.intave;
-      BooleanValue booleanValue46 = booleanValue2;
-      this.intaveFast = (BooleanValue)booleanValue45.withVisibility(() -> booleanValue46.getValue());
+      this.intaveFast = (BooleanValue)booleanValue45.withVisibility(this.intave::getValue);
       this.pitchSelection = new StringValue(
          this, "PitchSelection", "Nearest", new String[]{"Nearest", "Furthest", "Highest", "Lowest", "Mid", "Random"}, this.rotations
       );
@@ -630,14 +607,12 @@ public class Scaffold
       this.expand = new BooleanValue(this, "Expand", false, this.rotations);
       DoubleValue expandLengthSetting = new DoubleValue(this, "ExpandLength", 1.0, 1.0, 10.0, 1, this.rotations);
       booleanValue2 = this.expand;
-      BooleanValue booleanValue47 = booleanValue2;
-      this.expandLength = expandLengthSetting.visibleWhen(() -> booleanValue47.getValue());
+      this.expandLength = expandLengthSetting.visibleWhen(this.expand::getValue);
       this.clicking = new SettingGroup(this, "Clicking", true);
       this.noSwing = new BooleanValue(this, "NoSwing", false, this.clicking);
       BooleanValue booleanValue48 = new BooleanValue(this, "ServerSideNoSwing", false, this.clicking);
       booleanValue2 = this.noSwing;
-      BooleanValue booleanValue49 = booleanValue2;
-      this.serverSideNoSwing = (BooleanValue)booleanValue48.withVisibility(() -> booleanValue49.getValue());
+      this.serverSideNoSwing = (BooleanValue)booleanValue48.withVisibility(this.noSwing::getValue);
       this.cps = (new RandomizedRangeSettings(this, "CPS", 10.0, 20.0, 0.0, 40.0, 0, this.clicking)).withoutNotInARow();
       this.dcpsMode = new StringValue(this, "DCPSMode", "External", new String[]{"Internal", "External"}, this.clicking);
       RandomizedRangeSettings randomizedRangeSettings31 = (new RandomizedRangeSettings(this, "DCPS", 2.0, 4.0, 0.0, 20.0, 0, this.clicking)).withoutNotInARow();
@@ -661,50 +636,35 @@ public class Scaffold
       this.sneak = new BooleanValue(this, "Sneak", false, this.sneaking);
       BooleanValue booleanValue51 = new BooleanValue(this, "TimeJumpForOneStackForward", false, this.sneaking);
       booleanValue2 = this.sneak;
-      BooleanValue booleanValue52 = booleanValue2;
-      this.timeJumpForOneStackForward = (BooleanValue)booleanValue51.withVisibility(() -> booleanValue52.getValue());
+      this.timeJumpForOneStackForward = (BooleanValue)booleanValue51.withVisibility(this.sneak::getValue);
       BooleanValue booleanValue53 = new BooleanValue(this, "OneStackForward", false, this.sneaking);
       booleanValue2 = this.sneak;
-      BooleanValue booleanValue54 = booleanValue2;
-      this.oneStackForward = (BooleanValue)booleanValue53.withVisibility(() -> booleanValue54.getValue());
+      this.oneStackForward = (BooleanValue)booleanValue53.withVisibility(this.sneak::getValue);
       this.minOffGroundSneakTickForward = new RangeSetting(this, "MinOffGroundSneakTickForward", 1.0, 2.0, 0.0, 12.0, 0, this.sneaking).visibleWhen(() -> this.isMinOffGroundSneakForwardVisible());
       this.maxOffGroundSneakTickForward = new RangeSetting(this, "MaxOffGroundSneakTickForward", 10.0, 11.0, 0.0, 12.0, 0, this.sneaking).visibleWhen(() -> this.isMaxOffGroundSneakForwardVisible());
       BooleanValue booleanValue55 = new BooleanValue(this, "OneStackDiagonal", false, this.sneaking);
       booleanValue2 = this.sneak;
-      BooleanValue booleanValue56 = booleanValue2;
-      this.oneStackDiagonal = (BooleanValue)booleanValue55.withVisibility(() -> booleanValue56.getValue());
+      this.oneStackDiagonal = (BooleanValue)booleanValue55.withVisibility(this.sneak::getValue);
       this.minOffGroundSneakTickDiagonal = new RangeSetting(this, "MinOffGroundSneakTickDiagonal", 1.0, 2.0, 0.0, 12.0, 0, this.sneaking).visibleWhen(() -> this.isMinOffGroundSneakDiagonalVisible());
       this.maxOffGroundSneakTickDiagonal = new RangeSetting(this, "MaxOffGroundSneakTickDiagonal", 10.0, 11.0, 0.0, 12.0, 0, this.sneaking).visibleWhen(() -> this.isMaxOffGroundSneakDiagonalVisible());
-      RandomizedRangeSettings randomizedRangeSettings32 = new RandomizedRangeSettings(this, "SneakTicks", 1.0, 2.0, 0.0, 10.0, 0, this.sneaking);
-      double d = 15.0;
-      double d2 = 8.0;
-      double d3 = 30.0;
-      double d4 = 1.0;
-      double d5 = 3.0;
-      RandomizedRangeSettings randomizedRangeSettings33 = randomizedRangeSettings32.withOutliers(3.0, d5, d4, d3, d2, d);
+      RandomizedRangeSettings randomizedRangeSettings33 = new RandomizedRangeSettings(this, "SneakTicks", 1.0, 2.0, 0.0, 10.0, 0, this.sneaking).withOutliers(3.0, 3.0, 1.0, 30.0, 8.0, 15.0);
       booleanValue2 = this.sneak;
-      BooleanValue booleanValue57 = booleanValue2;
-      this.sneakTicks = (RandomizedRangeSettings)randomizedRangeSettings33.withVisibility(() -> booleanValue57.getValue());
+      this.sneakTicks = (RandomizedRangeSettings)randomizedRangeSettings33.withVisibility(this.sneak::getValue);
       RangeSetting rangeSetting6 = new RangeSetting(this, "StartSneakDistToBlock", 0.05, 0.2, -0.2, 0.5, 2, this.sneaking);
       booleanValue2 = this.sneak;
-      BooleanValue booleanValue58 = booleanValue2;
-      this.startSneakDistToBlock = rangeSetting6.visibleWhen(() -> booleanValue58.getValue());
+      this.startSneakDistToBlock = rangeSetting6.visibleWhen(this.sneak::getValue);
       RangeSetting rangeSetting7 = new RangeSetting(this, "SneakBlocksForward", 1.0, 2.0, 0.0, 15.0, 0, this.sneaking);
       booleanValue2 = this.sneak;
-      BooleanValue booleanValue59 = booleanValue2;
-      this.sneakBlocksForward = rangeSetting7.visibleWhen(() -> booleanValue59.getValue());
+      this.sneakBlocksForward = rangeSetting7.visibleWhen(this.sneak::getValue);
       RangeSetting rangeSetting8 = new RangeSetting(this, "SneakBlocksDiagonal", 1.0, 2.0, 0.0, 15.0, 0, this.sneaking);
       booleanValue2 = this.sneak;
-      BooleanValue booleanValue60 = booleanValue2;
-      this.sneakBlocksDiagonal = rangeSetting8.visibleWhen(() -> booleanValue60.getValue());
+      this.sneakBlocksDiagonal = rangeSetting8.visibleWhen(this.sneak::getValue);
       DoubleValue sneakSlowDownSetting = new DoubleValue(this, "SneakSlowDown", 0.3, 0.3, 1.0, 2, this.sneaking);
       booleanValue2 = this.sneak;
-      BooleanValue booleanValue61 = booleanValue2;
-      this.sneakSlowDown = sneakSlowDownSetting.visibleWhen(() -> booleanValue61.getValue());
+      this.sneakSlowDown = sneakSlowDownSetting.visibleWhen(this.sneak::getValue);
       BooleanValue booleanValue62 = new BooleanValue(this, "EarlySneakCalculation", true, this.sneaking);
       booleanValue2 = this.sneak;
-      BooleanValue booleanValue63 = booleanValue2;
-      this.earlySneakCalculation = (BooleanValue)booleanValue62.withVisibility(() -> booleanValue63.getValue());
+      this.earlySneakCalculation = (BooleanValue)booleanValue62.withVisibility(this.sneak::getValue);
       this.earlySneakCalculationOnlyAtSpeedEffect = (BooleanValue)new BooleanValue(this, "EarlySneakCalculationOnlyAtSpeedEffect", true, this.sneaking).withVisibility(() -> this.isEarlySneakSpeedOnlyVisible());
       this.adhsMode = new StringValue(this, "ADHSMode", "None", new String[]{"None", "ADS", "ADHS"}, this.movement);
       this.moveFix = new StringValue(this, "MoveFix", "Default", new String[]{"None", "Default", "Advanced"}, this.movement);
@@ -727,20 +687,16 @@ public class Scaffold
       this.disableGodbridgeSafetyFeature = new BooleanValue(this, "DisableGodbridgeSafetyFeature", false, this.godBridging);
       RandomizedRangeSettings randomizedRangeSettings34 = new RandomizedRangeSettings(this, "ResetGodBridgeAfterXJumps", 7.0, 8.0, 0.0, 12.0, 0, this.godBridging);
       booleanValue2 = this.godBridge;
-      BooleanValue booleanValue66 = booleanValue2;
-      this.resetGodBridgeAfterXJumps = (RandomizedRangeSettings)randomizedRangeSettings34.withVisibility(() -> booleanValue66.getValue());
+      this.resetGodBridgeAfterXJumps = (RandomizedRangeSettings)randomizedRangeSettings34.withVisibility(this.godBridge::getValue);
       RandomizedRangeSettings randomizedRangeSettings35 = (new RandomizedRangeSettings(this, "JumpAfterXBlocks", 8.0, 8.0, 0.0, 9.0, 0, this.godBridging)).withoutNotInARow();
       booleanValue2 = this.godBridge;
-      BooleanValue booleanValue67 = booleanValue2;
-      this.jumpAfterXBlocks = (RandomizedRangeSettings)randomizedRangeSettings35.withVisibility(() -> booleanValue67.getValue());
+      this.jumpAfterXBlocks = (RandomizedRangeSettings)randomizedRangeSettings35.withVisibility(this.godBridge::getValue);
       RandomizedRangeSettings randomizedRangeSettings36 = new RandomizedRangeSettings(this, "JumpDelayAfterPlace", 0.0, 0.0, 0.0, 1.0, 0, this.godBridging);
       booleanValue2 = this.godBridge;
-      BooleanValue booleanValue68 = booleanValue2;
-      this.jumpDelayAfterPlace = (RandomizedRangeSettings)randomizedRangeSettings36.withVisibility(() -> booleanValue68.getValue());
+      this.jumpDelayAfterPlace = (RandomizedRangeSettings)randomizedRangeSettings36.withVisibility(this.godBridge::getValue);
       RandomizedRangeSettings randomizedRangeSettings37 = (new RandomizedRangeSettings(this, "StartDelay", 10.0, 13.0, 8.0, 20.0, 0, this.godBridging)).withoutNotInARow();
       booleanValue2 = this.godBridge;
-      BooleanValue booleanValue69 = booleanValue2;
-      this.startDelay = (RandomizedRangeSettings)randomizedRangeSettings37.withVisibility(() -> booleanValue69.getValue());
+      this.startDelay = (RandomizedRangeSettings)randomizedRangeSettings37.withVisibility(this.godBridge::getValue);
       this.moonWalking = new SettingGroup(this, "MoonWalking", true, this.movement);
       this.moonWalk = new BooleanValue(this, "MoonWalk", true, this.moonWalking);
       this.onlyOnGround = new BooleanValue(this, "OnlyOnGround", false, this.moonWalking);
@@ -756,20 +712,8 @@ public class Scaffold
       this.moonWalkStartDistToBlock = rangeSetting9.visibleWhen(condition85);
       this.moonWalkMiddle = (RandomizedRangeSettings)new RandomizedRangeSettings(this, "MoonWalkMiddle", 0.5, 0.5, 0.2, 0.8, 2, this.moonWalking).withVisibility(() -> this.isMoonWalkMiddleVisible());
       this.delayToRecalculateMiddle = (RandomizedRangeSettings)new RandomizedRangeSettings(this, "DelayToRecalculateMiddle", 15.0, 30.0, 0.0, 40.0, 0, this.moonWalking).withVisibility(() -> this.isDelayToRecalculateMiddleVisible());
-      RandomizedRangeSettings randomizedRangeSettings41 = (new RandomizedRangeSettings(this, "PostPlacementStrafeTicks", 0.0, 0.0, 0.0, 8.0, 0, this.moonWalking)).withMaxInARow();
-      double d7 = 15.0;
-      double d8 = 0.0;
-      double d9 = 8.0;
-      double d10 = 0.0;
-      double d11 = 8.0;
-      this.postPlacementStrafeTicks = (RandomizedRangeSettings)randomizedRangeSettings41.withOutliers(5.0, d11, d10, d9, d8, d7, false).withVisibility(() -> this.isPostPlacementStrafeTicksVisible());
-      RandomizedRangeSettings randomizedRangeSettings43 = (new RandomizedRangeSettings(this, "MinMoonwalkTicks", 0.0, 0.0, 0.0, 10.0, 0, this.moonWalking)).withMaxInARow();
-      double d13 = 15.0;
-      double d14 = 0.0;
-      double d15 = 10.0;
-      double d16 = 0.0;
-      double d17 = 12.0;
-      RandomizedRangeSettings randomizedRangeSettings44 = randomizedRangeSettings43.withOutliers(8.0, d17, d16, d15, d14, d13, false);
+      this.postPlacementStrafeTicks = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "PostPlacementStrafeTicks", 0.0, 0.0, 0.0, 8.0, 0, this.moonWalking)).withMaxInARow().withOutliers(5.0, 8.0, 0.0, 8.0, 0.0, 15.0, false).withVisibility(() -> this.isPostPlacementStrafeTicksVisible());
+      RandomizedRangeSettings randomizedRangeSettings44 = (new RandomizedRangeSettings(this, "MinMoonwalkTicks", 0.0, 0.0, 0.0, 10.0, 0, this.moonWalking)).withMaxInARow().withOutliers(8.0, 12.0, 0.0, 10.0, 0.0, 15.0, false);
       SettingVisibilityCondition condition89 = () -> {
          return this.moonWalk.getValue() && this.moonWalk.isVisible();
       };
@@ -779,40 +723,33 @@ public class Scaffold
       this.sameYBlock = new BooleanValue(this, "SameYBlock", false, this.sameYBlockGroup);
       BooleanValue booleanValue70 = new BooleanValue(this, "StopMovementAfterJump", true, this.sameYBlockGroup);
       booleanValue2 = this.sameYBlock;
-      BooleanValue booleanValue71 = booleanValue2;
-      this.stopMovementAfterJump = (BooleanValue)booleanValue70.withVisibility(() -> booleanValue71.getValue());
+      this.stopMovementAfterJump = (BooleanValue)booleanValue70.withVisibility(this.sameYBlock::getValue);
       this.sameYGroup = new SettingGroup(this, "SameYGroup", true, this.movement);
       this.sameY = new BooleanValue(this, "SameY", false, this.sameYGroup);
       BooleanValue booleanValue72 = new BooleanValue(this, "AutoJump", false, this.sameYGroup);
       booleanValue2 = this.sameY;
-      BooleanValue booleanValue73 = booleanValue2;
-      this.autoJump = (BooleanValue)booleanValue72.withVisibility(() -> booleanValue73.getValue());
+      this.autoJump = (BooleanValue)booleanValue72.withVisibility(this.sameY::getValue);
       this.intaveFast2 = (BooleanValue)new BooleanValue(this, "IntaveFast2", true, this.sameYGroup).withVisibility(() -> this.isIntaveFast2Visible());
       this.tellyBridge = (BooleanValue)new BooleanValue(this, "TellyBridge", false, this.sameYGroup).withVisibility(() -> this.isTellyBridgeVisible());
       this.safeWalkGroup = new SettingGroup(this, "SafeWalkGroup", true, this.movement);
       this.safeWalk = new BooleanValue(this, "SafeWalk", false, this.safeWalkGroup);
       BooleanValue booleanValue76 = new BooleanValue(this, "SafeWalkAir", false, this.safeWalkGroup);
       booleanValue2 = this.safeWalk;
-      BooleanValue booleanValue77 = booleanValue2;
-      this.safeWalkAir = (BooleanValue)booleanValue76.withVisibility(() -> booleanValue77.getValue());
+      this.safeWalkAir = (BooleanValue)booleanValue76.withVisibility(this.safeWalk::getValue);
       BooleanValue booleanValue78 = new BooleanValue(this, "SafeWalkOnlyDiagonal", false, this.safeWalkGroup);
       booleanValue2 = this.safeWalk;
-      BooleanValue booleanValue79 = booleanValue2;
-      this.safeWalkOnlyDiagonal = (BooleanValue)booleanValue78.withVisibility(() -> booleanValue79.getValue());
+      this.safeWalkOnlyDiagonal = (BooleanValue)booleanValue78.withVisibility(this.safeWalk::getValue);
       this.jumpGroup = new SettingGroup(this, "JumpGroup", true, this.movement);
       this.jump = new BooleanValue(this, "Jump", false, this.jumpGroup);
       BooleanValue booleanValue80 = new BooleanValue(this, "JumpOnlyWhileSpacePressed", false, this.jumpGroup);
       booleanValue2 = this.jump;
-      BooleanValue booleanValue81 = booleanValue2;
-      this.jumpOnlyWhileSpacePressed = (BooleanValue)booleanValue80.withVisibility(() -> booleanValue81.getValue());
+      this.jumpOnlyWhileSpacePressed = (BooleanValue)booleanValue80.withVisibility(this.jump::getValue);
       RandomizedRangeSettings randomizedRangeSettings46 = (new RandomizedRangeSettings(this, "JumpAfterXBlocksForward", 6.0, 6.0, 0.0, 10.0, 0, this.jumpGroup)).withoutNotInARow();
       booleanValue2 = this.jump;
-      BooleanValue booleanValue82 = booleanValue2;
-      this.jumpAfterXBlocksForward = (RandomizedRangeSettings)randomizedRangeSettings46.withVisibility(() -> booleanValue82.getValue());
+      this.jumpAfterXBlocksForward = (RandomizedRangeSettings)randomizedRangeSettings46.withVisibility(this.jump::getValue);
       RandomizedRangeSettings randomizedRangeSettings47 = (new RandomizedRangeSettings(this, "JumpAfterXBlocksDiagonal", 6.0, 6.0, 0.0, 10.0, 0, this.jumpGroup)).withoutNotInARow();
       booleanValue2 = this.jump;
-      BooleanValue booleanValue83 = booleanValue2;
-      this.jumpAfterXBlocksDiagonal = (RandomizedRangeSettings)randomizedRangeSettings47.withVisibility(() -> booleanValue83.getValue());
+      this.jumpAfterXBlocksDiagonal = (RandomizedRangeSettings)randomizedRangeSettings47.withVisibility(this.jump::getValue);
       this.timeGroup = new SettingGroup(this, "TimeGroup", true, this.movement);
       this.timer = new DoubleValue(this, "Timer", 1.0, 0.1, 4.0, 2, this.timeGroup);
       this.timerDrop = new BooleanValue(this, "TimerDrop", false, this.timeGroup);
@@ -844,33 +781,27 @@ public class Scaffold
       this.thirdPersonMode = (BooleanValue)(new BooleanValue(this, "ThirdPersonMode", false, this.visuals)).markVisualOnly();
       BooleanValue booleanValue87 = new BooleanValue(this, "HideSneakAnimation", false, this.visuals);
       booleanValue2 = this.sneak;
-      BooleanValue booleanValue88 = booleanValue2;
-      this.hideSneakAnimation = (BooleanValue)((BooleanValue)booleanValue87.withVisibility(() -> booleanValue88.getValue())).markVisualOnly();
+      this.hideSneakAnimation = (BooleanValue)((BooleanValue)booleanValue87.withVisibility(this.sneak::getValue)).markVisualOnly();
       this.blockCount = (BooleanValue)(new BooleanValue(this, "BlockCount", true, this.visuals)).markVisualOnly();
       DoubleValue doubleSetting = new DoubleValue(this, "X", 50.0, 0.0, 100.0, 2, this.visuals);
       booleanValue2 = this.blockCount;
-      BooleanValue booleanValue89 = booleanValue2;
-      this.x = (DoubleValue)doubleSetting.visibleWhen(() -> booleanValue89.getValue()).markVisualOnly();
+      this.x = (DoubleValue)doubleSetting.visibleWhen(this.blockCount::getValue).markVisualOnly();
       DoubleValue doubleSetting2 = new DoubleValue(this, "Y", 53.0, 0.0, 100.0, 2, this.visuals);
       booleanValue2 = this.blockCount;
-      BooleanValue booleanValue90 = booleanValue2;
-      this.y = (DoubleValue)doubleSetting2.visibleWhen(() -> booleanValue90.getValue()).markVisualOnly();
+      this.y = (DoubleValue)doubleSetting2.visibleWhen(this.blockCount::getValue).markVisualOnly();
       DoubleValue scaleSetting = new DoubleValue(this, "Scale", 2.0, 1.0, 4.0, 1, this.visuals);
       booleanValue2 = this.blockCount;
-      BooleanValue booleanValue91 = booleanValue2;
-      this.scale = (DoubleValue)scaleSetting.visibleWhen(() -> booleanValue91.getValue()).markVisualOnly();
+      this.scale = (DoubleValue)scaleSetting.visibleWhen(this.blockCount::getValue).markVisualOnly();
       BooleanValue booleanValue92 = new BooleanValue(this, "BackGround", true, this.visuals);
       booleanValue2 = this.blockCount;
-      BooleanValue booleanValue93 = booleanValue2;
-      this.backGround = (BooleanValue)((BooleanValue)booleanValue92.withVisibility(() -> booleanValue93.getValue())).markVisualOnly();
+      this.backGround = (BooleanValue)((BooleanValue)booleanValue92.withVisibility(this.blockCount::getValue)).markVisualOnly();
       Color color2 = new Color(0, 0, 0, 100);
       SettingGroup visuals2 = this.visuals;
       Color color3 = color2;
       String str14 = "BackGroundColor";
       ColorSetting colorSetting = new ColorSetting(this, str14, color3, visuals2);
       booleanValue2 = this.backGround;
-      BooleanValue booleanValue94 = booleanValue2;
-      this.backgroundColor = (ColorSetting)((ColorSetting)colorSetting.withVisibility(() -> booleanValue94.getValue())).markVisualOnly();
+      this.backgroundColor = (ColorSetting)((ColorSetting)colorSetting.withVisibility(this.backGround::getValue)).markVisualOnly();
       this.roundFactor = (DoubleValue)new DoubleValue(this, "RoundFactor", 5.0, 0.0, 11.0, 0, this.visuals).visibleWhen(() -> this.isRoundFactorVisible()).markVisualOnly();
       this.blockCount2 = (BlurShadowSettings)((BlurShadowSettings)new BlurShadowSettings(this, "BlockCount", this.visuals).withCustomShadowColor(Color.black).withVisibility(() -> this.isBlockCountShadowVisible())).markAllVisualOnly();
       this.esp = (BooleanValue)(new BooleanValue(this, "ESP", true, this.visuals)).markVisualOnly();
@@ -880,12 +811,10 @@ public class Scaffold
       str14 = "Color";
       ColorSetting colorSetting2 = new ColorSetting(this, str14, color3, visuals2);
       booleanValue2 = this.esp;
-      BooleanValue booleanValue95 = booleanValue2;
-      this.espColor = (ColorSetting)((ColorSetting)colorSetting2.withVisibility(() -> booleanValue95.getValue())).markVisualOnly();
+      this.espColor = (ColorSetting)((ColorSetting)colorSetting2.withVisibility(this.esp::getValue)).markVisualOnly();
       BlurShadowSettings blurShadowSettings4 = new BlurShadowSettings(this, "ESP", this.visuals).withCustomShadowColor(Color.black);
       booleanValue2 = this.esp;
-      BooleanValue booleanValue96 = booleanValue2;
-      this.esp2 = (BlurShadowSettings)((BlurShadowSettings)blurShadowSettings4.withVisibility(() -> booleanValue96.getValue())).markAllVisualOnly();
+      this.esp2 = (BlurShadowSettings)((BlurShadowSettings)blurShadowSettings4.withVisibility(this.esp::getValue)).markAllVisualOnly();
       this.lastPlacedBlockPos = null;
       this.targetBlockPos = null;
       this.tellyPredictedBlockDistance = 0;
@@ -1113,9 +1042,7 @@ public class Scaffold
                   }
 
                   if (this.offGroundTicks == 5) {
-                     double d = 0.9909900590734863;
-                     double d2 = 0.9908900590734863;
-                     float f = DefaultRandomGenerator.instance.nextFloat(d2, d);
+                     float f = DefaultRandomGenerator.instance.nextFloat(0.9908900590734863, 0.9909900590734863);
                      mc.thePlayer.motionY = (mc.thePlayer.motionY - 0.08) * (double)f;
                   }
                   break;
@@ -1199,11 +1126,11 @@ public class Scaffold
       if (this.isEarlySneakCalculationActive()) {
          this.isOverSupportBlock = false;
          this.hotbarBlockCount = this.countHotbarBlocks();
-         List list = mc.theWorld.getCollidingBoundingBoxesCapped(mc.thePlayer, mc.thePlayer.getEntityBoundingBox().offset(0.0, -1.0, 0.0));
+         List<AxisAlignedBB> list = mc.theWorld.getCollidingBoundingBoxesCapped(mc.thePlayer, mc.thePlayer.getEntityBoundingBox().offset(0.0, -1.0, 0.0));
          boolean flag = Math.abs(mc.thePlayer.motionX) > 0.02;
          boolean flag2 = Math.abs(mc.thePlayer.motionZ) > 0.02;
 
-         for (AxisAlignedBB box : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box : list) {
             if (mc.thePlayer
                .getEntityBoundingBox()
                .expand(
@@ -1235,12 +1162,12 @@ public class Scaffold
          }
 
          if (this.startAtEdge.getValue() && !mc.theWorld.getBlockState(mc.thePlayer.posX, mc.thePlayer.posY - 0.5, mc.thePlayer.posZ).getBlock().getMaterial().isReplaceable()) {
-if (this.checkBlockClutchState(true)) {
-this.waitingForStartEdge = false;
-}
-} else {
-this.waitingForStartEdge = false;
-}
+            if (this.checkBlockClutchState(true)) {
+               this.waitingForStartEdge = false;
+            }
+         } else {
+            this.waitingForStartEdge = false;
+         }
 
          if (this.previousTargetBlockPos == null) {
             this.previousTargetBlockPos = this.targetBlockPos;
@@ -1275,15 +1202,15 @@ this.waitingForStartEdge = false;
    private int switchToExploitSlot() {
       if (!this.silentMode.getSelectedValue().equals("Exploit")) {
          return -1;
-      } else {
-         int selectedBlockSlot2 = this.getSelectedBlockSlot();
-         int currentItem = mc.thePlayer.inventory.currentItem;
-         if (selectedBlockSlot2 >= 0) {
-            mc.thePlayer.inventory.currentItem = selectedBlockSlot2;
-         }
-
-         return currentItem;
       }
+
+      int selectedBlockSlot2 = this.getSelectedBlockSlot();
+      int currentItem = mc.thePlayer.inventory.currentItem;
+      if (selectedBlockSlot2 >= 0) {
+         mc.thePlayer.inventory.currentItem = selectedBlockSlot2;
+      }
+
+      return currentItem;
    }
 
    private void restoreExploitSlot(int n) {
@@ -1303,8 +1230,8 @@ this.waitingForStartEdge = false;
          event.cancel();
          event.setBlockAllClicks(true);
          this.intaveBlockPlacePenalty = 0.0;
-         double d = (double)Math.abs(ClientManagers.rotationController.getCurrentRotation().yaw - ClientManagers.rotationController.getPreviousRotation().yaw);
-         double d2 = (double)Math.abs(ClientManagers.rotationController.getCurrentRotation().pitch - ClientManagers.rotationController.getPreviousRotation().pitch);
+         double d = Math.abs(ClientManagers.rotationController.getCurrentRotation().yaw - ClientManagers.rotationController.getPreviousRotation().yaw);
+         double d2 = Math.abs(ClientManagers.rotationController.getCurrentRotation().pitch - ClientManagers.rotationController.getPreviousRotation().pitch);
          this.startAtEdgeDelayCounter.increment();
          boolean flag2 = d2 > 2.0 || d > 2.0;
          if (flag2) {
@@ -1313,14 +1240,14 @@ this.waitingForStartEdge = false;
 
          boolean flag3;
          if (!(!flag2 && this.startAtEdgeDelayCounter.hasReached(this.startAtEdgeDelay.getLastIntValue()))) {
-if (this.startAtEdge.getValue() && !this.hasPlacedFirstBlock && (!this.checkBlockClutchState(true) || !this.ignoreStartAtEdgeAtBlockClutch.getValue())) {
-flag3 = false;
-} else {
-flag3 = true;
-}
-} else {
-flag3 = true;
-}
+            if (this.startAtEdge.getValue() && !this.hasPlacedFirstBlock && (!this.checkBlockClutchState(true) || !this.ignoreStartAtEdgeAtBlockClutch.getValue())) {
+               flag3 = false;
+            } else {
+               flag3 = true;
+            }
+         } else {
+            flag3 = true;
+         }
 
          boolean flag5;
          flag5 = flag3;
@@ -1359,143 +1286,143 @@ flag3 = true;
          if (flag5 && this.targetBlockPos != null && this.canRunScaffoldInCurrentScreen()
                && (!mc.playerController.isHittingBlock() || ClientManagers.moduleManager.fixes.isPlaceWhileBreakEnabled())
                && (BlockUtil.isValidScaffoldBlock(mc.thePlayer.getCurrentEquippedItem()) || this.silentMode.getSelectedValue().equals("Exploit"))) {
-               if (this.expand.getValue() && !this.isStationaryTowering()) {
-                  MovingObjectPosition hit = new MovingObjectPosition(this.blockPlacementData.getHitVec(), this.blockPlacementData.getFacing(), this.blockPlacementData.getBlockPos());
-                  if (this.clickPause.getValue() && !this.bridgeClickController.shouldClickAtEdge()) {
-                     return;
-                  }
-
-                  BridgeClickController bridgeClickController2 = this.bridgeClickController;
-                  ScaffoldPlaceCondition scaffoldPlaceCondition = () -> {
-                     boolean flag10 = true;
-                     int n = -1;
-                     if (this.silentMode.getSelectedValue().equals("Exploit")) {
-                        int n2 = this.getSelectedBlockSlot() + 36;
-                        ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(n2).getStack();
-                        BlockPos blockPos = this.blockPlacementData.getBlockPos();
-                        Vec3 hitVec = this.blockPlacementData.getHitVec();
-                        if (!PlayerUtil.canPlaceBlockAt(stack, blockPos, this.blockPlacementData.getFacing(), hitVec)) {
-                           return false;
-                        }
-
-                        n = this.switchToExploitSlot();
-                     }
-
-                     if (mc.playerController
-                        .onPlayerRightClick(mc.thePlayer, mc.theWorld, mc.thePlayer.getHeldItem(), hit.getBlockPos(), hit.sideHit, hit.hitVec)) {
-                        this.hasPlacedFirstBlock = true;
-                        this.placedBlocksSinceSneak++;
-                        this.godBridgePlacedBlocks++;
-                        this.blocksPlacedSinceJump++;
-                        this.ticksSinceGodBridgePlace = 0;
-                        this.lastRightClickTimer.reset();
-                        this.lastPlaceTimer.reset();
-                        flag10 = false;
-                        this.moonWalkEdgeExpandDist = -DefaultRandomGenerator.instance.nextDouble(this.moonWalkStartDistToBlock.getMinValue(), this.moonWalkStartDistToBlock.getMaxValue());
-                        this.ticksSinceLastPlace = 0;
-                        this.postPlacementStrafeTicks.nextValue();
-                        this.placedBlockSinceEnable = true;
-                        this.lastPlacedBlockPos = hit.getBlockPos().offset(hit.sideHit);
-                        this.swingHandIfAllowed();
-                     }
-
-                     if (mc.thePlayer.getCurrentEquippedItem() != null && mc.thePlayer.getCurrentEquippedItem().stackSize == 0) {
-                        mc.thePlayer.inventory.mainInventory[mc.thePlayer.inventory.currentItem] = null;
-                     }
-
-                     if (flag10) {
-                        this.lastRightClickTimer.reset();
-                        if (mc.thePlayer.getCurrentEquippedItem() != null) {
-                           if (mc.playerController.sendUseItem(mc.thePlayer, mc.theWorld, mc.thePlayer.getHeldItem())) {
-                              mc.entityRenderer.itemRenderer.resetEquippedProgress2();
-                           }
-                        }
-                     }
-
-                     this.restoreExploitSlot(n);
-                     return false;
-                  };
-                  bridgeClickController2.handleBlockClick(hit, event, scaffoldPlaceCondition);
+            if (this.expand.getValue() && !this.isStationaryTowering()) {
+               MovingObjectPosition hit = new MovingObjectPosition(this.blockPlacementData.getHitVec(), this.blockPlacementData.getFacing(), this.blockPlacementData.getBlockPos());
+               if (this.clickPause.getValue() && !this.bridgeClickController.shouldClickAtEdge()) {
                   return;
                }
 
-               if (mc.objectMouseOver == null) {
-                  return;
-               }
-
-               if (mc.objectMouseOver.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK
-                  && mc.theWorld.getBlockState(mc.objectMouseOver.getBlockPos()).getBlock().getMaterial() != Material.air
-                  && (!this.godBridge.getValue() || !this.godBridgeResetting || this.godBridgeJumpHeld)) {
-                  BlockPos blockPos2 = mc.objectMouseOver.getBlockPos();
-                  EnumFacing sideHit = mc.objectMouseOver.sideHit;
-                  if (sideHit == EnumFacing.UP) {
-                     boolean flag11 = PlayerUtil.canPlaceHeldItemAtMouseOver(mc.thePlayer.getCurrentEquippedItem());
-                     if ((!this.sameY.getValue() || !flag11 || this.rightClickHeldOnGround || this.isStationaryTowering())
-                        && blockPos2.equalsPos(this.targetBlockPos)
-                        && this.canClickWithPause()
-                        && (!this.hover.getValue() || this.hoverOffsetActive)
-                        && !this.sameYBlockTopPlaced) {
-                        if (!(ClientManagers.rotationController.getPreviousRotation().pitch < 85.0F) && this.intave.getValue() && !this.otherRotation.getValue()) {
-if (PlayerUtil.canPlaceHeldItemAtMouseOver(mc.thePlayer.getCurrentEquippedItem())) {
-flag3 = false;
-} else {
-flag3 = true;
-}
-} else {
-flag3 = true;
-}
-
-                        boolean flag12 = flag3;
-                        double d7;
-                        if (this.intave.getValue() && this.intaveSafe.getValue()) {
-                           d7 = this.intave14TimeBlockPlaceCheck.computePlaceTimeDeficit(blockPos2.offset(sideHit), mc.objectMouseOver.getBlockPos());
-                        } else {
-                           d7 = 0.0;
-                        }
-
-                        this.intaveBlockPlacePenalty = d7;
-                        this.bridgeClickController.handleBlockClick(mc.objectMouseOver, event, () -> this.placeTopBlock(flag12));
-                     }
-                  } else if ((
-                        blockPos2.equalsPos(this.targetBlockPos)
-                           || (
-                                 mc.theWorld
-                                          .getCollidingBoundingBoxes(
-                                             mc.thePlayer, mc.thePlayer.getEntityBoundingBox().offset(0.0, -0.5, 0.0).expand(-0.001, 0.0, -0.001)
-                                          )
-                                          .isEmpty()
-                                       && mc.thePlayer.onGround
-                                    || ClientManagers.rotationController.getCurrentRotation().pitch == ClientManagers.rotationController.getPreviousRotation().pitch
-                              )
-                              && !this.sameYBlockJumpActive
-                     )
-                     && this.canClickWithPause()
-                     && this.canPlaceAtEdge()) {
-                     double d8;
-                     if (this.intave.getValue() && this.intaveSafe.getValue()) {
-                        d8 = this.intave14TimeBlockPlaceCheck.computePlaceTimeDeficit(mc.objectMouseOver.getBlockPos().offset(mc.objectMouseOver.sideHit), mc.objectMouseOver.getBlockPos());
-                     } else {
-                        d8 = 0.0;
+               BridgeClickController bridgeClickController2 = this.bridgeClickController;
+               ScaffoldPlaceCondition scaffoldPlaceCondition = () -> {
+                  boolean flag10 = true;
+                  int n = -1;
+                  if (this.silentMode.getSelectedValue().equals("Exploit")) {
+                     int n2 = this.getSelectedBlockSlot() + 36;
+                     ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(n2).getStack();
+                     BlockPos blockPos = this.blockPlacementData.getBlockPos();
+                     Vec3 hitVec = this.blockPlacementData.getHitVec();
+                     if (!PlayerUtil.canPlaceBlockAt(stack, blockPos, this.blockPlacementData.getFacing(), hitVec)) {
+                        return false;
                      }
 
-                     this.intaveBlockPlacePenalty = d8;
-if (!(ClientManagers.rotationController.getPreviousRotation().pitch < 85.0F) && this.intave.getValue() && !this.otherRotation.getValue()) {
-if (PlayerUtil.canPlaceHeldItemAtMouseOver(mc.thePlayer.getCurrentEquippedItem())) {
-flag3 = false;
-} else {
-flag3 = true;
-}
-} else {
-flag3 = true;
-}
-
-                     boolean flag13 = flag3;
-                     this.bridgeClickController.handleBlockClick(mc.objectMouseOver, event, () -> this.placeSideBlock(flag13), this.wouldFallNextTick());
+                     n = this.switchToExploitSlot();
                   }
-               }
 
+                  if (mc.playerController
+                     .onPlayerRightClick(mc.thePlayer, mc.theWorld, mc.thePlayer.getHeldItem(), hit.getBlockPos(), hit.sideHit, hit.hitVec)) {
+                     this.hasPlacedFirstBlock = true;
+                     this.placedBlocksSinceSneak++;
+                     this.godBridgePlacedBlocks++;
+                     this.blocksPlacedSinceJump++;
+                     this.ticksSinceGodBridgePlace = 0;
+                     this.lastRightClickTimer.reset();
+                     this.lastPlaceTimer.reset();
+                     flag10 = false;
+                     this.moonWalkEdgeExpandDist = -DefaultRandomGenerator.instance.nextDouble(this.moonWalkStartDistToBlock.getMinValue(), this.moonWalkStartDistToBlock.getMaxValue());
+                     this.ticksSinceLastPlace = 0;
+                     this.postPlacementStrafeTicks.nextValue();
+                     this.placedBlockSinceEnable = true;
+                     this.lastPlacedBlockPos = hit.getBlockPos().offset(hit.sideHit);
+                     this.swingHandIfAllowed();
+                  }
+
+                  if (mc.thePlayer.getCurrentEquippedItem() != null && mc.thePlayer.getCurrentEquippedItem().stackSize == 0) {
+                     mc.thePlayer.inventory.mainInventory[mc.thePlayer.inventory.currentItem] = null;
+                  }
+
+                  if (flag10) {
+                     this.lastRightClickTimer.reset();
+                     if (mc.thePlayer.getCurrentEquippedItem() != null) {
+                        if (mc.playerController.sendUseItem(mc.thePlayer, mc.theWorld, mc.thePlayer.getHeldItem())) {
+                           mc.entityRenderer.itemRenderer.resetEquippedProgress2();
+                        }
+                     }
+                  }
+
+                  this.restoreExploitSlot(n);
+                  return false;
+               };
+               bridgeClickController2.handleBlockClick(hit, event, scaffoldPlaceCondition);
                return;
             }
+
+            if (mc.objectMouseOver == null) {
+               return;
+            }
+
+            if (mc.objectMouseOver.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK
+               && mc.theWorld.getBlockState(mc.objectMouseOver.getBlockPos()).getBlock().getMaterial() != Material.air
+               && (!this.godBridge.getValue() || !this.godBridgeResetting || this.godBridgeJumpHeld)) {
+               BlockPos blockPos2 = mc.objectMouseOver.getBlockPos();
+               EnumFacing sideHit = mc.objectMouseOver.sideHit;
+               if (sideHit == EnumFacing.UP) {
+                  boolean flag11 = PlayerUtil.canPlaceHeldItemAtMouseOver(mc.thePlayer.getCurrentEquippedItem());
+                  if ((!this.sameY.getValue() || !flag11 || this.rightClickHeldOnGround || this.isStationaryTowering())
+                     && blockPos2.equalsPos(this.targetBlockPos)
+                     && this.canClickWithPause()
+                     && (!this.hover.getValue() || this.hoverOffsetActive)
+                     && !this.sameYBlockTopPlaced) {
+                     if (!(ClientManagers.rotationController.getPreviousRotation().pitch < 85.0F) && this.intave.getValue() && !this.otherRotation.getValue()) {
+                        if (PlayerUtil.canPlaceHeldItemAtMouseOver(mc.thePlayer.getCurrentEquippedItem())) {
+                           flag3 = false;
+                        } else {
+                           flag3 = true;
+                        }
+                     } else {
+                        flag3 = true;
+                     }
+
+                     boolean flag12 = flag3;
+                     double d7;
+                     if (this.intave.getValue() && this.intaveSafe.getValue()) {
+                        d7 = this.intave14TimeBlockPlaceCheck.computePlaceTimeDeficit(blockPos2.offset(sideHit), mc.objectMouseOver.getBlockPos());
+                     } else {
+                        d7 = 0.0;
+                     }
+
+                     this.intaveBlockPlacePenalty = d7;
+                     this.bridgeClickController.handleBlockClick(mc.objectMouseOver, event, () -> this.placeTopBlock(flag12));
+                  }
+               } else if ((
+                     blockPos2.equalsPos(this.targetBlockPos)
+                        || (
+                              mc.theWorld
+                                       .getCollidingBoundingBoxes(
+                                          mc.thePlayer, mc.thePlayer.getEntityBoundingBox().offset(0.0, -0.5, 0.0).expand(-0.001, 0.0, -0.001)
+                                       )
+                                       .isEmpty()
+                                    && mc.thePlayer.onGround
+                                 || ClientManagers.rotationController.getCurrentRotation().pitch == ClientManagers.rotationController.getPreviousRotation().pitch
+                           )
+                           && !this.sameYBlockJumpActive
+                  )
+                  && this.canClickWithPause()
+                  && this.canPlaceAtEdge()) {
+                  double d8;
+                  if (this.intave.getValue() && this.intaveSafe.getValue()) {
+                     d8 = this.intave14TimeBlockPlaceCheck.computePlaceTimeDeficit(mc.objectMouseOver.getBlockPos().offset(mc.objectMouseOver.sideHit), mc.objectMouseOver.getBlockPos());
+                  } else {
+                     d8 = 0.0;
+                  }
+
+                  this.intaveBlockPlacePenalty = d8;
+                  if (!(ClientManagers.rotationController.getPreviousRotation().pitch < 85.0F) && this.intave.getValue() && !this.otherRotation.getValue()) {
+                     if (PlayerUtil.canPlaceHeldItemAtMouseOver(mc.thePlayer.getCurrentEquippedItem())) {
+                        flag3 = false;
+                     } else {
+                        flag3 = true;
+                     }
+                  } else {
+                     flag3 = true;
+                  }
+
+                  boolean flag13 = flag3;
+                  this.bridgeClickController.handleBlockClick(mc.objectMouseOver, event, () -> this.placeSideBlock(flag13), this.wouldFallNextTick());
+               }
+            }
+
+            return;
+         }
       }
    }
 
@@ -1571,11 +1498,11 @@ flag3 = true;
             if (!this.isEarlySneakCalculationActive()) {
                this.isOverSupportBlock = false;
                this.hotbarBlockCount = this.countHotbarBlocks();
-               List collidingBoundingBoxes = mc.theWorld.getCollidingBoundingBoxes(mc.thePlayer, mc.thePlayer.getEntityBoundingBox().offset(0.0, -1.0, 0.0));
+               List<AxisAlignedBB> collidingBoundingBoxes = mc.theWorld.getCollidingBoundingBoxes(mc.thePlayer, mc.thePlayer.getEntityBoundingBox().offset(0.0, -1.0, 0.0));
                boolean flag3 = Math.abs(mc.thePlayer.motionX) > 0.01;
                boolean flag4 = Math.abs(mc.thePlayer.motionZ) > 0.01;
 
-               for (AxisAlignedBB box : (Iterable<AxisAlignedBB>)(collidingBoundingBoxes)) {
+               for (AxisAlignedBB box : collidingBoundingBoxes) {
                   if (mc.thePlayer
                      .getEntityBoundingBox()
                      .expand(
@@ -1700,7 +1627,7 @@ flag3 = true;
             }
 
             if (this.stopAtStart.getValue()) {
-               long stopAtStartDelayMs2 = (long)this.stopAtStartDelayMs;
+               long stopAtStartDelayMs2 = this.stopAtStartDelayMs;
                if (!this.enableTimer.reached(stopAtStartDelayMs2)) {
                   event.setMoveForward(0.0F);
                }
@@ -2103,7 +2030,6 @@ flag3 = true;
    }
 
    public double rollStrafeCorrectionMiddle() {
-
       double d;
       for (d = this.correctStrafeWithKeyBindsMiddle.nextValue(); d > this.correctStrafeWithKeyBindsMiddleExclusion.getMinValue(); d = this.correctStrafeWithKeyBindsMiddle.nextValue()) {
          if (!(d < this.correctStrafeWithKeyBindsMiddleExclusion.getMaxValue())) {
@@ -2166,14 +2092,14 @@ flag3 = true;
    public void onPreSafeWalk(EventSafeWalk event) {
       if (!this.waitingForStartEdge) {
          if (!(!this.removeSneakStop.getValue() && !this.isIntaveFastSneakActive())) {
-if (this.sneakNoBlocks.getValue()) {
+            if (this.sneakNoBlocks.getValue()) {
                ItemStack currentEquippedItem = mc.thePlayer.getCurrentEquippedItem();
                if (currentEquippedItem != null && BlockUtil.isValidScaffoldBlock(currentEquippedItem)
                   || mc.theWorld.getBlockState(new BlockPos(mc.thePlayer.posX, mc.thePlayer.posY - 0.5, mc.thePlayer.posZ)).getBlock().isFullBlock()) {
                   event.setDisableSneakSafeWalk(true);
                }
             }
-}
+         }
 
          if (this.safeWalk.getValue()
             && (this.safeWalkAir.getValue() || mc.thePlayer.onGround)
@@ -2235,8 +2161,8 @@ if (this.sneakNoBlocks.getValue()) {
                   }
                }
             } else if (!mc.gameSettings.keyBindJump.isKeyDown()) {
-                  mc.getTimer().timerSpeed = (float)this.timer.getValue();
-               }
+               mc.getTimer().timerSpeed = (float)this.timer.getValue();
+            }
          }
 
          if (this.hover.getValue() && this.hoverJumpStarted && mc.thePlayer.ticksExisted % 2 == 0 && mc.thePlayer.onGround && event.getY() % 1.0 == 0.0) {
@@ -2327,33 +2253,49 @@ if (this.sneakNoBlocks.getValue()) {
    private float applyStrictYaw(float f, boolean flag) {
       if (!this.strictYaw.getValue()) {
          return f;
-      } else if (this.lastStrictYawSector < 0
+      }
+
+      if (this.lastStrictYawSector < 0
          || !this.hasPlacedFirstBlock
          || !this.changeDirectionOnlyIfBlockUnderYou.getValue()
          || mc.theWorld.getBlockState(mc.thePlayer.posX, mc.thePlayer.posY - 1.0, mc.thePlayer.posZ).getBlock().getMaterial() != Material.air) {
          float f2 = MathHelper.wrapAngleTo180_float(f);
          if (f2 > -25.0F && f2 < 25.0F) {
             return this.applyStrictYawError(0.0F, (byte)0, flag);
-         } else if (f2 > -25.0F && f2 < 70.0F) {
-            return this.applyStrictYawError(45.0F, (byte)1, flag);
-         } else if (f2 > 70.0F && f2 < 115.0F) {
-            return this.applyStrictYawError(90.0F, (byte)2, flag);
-         } else if (f2 > 115.0F && f2 < 160.0F) {
-            return this.applyStrictYawError(135.0F, (byte)3, flag);
-         } else if (f2 > 160.0F || f2 < -160.0F) {
-            return this.applyStrictYawError(180.0F, (byte)4, flag);
-         } else if (f2 > -160.0F && f2 < -115.0F) {
-            return this.applyStrictYawError(-135.0F, (byte)5, flag);
-         } else if (f2 > -115.0F && f2 < -70.0F) {
-            return this.applyStrictYawError(-90.0F, (byte)6, flag);
-         } else if (f2 > -70.0F && f2 < -25.0F) {
-            return this.applyStrictYawError(-45.0F, (byte)7, flag);
-         } else {
-            return f;
          }
-      } else {
-         return flag ? this.cachedStrictRotationYaw : this.cachedStrictMoveYaw;
+
+         if (f2 > -25.0F && f2 < 70.0F) {
+            return this.applyStrictYawError(45.0F, (byte)1, flag);
+         }
+
+         if (f2 > 70.0F && f2 < 115.0F) {
+            return this.applyStrictYawError(90.0F, (byte)2, flag);
+         }
+
+         if (f2 > 115.0F && f2 < 160.0F) {
+            return this.applyStrictYawError(135.0F, (byte)3, flag);
+         }
+
+         if (f2 > 160.0F || f2 < -160.0F) {
+            return this.applyStrictYawError(180.0F, (byte)4, flag);
+         }
+
+         if (f2 > -160.0F && f2 < -115.0F) {
+            return this.applyStrictYawError(-135.0F, (byte)5, flag);
+         }
+
+         if (f2 > -115.0F && f2 < -70.0F) {
+            return this.applyStrictYawError(-90.0F, (byte)6, flag);
+         }
+
+         if (f2 > -70.0F && f2 < -25.0F) {
+            return this.applyStrictYawError(-45.0F, (byte)7, flag);
+         }
+
+         return f;
       }
+
+      return flag ? this.cachedStrictRotationYaw : this.cachedStrictMoveYaw;
    }
 
    private float applyStrictYawError(float f, int n, boolean flag) {
@@ -2421,8 +2363,7 @@ if (this.sneakNoBlocks.getValue()) {
          double posY = mc.thePlayer.posY;
          double d2 = mc.thePlayer.posZ + mc.thePlayer.motionZ;
          Rotation previousRotation = ClientManagers.rotationController.getPreviousRotation();
-         float f2 = 180.0F;
-         float yaw = RotationUtil.getRotationsToPos(d, posY, d2, previousRotation, 180.0F, f2, false).yaw;
+         float yaw = RotationUtil.getRotationsToPos(d, posY, d2, previousRotation, 180.0F, 180.0F, false).yaw;
          if (Math.abs(EntityBoundsUtil.getShortestSignedAngleDelta((double)MathHelper.wrapAngleTo180_float(yaw), (double)MathHelper.wrapAngleTo180_float(f))) > 12.0
                && !this.moonWalk.getValue()
                && mc.thePlayer.hurtResistantTime != 0
@@ -2615,38 +2556,38 @@ if (this.sneakNoBlocks.getValue()) {
          }
 
          if (this.initialStrafeDirectionPending || this.correctRotationWhileBuilding.getValue()) {
-if (!(selectedValue.equals("Simple") && !this.isAtBlockEdge())) {
-switch (mc.thePlayer.getHorizontalFacing(f - 180.0F)) {
-               case EAST:
-                  if (mc.thePlayer.posZ > (double)this.targetBlockPos.getZ() + d && strafeYawOffset2 > 0.0F) {
-                     this.strafeYawOffset = -((float)Math.max(1.0, this.strafeDegree.nextValue()));
-                  } else if (mc.thePlayer.posZ < (double)this.targetBlockPos.getZ() + d2 && strafeYawOffset2 < 0.0F) {
-                     this.strafeYawOffset = (float)Math.max(1.0, this.strafeDegree.nextValue());
-                  }
-                  break;
-               case WEST:
-                  if (mc.thePlayer.posZ > (double)this.targetBlockPos.getZ() + d && strafeYawOffset2 < 0.0F) {
-                     this.strafeYawOffset = (float)Math.max(1.0, this.strafeDegree.nextValue());
-                  } else if (mc.thePlayer.posZ < (double)this.targetBlockPos.getZ() + d2 && strafeYawOffset2 > 0.0F) {
-                     this.strafeYawOffset = -((float)Math.max(1.0, this.strafeDegree.nextValue()));
-                  }
-                  break;
-               case SOUTH:
-                  if (mc.thePlayer.posX > (double)this.targetBlockPos.getX() + d && strafeYawOffset2 < 0.0F) {
-                     this.strafeYawOffset = (float)Math.max(1.0, this.strafeDegree.nextValue());
-                  } else if (mc.thePlayer.posX < (double)this.targetBlockPos.getX() + d2 && strafeYawOffset2 > 0.0F) {
-                     this.strafeYawOffset = -((float)Math.max(1.0, this.strafeDegree.nextValue()));
-                  }
-                  break;
-               case NORTH:
-                  if (mc.thePlayer.posX > (double)this.targetBlockPos.getX() + d && strafeYawOffset2 > 0.0F) {
-                     this.strafeYawOffset = -((float)Math.max(1.0, this.strafeDegree.nextValue()));
-                  } else if (mc.thePlayer.posX < (double)this.targetBlockPos.getX() + d2 && strafeYawOffset2 < 0.0F) {
-                     this.strafeYawOffset = (float)Math.max(1.0, this.strafeDegree.nextValue());
-                  }
+            if (!(selectedValue.equals("Simple") && !this.isAtBlockEdge())) {
+               switch (mc.thePlayer.getHorizontalFacing(f - 180.0F)) {
+                  case EAST:
+                     if (mc.thePlayer.posZ > (double)this.targetBlockPos.getZ() + d && strafeYawOffset2 > 0.0F) {
+                        this.strafeYawOffset = -((float)Math.max(1.0, this.strafeDegree.nextValue()));
+                     } else if (mc.thePlayer.posZ < (double)this.targetBlockPos.getZ() + d2 && strafeYawOffset2 < 0.0F) {
+                        this.strafeYawOffset = (float)Math.max(1.0, this.strafeDegree.nextValue());
+                     }
+                     break;
+                  case WEST:
+                     if (mc.thePlayer.posZ > (double)this.targetBlockPos.getZ() + d && strafeYawOffset2 < 0.0F) {
+                        this.strafeYawOffset = (float)Math.max(1.0, this.strafeDegree.nextValue());
+                     } else if (mc.thePlayer.posZ < (double)this.targetBlockPos.getZ() + d2 && strafeYawOffset2 > 0.0F) {
+                        this.strafeYawOffset = -((float)Math.max(1.0, this.strafeDegree.nextValue()));
+                     }
+                     break;
+                  case SOUTH:
+                     if (mc.thePlayer.posX > (double)this.targetBlockPos.getX() + d && strafeYawOffset2 < 0.0F) {
+                        this.strafeYawOffset = (float)Math.max(1.0, this.strafeDegree.nextValue());
+                     } else if (mc.thePlayer.posX < (double)this.targetBlockPos.getX() + d2 && strafeYawOffset2 > 0.0F) {
+                        this.strafeYawOffset = -((float)Math.max(1.0, this.strafeDegree.nextValue()));
+                     }
+                     break;
+                  case NORTH:
+                     if (mc.thePlayer.posX > (double)this.targetBlockPos.getX() + d && strafeYawOffset2 > 0.0F) {
+                        this.strafeYawOffset = -((float)Math.max(1.0, this.strafeDegree.nextValue()));
+                     } else if (mc.thePlayer.posX < (double)this.targetBlockPos.getX() + d2 && strafeYawOffset2 < 0.0F) {
+                        this.strafeYawOffset = (float)Math.max(1.0, this.strafeDegree.nextValue());
+                     }
+               }
             }
-}
-}
+         }
 
          this.initialStrafeDirectionPending = false;
          boolean flag4 = (double)Math.abs(this.strafeYawOffset) > 22.5;
@@ -2678,12 +2619,12 @@ switch (mc.thePlayer.getHorizontalFacing(f - 180.0F)) {
       }
 
       if (MoveUtil.isMoving()) {
-if (!(this.enableTimer.reached(200L) && this.keepInitialPitch)) {
-pitch = 80.34F;
-}
-} else {
-pitch = 80.34F;
-}
+         if (!(this.enableTimer.reached(200L) && this.keepInitialPitch)) {
+            pitch = 80.34F;
+         }
+      } else {
+         pitch = 80.34F;
+      }
 
       if (this.godBridge.getValue() && !this.godBridgeResetting) {
          f = ClientManagers.rotationController.getPreviousRotation().yaw;
@@ -2691,92 +2632,85 @@ pitch = 80.34F;
 
       if (this.targetBlockPos == null) {
          return new TuplePair(new Rotation(f, pitch), true);
-      } else {
-         Block block;
-         block = mc.theWorld.getBlockState(this.targetBlockPos).getBlock();
-         if (this.shouldImproveRotation()) {
-if (!(!selectedValue.equals("None") && !this.isAtBlockEdge())) {
-if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
+      }
+
+      Block block;
+      block = mc.theWorld.getBlockState(this.targetBlockPos).getBlock();
+      if (this.shouldImproveRotation()) {
+         if (!(!selectedValue.equals("None") && !this.isAtBlockEdge())) {
+            if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
                float f2 = RotationUtil.updateAngle(ClientManagers.rotationController.getPreviousRotation().yaw, f, 180.0F);
                double d5 = (double)this.targetBlockPos.getX() + block.getBlockBoundsMinX();
                double d6 = (double)this.targetBlockPos.getX() + block.getBlockBoundsMaxX();
                double d7 = (double)this.targetBlockPos.getY() + block.getBlockBoundsMaxY();
                double d8 = (double)this.targetBlockPos.getZ() + block.getBlockBoundsMinZ();
                double d9 = (double)this.targetBlockPos.getZ() + block.getBlockBoundsMaxZ();
-               ArrayList list = new ArrayList();
+               ArrayList<Float> list = new ArrayList<>();
                Rotation previousRotation = ClientManagers.rotationController.getPreviousRotation();
-               float f3 = 180.0F;
-               list.add(RotationUtil.getRotationsToPos(d5, d7, d8, previousRotation, 180.0F, f3, false).yaw);
+               list.add(RotationUtil.getRotationsToPos(d5, d7, d8, previousRotation, 180.0F, 180.0F, false).yaw);
                previousRotation = ClientManagers.rotationController.getPreviousRotation();
-               float f5 = 180.0F;
-               list.add(RotationUtil.getRotationsToPos(d5, d7, d9, previousRotation, 180.0F, f5, false).yaw);
+               list.add(RotationUtil.getRotationsToPos(d5, d7, d9, previousRotation, 180.0F, 180.0F, false).yaw);
                previousRotation = ClientManagers.rotationController.getPreviousRotation();
-               float f7 = 180.0F;
-               list.add(RotationUtil.getRotationsToPos(d6, d7, d8, previousRotation, 180.0F, f7, false).yaw);
+               list.add(RotationUtil.getRotationsToPos(d6, d7, d8, previousRotation, 180.0F, 180.0F, false).yaw);
                previousRotation = ClientManagers.rotationController.getPreviousRotation();
-               float f9 = 180.0F;
-               list.add(RotationUtil.getRotationsToPos(d6, d7, d9, previousRotation, 180.0F, f9, false).yaw);
+               list.add(RotationUtil.getRotationsToPos(d6, d7, d9, previousRotation, 180.0F, 180.0F, false).yaw);
                Collections.sort(list);
-               f = MathHelper.clamp_float(f2, (Float)list.get(0) + 0.5F, (Float)list.get(list.size() - 1) - 0.5F);
+               f = MathHelper.clamp_float(f2, list.get(0) + 0.5F, list.get(list.size() - 1) - 0.5F);
                this.lastTargetYaw = shouldApplyStrafeYaw ? f - this.strafeYawOffset : f;
             }
-}
-}
-
-         if (this.isStationaryTowering()) {
-            Vec3 positionEyes = mc.thePlayer.getPositionEyes(1.0F);
-            double d10 = MathHelper.clamp_double(
-               positionEyes.xCoord, (double)this.targetBlockPos.getX() + block.getBlockBoundsMinX(), (double)this.targetBlockPos.getX() + block.getBlockBoundsMaxY()
-            );
-            double d11 = MathHelper.clamp_double(
-               positionEyes.yCoord, (double)this.targetBlockPos.getY() + block.getBlockBoundsMinY(), (double)this.targetBlockPos.getY() + block.getBlockBoundsMaxY() - 0.02
-            );
-            double d12 = MathHelper.clamp_double(
-               positionEyes.zCoord, (double)this.targetBlockPos.getZ() + block.getBlockBoundsMinZ(), (double)this.targetBlockPos.getZ() + block.getBlockBoundsMaxZ()
-            );
-            Rotation previousRotation2 = ClientManagers.rotationController.getPreviousRotation();
-            float f11 = 180.0F;
-            Rotation rotationsToPos = RotationUtil.getRotationsToPos(d10, d11, d12, previousRotation2, 180.0F, f11, false);
-            if (new BlockPos(mc.thePlayer.posX, mc.thePlayer.posY - 1.0, mc.thePlayer.posZ).equalsXZ(this.targetBlockPos)) {
-               rotationsToPos.yaw = f;
-            }
-
-            rotationsToPos = RotationUtil.applyGcdFix(rotationsToPos, ClientManagers.rotationController.getPreviousRotation());
-            return new TuplePair(rotationsToPos, true);
-         } else {
-            if (RotationUtil.isNearCardinalYaw(f)) {
-               if (this.staticPitchBool.getValue() && (!mc.gameSettings.keyBindJump.isKeyDown() || this.staticPitchAtJump.getValue()) && !this.shouldIgnoreStaticPitchForClutch()) {
-                  if (!this.staticPitchRandomizeOnlyAtStart.getValue()) {
-                     this.staticPitch.nextValue();
-                  }
-
-                  float lastValue = (float)this.staticPitch.getLastValue();
-                  Rotation rotation = new Rotation(f, lastValue);
-                  return new TuplePair(this.applyMinimalMouseMovement(rotation), true);
-               }
-            } else if (this.staticPitchBoolDiagonal.getValue() && (!mc.gameSettings.keyBindJump.isKeyDown() || this.staticPitchAtJumpDiagonal.getValue()) && !this.shouldIgnoreDiagonalStaticPitchForClutch()) {
-               if (!this.staticPitchRandomizeOnlyAtStartDiagonal.getValue()) {
-                  this.staticPitchDiagonal.nextValue();
-               }
-
-               float lastValue2 = (float)this.staticPitchDiagonal.getLastValue();
-               Rotation rotation2 = new Rotation(f, lastValue2);
-               return new TuplePair(this.applyMinimalMouseMovement(rotation2), true);
-            }
-
-            return this.godBridge.getValue()
-               ? new TuplePair(new Rotation(f, RotationUtil.isNearCardinalYaw(Augustus.getInstance().getYawPitchHelper().realYaw) ? 75.83F : 76.5F), true)
-               : new TuplePair(new Rotation(f, pitch), false);
          }
       }
+
+      if (this.isStationaryTowering()) {
+         Vec3 positionEyes = mc.thePlayer.getPositionEyes(1.0F);
+         double d10 = MathHelper.clamp_double(
+            positionEyes.xCoord, (double)this.targetBlockPos.getX() + block.getBlockBoundsMinX(), (double)this.targetBlockPos.getX() + block.getBlockBoundsMaxY()
+         );
+         double d11 = MathHelper.clamp_double(
+            positionEyes.yCoord, (double)this.targetBlockPos.getY() + block.getBlockBoundsMinY(), (double)this.targetBlockPos.getY() + block.getBlockBoundsMaxY() - 0.02
+         );
+         double d12 = MathHelper.clamp_double(
+            positionEyes.zCoord, (double)this.targetBlockPos.getZ() + block.getBlockBoundsMinZ(), (double)this.targetBlockPos.getZ() + block.getBlockBoundsMaxZ()
+         );
+         Rotation previousRotation2 = ClientManagers.rotationController.getPreviousRotation();
+         Rotation rotationsToPos = RotationUtil.getRotationsToPos(d10, d11, d12, previousRotation2, 180.0F, 180.0F, false);
+         if (new BlockPos(mc.thePlayer.posX, mc.thePlayer.posY - 1.0, mc.thePlayer.posZ).equalsXZ(this.targetBlockPos)) {
+            rotationsToPos.yaw = f;
+         }
+
+         rotationsToPos = RotationUtil.applyGcdFix(rotationsToPos, ClientManagers.rotationController.getPreviousRotation());
+         return new TuplePair(rotationsToPos, true);
+      }
+
+      if (RotationUtil.isNearCardinalYaw(f)) {
+         if (this.staticPitchBool.getValue() && (!mc.gameSettings.keyBindJump.isKeyDown() || this.staticPitchAtJump.getValue()) && !this.shouldIgnoreStaticPitchForClutch()) {
+            if (!this.staticPitchRandomizeOnlyAtStart.getValue()) {
+               this.staticPitch.nextValue();
+            }
+
+            float lastValue = (float)this.staticPitch.getLastValue();
+            Rotation rotation = new Rotation(f, lastValue);
+            return new TuplePair(this.applyMinimalMouseMovement(rotation), true);
+         }
+      } else if (this.staticPitchBoolDiagonal.getValue() && (!mc.gameSettings.keyBindJump.isKeyDown() || this.staticPitchAtJumpDiagonal.getValue()) && !this.shouldIgnoreDiagonalStaticPitchForClutch()) {
+         if (!this.staticPitchRandomizeOnlyAtStartDiagonal.getValue()) {
+            this.staticPitchDiagonal.nextValue();
+         }
+
+         float lastValue2 = (float)this.staticPitchDiagonal.getLastValue();
+         Rotation rotation2 = new Rotation(f, lastValue2);
+         return new TuplePair(this.applyMinimalMouseMovement(rotation2), true);
+      }
+
+      return this.godBridge.getValue()
+         ? new TuplePair(new Rotation(f, RotationUtil.isNearCardinalYaw(Augustus.getInstance().getYawPitchHelper().realYaw) ? 75.83F : 76.5F), true)
+         : new TuplePair(new Rotation(f, pitch), false);
    }
 
    private Rotation applyMinimalMouseMovement(Rotation rotation) {
       if (this.minimalMouseMovement.getValue()) {
-         long l = (long)this.minimalMouseMoveIntervalMs;
-         if (this.minimalMouseMoveTimer.reached(l) && mc.theWorld.getBlockState(mc.thePlayer.posX, mc.thePlayer.posY - 0.5, mc.thePlayer.posZ).getBlock().getMaterial() != Material.air
-            )
-          {
+         long l = this.minimalMouseMoveIntervalMs;
+         if (this.minimalMouseMoveTimer.reached(l) && mc.theWorld.getBlockState(mc.thePlayer.posX, mc.thePlayer.posY - 0.5, mc.thePlayer.posZ).getBlock().getMaterial() != Material.air) {
             this.minimalMouseMoveCounter.increment();
             int n = this.minimalMouseMoveDurationTicks;
             if (this.minimalMouseMoveCounter.hasReached(n)) {
@@ -2786,12 +2720,8 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
                this.minimalMouseMoveTimer.reset();
             }
 
-            double d = 0.2;
-            double d2 = -0.2;
-            float f = DefaultRandomGenerator.instance.nextFloat(d2, d);
-            double d3 = 0.2;
-            double d4 = -0.2;
-            float f2 = DefaultRandomGenerator.instance.nextFloat(d4, d3);
+            float f = DefaultRandomGenerator.instance.nextFloat(-0.2, 0.2);
+            float f2 = DefaultRandomGenerator.instance.nextFloat(-0.2, 0.2);
             if (this.minimalMouseYawOffset + f > 5.0F || this.minimalMouseYawOffset + f < 5.0F) {
                f *= -1.0F;
             }
@@ -2849,23 +2779,20 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
             this.rotationKinematicState = this.rotationUtil.createKinematicState(ClientManagers.rotationController.getPreviousRotation());
             RotationUtil rotationUtil3 = this.rotationUtil;
             Rotation previousRotation3 = ClientManagers.rotationController.getPreviousRotation();
-            double d = 10.0;
-            this.bezierCurve = rotationUtil3.createBezierCurve(previousRotation3, first, b, 0.3, d, false);
+            this.bezierCurve = rotationUtil3.createBezierCurve(previousRotation3, first, b, 0.3, 10.0, false);
             this.bezierTickCounter = 0;
          }
 
          if (this.bezierTickCounter % b == 0) {
             RotationUtil rotationUtil4 = this.rotationUtil;
             Rotation previousRotation4 = ClientManagers.rotationController.getPreviousRotation();
-            double d3 = 10.0;
-            this.bezierCurve = rotationUtil4.createBezierCurve(previousRotation4, first, b, 0.3, d3, false);
+            this.bezierCurve = rotationUtil4.createBezierCurve(previousRotation4, first, b, 0.3, 10.0, false);
          }
 
-         double d5 = 0.0;
          BezierCurve2D bezierCurve2 = this.bezierCurve;
          RotationKinematicState rotationKinematicState2 = this.rotationKinematicState;
          BezierRotationStepper bezierRotationStepper2 = this.bezierRotationStepper;
-         this.rotationKinematicState = this.rotationUtil.stepAndAdvanceBezierCurve(bezierRotationStepper2, rotationKinematicState2, bezierCurve2, b, d5);
+         this.rotationKinematicState = this.rotationUtil.stepAndAdvanceBezierCurve(bezierRotationStepper2, rotationKinematicState2, bezierCurve2, b, 0.0);
          this.bezierTickCounter++;
          rotation = RotationUtil.applyGcdFix(
             RotationUtil.updateAngle(ClientManagers.rotationController.getPreviousRotation().yaw, (float)this.rotationKinematicState.getYaw(), 180.0F),
@@ -2977,7 +2904,7 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
                      int n = Math.min(30, (int)this.yawSpeed.getMaxValue());
                      BlockPos pos = new BlockPos(mc.thePlayer.posX + mc.thePlayer.motionX, mc.thePlayer.posY - 0.5, mc.thePlayer.posZ + mc.thePlayer.motionZ);
                      int n2 = n * 2;
-                     ArrayList list2 = new ArrayList();
+                     ArrayList<Float> list2 = new ArrayList<>();
                      byte b2 = 0;
                      float f16 = ClientManagers.rotationController.getPreviousRotation().yaw + (float)n;
                      float f17 = ClientManagers.rotationController.getPreviousRotation().yaw - (float)n;
@@ -3008,7 +2935,7 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
                         }
                      }
 
-                     for (float f20 : (Iterable<Float>)(list2)) {
+                     for (float f20 : list2) {
                         list.clear();
                         f13 = 0.0F;
                         float f21 = RotationUtil.applyYawGcd(f20, ClientManagers.rotationController.getPreviousRotation().yaw);
@@ -3052,17 +2979,17 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
    private TuplePair clampPitchCorrection(ScaffoldRaycastResult scaffoldRaycastResult, float f) {
       if (this.maxPitchCorrection.getValue() == 180.0) {
          return new TuplePair(scaffoldRaycastResult.pitch, scaffoldRaycastResult.hitResult);
-      } else {
-         MovingObjectPosition hitResult = scaffoldRaycastResult.hitResult;
-         float f2 = this.isBlockClutching() ? (float)this.maxPitchCorrectionAtBlockClutch.getValue() : (float)this.maxPitchCorrection.getValue();
-         float f3 = MathHelper.clamp_float(scaffoldRaycastResult.pitch, ClientManagers.rotationController.getPreviousRotation().pitch - f2, ClientManagers.rotationController.getPreviousRotation().pitch + f2);
-         if (f3 != scaffoldRaycastResult.pitch) {
-            f3 = RotationUtil.applyPitchGcd(f3, ClientManagers.rotationController.getPreviousRotation().pitch);
-            hitResult = RayCastUtil.rayCast(1.0F, f, f3);
-         }
-
-         return new TuplePair(f3, hitResult);
       }
+
+      MovingObjectPosition hitResult = scaffoldRaycastResult.hitResult;
+      float f2 = this.isBlockClutching() ? (float)this.maxPitchCorrectionAtBlockClutch.getValue() : (float)this.maxPitchCorrection.getValue();
+      float f3 = MathHelper.clamp_float(scaffoldRaycastResult.pitch, ClientManagers.rotationController.getPreviousRotation().pitch - f2, ClientManagers.rotationController.getPreviousRotation().pitch + f2);
+      if (f3 != scaffoldRaycastResult.pitch) {
+         f3 = RotationUtil.applyPitchGcd(f3, ClientManagers.rotationController.getPreviousRotation().pitch);
+         hitResult = RayCastUtil.rayCast(1.0F, f, f3);
+      }
+
+      return new TuplePair(f3, hitResult);
    }
 
    private boolean isBlockClutching() {
@@ -3072,11 +2999,13 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
    private boolean checkBlockClutchState(boolean flag) {
       if (mc.thePlayer.onGround) {
          return false;
-      } else if (mc.thePlayer.fallDistance > 3.0F) {
-         return true;
-      } else {
-         return mc.thePlayer.hurtTime != 0 ? true : mc.thePlayer.posY < mc.thePlayer.lastGroundY + (flag ? 0.5 : 0.9) && mc.thePlayer.motionY < 0.0;
       }
+
+      if (mc.thePlayer.fallDistance > 3.0F) {
+         return true;
+      }
+
+      return mc.thePlayer.hurtTime != 0 ? true : mc.thePlayer.posY < mc.thePlayer.lastGroundY + (flag ? 0.5 : 0.9) && mc.thePlayer.motionY < 0.0;
    }
 
    private boolean isImproveClutchConditionMet() {
@@ -3094,93 +3023,89 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
    private ScaffoldRaycastResult selectBestPitchCandidate(ArrayList list, float f) {
       if (list.isEmpty()) {
          return null;
-      } else {
-         switch (this.pitchSelection.getSelectedValue()) {
-            case "Nearest":
-               list.sort(Comparator.comparingDouble(obj -> this.getPitchDeltaScore((ScaffoldRaycastResult)obj)));
-               return (ScaffoldRaycastResult)list.get(0);
-            case "Furthest":
-               list.sort(Comparator.comparingDouble(obj2 -> this.scoreFurthestPitchCandidate((ScaffoldRaycastResult)obj2)));
-               return (ScaffoldRaycastResult)list.get(0);
-            case "Highest":
-               ScaffoldRaycastResult scaffoldRaycastResult = null;
+      }
 
-               for (ScaffoldRaycastResult scaffoldRaycastResult2 : (Iterable<ScaffoldRaycastResult>)(list)) {
-                  if (scaffoldRaycastResult2 != null && (scaffoldRaycastResult == null || scaffoldRaycastResult2.pitch > scaffoldRaycastResult.pitch)) {
-                     scaffoldRaycastResult = scaffoldRaycastResult2;
-                  }
+      switch (this.pitchSelection.getSelectedValue()) {
+         case "Nearest":
+            list.sort(Comparator.comparingDouble(obj -> this.getPitchDeltaScore((ScaffoldRaycastResult)obj)));
+            return (ScaffoldRaycastResult)list.get(0);
+         case "Furthest":
+            list.sort(Comparator.comparingDouble(obj2 -> this.scoreFurthestPitchCandidate((ScaffoldRaycastResult)obj2)));
+            return (ScaffoldRaycastResult)list.get(0);
+         case "Highest":
+            ScaffoldRaycastResult scaffoldRaycastResult = null;
+
+            for (ScaffoldRaycastResult scaffoldRaycastResult2 : (Iterable<ScaffoldRaycastResult>)(list)) {
+               if (scaffoldRaycastResult2 != null && (scaffoldRaycastResult == null || scaffoldRaycastResult2.pitch > scaffoldRaycastResult.pitch)) {
+                  scaffoldRaycastResult = scaffoldRaycastResult2;
                }
+            }
 
-               return scaffoldRaycastResult;
-            case "Lowest":
-               ScaffoldRaycastResult scaffoldRaycastResult3 = null;
+            return scaffoldRaycastResult;
+         case "Lowest":
+            ScaffoldRaycastResult scaffoldRaycastResult3 = null;
 
-               for (ScaffoldRaycastResult scaffoldRaycastResult4 : (Iterable<ScaffoldRaycastResult>)(list)) {
-                  if (scaffoldRaycastResult4 != null && (scaffoldRaycastResult3 == null || scaffoldRaycastResult4.pitch < scaffoldRaycastResult3.pitch)) {
-                     scaffoldRaycastResult3 = scaffoldRaycastResult4;
-                  }
+            for (ScaffoldRaycastResult scaffoldRaycastResult4 : (Iterable<ScaffoldRaycastResult>)(list)) {
+               if (scaffoldRaycastResult4 != null && (scaffoldRaycastResult3 == null || scaffoldRaycastResult4.pitch < scaffoldRaycastResult3.pitch)) {
+                  scaffoldRaycastResult3 = scaffoldRaycastResult4;
                }
+            }
 
-               return scaffoldRaycastResult3;
-            case "Mid":
-               list.sort(Comparator.comparingDouble(obj3 -> this.scoreMidPitchCandidate(f, (ScaffoldRaycastResult)obj3)));
-               return (ScaffoldRaycastResult)list.get(0);
-            case "Random":
-               return (ScaffoldRaycastResult)list.get(DefaultRandomGenerator.instance.nextInt((byte)0, list.size() - 1));
-            default:
-               return null;
-         }
+            return scaffoldRaycastResult3;
+         case "Mid":
+            list.sort(Comparator.comparingDouble(obj3 -> this.scoreMidPitchCandidate(f, (ScaffoldRaycastResult)obj3)));
+            return (ScaffoldRaycastResult)list.get(0);
+         case "Random":
+            return (ScaffoldRaycastResult)list.get(DefaultRandomGenerator.instance.nextInt((byte)0, list.size() - 1));
+         default:
+            return null;
       }
    }
 
    private float computeYawRandomOffset(boolean flag) {
       if (Math.random() * 100.0 > (flag ? this.randomizeYawChanceWhilePitchRotation.getValue() : this.getYawRandomizeChance())) {
          return 0.0F;
-      } else {
-         float f;
-         if (this.otherYawRandomization.getValue()) {
-            double d = (double)mc.thePlayer.ticksExisted * 0.75;
-            double d2 = 0.2;
-            double d3 = -0.2;
-            f = (float)Math.sin(d + (double)DefaultRandomGenerator.instance.nextFloat(d3, d2)) * 0.75F;
-         } else {
-            f = DefaultRandomGenerator.instance.nextFloat(-this.randomizeYawVal.getLastValue(), this.randomizeYawVal.nextValue());
-         }
-
-         if (this.yawRandomizeCounter.hasReached(this.randomizeYawInterval.getLastIntValue())) {
-            this.yawRandomizeCounter.reset();
-            this.randomizeYawInterval.nextValue();
-            this.randomizeYawVal.nextValue();
-            this.yawRandomizationTriggered = false;
-         }
-
-         return f;
       }
+
+      float f;
+      if (this.otherYawRandomization.getValue()) {
+         double d = (double)mc.thePlayer.ticksExisted * 0.75;
+         f = (float)Math.sin(d + (double)DefaultRandomGenerator.instance.nextFloat(-0.2, 0.2)) * 0.75F;
+      } else {
+         f = DefaultRandomGenerator.instance.nextFloat(-this.randomizeYawVal.getLastValue(), this.randomizeYawVal.nextValue());
+      }
+
+      if (this.yawRandomizeCounter.hasReached(this.randomizeYawInterval.getLastIntValue())) {
+         this.yawRandomizeCounter.reset();
+         this.randomizeYawInterval.nextValue();
+         this.randomizeYawVal.nextValue();
+         this.yawRandomizationTriggered = false;
+      }
+
+      return f;
    }
 
    public float computePitchRandomOffset(boolean flag) {
       if (Math.random() * 100.0 > (flag ? this.randomizePitchChanceWhileYawRotation.getValue() : this.getPitchRandomizeChance())) {
          return 0.0F;
-      } else {
-         float f;
-         if (this.otherYawRandomization.getValue()) {
-            double d = (double)mc.thePlayer.ticksExisted * 0.75;
-            double d2 = 0.2;
-            double d3 = -0.2;
-            f = (float)Math.sin(d + (double)DefaultRandomGenerator.instance.nextFloat(d3, d2) + 1000.0) * 0.75F;
-         } else {
-            f = DefaultRandomGenerator.instance.nextFloat(-this.randomizePitchVal.getLastValue(), this.randomizePitchVal.nextValue());
-         }
-
-         if (this.pitchRandomizeCounter.hasReached(this.randomizePitchInterval.getLastIntValue())) {
-            this.pitchRandomizeCounter.reset();
-            this.randomizePitchInterval.nextValue();
-            this.randomizePitchVal.nextValue();
-            this.pitchRandomizationTriggered = false;
-         }
-
-         return f;
       }
+
+      float f;
+      if (this.otherYawRandomization.getValue()) {
+         double d = (double)mc.thePlayer.ticksExisted * 0.75;
+         f = (float)Math.sin(d + (double)DefaultRandomGenerator.instance.nextFloat(-0.2, 0.2) + 1000.0) * 0.75F;
+      } else {
+         f = DefaultRandomGenerator.instance.nextFloat(-this.randomizePitchVal.getLastValue(), this.randomizePitchVal.nextValue());
+      }
+
+      if (this.pitchRandomizeCounter.hasReached(this.randomizePitchInterval.getLastIntValue())) {
+         this.pitchRandomizeCounter.reset();
+         this.randomizePitchInterval.nextValue();
+         this.randomizePitchVal.nextValue();
+         this.pitchRandomizationTriggered = false;
+      }
+
+      return f;
    }
 
    private double getYawRandomizeChance() {
@@ -3253,9 +3178,9 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
       if (hit != null && hit.getBlockPos() != null && hit.hitVec != null) {
          double d = hit.hitVec.yCoord % 1.0;
          return Math.abs(0.5 - d);
-      } else {
-         return 100.0;
       }
+
+      return 100.0;
    }
 
    private boolean isAtBlockEdge() {
@@ -3265,7 +3190,9 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
    private boolean isAtBlockEdgeForYaw(float f) {
       if (this.isToweringWhileMoving()) {
          return true;
-      } else if (this.edgeRotateCheck.getValue() && this.targetBlockPos != null) {
+      }
+
+      if (this.edgeRotateCheck.getValue() && this.targetBlockPos != null) {
          if (!this.isOutsideTargetBlockBounds()) {
             if (!this.isPredictedOutsideNextBlock(f)) {
                return false;
@@ -3273,10 +3200,10 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
          }
 
          return true;
-      } else {
-         return mc.theWorld
-            .isAirBlock(MathHelper.floor_double(mc.thePlayer.posX), MathHelper.floor_double(mc.thePlayer.posY - 0.5), MathHelper.floor_double(mc.thePlayer.posZ));
       }
+
+      return mc.theWorld
+         .isAirBlock(MathHelper.floor_double(mc.thePlayer.posX), MathHelper.floor_double(mc.thePlayer.posY - 0.5), MathHelper.floor_double(mc.thePlayer.posZ));
    }
 
    private boolean isToweringWhileMoving() {
@@ -3364,17 +3291,17 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
       BlockPos pos = this.findNextRaytracedBlockPos();
       if (pos == null) {
          return false;
-      } else {
-         double d = (double)pos.getX() + 1.285;
-         double d2 = (double)pos.getX() - 0.285;
-         double d3 = (double)pos.getZ() + 1.285;
-         double d4 = (double)pos.getZ() - 0.285;
-         return doubles[0] > d || doubles[0] < d2 || doubles[2] > d3 || doubles[2] < d4;
       }
+
+      double d = (double)pos.getX() + 1.285;
+      double d2 = (double)pos.getX() - 0.285;
+      double d3 = (double)pos.getZ() + 1.285;
+      double d4 = (double)pos.getZ() - 0.285;
+      return doubles[0] > d || doubles[0] < d2 || doubles[2] > d3 || doubles[2] < d4;
    }
 
    private BlockPos findNextRaytracedBlockPos() {
-      ArrayList list = new ArrayList();
+      ArrayList<Float> list = new ArrayList<>();
 
       for (float i = 15.0F; i < (float)(!this.intave.getValue() && !this.otherRotation.getValue() ? 90 : 85); i += 0.05F) {
          float[] floats = new float[]{ClientManagers.rotationController.getPreviousRotation().yaw, i};
@@ -3392,7 +3319,7 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
       if (!list.isEmpty()) {
          list.sort(Comparator.comparingDouble(obj -> (double)Math.abs(((Number)obj).floatValue() - ClientManagers.rotationController.getPreviousRotation().pitch)));
          if (!list.isEmpty()) {
-            floats2[1] = (Float)list.get(0);
+            floats2[1] = list.get(0);
             floats2[0] = ClientManagers.rotationController.getPreviousRotation().yaw;
          }
 
@@ -3506,9 +3433,9 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
          }
 
          return n7;
-      } else {
-         return 0;
       }
+
+      return 0;
    }
 
    public BlockPlacementData findBlockPlacementData() {
@@ -3535,7 +3462,7 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
       Vec3 vectorForRotation = mc.thePlayer.getVectorForRotation(Augustus.getInstance().getYawPitchHelper().realPitch, Augustus.getInstance().getYawPitchHelper().realYaw - 180.0F + f2);
       double d = (mc.thePlayer.lastTickPosX - mc.thePlayer.posX == 0.0 ? vectorForRotation.xCoord : mc.thePlayer.lastTickPosX - mc.thePlayer.posX) * 2.0;
       double d2 = (mc.thePlayer.lastTickPosZ - mc.thePlayer.posZ == 0.0 ? vectorForRotation.zCoord : mc.thePlayer.lastTickPosZ - mc.thePlayer.posZ) * 2.0;
-      ArrayList list = new ArrayList();
+      ArrayList<BlockPlacementData> list = new ArrayList<>();
       ArrayList list2 = new ArrayList();
       float f3 = this.sameY.getValue() && !this.rightClickHeldOnGround ? (float)(mc.thePlayer.posY - mc.thePlayer.lastGroundY) : 0.0F;
       float f4 = this.sameY.getValue() && !this.rightClickHeldOnGround ? 4.5F : 1.0F;
@@ -3546,10 +3473,9 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
          double d5 = mc.thePlayer.posY - (d3 + (double)f3);
          double d6 = mc.thePlayer.posZ + d2;
          double d7 = d4 - mc.thePlayer.posX;
-         double d8 = 0.0;
          double d9 = d6 - mc.thePlayer.posZ;
          float f5 = (float)(MathHelper.atan2(d9, d7) * 180.0 / Math.PI - 90.0);
-         float f6 = (float)(-(MathHelper.atan2(d8, (double)MathHelper.sqrt_double(d7 * d7 + d9 * d9)) * 180.0 / Math.PI));
+         float f6 = (float)(-(MathHelper.atan2(0.0, (double)MathHelper.sqrt_double(d7 * d7 + d9 * d9)) * 180.0 / Math.PI));
          float f7 = RotationUtil.updateAngle(ClientManagers.rotationController.getPreviousRotation().yaw, f5, 180.0F);
          float f8 = RotationUtil.updateAngle(ClientManagers.rotationController.getPreviousRotation().pitch, f6, 180.0F);
 
@@ -3589,57 +3515,56 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
 
       list.sort(Comparator.comparingDouble(BlockPlacementData::getScore));
       if (!list.isEmpty()) {
-         return (BlockPlacementData)list.get(0);
-      } else {
-         for (double d11 : doubles) {
-            double d12 = mc.thePlayer.posX + d;
-            double d13 = mc.thePlayer.posY - (d11 + (double)f3);
-            double d14 = mc.thePlayer.posZ + d2;
-            double d15 = d12 - mc.thePlayer.posX;
-            double d16 = 0.0;
-            double d17 = d14 - mc.thePlayer.posZ;
-            float f9 = (float)(MathHelper.atan2(d17, d15) * 180.0 / Math.PI - 90.0);
-            float f10 = (float)(-(MathHelper.atan2(d16, (double)MathHelper.sqrt_double(d15 * d15 + d17 * d17)) * 180.0 / Math.PI));
-            float f11 = RotationUtil.updateAngle(ClientManagers.rotationController.getPreviousRotation().yaw, f9, 180.0F);
-            float f12 = RotationUtil.updateAngle(ClientManagers.rotationController.getPreviousRotation().pitch, f10, 180.0F);
+         return list.get(0);
+      }
 
-            for (float k = 0.0F; k <= 360.0F; k++) {
-               Vec3 vectorForRotation3 = mc.thePlayer.getVectorForRotation(f12, f11 + k);
-               MovingObjectPosition hit2 = mc.theWorld
-                  .rayTraceBlocks(d12, d13, d14, d12 + vectorForRotation3.xCoord * 4.5, d13 + vectorForRotation3.yCoord * 4.5, d14 + vectorForRotation3.zCoord * 4.5, false, false, true);
-               if (hit2 != null
-                  && hit2.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK
-                  && hit2.getBlockPos() != null
-                  && BlockUtil.isSolidBlock(hit2.getBlockPos())
-                  && !list2.contains(hit2.getBlockPos())
-                  && (!BlockUtil.isWalkableBlock(hit2.getBlockPos().up()) || this.sameYBlockJumpActive)) {
-                  BlockPos blockPos3 = hit2.getBlockPos();
-                  BlockPos blockPos4 = hit2.getBlockPos();
-                  EnumFacing sideHit2 = hit2.sideHit;
-                  Vec3 hitVec2 = hit2.hitVec;
-                  double d18 = mc.thePlayer.getDistance((double)blockPos3.getX() + 0.5, (double)blockPos3.getY() + 0.5, (double)blockPos3.getZ() + 0.5)
-                     + (double)(d11 == 1.5 && this.sameYBlock.getValue() ? -10 : 0);
-                  list.add(new BlockPlacementData(blockPos4, sideHit2, hitVec2, d18));
-                  list2.add(hit2.getBlockPos());
-               }
+      for (double d11 : doubles) {
+         double d12 = mc.thePlayer.posX + d;
+         double d13 = mc.thePlayer.posY - (d11 + (double)f3);
+         double d14 = mc.thePlayer.posZ + d2;
+         double d15 = d12 - mc.thePlayer.posX;
+         double d17 = d14 - mc.thePlayer.posZ;
+         float f9 = (float)(MathHelper.atan2(d17, d15) * 180.0 / Math.PI - 90.0);
+         float f10 = (float)(-(MathHelper.atan2(0.0, (double)MathHelper.sqrt_double(d15 * d15 + d17 * d17)) * 180.0 / Math.PI));
+         float f11 = RotationUtil.updateAngle(ClientManagers.rotationController.getPreviousRotation().yaw, f9, 180.0F);
+         float f12 = RotationUtil.updateAngle(ClientManagers.rotationController.getPreviousRotation().pitch, f10, 180.0F);
+
+         for (float k = 0.0F; k <= 360.0F; k++) {
+            Vec3 vectorForRotation3 = mc.thePlayer.getVectorForRotation(f12, f11 + k);
+            MovingObjectPosition hit2 = mc.theWorld
+               .rayTraceBlocks(d12, d13, d14, d12 + vectorForRotation3.xCoord * 4.5, d13 + vectorForRotation3.yCoord * 4.5, d14 + vectorForRotation3.zCoord * 4.5, false, false, true);
+            if (hit2 != null
+               && hit2.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK
+               && hit2.getBlockPos() != null
+               && BlockUtil.isSolidBlock(hit2.getBlockPos())
+               && !list2.contains(hit2.getBlockPos())
+               && (!BlockUtil.isWalkableBlock(hit2.getBlockPos().up()) || this.sameYBlockJumpActive)) {
+               BlockPos blockPos3 = hit2.getBlockPos();
+               BlockPos blockPos4 = hit2.getBlockPos();
+               EnumFacing sideHit2 = hit2.sideHit;
+               Vec3 hitVec2 = hit2.hitVec;
+               double d18 = mc.thePlayer.getDistance((double)blockPos3.getX() + 0.5, (double)blockPos3.getY() + 0.5, (double)blockPos3.getZ() + 0.5)
+                  + (double)(d11 == 1.5 && this.sameYBlock.getValue() ? -10 : 0);
+               list.add(new BlockPlacementData(blockPos4, sideHit2, hitVec2, d18));
+               list2.add(hit2.getBlockPos());
             }
-         }
-
-         list.sort(Comparator.comparingDouble(BlockPlacementData::getScore));
-         if (!list.isEmpty()) {
-            return (BlockPlacementData)list.get(0);
-         } else {
-            for (int m = 1; m < 4; m++) {
-               BlockPos pos4 = new BlockPos(mc.thePlayer.posX, mc.thePlayer.posY - (double)m, mc.thePlayer.posZ);
-               if (BlockUtil.isSolidBlock(pos4)) {
-                  return new BlockPlacementData(pos4, EnumFacing.UP, new Vec3((double)pos4.getX() + 0.5, (double)(pos4.getY() + 1), (double)pos4.getZ() + 0.5));
-               }
-            }
-
-            System.out.println("Null");
-            return null;
          }
       }
+
+      list.sort(Comparator.comparingDouble(BlockPlacementData::getScore));
+      if (!list.isEmpty()) {
+         return list.get(0);
+      }
+
+      for (int m = 1; m < 4; m++) {
+         BlockPos pos4 = new BlockPos(mc.thePlayer.posX, mc.thePlayer.posY - (double)m, mc.thePlayer.posZ);
+         if (BlockUtil.isSolidBlock(pos4)) {
+            return new BlockPlacementData(pos4, EnumFacing.UP, new Vec3((double)pos4.getX() + 0.5, (double)(pos4.getY() + 1), (double)pos4.getZ() + 0.5));
+         }
+      }
+
+      System.out.println("Null");
+      return null;
    }
 
    private boolean canRunScaffoldInCurrentScreen() {
@@ -3656,12 +3581,11 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
       if (this.esp.getValue()) {
          RenderUtil.begin3DRender();
          int colorInt = this.espColor.getColorInt((byte)0);
-         float f2 = 0.0F;
          if (this.targetBlockPos != null) {
             GlStateManager.alphaFunc(516, 0.0F);
             BlurShadowManager.enableOneShotPass(this.esp2.isBlurActive(), this.esp2.isShadowActive());
             BlurShadowManager.submitRenderTask(false, shaderRenderPass -> {
-               RenderUtil.drawBlockEspBox(this.targetBlockPos, this.esp2.resolvePassColor(shaderRenderPass, ColorUtil.resolvePassColor(shaderRenderPass, colorInt)), 1.0F, f2);
+               RenderUtil.drawBlockEspBox(this.targetBlockPos, this.esp2.resolvePassColor(shaderRenderPass, ColorUtil.resolvePassColor(shaderRenderPass, colorInt)), 1.0F, 0.0F);
             });
          }
 
@@ -3750,20 +3674,19 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
          this.selectedBlockSlot = n2;
          this.firstSilentSwitchPending = false;
       } else if (this.selectedBlockSlot == n2) {
-            this.silentSwitchCounter.reset();
-         } else if (n2 < 0) {
-            this.selectedBlockSlot = n2;
-         } else if (this.silentSwitchCounter.hasReached((this.firstSilentSwitchPending ? this.silentStartDelay.getLastIntValue() : this.silentSwitchDelay.getLastIntValue()) + 1)) {
-               this.slotMinStackThresholds.put(n2, this.stackCountToStartSwitchProcess.getLastIntValue());
-               this.selectedBlockSlot = n2;
-               this.firstSilentSwitchPending = false;
-               this.silentSwitchDelay.nextValue();
-               this.stackCountToStartSwitchProcess.nextValue();
-            }
+         this.silentSwitchCounter.reset();
+      } else if (n2 < 0) {
+         this.selectedBlockSlot = n2;
+      } else if (this.silentSwitchCounter.hasReached((this.firstSilentSwitchPending ? this.silentStartDelay.getLastIntValue() : this.silentSwitchDelay.getLastIntValue()) + 1)) {
+         this.slotMinStackThresholds.put(n2, this.stackCountToStartSwitchProcess.getLastIntValue());
+         this.selectedBlockSlot = n2;
+         this.firstSilentSwitchPending = false;
+         this.silentSwitchDelay.nextValue();
+         this.stackCountToStartSwitchProcess.nextValue();
+      }
    }
 
    private int findNonBlockHotbarSlot() {
-
       for (int i = 36; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
          ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
          if (stack == null || !(stack.getItem() instanceof ItemBlock) || !BlockUtil.isValidScaffoldBlock(stack)) {
@@ -3831,25 +3754,25 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
    private boolean wouldFallNextTick() {
       if (mc.thePlayer.onGround && this.forcePlaceIfYouWouldFallDown.getValue()) {
          return PlayerUtil.predictPlayerPosition(0, mc.thePlayer)[9] != 1.0;
-      } else {
-         return false;
       }
+
+      return false;
    }
 
    public boolean isOutsideTargetBlockBounds() {
       if (this.targetBlockPos == null) {
          return false;
-      } else {
-         double d = 1.282;
-         double d2 = 0.282;
-         double posX = mc.thePlayer.posX;
-         double posZ = mc.thePlayer.posZ;
-         double d3 = (double)this.targetBlockPos.getX() + d;
-         double d4 = (double)this.targetBlockPos.getX() - d2;
-         double d5 = (double)this.targetBlockPos.getZ() + d;
-         double d6 = (double)this.targetBlockPos.getZ() - d2;
-         return posX > d3 || posX < d4 || posZ > d5 || posZ < d6;
       }
+
+      double d = 1.282;
+      double d2 = 0.282;
+      double posX = mc.thePlayer.posX;
+      double posZ = mc.thePlayer.posZ;
+      double d3 = (double)this.targetBlockPos.getX() + d;
+      double d4 = (double)this.targetBlockPos.getX() - d2;
+      double d5 = (double)this.targetBlockPos.getZ() + d;
+      double d6 = (double)this.targetBlockPos.getZ() - d2;
+      return posX > d3 || posX < d4 || posZ > d5 || posZ < d6;
    }
 
    private boolean isStrafeActive() {
@@ -3935,26 +3858,26 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
          if (currentItem == null) {
             this.restoreExploitSlot(n);
             return false;
-         } else {
-            if (currentItem.stackSize == 0) {
-               mc.thePlayer.inventory.mainInventory[mc.thePlayer.inventory.currentItem] = null;
-            } else if ((currentItem.stackSize != n3 || mc.playerController.isInCreativeMode()) && !this.noSwing.getValue()) {
-               mc.entityRenderer.itemRenderer.resetEquippedProgress();
-            }
-
-            if (flag2) {
-               this.lastRightClickTimer.reset();
-               if (currentItem != null && mc.playerController.sendUseItem(mc.thePlayer, mc.theWorld, currentItem)) {
-                  mc.entityRenderer.itemRenderer.resetEquippedProgress2();
-               }
-            }
-
-            this.restoreExploitSlot(n);
-            return !flag2;
          }
-      } else {
-         return false;
+
+         if (currentItem.stackSize == 0) {
+            mc.thePlayer.inventory.mainInventory[mc.thePlayer.inventory.currentItem] = null;
+         } else if ((currentItem.stackSize != n3 || mc.playerController.isInCreativeMode()) && !this.noSwing.getValue()) {
+            mc.entityRenderer.itemRenderer.resetEquippedProgress();
+         }
+
+         if (flag2) {
+            this.lastRightClickTimer.reset();
+            if (currentItem != null && mc.playerController.sendUseItem(mc.thePlayer, mc.theWorld, currentItem)) {
+               mc.entityRenderer.itemRenderer.resetEquippedProgress2();
+            }
+         }
+
+         this.restoreExploitSlot(n);
+         return !flag2;
       }
+
+      return false;
    }
 
    private boolean placeTopBlock(boolean flag) {
@@ -3994,26 +3917,26 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
          if (currentItem == null) {
             this.restoreExploitSlot(n);
             return false;
-         } else {
-            if (currentItem.stackSize == 0) {
-               mc.thePlayer.inventory.mainInventory[mc.thePlayer.inventory.currentItem] = null;
-            } else if ((currentItem.stackSize != n3 || mc.playerController.isInCreativeMode()) && !this.noSwing.getValue()) {
-               mc.entityRenderer.itemRenderer.resetEquippedProgress();
-            }
-
-            if (flag2) {
-               this.lastRightClickTimer.reset();
-               if (currentItem != null && mc.playerController.sendUseItem(mc.thePlayer, mc.theWorld, currentItem)) {
-                  mc.entityRenderer.itemRenderer.resetEquippedProgress2();
-               }
-            }
-
-            this.restoreExploitSlot(n);
-            return false;
          }
-      } else {
+
+         if (currentItem.stackSize == 0) {
+            mc.thePlayer.inventory.mainInventory[mc.thePlayer.inventory.currentItem] = null;
+         } else if ((currentItem.stackSize != n3 || mc.playerController.isInCreativeMode()) && !this.noSwing.getValue()) {
+            mc.entityRenderer.itemRenderer.resetEquippedProgress();
+         }
+
+         if (flag2) {
+            this.lastRightClickTimer.reset();
+            if (currentItem != null && mc.playerController.sendUseItem(mc.thePlayer, mc.theWorld, currentItem)) {
+               mc.entityRenderer.itemRenderer.resetEquippedProgress2();
+            }
+         }
+
+         this.restoreExploitSlot(n);
          return false;
       }
+
+      return false;
    }
 
    private boolean isBlockCountShadowVisible() {
@@ -4235,6 +4158,4 @@ if (!this.isTellyBridgeEnabled() || this.shouldRotateBackwardInTelly()) {
    private boolean isModeNewVisible() {
       return !this.expand.getValue();
    }
-
-
 }

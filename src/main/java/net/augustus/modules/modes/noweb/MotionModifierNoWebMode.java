@@ -20,7 +20,7 @@ public class MotionModifierNoWebMode extends AbstractNoWebMode implements Motion
    private final MotionModifierEngine motionModifierEngine;
 
    public MotionModifierNoWebMode(NoWeb noWeb, SettingGroup doubleValue, String str) {
-       super(noWeb, doubleValue, str);
+      super(noWeb, doubleValue, str);
       this.dummy = new Dummy();
       this.motionModifierEngine = new MotionModifierEngine(this.dummy);
    }

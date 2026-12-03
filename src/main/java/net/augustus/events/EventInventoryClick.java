@@ -9,7 +9,6 @@ public class EventInventoryClick extends AbstractEvent<InventoryClickListener> {
    private int rightClicks;
    private int leftClicks = 0;
 
-
    public EventInventoryClick() {
       this.rightClicks = 0;
       this.overrideMouseInput = false;

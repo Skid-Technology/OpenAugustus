@@ -12,7 +12,6 @@ public class EventEntityHurt extends AbstractEvent<EntityHurtListener> {
       this.entity = entity2;
    }
 
-
    public EntityLivingBase getEntity() {
       return this.entity;
    }

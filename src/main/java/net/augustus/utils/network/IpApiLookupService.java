@@ -29,7 +29,7 @@ public class IpApiLookupService implements IpLookupService {
       reader.lines().forEach(sb::append);
       reader.close();
       double d = (double)(System.currentTimeMillis() - currentTimeMs) / 1000.0;
-      JsonObject json = (JsonObject)GSON.fromJson(sb.toString(), JsonObject.class);
+      JsonObject json = GSON.fromJson(sb.toString(), JsonObject.class);
       String stringOrNull = this.getStringOrNull(json, "as");
       if (stringOrNull != null) {
          stringOrNull = stringOrNull.split(" ")[0].replace("AS", "");
@@ -73,6 +73,4 @@ public class IpApiLookupService implements IpLookupService {
          d
       );
    }
-
-
 }

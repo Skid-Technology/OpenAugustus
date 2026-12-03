@@ -9,7 +9,6 @@ import java.util.Set;
 import net.augustus.modules.movement.Speed;
 
 public interface SetPropertySerializer extends JsonPropertyCodec {
-
    default void collectElement(Set set, JsonElement elem) {
       this.readElement(set, elem);
    }
@@ -45,8 +44,8 @@ public interface SetPropertySerializer extends JsonPropertyCodec {
          List list = elem.getAsJsonArray().asList();
          list.forEach(obj -> this.collectElement(set, (JsonElement)obj));
          return set;
-      } else {
-         return set;
       }
+
+      return set;
    }
 }

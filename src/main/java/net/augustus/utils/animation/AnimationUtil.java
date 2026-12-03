@@ -38,14 +38,16 @@ public class AnimationUtil {
       double d3 = 2.75;
       if (d < 1.0 / d3) {
          return d2 * d * d;
-      } else if (d < 2.0 / d3) {
+      }
+
+      if (d < 2.0 / d3) {
          double d4;
          return d2 * (d4 = d - 1.5 / d3) * d4 + 0.75;
-      } else {
-         double d5;
-         double d6;
-         return d < 2.5 / d3 ? d2 * (d5 = d - 2.25 / d3) * d5 + 0.9375 : d2 * (d6 = d - 2.625 / d3) * d6 + 0.984375;
       }
+
+      double d5;
+      double d6;
+      return d < 2.5 / d3 ? d2 * (d5 = d - 2.25 / d3) * d5 + 0.9375 : d2 * (d6 = d - 2.625 / d3) * d6 + 0.984375;
    }
 
    public double getLinearProgress() {

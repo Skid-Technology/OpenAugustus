@@ -57,56 +57,32 @@ public class Line extends Module implements RenderListener, TickListener, Packet
    private double[] lastExpiredMovePoint;
 
    public Line() {
-       super("Line", "Linie", new Color(10, 20, 15), Categorys.RENDER);
+      super("Line", "Linie", new Color(10, 20, 15), Categorys.RENDER);
       this.moveLine = new SettingGroup(this, "MoveLine", true);
       this.activateMoveLine = (BooleanValue)new BooleanValue(this, "ActivateMoveLine", true, this.moveLine).withDisplayName("Activate");
       Color color3 = new Color(77, 0, 255, 255);
       SettingGroup moveLine2 = this.moveLine;
       Color color4 = color3;
       String str2 = "Color";
-      ColorSetting colorSetting = new ColorSetting(this, str2, color4, moveLine2);
-      BooleanValue activateMoveLine2 = this.activateMoveLine;
-      BooleanValue booleanValue2 = activateMoveLine2;
-      this.moveLineColor = (ColorSetting)colorSetting.withVisibility(() -> booleanValue2.getValue());
-      DoubleValue lineWidthSetting = new DoubleValue(this, "LineWidth", 2.0, 0.1, 4.0, 2, this.moveLine);
-      activateMoveLine2 = this.activateMoveLine;
-      BooleanValue booleanValue3 = activateMoveLine2;
-      this.lineWidth = lineWidthSetting.visibleWhen(() -> booleanValue3.getValue());
-      DoubleValue lineTimeSetting = new DoubleValue(this, "LineTime", 3000.0, 500.0, 20000.0, 0, this.moveLine);
-      activateMoveLine2 = this.activateMoveLine;
-      BooleanValue booleanValue4 = activateMoveLine2;
-      this.lineTime = lineTimeSetting.visibleWhen(() -> booleanValue4.getValue());
+      this.moveLineColor = (ColorSetting)new ColorSetting(this, str2, color4, moveLine2).withVisibility(this.activateMoveLine::getValue);
+      this.lineWidth = new DoubleValue(this, "LineWidth", 2.0, 0.1, 4.0, 2, this.moveLine).visibleWhen(this.activateMoveLine::getValue);
+      this.lineTime = new DoubleValue(this, "LineTime", 3000.0, 500.0, 20000.0, 0, this.moveLine).visibleWhen(this.activateMoveLine::getValue);
       BooleanValue booleanValue6 = (BooleanValue)new BooleanValue(this, "ResetOnTeleportMoveLine", false, this.moveLine).withDisplayName("ResetOnTeleport");
-      activateMoveLine2 = this.activateMoveLine;
-      BooleanValue booleanValue7 = activateMoveLine2;
-      this.resetOnTeleportMoveLine = (BooleanValue)booleanValue6.withVisibility(() -> booleanValue7.getValue());
+      this.resetOnTeleportMoveLine = (BooleanValue)booleanValue6.withVisibility(this.activateMoveLine::getValue);
       this.auraLine = new SettingGroup(this, "AuraLine", true);
       this.activateAuraLine = (BooleanValue)new BooleanValue(this, "ActivateAuraLine", false, this.auraLine).withDisplayName("Activate");
-      BooleanValue booleanValue9 = new BooleanValue(this, "Display legitimate rotations", false, this.auraLine);
-      activateMoveLine2 = this.activateAuraLine;
-      BooleanValue booleanValue10 = activateMoveLine2;
-      this.displayLegitimateRotations = (BooleanValue)booleanValue9.withVisibility(() -> booleanValue10.getValue());
+      this.displayLegitimateRotations = (BooleanValue)new BooleanValue(this, "Display legitimate rotations", false, this.auraLine).withVisibility(this.activateAuraLine::getValue);
       this.displayRotationsAtCurrentPosition = (BooleanValue)new BooleanValue(this, "Display rotations at current position", false, this.auraLine).withVisibility(() -> this.isDisplayAtCurrentPosVisible());
       color3 = new Color(77, 0, 255, 255);
       moveLine2 = this.auraLine;
       color4 = color3;
       str2 = "AuraColor";
       ColorSetting colorSetting3 = (ColorSetting)new ColorSetting(this, str2, color4, moveLine2).withDisplayName("Color");
-      activateMoveLine2 = this.activateAuraLine;
-      BooleanValue booleanValue12 = activateMoveLine2;
-      this.color2 = (ColorSetting)colorSetting3.withVisibility(() -> booleanValue12.getValue());
-      DoubleValue auraLineWidthSetting = new DoubleValue(this, "AuraLineWidth", 2.0, 0.1, 4.0, 2, this.auraLine).named("LineWidth");
-      activateMoveLine2 = this.activateAuraLine;
-      BooleanValue booleanValue13 = activateMoveLine2;
-      this.auraLineWidth = auraLineWidthSetting.visibleWhen(() -> booleanValue13.getValue());
-      DoubleValue auraLineTimeSetting = new DoubleValue(this, "AuraLineTime", 3000.0, 500.0, 20000.0, 0, this.auraLine).named("LineTime");
-      activateMoveLine2 = this.activateAuraLine;
-      BooleanValue booleanValue14 = activateMoveLine2;
-      this.auraLineTime = auraLineTimeSetting.visibleWhen(() -> booleanValue14.getValue());
+      this.color2 = (ColorSetting)colorSetting3.withVisibility(this.activateAuraLine::getValue);
+      this.auraLineWidth = new DoubleValue(this, "AuraLineWidth", 2.0, 0.1, 4.0, 2, this.auraLine).named("LineWidth").visibleWhen(this.activateAuraLine::getValue);
+      this.auraLineTime = new DoubleValue(this, "AuraLineTime", 3000.0, 500.0, 20000.0, 0, this.auraLine).named("LineTime").visibleWhen(this.activateAuraLine::getValue);
       BooleanValue booleanValue16 = (BooleanValue)new BooleanValue(this, "ResetOnTeleportAuraLine", false, this.auraLine).withDisplayName("ResetOnTeleport");
-      activateMoveLine2 = this.activateAuraLine;
-      BooleanValue booleanValue17 = activateMoveLine2;
-      this.resetOnTeleportAuraLine = (BooleanValue)booleanValue16.withVisibility(() -> booleanValue17.getValue());
+      this.resetOnTeleportAuraLine = (BooleanValue)booleanValue16.withVisibility(this.activateAuraLine::getValue);
       this.blurShadowSettings = new BlurShadowSettings(this).withCustomShadowColor(Color.black).disableBothByDefault();
       this.moveLinePoints = new java.util.ArrayList();
       this.rotationLineTimestamps = new java.util.ArrayList();
@@ -212,10 +188,10 @@ public class Line extends Module implements RenderListener, TickListener, Packet
             this.color2.getColorInt((byte)0);
          }
 
-         float f = MathHelper.cos(-floats[0] * (float) (Math.PI / 180.0) - (float) Math.PI);
-         float f2 = MathHelper.sin(-floats[0] * (float) (Math.PI / 180.0) - (float) Math.PI);
-         float f3 = -MathHelper.cos(-floats[1] * (float) (Math.PI / 180.0));
-         float f4 = MathHelper.sin(-floats[1] * (float) (Math.PI / 180.0));
+         float f = MathHelper.cos(-floats[0] * (float)(Math.PI / 180.0) - (float)Math.PI);
+         float f2 = MathHelper.sin(-floats[0] * (float)(Math.PI / 180.0) - (float)Math.PI);
+         float f3 = -MathHelper.cos(-floats[1] * (float)(Math.PI / 180.0));
+         float f4 = MathHelper.sin(-floats[1] * (float)(Math.PI / 180.0));
          Vec3 vec3 = new Vec3(this.displayRotationsAtCurrentPosition.getValue() ? vec2 : (Vec3)this.rotationLineEyePositions.get(i));
          vec3.xCoord = vec3.xCoord + ((double)(f2 * f3) - vec.xCoord);
          vec3.yCoord = vec3.yCoord + ((double)f4 - vec.yCoord);
@@ -229,10 +205,10 @@ public class Line extends Module implements RenderListener, TickListener, Packet
 
       for (int j = 0; j < this.tickRotationAngles.size(); j++) {
          float[] floats3 = (float[])this.tickRotationAngles.get(j);
-         float f5 = MathHelper.cos(-floats3[0] * (float) (Math.PI / 180.0) - (float) Math.PI);
-         float f6 = MathHelper.sin(-floats3[0] * (float) (Math.PI / 180.0) - (float) Math.PI);
-         float f7 = -MathHelper.cos(-floats3[1] * (float) (Math.PI / 180.0));
-         float f8 = MathHelper.sin(-floats3[1] * (float) (Math.PI / 180.0));
+         float f5 = MathHelper.cos(-floats3[0] * (float)(Math.PI / 180.0) - (float)Math.PI);
+         float f6 = MathHelper.sin(-floats3[0] * (float)(Math.PI / 180.0) - (float)Math.PI);
+         float f7 = -MathHelper.cos(-floats3[1] * (float)(Math.PI / 180.0));
+         float f8 = MathHelper.sin(-floats3[1] * (float)(Math.PI / 180.0));
          Vec3 vec4 = new Vec3(this.displayRotationsAtCurrentPosition.getValue() ? vec2 : (Vec3)this.tickRotationEyePositions.get(j));
          vec4.xCoord = vec4.xCoord + ((double)(f6 * f7) - vec.xCoord);
          vec4.yCoord = vec4.yCoord + ((double)f8 - vec.yCoord);
@@ -257,9 +233,6 @@ public class Line extends Module implements RenderListener, TickListener, Packet
    }
 
    private boolean shouldSkipNoiseAuraSampling() {
-      if (ClientManagers.moduleManager.killAura.randomizeMode.getSelectedValue().equalsIgnoreCase("noise2") || ClientManagers.moduleManager.killAura.randomizeMode.getSelectedValue().equalsIgnoreCase("noise3")) {
-      }
-
       return false;
    }
 
@@ -403,5 +376,4 @@ public class Line extends Module implements RenderListener, TickListener, Packet
    private boolean isDisplayAtCurrentPosVisible() {
       return this.displayLegitimateRotations.getValue() && this.displayLegitimateRotations.isVisible();
    }
-
 }

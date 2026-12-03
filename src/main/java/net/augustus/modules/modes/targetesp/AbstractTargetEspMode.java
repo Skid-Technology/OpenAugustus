@@ -6,14 +6,9 @@ import net.augustus.settings.SettingGroup;
 import net.minecraft.entity.EntityLivingBase;
 
 public abstract class AbstractTargetEspMode extends AbstractSubMode {
-
    public AbstractTargetEspMode(TargetESP targetESP, SettingGroup doubleValue, String str) {
       super(targetESP, doubleValue, str);
    }
 
    public abstract void renderTargetEsp(EntityLivingBase entity);
-
-
-
-
 }

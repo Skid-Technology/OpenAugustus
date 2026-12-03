@@ -79,7 +79,4 @@ public abstract class ModuleMode implements MC {
 
    public void onRender() {
    }
-
-
-
 }

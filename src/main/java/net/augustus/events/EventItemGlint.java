@@ -31,7 +31,6 @@ public class EventItemGlint extends CancellableEvent<ItemGlintListener> {
       return this.speed;
    }
 
-
    public void setColor(int n) {
       this.color = n;
    }

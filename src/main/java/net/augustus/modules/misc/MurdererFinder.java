@@ -69,11 +69,9 @@ public class MurdererFinder extends Module implements TickListener, LoadWorldLis
    );
 
    public MurdererFinder() {
-       super("MurdererFinder", "MörderFinder", new Color(252, 186, 3), Categorys.MISC);
+      super("MurdererFinder", "MörderFinder", new Color(252, 186, 3), Categorys.MISC);
       this.acousticWarning = (BooleanValue)(new BooleanValue(this, "AcousticWarning", true)).markVisualOnly();
-      DoubleValue volumeSetting = new DoubleValue(this, "Volume", 93.0, 0.0, 100.0, 0);
-      BooleanValue acousticWarning2 = this.acousticWarning;
-      this.volume = (DoubleValue)volumeSetting.visibleWhen(() -> acousticWarning2.getValue()).markVisualOnly();
+      this.volume = (DoubleValue)new DoubleValue(this, "Volume", 93.0, 0.0, 100.0, 0).visibleWhen(this.acousticWarning::getValue).markVisualOnly();
       this.detectedMurderers = new HashSet();
       this.shouldPlayWarningSound = true;
    }
@@ -98,7 +96,6 @@ public class MurdererFinder extends Module implements TickListener, LoadWorldLis
 
    @Override
    public void onTick() {
-
       for (Entity entity : (Iterable<Entity>)(mc.theWorld.loadedEntityList)) {
          if (entity instanceof EntityPlayer) {
             EntityPlayer player = (EntityPlayer)entity;
@@ -129,7 +126,4 @@ public class MurdererFinder extends Module implements TickListener, LoadWorldLis
    public boolean isMurderer(String str) {
       return this.isToggled() && this.detectedMurderers.contains(str);
    }
-
-
-
 }

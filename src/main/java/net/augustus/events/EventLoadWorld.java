@@ -20,7 +20,6 @@ public class EventLoadWorld extends AbstractEvent<LoadWorldListener> {
       this.world = world2;
    }
 
-
    @Override
    public void call(LoadWorldListener listener) {
       listener.onLoadWorld(this);

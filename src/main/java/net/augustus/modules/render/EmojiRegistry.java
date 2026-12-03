@@ -30,7 +30,4 @@ public class EmojiRegistry {
       this.sprites.put("prettygood", new EmojiSprite("prettygood.png", 3, 5, 18));
       this.sprites.put("trashmeme", new EmojiSprite("trashmeme.png", 0, 5, 15));
    }
-
-
-
 }

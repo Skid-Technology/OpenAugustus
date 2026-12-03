@@ -18,10 +18,8 @@ public class LegacyDeviationClickMode extends AbstractLegacyClickMode {
    private long nextClickTimeMs;
 
    public LegacyDeviationClickMode(Module module, SettingGroup doubleValue) {
-       super(module, doubleValue, "DeviationClickPattern");
-      RandomizedRangeSettings randomizedRangeSettings = (new RandomizedRangeSettings(this.parentModule, "DeviationCPS", 13.0, 20.0, 0.0, 40.0, 0, this.modeSetting)).withoutNotInARow();
-      String str = "MaxCPS";
-      this.deviationCPS = randomizedRangeSettings.withRangeNames("MinCPS", str);
+      super(module, doubleValue, "DeviationClickPattern");
+      this.deviationCPS = (new RandomizedRangeSettings(this.parentModule, "DeviationCPS", 13.0, 20.0, 0.0, 40.0, 0, this.modeSetting)).withoutNotInARow().withRangeNames("MinCPS", "MaxCPS");
       this.deviationDoubleClick = (BooleanValue)new BooleanValue(this.parentModule, "DeviationDoubleClick", true, this.modeSetting).withDisplayName("DoubleClick");
       this.deviationAirMultiplier = new DoubleValue(this.parentModule, "DeviationAirMultiplier", 0.4, 0.0, 1.0, 2, this.modeSetting).named("AirMultiplier");
       this.deviationWallMultiplier = new DoubleValue(this.parentModule, "DeviationWallMultiplier", 0.4, 0.0, 1.0, 2, this.modeSetting).named("WallMultiplier");
@@ -80,5 +78,4 @@ public class LegacyDeviationClickMode extends AbstractLegacyClickMode {
    public static BiFunction factory() {
       return (obj, obj2) -> new LegacyDeviationClickMode((Module)obj, (SettingGroup)obj2);
    }
-
 }

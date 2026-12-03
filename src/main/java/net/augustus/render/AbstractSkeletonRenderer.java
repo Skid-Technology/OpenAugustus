@@ -61,7 +61,7 @@ public abstract class AbstractSkeletonRenderer {
    public void withPartTransform(ModelRenderer modelRenderer, int n, SkeletonBoxConsumer skeletonBoxConsumer) {
       GlStateManager.pushMatrix();
       GL11.glLoadMatrix(MODELVIEW_MATRIX_BUFFER);
-      List cubeList = modelRenderer.cubeList;
+      List<ModelBox> cubeList = modelRenderer.cubeList;
       double d = 0.0625;
       GlStateManager.translate(modelRenderer.offsetX, modelRenderer.offsetY, modelRenderer.offsetZ);
       boolean flag = modelRenderer.scaleX != 1.0F || modelRenderer.scaleY != 1.0F || modelRenderer.scaleZ != 1.0F;
@@ -127,7 +127,7 @@ public abstract class AbstractSkeletonRenderer {
 
       GlStateManager.translate(-modelRenderer.offsetX, -modelRenderer.offsetY, -modelRenderer.offsetZ);
       GlStateManager.popMatrix();
-      skeletonBoxConsumer.accept(modelRenderer, (ModelBox)cubeList.get(n), cubeList);
+      skeletonBoxConsumer.accept(modelRenderer, cubeList.get(n), cubeList);
    }
 
    public void addTransformedVertex(float f, float f2, float f3) {
@@ -270,8 +270,4 @@ public abstract class AbstractSkeletonRenderer {
       float boxCenterZ = this.getBoxCenterZ(modelBox);
       this.addTransformedVertex(boxCenterX, this.getTopY(list) + f, boxCenterZ);
    }
-
-
-
-
 }

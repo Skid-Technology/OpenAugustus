@@ -4,18 +4,17 @@ import java.util.ArrayList;
 import net.augustus.modules.Module;
 
 public abstract class AbstractNoiseSetting extends Setting {
-   public ArrayList layers;
+   public ArrayList<NoiseLayerSetting> layers;
    public SettingGroup noisegroup;
    private long lastUpdateTimeMs;
    public boolean normalized;
 
-   public ArrayList getLayers() {
+   public ArrayList<NoiseLayerSetting> getLayers() {
       return this.layers;
    }
 
    public void advanceByMillis(long l) {
-
-      for (NoiseLayerSetting noiseLayerSetting : (Iterable<NoiseLayerSetting>)(this.layers)) {
+      for (NoiseLayerSetting noiseLayerSetting : this.layers) {
          noiseLayerSetting.advanceByMillis(l);
       }
    }
@@ -27,8 +26,7 @@ public abstract class AbstractNoiseSetting extends Setting {
    public abstract double sample();
 
    public void stepLayers() {
-
-      for (NoiseLayerSetting noiseLayerSetting : (Iterable<NoiseLayerSetting>)(this.layers)) {
+      for (NoiseLayerSetting noiseLayerSetting : this.layers) {
          noiseLayerSetting.step();
       }
    }
@@ -59,8 +57,8 @@ public abstract class AbstractNoiseSetting extends Setting {
    }
 
    public AbstractNoiseSetting(Module module, String str, SettingGroup doubleValue, boolean flag) {
-       super(module, doubleValue, str, false);
-      this.layers = new ArrayList();
+      super(module, doubleValue, str, false);
+      this.layers = new ArrayList<>();
       if (doubleValue == null) {
          this.noisegroup = (SettingGroup)new SettingGroup(module, str + "_noisegroup").withDisplayName(this.getDisplayName());
       } else {
@@ -76,8 +74,7 @@ public abstract class AbstractNoiseSetting extends Setting {
    }
 
    public void setPhasePosition(float phasePosition) {
-
-      for (NoiseLayerSetting noiseLayerSetting : (Iterable<NoiseLayerSetting>)(this.layers)) {
+      for (NoiseLayerSetting noiseLayerSetting : this.layers) {
          noiseLayerSetting.setPhasePosition(phasePosition);
       }
    }
@@ -93,5 +90,4 @@ public abstract class AbstractNoiseSetting extends Setting {
    @Override
    public void resetToDefault() {
    }
-
 }

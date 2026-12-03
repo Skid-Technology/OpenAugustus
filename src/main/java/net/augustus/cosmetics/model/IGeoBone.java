@@ -1,7 +1,6 @@
 package net.augustus.cosmetics.model;
 
 public interface IGeoBone {
-
    float getRotationX();
 
    void setPivotX(float f);

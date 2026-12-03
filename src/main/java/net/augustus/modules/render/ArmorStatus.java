@@ -37,16 +37,14 @@ public class ArmorStatus extends Module implements RenderListener {
    private final MultiOptionSetting armorPartsToShowStatus;
 
    public ArmorStatus() {
-       super("ArmorStatus", "Rüstungszustand", new Color(125, 255, 203), Categorys.RENDER);
+      super("ArmorStatus", "Rüstungszustand", new Color(125, 255, 203), Categorys.RENDER);
       this.posX = new DoubleValue(this, "PosX", 0.0, 0.0, 100.0, 2);
       this.posY = new DoubleValue(this, "PosY", 0.0, 0.0, 100.0, 2);
       this.scale = new DoubleValue(this, "Scale", 2.0, 0.5, 4.0, 2);
       this.durabilityMode = new StringValue(this, "DurabilityMode", "Percentage", new String[]{"None", "Percentage", "Absolute"});
       this.durabilityColor = (ColorSetting)new ColorSetting(this, "DurabilityColor", Color.white).withVisibility(() -> this.isDurabilityColorVisible());
       this.backGround = new BooleanValue(this, "BackGround", false);
-      ColorSetting colorSetting2 = new ColorSetting(this, "BackgroundColor", new Color(0, 0, 0, 120));
-      BooleanValue backGround2 = this.backGround;
-      this.backgroundColor = (ColorSetting)colorSetting2.withVisibility(() -> backGround2.getValue());
+      this.backgroundColor = (ColorSetting)new ColorSetting(this, "BackgroundColor", new Color(0, 0, 0, 120)).withVisibility(this.backGround::getValue);
       this.blurShadowSettings = new BlurShadowSettings(this);
       this.dynamicArmorRendering = new BooleanValue(this, "DynamicArmorRendering", true);
       this.armorPartsToShowStatus = new MultiOptionSetting(this, "ArmorPartsToShowStatus", (SelectableOption[])ArmorStatusPartOption.OPTIONS.toArray(new ArmorStatusPartOption[0]));
@@ -198,5 +196,4 @@ public class ArmorStatus extends Module implements RenderListener {
    private boolean isDurabilityColorVisible() {
       return !this.durabilityMode.getSelectedValue().equals("None");
    }
-
 }

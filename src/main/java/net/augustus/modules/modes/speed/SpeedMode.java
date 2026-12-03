@@ -72,7 +72,4 @@ public abstract class SpeedMode implements MC {
 
    public void onPostMoveInput(EventMoveInput event) {
    }
-
-
-
 }

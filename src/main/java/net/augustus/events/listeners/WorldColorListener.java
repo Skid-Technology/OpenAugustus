@@ -1,6 +1,5 @@
 package net.augustus.events.listeners;
 
-
 import net.augustus.events.EventManager;
 import net.augustus.events.EventWorldColor;
 import net.augustus.events.WorldColorType;

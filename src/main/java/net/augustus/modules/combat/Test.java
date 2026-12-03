@@ -37,7 +37,7 @@ public class Test extends Module implements TickListener, ClickListener, SilentS
    private int ticksSinceClick;
 
    public Test() {
-       super("Test", "test", Color.black, Categorys.COMBAT);
+      super("Test", "test", Color.black, Categorys.COMBAT);
       this.target = null;
       this.targetBlockPos = null;
       this.previousBlockPos = null;
@@ -92,8 +92,7 @@ public class Test extends Module implements TickListener, ClickListener, SilentS
                double yCoord = nearestPointInBox.yCoord;
                double zCoord = nearestPointInBox.zCoord;
                Rotation previousRotation = ClientManagers.rotationController.getPreviousRotation();
-               float f = 180.0F;
-               Rotation rotationsToPos = RotationUtil.getRotationsToPos(xCoord, yCoord, zCoord, previousRotation, 180.0F, f, false);
+               Rotation rotationsToPos = RotationUtil.getRotationsToPos(xCoord, yCoord, zCoord, previousRotation, 180.0F, 180.0F, false);
                rotationsToPos = RotationUtil.applyGcdFix(rotationsToPos, ClientManagers.rotationController.getPreviousRotation());
                rotationsToPos = this.findValidBlockRotation(rotationsToPos);
                if (rotationsToPos == null) {
@@ -148,25 +147,24 @@ public class Test extends Module implements TickListener, ClickListener, SilentS
       MovingObjectPosition hit = RayTraceUtil.rayTraceDefaultReach(1.0F, rotation.yaw, rotation.pitch);
       if (hit != null && hit.getBlockPos() != null && hit.getBlockPos().equalsPos(this.targetBlockPos)) {
          return rotation;
-      } else {
-         for (float i = (float)this.targetBlockPos.getX() + 0.03F; (double)i < (double)this.targetBlockPos.getX() + 0.97; i += 0.05F) {
-            for (float j = (float)this.targetBlockPos.getZ() + 0.03F; (double)j < (double)this.targetBlockPos.getZ() + 0.97; j += 0.05F) {
-               double d = (double)i;
-               double d2 = (double)(this.targetBlockPos.getY() + 1);
-               double d3 = (double)j;
-               Rotation previousRotation = ClientManagers.rotationController.getPreviousRotation();
-               float f = 180.0F;
-               Rotation rotationsToPos = RotationUtil.getRotationsToPos(d, d2, d3, previousRotation, 180.0F, f, false);
-               rotationsToPos = RotationUtil.applyGcdFix(rotationsToPos, ClientManagers.rotationController.getPreviousRotation());
-               hit = RayTraceUtil.rayTraceDefaultReach(1.0F, rotationsToPos.yaw, rotationsToPos.pitch);
-               if (hit != null && hit.getBlockPos() != null && hit.getBlockPos().equals(this.targetBlockPos)) {
-                  return rotationsToPos;
-               }
+      }
+
+      for (float i = (float)this.targetBlockPos.getX() + 0.03F; (double)i < (double)this.targetBlockPos.getX() + 0.97; i += 0.05F) {
+         for (float j = (float)this.targetBlockPos.getZ() + 0.03F; (double)j < (double)this.targetBlockPos.getZ() + 0.97; j += 0.05F) {
+            double d = i;
+            double d2 = (double)(this.targetBlockPos.getY() + 1);
+            double d3 = j;
+            Rotation previousRotation = ClientManagers.rotationController.getPreviousRotation();
+            Rotation rotationsToPos = RotationUtil.getRotationsToPos(d, d2, d3, previousRotation, 180.0F, 180.0F, false);
+            rotationsToPos = RotationUtil.applyGcdFix(rotationsToPos, ClientManagers.rotationController.getPreviousRotation());
+            hit = RayTraceUtil.rayTraceDefaultReach(1.0F, rotationsToPos.yaw, rotationsToPos.pitch);
+            if (hit != null && hit.getBlockPos() != null && hit.getBlockPos().equals(this.targetBlockPos)) {
+               return rotationsToPos;
             }
          }
-
-         return null;
       }
+
+      return null;
    }
 
    private EntityLivingBase findTarget() {
@@ -192,5 +190,4 @@ public class Test extends Module implements TickListener, ClickListener, SilentS
       containerSlotQuery = containerSlotQuery.fromSlot((byte)36);
       return containerSlotQuery.hasAnyOfItem(Item.getItemById(this.lavaPlaced ? 325 : 327));
    }
-
 }

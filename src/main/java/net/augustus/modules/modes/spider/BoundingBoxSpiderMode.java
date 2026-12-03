@@ -75,5 +75,4 @@ public class BoundingBoxSpiderMode extends AbstractSpiderMode implements BlockBo
    private boolean isMotionVisible() {
       return this.customMotion.getValue() && this.isSelected();
    }
-
 }

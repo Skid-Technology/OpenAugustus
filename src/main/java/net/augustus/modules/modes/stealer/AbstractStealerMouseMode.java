@@ -8,7 +8,6 @@ import net.augustus.settings.SettingGroup;
 import net.minecraft.inventory.Container;
 
 public abstract class AbstractStealerMouseMode extends AbstractSubMode {
-
    public AbstractStealerMouseMode(Stealer stealer, SettingGroup doubleValue, String str) {
       super(stealer, doubleValue, str);
    }
@@ -19,7 +18,4 @@ public abstract class AbstractStealerMouseMode extends AbstractSubMode {
 
    public void onTargetSlotChanged() {
    }
-
-
-
 }

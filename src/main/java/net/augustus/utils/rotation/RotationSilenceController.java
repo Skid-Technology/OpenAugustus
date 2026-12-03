@@ -20,8 +20,7 @@ public class RotationSilenceController {
    private BooleanValue shutup;
 
    public void reset() {
-      double d = 0.0;
-      this.silencestrength.setLastValue(d);
+      this.silencestrength.setLastValue(0.0);
       this.remainingIntervalTicks = this.nonsilentinterval.nextInt(true);
       if (this.remainingIntervalTicks <= 1) {
          this.remainingIntervalTicks = 2;
@@ -43,47 +42,48 @@ public class RotationSilenceController {
    public double computeSilenceFactor(double d) {
       if (this.allowforsilence != null && !this.allowforsilence.getValue()) {
          return 0.0;
-      } else if (this.allowforsilence != null && this.synchronizesilence.getValue()) {
-         return d;
-      } else {
-         if (this.remainingIntervalTicks > 0) {
-            this.remainingIntervalTicks--;
-         }
-
-         if (this.remainingIntervalTicks == 0) {
-            this.silentActive = !this.silentActive;
-            boolean flag = false;
-            if (this.silentActive) {
-               flag = true;
-            } else {
-               this.remainingIntervalTicks = this.nonsilentinterval.nextInt(true);
-               if (this.remainingIntervalTicks == 0) {
-                  flag = true;
-                  this.silentActive = true;
-               }
-            }
-
-            if (flag) {
-               this.remainingIntervalTicks = this.silentinterval.nextInt(true);
-               this.currentDecreaseFactor = this.silencedecreasefactor.nextValue(true);
-               this.silencestrength.nextValue(true);
-            }
-         }
-
-         return !this.silentActive ? 0.0 : (1.0 - (double)this.remainingIntervalTicks / (double)this.silentinterval.getLastIntValue() * this.currentDecreaseFactor) * this.silencestrength.getLastValue();
       }
+
+      if (this.allowforsilence != null && this.synchronizesilence.getValue()) {
+         return d;
+      }
+
+      if (this.remainingIntervalTicks > 0) {
+         this.remainingIntervalTicks--;
+      }
+
+      if (this.remainingIntervalTicks == 0) {
+         this.silentActive = !this.silentActive;
+         boolean flag = false;
+         if (this.silentActive) {
+            flag = true;
+         } else {
+            this.remainingIntervalTicks = this.nonsilentinterval.nextInt(true);
+            if (this.remainingIntervalTicks == 0) {
+               flag = true;
+               this.silentActive = true;
+            }
+         }
+
+         if (flag) {
+            this.remainingIntervalTicks = this.silentinterval.nextInt(true);
+            this.currentDecreaseFactor = this.silencedecreasefactor.nextValue(true);
+            this.silencestrength.nextValue(true);
+         }
+      }
+
+      return !this.silentActive ? 0.0 : (1.0 - (double)this.remainingIntervalTicks / (double)this.silentinterval.getLastIntValue() * this.currentDecreaseFactor) * this.silencestrength.getLastValue();
    }
 
    public RotationSilenceController(UNoise3SettingContext uNoise3SettingContext, boolean flag) {
-       super();
+      super();
       SettingGroup settingGroup = (SettingGroup)new SettingGroup(uNoise3SettingContext.getModule(), uNoise3SettingContext.getParentGroup().getName() + "_silence", uNoise3SettingContext.getParentGroup()).withDisplayName("Silence");
       if (!flag) {
          BooleanValue booleanValue = new BooleanValue(uNoise3SettingContext.getModule(), uNoise3SettingContext.getParentGroup().getName() + "_allowforsilence", false, settingGroup);
          this.allowforsilence = (BooleanValue)booleanValue.withDisplayName("Enable Silence");
          booleanValue = new BooleanValue(uNoise3SettingContext.getModule(), uNoise3SettingContext.getParentGroup().getName() + "_synchronizesilence", true, settingGroup);
          booleanValue = (BooleanValue)booleanValue.withDisplayName("Synchronize Silence");
-         BooleanValue allowforsilence2 = this.allowforsilence;
-         this.synchronizesilence = (BooleanValue)booleanValue.withVisibility(() -> allowforsilence2.getValue());
+         this.synchronizesilence = (BooleanValue)booleanValue.withVisibility(this.allowforsilence::getValue);
       }
 
       SettingVisibilityCondition condition2 = () -> this.areSilenceSettingsVisible(flag);
@@ -99,5 +99,4 @@ public class RotationSilenceController {
       this.keepticking = (BooleanValue)((BooleanValue)new BooleanValue(uNoise3SettingContext.getModule(), uNoise3SettingContext.getParentGroup().getName() + "_keepticking", true, settingGroup).withDisplayName("Keep Ticking")).withVisibility(condition2);
       this.shutup = (BooleanValue)((BooleanValue)new BooleanValue(uNoise3SettingContext.getModule(), uNoise3SettingContext.getParentGroup().getName() + "_shutup", false, settingGroup).withDisplayName("Be silent even if not on target")).withVisibility(condition2);
    }
-
 }

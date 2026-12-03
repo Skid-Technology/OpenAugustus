@@ -1,6 +1,5 @@
 package net.augustus.utils;
 
-
 public class ActionRateAccumulator {
    private double accumulator;
    private final double interval;

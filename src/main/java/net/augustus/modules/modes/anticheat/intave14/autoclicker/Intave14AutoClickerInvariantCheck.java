@@ -42,12 +42,12 @@ public class Intave14AutoClickerInvariantCheck extends ModuleMode {
 
       if (n == 0) {
          return 0.0;
-      } else {
-         list2.sort(Double::compare);
-         double d3 = d / (double)n;
-         double d4 = list2.get(((n & 1) == 0 ? n - 1 : n) / 2);
-         return (d3 - d4) * 3.0 / this.calculateStdDev(list2);
       }
+
+      list2.sort(Double::compare);
+      double d3 = d / (double)n;
+      double d4 = list2.get(((n & 1) == 0 ? n - 1 : n) / 2);
+      return (d3 - d4) * 3.0 / this.calculateStdDev(list2);
    }
 
    private boolean shouldIgnoreClick(long l) {

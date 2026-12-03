@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum NoArmorOverlayTargetArmorOption implements SelectableOption {
    HELMET("Helmet", true),
@@ -8,9 +7,9 @@ public enum NoArmorOverlayTargetArmorOption implements SelectableOption {
    TROUSERS("Trousers", true),
    BOOTS("Boots", true);
 
-private String name;
+   private String name;
    private boolean selected;
-private NoArmorOverlayTargetArmorOption(String str, boolean flag) {
+   private NoArmorOverlayTargetArmorOption(String str, boolean flag) {
       this.name = str;
       this.selected = flag;
    }

@@ -8,7 +8,6 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 
 public class AngleTrendRegressor {
-
    public static AnglePredictionSample[] predictAngleBounds(
       TargetTrajectoryPredictor predictor, EntityPlayerSP player, EntityLivingBase entity, int n, int n2, int n3, double d, int n4
    ) {
@@ -41,16 +40,16 @@ public class AngleTrendRegressor {
       int n6 = n2 - n5;
       if (doubleSampleWindow.getSamples().size() < 2) {
          return null;
-      } else {
-         double[] doubles = doubleSampleWindow.linearRegression();
-         double d8 = doubles[0];
-         double d9 = doubles[1];
-         double d10 = Math.abs(d8);
-         double d11 = Math.abs(d9);
-         return new AnglePredictionSample[]{
-            new AnglePredictionSample(d10, d11, MathHelper.wrapAngleTo180_double(d10 * (double)n6 + d11 + d4), d4, n6),
-            new AnglePredictionSample(-d10, -d11, MathHelper.wrapAngleTo180_double(-d10 * (double)n6 - d11 + d4), d4, n6)
-         };
       }
+
+      double[] doubles = doubleSampleWindow.linearRegression();
+      double d8 = doubles[0];
+      double d9 = doubles[1];
+      double d10 = Math.abs(d8);
+      double d11 = Math.abs(d9);
+      return new AnglePredictionSample[]{
+         new AnglePredictionSample(d10, d11, MathHelper.wrapAngleTo180_double(d10 * (double)n6 + d11 + d4), d4, n6),
+         new AnglePredictionSample(-d10, -d11, MathHelper.wrapAngleTo180_double(-d10 * (double)n6 - d11 + d4), d4, n6)
+      };
    }
 }

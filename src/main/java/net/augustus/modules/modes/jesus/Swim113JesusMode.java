@@ -11,7 +11,6 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 
 public class Swim113JesusMode extends AbstractJesusMode implements SwimListener, LiquidJumpListener {
-
    public Swim113JesusMode(Jesus jesus, SettingGroup doubleValue) {
       super(jesus, doubleValue, "1.13");
    }
@@ -37,7 +36,7 @@ public class Swim113JesusMode extends AbstractJesusMode implements SwimListener,
          double posY = mc.thePlayer.posY;
          float f = mc.thePlayer.isSprinting() ? 0.9F : 0.8F;
          float f2 = 0.02F;
-         float depthStriderModifier = (float)EnchantmentHelper.getDepthStriderModifier(mc.thePlayer);
+         float depthStriderModifier = EnchantmentHelper.getDepthStriderModifier(mc.thePlayer);
          if (depthStriderModifier > 3.0F) {
             depthStriderModifier = 3.0F;
          }
@@ -84,32 +83,31 @@ public class Swim113JesusMode extends AbstractJesusMode implements SwimListener,
       double d = vec.lengthSquared();
       if (d < 1.0E-7) {
          return new Vec3(0.0, 0.0, 0.0);
-      } else {
-         Vec3 vec2 = (d > 1.0 ? vec.normalize() : vec).scale((double)f);
-         float f3 = MathHelper.sin(f2 * 0.017453292F);
-         float f4 = MathHelper.cos(f2 * 0.017453292F);
-         return new Vec3(vec2.xCoord * (double)f4 - vec2.zCoord * (double)f3, vec2.yCoord, vec2.zCoord * (double)f4 + vec2.xCoord * (double)f3);
       }
+
+      Vec3 vec2 = (d > 1.0 ? vec.normalize() : vec).scale((double)f);
+      float f3 = MathHelper.sin(f2 * 0.017453292F);
+      float f4 = MathHelper.cos(f2 * 0.017453292F);
+      return new Vec3(vec2.xCoord * (double)f4 - vec2.zCoord * (double)f3, vec2.yCoord, vec2.zCoord * (double)f4 + vec2.xCoord * (double)f3);
    }
 
    public Vec3 applyFluidFallingMovement(double d, boolean flag, Vec3 vec) {
       if (mc.thePlayer.isSprinting()) {
          return vec;
-      } else {
-         double d2;
-         if (flag && Math.abs(vec.yCoord - 0.005) >= 0.003 && Math.abs(vec.yCoord - d / 16.0) < 0.003) {
-            d2 = -0.003;
-         } else {
-            d2 = vec.yCoord - d / 16.0;
-         }
-
-         return new Vec3(vec.xCoord, d2, vec.zCoord);
       }
+
+      double d2;
+      if (flag && Math.abs(vec.yCoord - 0.005) >= 0.003 && Math.abs(vec.yCoord - d / 16.0) < 0.003) {
+         d2 = -0.003;
+      } else {
+         d2 = vec.yCoord - d / 16.0;
+      }
+
+      return new Vec3(vec.xCoord, d2, vec.zCoord);
    }
 
    @Override
    public void onLiquidJump(EventLiquidJump event) {
       event.setWaterMotionY(0.03999999910593033);
    }
-
 }

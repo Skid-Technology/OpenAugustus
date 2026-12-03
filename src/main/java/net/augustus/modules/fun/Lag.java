@@ -28,14 +28,14 @@ public class Lag extends Module implements TickListener, PacketListener, KeyList
    private final KeybindSetting lagToggleKey;
    private LagReportStage lagReportStage;
    private boolean lagging;
-   private final ArrayList discoveredPlayers;
+   private final ArrayList<String> discoveredPlayers;
    private final ArrayList reportedPlayers;
 
    public Lag() {
-       super("Lag", "Verzögerung", new Color(201, 240, 153), Categorys.FUN);
+      super("Lag", "Verzögerung", new Color(201, 240, 153), Categorys.FUN);
       this.lagToggleKey = new KeybindSetting(this, "LagToggleKey");
       this.lagging = false;
-      this.discoveredPlayers = new ArrayList();
+      this.discoveredPlayers = new ArrayList<>();
       this.reportedPlayers = new ArrayList();
    }
 
@@ -69,7 +69,7 @@ public class Lag extends Module implements TickListener, PacketListener, KeyList
       if (this.lagging) {
          switch (this.lagReportStage) {
             case SEND_MESSAGE:
-               for (String str : (Iterable<String>)(this.discoveredPlayers)) {
+               for (String str : this.discoveredPlayers) {
                   if (!this.reportedPlayers.contains(str)) {
                      mc.thePlayer.sendChatMessage("/report " + str);
                      this.lagReportStage = LagReportStage.CLICK;
@@ -141,5 +141,4 @@ public class Lag extends Module implements TickListener, PacketListener, KeyList
          }
       }
    }
-
 }

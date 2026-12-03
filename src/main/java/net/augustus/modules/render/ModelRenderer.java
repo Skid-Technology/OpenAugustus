@@ -20,7 +20,7 @@ public class ModelRenderer extends Module implements TickListener {
    private boolean modelLoadPending;
 
    public ModelRenderer() {
-       super("ModelRenderer", "ModellZeichner", new Color(255, 234, 140), Categorys.RENDER);
+      super("ModelRenderer", "ModellZeichner", new Color(255, 234, 140), Categorys.RENDER);
       this.renderArmor = new BooleanValue(this, "RenderArmor", false);
       this.targets = new MultiOptionSetting(this, "Targets", ModelRendererTargetOption.values());
       this.modelLoadPending = false;
@@ -28,8 +28,7 @@ public class ModelRenderer extends Module implements TickListener {
 
    public void onEnable() {
       GlStateManager.bindTexture(GL11.glGenTextures());
-      String str = "amongus.mtl";
-      ObjModelLoader.loadObjModel("amongus.obj", str);
+      ObjModelLoader.loadObjModel("amongus.obj", "amongus.mtl");
       this.modelLoadPending = true;
    }
 
@@ -51,11 +50,12 @@ public class ModelRenderer extends Module implements TickListener {
    public boolean shouldRenderCustomModel(Entity entity) {
       if (!this.isToggled()) {
          return false;
-      } else if (!(entity instanceof EntityPlayer)) {
-         return false;
-      } else {
-         return entity instanceof EntityPlayerSP && ModelRendererTargetOption.ME.isSelected() ? true : ModelRendererTargetOption.PLAYERS.isSelected();
       }
-   }
 
+      if (!(entity instanceof EntityPlayer)) {
+         return false;
+      }
+
+      return entity instanceof EntityPlayerSP && ModelRendererTargetOption.ME.isSelected() ? true : ModelRendererTargetOption.PLAYERS.isSelected();
+   }
 }

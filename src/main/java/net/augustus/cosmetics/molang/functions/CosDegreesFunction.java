@@ -1,9 +1,7 @@
 package net.augustus.cosmetics.molang.functions;
 
-
 import net.augustus.cosmetics.molang.ast.MolangValue;
 public class CosDegreesFunction extends MolangFunction {
-
    @Override
    public int getRequiredArguments() {
       return 1;
@@ -15,6 +13,6 @@ public class CosDegreesFunction extends MolangFunction {
    }
 
    public CosDegreesFunction(MolangValue[] molangValues, String str) throws Exception {
-       super(molangValues, str);
+      super(molangValues, str);
    }
 }

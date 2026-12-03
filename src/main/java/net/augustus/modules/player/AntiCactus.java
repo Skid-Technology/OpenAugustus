@@ -9,7 +9,7 @@ public class AntiCactus extends Module {
    public final BooleanValue onlySide;
 
    public AntiCactus() {
-       super("AntiCactus", "Gegenkaktus", new Color(222, 129, 71), Categorys.PLAYER);
+      super("AntiCactus", "Gegenkaktus", new Color(222, 129, 71), Categorys.PLAYER);
       this.onlySide = new BooleanValue(this, "OnlySide", true);
    }
 

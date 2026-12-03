@@ -14,18 +14,18 @@ public class GraphPointListProperty extends AbstractConfigProperty {
    private final GraphSetting graphSetting;
 
    public GraphPointListProperty(GraphSetting graphSetting2, String str, List list) {
-       this(graphSetting2, str, list, new JsonArray());
+      this(graphSetting2, str, list, new JsonArray());
    }
 
    private GraphPointListProperty(GraphSetting graphSetting2, String str, List list, JsonArray array) {
-       super(graphSetting2, str, array, array);
+      super(graphSetting2, str, array, array);
       this.graphSetting = graphSetting2;
       this.defaultPointCoords = list;
       this.setDefaultValue(this.serializeDefaultPoints());
    }
 
    private void applyPointsFromJson(JsonArray array) {
-      List points = this.graphSetting.getPoints();
+      List<GraphPoint> points = this.graphSetting.getPoints();
       points.clear();
 
       for (JsonElement elem : array) {
@@ -51,7 +51,7 @@ public class GraphPointListProperty extends AbstractConfigProperty {
       }
 
       if (!points.isEmpty()) {
-         ((GraphPoint)points.get(0)).getOnChangeCallback().run();
+         points.get(0).getOnChangeCallback().run();
       }
    }
 
@@ -59,18 +59,18 @@ public class GraphPointListProperty extends AbstractConfigProperty {
       JsonArray array = new JsonArray();
       if (this.defaultPointCoords == null) {
          return array;
-      } else {
-         for (double[] doubles : (Iterable<double[]>)(this.defaultPointCoords)) {
-            if (doubles != null && doubles.length >= 2) {
-               JsonObject json = new JsonObject();
-               json.addProperty("X", doubles[0]);
-               json.addProperty("Y", doubles[1]);
-               array.add(json);
-            }
-         }
-
-         return array;
       }
+
+      for (double[] doubles : (Iterable<double[]>)(this.defaultPointCoords)) {
+         if (doubles != null && doubles.length >= 2) {
+            JsonObject json = new JsonObject();
+            json.addProperty("X", doubles[0]);
+            json.addProperty("Y", doubles[1]);
+            array.add(json);
+         }
+      }
+
+      return array;
    }
 
    public void deserialize(ConfigSerializerProvider configSerializerProvider, JsonObject json, boolean flag, UnaryFunction unaryFunction) {
@@ -97,7 +97,7 @@ public class GraphPointListProperty extends AbstractConfigProperty {
    private JsonArray serializeCurrentPoints() {
       JsonArray array = new JsonArray();
 
-      for (GraphPoint graphPoint : (Iterable<GraphPoint>)(this.graphSetting.getPoints())) {
+      for (GraphPoint graphPoint : this.graphSetting.getPoints()) {
          JsonObject json = new JsonObject();
          json.addProperty("X", graphPoint.getX());
          json.addProperty("Y", graphPoint.getY());

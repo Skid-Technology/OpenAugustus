@@ -87,7 +87,4 @@ public class PathBlockPos {
       double d3 = (double)(this.z - pathBlockPos.z);
       return d * d + d2 * d2 + d3 * d3;
    }
-
-
-
 }

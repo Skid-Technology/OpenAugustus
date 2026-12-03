@@ -115,7 +115,6 @@ public class MinemenLongJumpMode extends AbstractLongJumpMode implements ClickLi
    }
 
    private int findBowHotbarSlot() {
-
       for (int i = 36; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
          ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
          if (stack != null && stack.getItem() instanceof ItemBow) {
@@ -125,5 +124,4 @@ public class MinemenLongJumpMode extends AbstractLongJumpMode implements ClickLi
 
       return -1;
    }
-
 }

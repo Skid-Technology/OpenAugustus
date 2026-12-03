@@ -156,7 +156,7 @@ public class ScrollBar {
    }
 
    public ScrollBar(int n) {
-       super();
+      super();
       this.contentPadding = 0;
       this.itemHeight = (double)n;
       this.resetDefaultBounds();

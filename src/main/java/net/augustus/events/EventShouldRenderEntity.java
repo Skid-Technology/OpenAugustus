@@ -38,5 +38,4 @@ public class EventShouldRenderEntity extends AbstractEvent<ShouldRenderEntityLis
    public Entity getEntity() {
       return this.entity;
    }
-
 }

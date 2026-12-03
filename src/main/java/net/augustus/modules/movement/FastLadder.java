@@ -30,7 +30,7 @@ public class FastLadder extends Module implements UpdateListener, MotionListener
    private boolean timerModified;
 
    public FastLadder() {
-       super("FastLadder", "Schnellleiter", new Color(166, 168, 50), Categorys.MOVEMENT);
+      super("FastLadder", "Schnellleiter", new Color(166, 168, 50), Categorys.MOVEMENT);
       BiFunction[] biFunctions = new BiFunction[4];
       biFunctions[0] = (obj, obj2) -> new MotionFastLadderMode((FastLadder)obj, (SettingGroup)obj2);
       biFunctions[1] = (obj3, obj4) -> new PositionFastLadderMode((FastLadder)obj3, (SettingGroup)obj4);
@@ -90,6 +90,4 @@ public class FastLadder extends Module implements UpdateListener, MotionListener
       Block block = mc.theWorld.getBlockState2(n, n2, n3).getBlock();
       return (block == Blocks.ladder || block == Blocks.vine && this.vines.getValue()) && (mc.thePlayer == null || !mc.thePlayer.isSpectator());
    }
-
-
 }

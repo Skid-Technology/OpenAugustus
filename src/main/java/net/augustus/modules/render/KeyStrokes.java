@@ -31,7 +31,7 @@ public class KeyStrokes extends Module implements RenderListener {
    private final java.util.ArrayList tiles;
 
    public KeyStrokes() {
-       super("KeyStrokes", "TastenStreicheln", new Color(95, 218, 222), Categorys.RENDER);
+      super("KeyStrokes", "TastenStreicheln", new Color(95, 218, 222), Categorys.RENDER);
       this.keyW = new KeyStrokeTile("W", mc.gameSettings.keyBindForward, 20, 0, 18, 18);
       this.keyA = new KeyStrokeTile("A", mc.gameSettings.keyBindLeft, 0, 20, 18, 18);
       this.keyS = new KeyStrokeTile("S", mc.gameSettings.keyBindBack, 20, 20, 18, 18);
@@ -84,5 +84,4 @@ public class KeyStrokes extends Module implements RenderListener {
       GlStateManager.popMatrix();
       RenderUtil.resetGlColorState();
    }
-
 }

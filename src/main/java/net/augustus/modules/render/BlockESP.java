@@ -60,12 +60,10 @@ public class BlockESP extends Module implements RenderListener, RenderBlockListe
    private boolean needsRendererReload;
 
    public BlockESP() {
-       super("BlockESP", "BlockDurchWandSehen", new Color(171, 9, 41), Categorys.RENDER);
+      super("BlockESP", "BlockDurchWandSehen", new Color(171, 9, 41), Categorys.RENDER);
       this.mode = (StringValue)new StringValue(this, "Mode", "Old", new String[]{"Old", "New"}).withChangeListener(() -> this.onRenderModeChanged());
       this.oneColor = new BooleanValue(this, "OneColor", true);
-      ColorSetting colorSetting = new ColorSetting(this, "Color", new Color(21, 121, 230, 65));
-      BooleanValue oneColor2 = this.oneColor;
-      this.color2 = (ColorSetting)colorSetting.withVisibility(() -> oneColor2.getValue());
+      this.color2 = (ColorSetting)new ColorSetting(this, "Color", new Color(21, 121, 230, 65)).withVisibility(this.oneColor::getValue);
       DoubleValue lineWidthSetting = new DoubleValue(this, "LineWidth", 6.0, 0.0, 15.0, 0);
       SettingVisibilityCondition condition2 = () -> {
          return this.mode.getSelectedValue().equals("Old");
@@ -179,9 +177,9 @@ public class BlockESP extends Module implements RenderListener, RenderBlockListe
 
    @Override
    public void onChunkUnload(long chunkKey) {
-      HashSet set = (HashSet)BLOCKS_BY_CHUNK.get(chunkKey);
+      HashSet<BlockPos> set = (HashSet)BLOCKS_BY_CHUNK.get(chunkKey);
       if (set != null) {
-         for (BlockPos pos : (Iterable<BlockPos>)(set)) {
+         for (BlockPos pos : set) {
             this.removeTrackedBlockEntry(pos, false);
          }
 
@@ -300,5 +298,4 @@ public class BlockESP extends Module implements RenderListener, RenderBlockListe
    public static BooleanValue getOneColorSetting(BlockESP blockESP) {
       return blockESP.oneColor;
    }
-
 }

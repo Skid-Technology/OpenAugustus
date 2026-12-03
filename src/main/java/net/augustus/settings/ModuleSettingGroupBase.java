@@ -23,7 +23,4 @@ public abstract class ModuleSettingGroupBase {
    public SettingGroup getParentGroup() {
       return this.parentGroup;
    }
-
-
-
 }

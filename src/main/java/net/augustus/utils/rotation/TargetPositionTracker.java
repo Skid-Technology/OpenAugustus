@@ -20,9 +20,8 @@ public class TargetPositionTracker {
 
    public void updateTrackedPosition(double d) {
       this.lastUpdateTick = this.targetEntity.ticksExisted;
-      double d2 = 1.0;
       Vec3 interpolatedPos = this.targetEntity.getInterpolatedPos(1.0F);
-      Vec3 vec = interpolatedPos.subtract(this.targetEntity.getInterpolatedPos(0.0F)).scale(d2);
+      Vec3 vec = interpolatedPos.subtract(this.targetEntity.getInterpolatedPos(0.0F)).scale(1.0);
       Vec3 interpolatedPos2 = this.targetEntity.getInterpolatedPos(0.0F);
       double d3 = (this.trackedPosX - interpolatedPos2.xCoord) / (interpolatedPos.xCoord - interpolatedPos2.xCoord);
       double d4 = (this.trackedPosY - interpolatedPos2.yCoord) / (interpolatedPos.yCoord - interpolatedPos2.yCoord);

@@ -161,7 +161,7 @@ public class MoveUtil implements MC {
 
    public static void setMoveSpeed(double moveSpeed) {
       EntityPlayerSP thePlayer = mc.thePlayer;
-      double movementYaw = (double)getMovementYaw();
+      double movementYaw = getMovementYaw();
       boolean flag = thePlayer.movementInput.rawMoveForward != 0.0F || thePlayer.movementInput.rawMoveStrafe != 0.0F;
       boolean flag2 = thePlayer.movementInput.rawMoveForward > 0.0F;
       boolean flag3 = thePlayer.movementInput.rawMoveForward < 0.0F;
@@ -412,5 +412,4 @@ public class MoveUtil implements MC {
    public static double getSpeed() {
       return Math.sqrt(mc.thePlayer.motionX * mc.thePlayer.motionX + mc.thePlayer.motionZ * mc.thePlayer.motionZ);
    }
-
 }

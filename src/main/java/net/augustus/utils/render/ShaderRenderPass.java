@@ -6,10 +6,4 @@ public enum ShaderRenderPass {
 
    SHADOW,
    NONE;
-
-
-
-
-
-
 }

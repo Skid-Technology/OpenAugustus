@@ -7,7 +7,6 @@ import net.augustus.modules.Module;
 import net.augustus.settings.SettingGroup;
 
 public abstract class AbstractClickPatternMode extends AbstractSubMode {
-
    public AbstractClickPatternMode(Module module, SettingGroup doubleValue, String str) {
       super(module, doubleValue, str);
    }
@@ -27,7 +26,4 @@ public abstract class AbstractClickPatternMode extends AbstractSubMode {
    public Module getParentModule() {
       return this.parentModule;
    }
-
-
-
 }

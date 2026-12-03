@@ -14,9 +14,8 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemBow;
 
 public class BowBoost extends Module implements TickListener, SilentSlotListener, ClickListener {
-
    public BowBoost() {
-       super("BowBoost", "BogenBeschleunigung", new Color(200, 217, 227), Categorys.MOVEMENT);
+      super("BowBoost", "BogenBeschleunigung", new Color(200, 217, 227), Categorys.MOVEMENT);
    }
 
    public void onEnable() {
@@ -47,5 +46,4 @@ public class BowBoost extends Module implements TickListener, SilentSlotListener
    public boolean hasArrows() {
       return ContainerSlotQuery.of(mc.thePlayer.inventoryContainer).hasAnyOfItem(Items.arrow);
    }
-
 }

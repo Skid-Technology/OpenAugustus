@@ -61,7 +61,7 @@ public class BowAimbot extends Module implements MoveListener, ClickListener, Ti
    private final RotationEngine rotationEngine;
 
    public BowAimbot() {
-       super("BowAimbot", "BogenZiehlhilfe", new Color(12, 219, 77), Categorys.COMBAT);
+      super("BowAimbot", "BogenZiehlhilfe", new Color(12, 219, 77), Categorys.COMBAT);
       this.mode = new StringValue(this, "Mode", "Old", new String[]{"Old", "New"});
       this.rotations = new SettingGroup(this, "Rotations", true);
       this.fovYaw = (DoubleValue)(new DoubleValue(this, "FovYaw", 90.0, 0.0, 180.0, 0)).markVisualOnly();
@@ -125,7 +125,7 @@ public class BowAimbot extends Module implements MoveListener, ClickListener, Ti
 
                this.hasValidTrajectory = true;
             } else {
-               double distanceToEntity = (double)mc.thePlayer.getDistanceToEntity(this.target);
+               double distanceToEntity = mc.thePlayer.getDistanceToEntity(this.target);
                n = (int)(distanceToEntity / 1.75);
                int n2 = mc.thePlayer.ticksExisted + n;
                int ticksExisted = mc.thePlayer.ticksExisted;
@@ -150,7 +150,7 @@ public class BowAimbot extends Module implements MoveListener, ClickListener, Ti
                double d3 = clampedPosition.yCoord + (double)this.target.getEyeHeight() - (mc.thePlayer.posY + (double)mc.thePlayer.getEyeHeight());
                double d4 = clampedPosition.zCoord - mc.thePlayer.posZ;
                f2 = (float)Math.toDegrees(Math.atan2(d4, d2)) - 90.0F;
-               double d5 = (double)MathHelper.sqrt_double(d2 * d2 + d4 * d4);
+               double d5 = MathHelper.sqrt_double(d2 * d2 + d4 * d4);
                if (distanceToEntity > 30.0) {
                   distanceToEntity += (distanceToEntity - 30.0) * 0.75;
                }
@@ -224,7 +224,6 @@ public class BowAimbot extends Module implements MoveListener, ClickListener, Ti
    }
 
    private boolean hasArrowsInInventory() {
-
       for (int i = 8; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
          ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
          if (stack != null) {
@@ -250,32 +249,32 @@ public class BowAimbot extends Module implements MoveListener, ClickListener, Ti
    private boolean shouldReleaseBow() {
       if (!this.hasValidTrajectory && this.mode.getSelectedValue().equals("New")) {
          return false;
-      } else {
-         ItemStack currentEquippedItem = mc.thePlayer.getCurrentEquippedItem();
-         if (currentEquippedItem != null) {
-            int n = ((ItemBow)currentEquippedItem.getItem()).getMaxItemUseDuration(currentEquippedItem) - mc.thePlayer.getItemInUseCount();
-            if (n >= 62000 && this.target != null) {
-               mc.gameSettings.keyBindUseItem.setPressTime(1);
-               this.wasFullyCharged = false;
+      }
+
+      ItemStack currentEquippedItem = mc.thePlayer.getCurrentEquippedItem();
+      if (currentEquippedItem != null) {
+         int n = ((ItemBow)currentEquippedItem.getItem()).getMaxItemUseDuration(currentEquippedItem) - mc.thePlayer.getItemInUseCount();
+         if (n >= 62000 && this.target != null) {
+            mc.gameSettings.keyBindUseItem.setPressTime(1);
+            this.wasFullyCharged = false;
+            return false;
+         }
+
+         float f = (float)n / 20.0F;
+         f = (f * f + f * 2.0F) / 3.0F;
+         if (f > 1.0F) {
+            boolean wasFullyCharged2 = this.wasFullyCharged;
+            this.wasFullyCharged = true;
+            if (!wasFullyCharged2) {
                return false;
             }
 
-            float f = (float)n / 20.0F;
-            f = (f * f + f * 2.0F) / 3.0F;
-            if (f > 1.0F) {
-               boolean wasFullyCharged2 = this.wasFullyCharged;
-               this.wasFullyCharged = true;
-               if (!wasFullyCharged2) {
-                  return false;
-               }
-
-               return true;
-            }
+            return true;
          }
-
-         this.wasFullyCharged = false;
-         return false;
       }
+
+      this.wasFullyCharged = false;
+      return false;
    }
 
    public EntityLivingBase getTarget() {
@@ -362,6 +361,4 @@ public class BowAimbot extends Module implements MoveListener, ClickListener, Ti
    private boolean isNewModeSelected() {
       return this.mode.getSelectedValue().equals("New");
    }
-
-
 }

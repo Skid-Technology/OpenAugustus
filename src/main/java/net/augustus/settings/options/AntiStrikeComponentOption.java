@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum AntiStrikeComponentOption implements SelectableOption {
    CHAT("Chat"),
@@ -16,9 +15,9 @@ public enum AntiStrikeComponentOption implements SelectableOption {
    CHEST_NAMES("ChestNames"),
    MAPS("Maps");
 
-private boolean selected = true;
+   private boolean selected = true;
    private String name;
-private AntiStrikeComponentOption(String str) {
+   private AntiStrikeComponentOption(String str) {
       this.name = str;
    }
 

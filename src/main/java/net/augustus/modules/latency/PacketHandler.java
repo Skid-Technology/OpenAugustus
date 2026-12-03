@@ -136,8 +136,8 @@ public class PacketHandler extends Module implements PacketDelayListener, TickLi
    private static final Map INCOMING_ABORT_OPTIONS = new HashMap();
    private static final Map OUTGOING_DELAY_OPTIONS = new HashMap();
    private static final Map OUTGOING_ABORT_OPTIONS = new HashMap();
-   public Queue incomingPacketQueue;
-   public Queue outgoingPacketQueue;
+   public Queue<DelayedPacketEntry> incomingPacketQueue;
+   public Queue<DelayedOutboundPacket> outgoingPacketQueue;
    private final BooleanValue pingFix;
    public final SettingGroup incoming;
    public final StringValue macroDelayModes;
@@ -155,7 +155,7 @@ public class PacketHandler extends Module implements PacketDelayListener, TickLi
    private volatile int consecutiveTransactionCount;
 
    public PacketHandler() {
-       super("PacketHandler", "PacketHandler", true, Color.red, Categorys.LATENCY);
+      super("PacketHandler", "PacketHandler", true, Color.red, Categorys.LATENCY);
       this.incomingPacketQueue = Queues.newConcurrentLinkedQueue();
       this.outgoingPacketQueue = Queues.newConcurrentLinkedQueue();
       this.pingFix = new BooleanValue(this, "PingFix", false);
@@ -220,25 +220,24 @@ public class PacketHandler extends Module implements PacketDelayListener, TickLi
    }
 
    public void flushAllIncomingPackets() {
-
       while (!this.incomingPacketQueue.isEmpty()) {
-         this.processDelayedIncomingEntry((DelayedPacketEntry)this.incomingPacketQueue.poll());
+         this.processDelayedIncomingEntry(this.incomingPacketQueue.poll());
       }
    }
 
    public void flushExpiredIncomingPackets(int n) {
       if (!this.incomingPacketQueue.isEmpty()) {
-         LinkedBlockingQueue linkedBlockingQueue = Queues.newLinkedBlockingQueue();
-         Iterator it = this.incomingPacketQueue.iterator();
+         LinkedBlockingQueue<DelayedPacketEntry> linkedBlockingQueue = Queues.newLinkedBlockingQueue();
+         Iterator<DelayedPacketEntry> it = this.incomingPacketQueue.iterator();
 
          while (it.hasNext()) {
-            DelayedPacketEntry delayedPacketEntry = (DelayedPacketEntry)it.next();
+            DelayedPacketEntry delayedPacketEntry = it.next();
             if (delayedPacketEntry.isExpired((long)n)) {
                if (this.shouldHoldTransactionInMacroDelay(delayedPacketEntry.getPacket())) {
                   linkedBlockingQueue.add(delayedPacketEntry);
                } else {
                   while (!linkedBlockingQueue.isEmpty()) {
-                     DelayedPacketEntry delayedPacketEntry2 = (DelayedPacketEntry)linkedBlockingQueue.poll();
+                     DelayedPacketEntry delayedPacketEntry2 = linkedBlockingQueue.poll();
                      this.processDelayedIncomingEntry(delayedPacketEntry2);
                      this.incomingPacketQueue.remove(delayedPacketEntry2);
                   }
@@ -254,12 +253,12 @@ public class PacketHandler extends Module implements PacketDelayListener, TickLi
    public void flushIncomingUntilTargetRange(double d, EntityLivingBase entity) {
       EntityPlayerSP thePlayer = mc.thePlayer;
       if (!this.incomingPacketQueue.isEmpty() && entity != null && thePlayer != null) {
-         LinkedBlockingQueue linkedBlockingQueue = Queues.newLinkedBlockingQueue();
+         LinkedBlockingQueue<DelayedPacketEntry> linkedBlockingQueue = Queues.newLinkedBlockingQueue();
          Vec3 positionEyes = thePlayer.getPositionEyes(1.0F);
-         Iterator it = this.incomingPacketQueue.iterator();
+         Iterator<DelayedPacketEntry> it = this.incomingPacketQueue.iterator();
 
          while (it.hasNext()) {
-            DelayedPacketEntry delayedPacketEntry = (DelayedPacketEntry)it.next();
+            DelayedPacketEntry delayedPacketEntry = it.next();
             Vec3 vec = this.getRecordedEntityPosForPacket(delayedPacketEntry.getPacket(), entity);
             if (vec == null) {
                linkedBlockingQueue.add(delayedPacketEntry);
@@ -269,7 +268,7 @@ public class PacketHandler extends Module implements PacketDelayListener, TickLi
                }
 
                while (!linkedBlockingQueue.isEmpty()) {
-                  DelayedPacketEntry delayedPacketEntry2 = (DelayedPacketEntry)linkedBlockingQueue.poll();
+                  DelayedPacketEntry delayedPacketEntry2 = linkedBlockingQueue.poll();
                   this.processDelayedIncomingEntry(delayedPacketEntry2);
                   this.incomingPacketQueue.remove(delayedPacketEntry2);
                }
@@ -288,9 +287,9 @@ public class PacketHandler extends Module implements PacketDelayListener, TickLi
    private int extractEntityIdFromPacket(Packet packet) {
       if (packet instanceof S14PacketEntity) {
          return ((S14PacketEntity)packet).getEntityId();
-      } else {
-         return packet instanceof S18PacketEntityTeleport ? ((S18PacketEntityTeleport)packet).getEntityId() : -1;
       }
+
+      return packet instanceof S18PacketEntityTeleport ? ((S18PacketEntityTeleport)packet).getEntityId() : -1;
    }
 
    public boolean shouldHoldTransactionInMacroDelay(Packet packet) {
@@ -352,7 +351,7 @@ public class PacketHandler extends Module implements PacketDelayListener, TickLi
       reentrantReadWriteLock.writeLock().lock();
 
       DelayedOutboundPacket packet;
-      while ((packet = (DelayedOutboundPacket)this.outgoingPacketQueue.poll()) != null) {
+      while ((packet = this.outgoingPacketQueue.poll()) != null) {
          queue.add(packet.toInboundHandlerTuple());
       }
 
@@ -362,10 +361,10 @@ public class PacketHandler extends Module implements PacketDelayListener, TickLi
    public void flushExpiredOutgoingPackets(EventPacketDelay event, int n) {
       if (!this.outgoingPacketQueue.isEmpty()) {
          event.getQueueLock().writeLock().lock();
-         Iterator it = this.outgoingPacketQueue.iterator();
+         Iterator<DelayedOutboundPacket> it = this.outgoingPacketQueue.iterator();
 
          while (it.hasNext()) {
-            DelayedOutboundPacket packet = (DelayedOutboundPacket)it.next();
+            DelayedOutboundPacket packet = it.next();
             if (packet.isExpired((long)n)) {
                event.getOutboundQueue().add(packet.toInboundHandlerTuple());
                it.remove();
@@ -379,31 +378,33 @@ public class PacketHandler extends Module implements PacketDelayListener, TickLi
    public boolean shouldDelayIncomingPacket(Packet packet) {
       if (this.pingFix.getValue() && packet instanceof S00PacketKeepAlive) {
          return false;
-      } else if (!this.realTimeDamage.getValue()
+      }
+
+      if (!this.realTimeDamage.getValue()
          || !(packet instanceof S19PacketEntityStatus) && !(packet instanceof S06PacketUpdateHealth) && !(packet instanceof S29PacketSoundEffect)) {
          PacketHandlerPacketOption option = (PacketHandlerPacketOption)INCOMING_DELAY_OPTIONS.get(packet.getClass());
          return option != null ? PacketHandlerPacketOption.isOptionSelected(option) : packet instanceof PacketFlushMarker;
-      } else {
-         return false;
       }
+
+      return false;
    }
 
    public boolean shouldDelayOutgoingPacket(Packet packet) {
       if (this.pingFix.getValue() && packet instanceof C00PacketKeepAlive) {
          return false;
-      } else {
-         PacketHandlerPacketOption option = (PacketHandlerPacketOption)OUTGOING_DELAY_OPTIONS.get(packet.getClass());
-         return option != null ? PacketHandlerPacketOption.isOptionSelected(option) : packet instanceof PacketFlushMarker;
       }
+
+      PacketHandlerPacketOption option = (PacketHandlerPacketOption)OUTGOING_DELAY_OPTIONS.get(packet.getClass());
+      return option != null ? PacketHandlerPacketOption.isOptionSelected(option) : packet instanceof PacketFlushMarker;
    }
 
    public boolean shouldAbortIncomingDelay(Packet packet) {
       if (packet instanceof S07PacketRespawn) {
          return true;
-      } else {
-         PacketHandlerPacketOption option = (PacketHandlerPacketOption)INCOMING_ABORT_OPTIONS.get(packet.getClass());
-         return option != null ? PacketHandlerPacketOption.isOptionSelected(option) : packet instanceof PacketFlushMarker;
       }
+
+      PacketHandlerPacketOption option = (PacketHandlerPacketOption)INCOMING_ABORT_OPTIONS.get(packet.getClass());
+      return option != null ? PacketHandlerPacketOption.isOptionSelected(option) : packet instanceof PacketFlushMarker;
    }
 
    public boolean shouldAbortOutgoingDelay(Packet packet) {
@@ -548,5 +549,4 @@ public class PacketHandler extends Module implements PacketDelayListener, TickLi
       registerOutgoingPacketOptions(OUTGOING_DELAY_OPTIONS);
       registerOutgoingPacketOptions(OUTGOING_ABORT_OPTIONS);
    }
-
 }

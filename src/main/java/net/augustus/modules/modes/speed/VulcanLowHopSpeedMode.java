@@ -83,8 +83,8 @@ public class VulcanLowHopSpeedMode extends SpeedMode {
    }
 
    private void setMoveSpeed(double moveSpeed) {
-      double moveStrafe = (double)mc.thePlayer.movementInput.moveStrafe;
-      double moveForward = (double)mc.thePlayer.movementInput.moveForward;
+      double moveStrafe = mc.thePlayer.movementInput.moveStrafe;
+      double moveForward = mc.thePlayer.movementInput.moveForward;
       this.applyHorizontalMotion(moveSpeed, mc.thePlayer.rotationYaw, moveStrafe, moveForward);
    }
 

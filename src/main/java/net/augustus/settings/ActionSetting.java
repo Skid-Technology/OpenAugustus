@@ -13,7 +13,7 @@ public class ActionSetting extends Setting {
    private final Runnable action;
 
    public ActionSetting(Module module, String str, Runnable runnable, SettingGroup doubleValue) {
-       this(str, module, doubleValue, runnable);
+      this(str, module, doubleValue, runnable);
    }
 
    @Override
@@ -31,8 +31,8 @@ public class ActionSetting extends Setting {
       this.contentWidth = this.labelWidth + 20;
       if (flag) {
          int colorInt = ClientManagers.moduleManager.clickGui.textColor.getColorInt((byte)0);
-         double d = (double)n3;
-         double d2 = (double)n4;
+         double d = n3;
+         double d2 = n4;
          double d3 = d;
          customFontUtil.drawString("Action: ", d3, d2, colorInt);
          d = (double)(n3 + this.prefixWidth);
@@ -73,16 +73,14 @@ public class ActionSetting extends Setting {
    }
 
    public ActionSetting(Module module, String str, Runnable runnable) {
-       this(str, module, null, runnable);
+      this(str, module, null, runnable);
    }
 
    private ActionSetting(String str, Module module, SettingGroup doubleValue, Runnable runnable) {
-       super(module, doubleValue, str);
+      super(module, doubleValue, str);
       this.labelWidth = -1;
       this.prefixWidth = -1;
       this.lastClickTimeMs = 0L;
       this.action = runnable;
    }
-
-
 }

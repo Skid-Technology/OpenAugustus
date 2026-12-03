@@ -11,7 +11,7 @@ public class AntiInvisibles extends Module {
    private final TargetSelectionSettings entities;
 
    public AntiInvisibles() {
-       super("AntiInvisibles", "GegenUnsichtbare", new Color(87, 247, 196), Categorys.RENDER);
+      super("AntiInvisibles", "GegenUnsichtbare", new Color(87, 247, 196), Categorys.RENDER);
       this.entities = new TargetSelectionSettings(this, TargetFilterPresets.createRenderFilter()).withTargetsDisplayName("Entities");
    }
 
@@ -33,6 +33,4 @@ public class AntiInvisibles extends Module {
 
       return false;
    }
-
-
 }

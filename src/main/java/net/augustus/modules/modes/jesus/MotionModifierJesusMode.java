@@ -20,7 +20,7 @@ public class MotionModifierJesusMode extends AbstractJesusMode implements Motion
    private final MotionModifierEngine motionModifierEngine;
 
    public MotionModifierJesusMode(Jesus jesus, SettingGroup doubleValue, String str) {
-       super(jesus, doubleValue, str);
+      super(jesus, doubleValue, str);
       this.dummy = new Dummy();
       this.motionModifierEngine = new MotionModifierEngine(this.dummy);
       this.motionModifierEngine.initRuleSettings();

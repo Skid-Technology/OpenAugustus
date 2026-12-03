@@ -12,12 +12,12 @@ import net.minecraft.block.Block;
 
 public class BlockMarkerProfile {
    private final String name;
-   private final List blockGroups;
+   private final List<MarkedBlockGroup> blockGroups;
    public final BlockMarker blockMarker;
 
    public BlockMarkerProfile(BlockMarker blockMarker2, String str) {
       this.blockMarker = blockMarker2;
-      this.blockGroups = new ArrayList();
+      this.blockGroups = new ArrayList<>();
       this.name = str;
    }
 
@@ -25,7 +25,7 @@ public class BlockMarkerProfile {
       json.addProperty("Name", this.name);
       JsonObject json2 = new JsonObject();
 
-      for (MarkedBlockGroup markedBlockGroup : (Iterable<MarkedBlockGroup>)(this.blockGroups)) {
+      for (MarkedBlockGroup markedBlockGroup : this.blockGroups) {
          markedBlockGroup.serializeToJson(json2);
       }
 
@@ -33,7 +33,6 @@ public class BlockMarkerProfile {
    }
 
    private void deserializeFromJson(JsonObject json) {
-
       for (Entry entry : json.entrySet()) {
          String key = (String)entry.getKey();
          JsonElement value = (JsonElement)entry.getValue();
@@ -64,5 +63,4 @@ public class BlockMarkerProfile {
    public static void deserializeProfile(BlockMarkerProfile blockMarkerProfile, JsonObject json) {
       blockMarkerProfile.deserializeFromJson(json);
    }
-
 }

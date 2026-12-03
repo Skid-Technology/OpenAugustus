@@ -17,7 +17,7 @@ public class Booster extends Module implements TimerListener {
    private final TimeHelper timeHelper;
 
    public Booster() {
-       super("Booster", "Beschläuniger", new Color(214, 84, 186), Categorys.MOVEMENT);
+      super("Booster", "Beschläuniger", new Color(214, 84, 186), Categorys.MOVEMENT);
       this.boostTicks = new DoubleValue(this, "BoostTicks", 2.0, 0.0, 20.0, 0);
       this.delay = new DoubleValue(this, "Delay", 2000.0, 0.0, 10000.0, 0);
       this.keyToToggleBoost = new KeybindSetting(this, "Key to toggle boost");
@@ -46,5 +46,4 @@ public class Booster extends Module implements TimerListener {
          }
       }
    }
-
 }

@@ -171,7 +171,7 @@ public class NoSlow
    public boolean pendingCustomSwitchPlace;
 
    public NoSlow() {
-       super("NoSlow", "NichtLangsam", new Color(10, 40, 53), Categorys.MOVEMENT);
+      super("NoSlow", "NichtLangsam", new Color(10, 40, 53), Categorys.MOVEMENT);
       this.onlyWhileMove = new BooleanValue(this, "OnlyWhileMove", true);
       this.startSlow = new BooleanValue(this, "StartSlow", false);
       this.enableIntervals = new BooleanValue(this, "EnableIntervals", false);
@@ -403,8 +403,8 @@ public class NoSlow
                packet3.setOnGround(true);
             }
          } else if (this.isConsumableRestItem(item, currentHeldItem) && NoSlowRestItemOption.ON_GROUND.isSelected()) {
-               packet3.setOnGround(true);
-            }
+            packet3.setOnGround(true);
+         }
       }
 
       if (NoSlowRestItemOption.GRIM.isSelected() && (packet instanceof C08PacketPlayerBlockPlacement || packet instanceof C07PacketPlayerDigging)) {
@@ -477,28 +477,28 @@ public class NoSlow
                         packet4.setFacingZ((float)this.bowCustomFacingZ.nextValue());
                      }
                   } else if (this.isConsumableRestItem(item4, stack2)) {
-                        if (!NoSlowRestItemOption.INVALID_PACKET.isSelected()) {
-                           return;
-                        }
-
-                        if (this.restNullItem.getValue()) {
-                           packet4.setStack(null);
-                        }
-
-                        if (this.restEditFacing.getValue()) {
-                           packet4.setPlacedBlockDirection((int)this.restEnumFacingID.getValue());
-                        }
-
-                        if (this.restCustomBlockPos.getValue()) {
-                           packet4.setPosition(new BlockPos(this.restCustomBlockPosX.nextValue(), this.restCustomBlockPosY.nextValue(), this.restCustomBlockPosZ.nextValue()));
-                        }
-
-                        if (this.restCustomFacing.getValue()) {
-                           packet4.setFacingX((float)this.restCustomFacingX.nextValue());
-                           packet4.setFacingY((float)this.restCustomFacingY.nextValue());
-                           packet4.setFacingZ((float)this.restCustomFacingZ.nextValue());
-                        }
+                     if (!NoSlowRestItemOption.INVALID_PACKET.isSelected()) {
+                        return;
                      }
+
+                     if (this.restNullItem.getValue()) {
+                        packet4.setStack(null);
+                     }
+
+                     if (this.restEditFacing.getValue()) {
+                        packet4.setPlacedBlockDirection((int)this.restEnumFacingID.getValue());
+                     }
+
+                     if (this.restCustomBlockPos.getValue()) {
+                        packet4.setPosition(new BlockPos(this.restCustomBlockPosX.nextValue(), this.restCustomBlockPosY.nextValue(), this.restCustomBlockPosZ.nextValue()));
+                     }
+
+                     if (this.restCustomFacing.getValue()) {
+                        packet4.setFacingX((float)this.restCustomFacingX.nextValue());
+                        packet4.setFacingY((float)this.restCustomFacingY.nextValue());
+                        packet4.setFacingZ((float)this.restCustomFacingZ.nextValue());
+                     }
+                  }
                }
             }
          }
@@ -529,10 +529,10 @@ public class NoSlow
 
       if (NoSlowSwordOption.BLINK2.isSelected()) {
          if (packet instanceof C08PacketPlayerBlockPlacement || packet instanceof C07PacketPlayerDigging || packet instanceof C03PacketPlayer) {
-ItemStack currentHeldItem = this.getCurrentHeldItem();
-if (currentHeldItem != null) {
-if (this.isSwordItem(currentHeldItem.getItem())) {
-if (packet instanceof C08PacketPlayerBlockPlacement) {
+            ItemStack currentHeldItem = this.getCurrentHeldItem();
+            if (currentHeldItem != null) {
+               if (this.isSwordItem(currentHeldItem.getItem())) {
+                  if (packet instanceof C08PacketPlayerBlockPlacement) {
                      C08PacketPlayerBlockPlacement packet2 = (C08PacketPlayerBlockPlacement)packet;
                      if (packet2.getPlacedBlockDirection() == 255
                         && packet2.getPosition().equals(C08PacketPlayerBlockPlacement.INVALID_BLOCK_POS)
@@ -560,13 +560,13 @@ if (packet instanceof C08PacketPlayerBlockPlacement) {
 
                      this.blink2Ticks++;
                   }
-} else if (this.blink2Delaying) {
+               } else if (this.blink2Delaying) {
+                  this.blink2Delaying = false;
+               }
+            } else if (this.blink2Delaying) {
                this.blink2Delaying = false;
             }
-} else if (this.blink2Delaying) {
-               this.blink2Delaying = false;
-            }
-}
+         }
 
          if (this.blink2Delaying) {
             event.setDelayed(true);
@@ -580,17 +580,17 @@ if (packet instanceof C08PacketPlayerBlockPlacement) {
       if (this.shouldSkipNoSlow(currentHeldItem)) {
          this.timeHelper.reset();
       } else if (this.timeHelper.reached(400L) || !this.startSlow.getValue()) {
-            Item item = currentHeldItem.getItem();
-            if (this.mode.getSelectedValue().equals("AllDirection")) {
-               if ((!this.isSwordItem(item) || !NoSlowSwordOption.SPRINT.isSelected()) && (!this.isBowItem(item) || !NoSlowBowOption.SPRINT.isSelected())) {
-                  if (!this.isConsumableRestItem(item, currentHeldItem) || !NoSlowRestItemOption.SPRINT.isSelected()) {
-                     return;
-                  }
+         Item item = currentHeldItem.getItem();
+         if (this.mode.getSelectedValue().equals("AllDirection")) {
+            if ((!this.isSwordItem(item) || !NoSlowSwordOption.SPRINT.isSelected()) && (!this.isBowItem(item) || !NoSlowBowOption.SPRINT.isSelected())) {
+               if (!this.isConsumableRestItem(item, currentHeldItem) || !NoSlowRestItemOption.SPRINT.isSelected()) {
+                  return;
                }
-
-               event.setForceSprint(true);
             }
+
+            event.setForceSprint(true);
          }
+      }
    }
 
    @Override
@@ -599,7 +599,35 @@ if (packet instanceof C08PacketPlayerBlockPlacement) {
       if (this.shouldSkipNoSlow(currentHeldItem)) {
          this.timeHelper.reset();
       } else if (this.timeHelper.reached(400L) || !this.startSlow.getValue()) {
-            Item item = currentHeldItem.getItem();
+         Item item = currentHeldItem.getItem();
+         if (!this.mode.getSelectedValue().equals("AllDirectionMotion")) {
+            if (!this.mode.getSelectedValue().equals("LegitMotion")) {
+               return;
+            }
+
+            if (!this.canLegitSprint()) {
+               return;
+            }
+         }
+
+         if ((!this.isSwordItem(item) || !NoSlowSwordOption.SPRINT.isSelected()) && (!this.isBowItem(item) || !NoSlowBowOption.SPRINT.isSelected())) {
+            if (!this.isConsumableRestItem(item, currentHeldItem) || !NoSlowRestItemOption.SPRINT.isSelected()) {
+               return;
+            }
+         }
+
+         event.setMotionSprint(true);
+      }
+   }
+
+   @Override
+   public void onJumpSprint(EventSprint event) {
+      ItemStack currentHeldItem = this.getCurrentHeldItem();
+      if (this.shouldSkipNoSlow(currentHeldItem)) {
+         this.timeHelper.reset();
+      } else if (this.timeHelper.reached(400L) || !this.startSlow.getValue()) {
+         Item item = currentHeldItem.getItem();
+         if (MoveUtil.isMoving()) {
             if (!this.mode.getSelectedValue().equals("AllDirectionMotion")) {
                if (!this.mode.getSelectedValue().equals("LegitMotion")) {
                   return;
@@ -616,37 +644,9 @@ if (packet instanceof C08PacketPlayerBlockPlacement) {
                }
             }
 
-            event.setMotionSprint(true);
+            event.setOmniJumpSprint(true);
          }
-   }
-
-   @Override
-   public void onJumpSprint(EventSprint event) {
-      ItemStack currentHeldItem = this.getCurrentHeldItem();
-      if (this.shouldSkipNoSlow(currentHeldItem)) {
-         this.timeHelper.reset();
-      } else if (this.timeHelper.reached(400L) || !this.startSlow.getValue()) {
-            Item item = currentHeldItem.getItem();
-            if (MoveUtil.isMoving()) {
-               if (!this.mode.getSelectedValue().equals("AllDirectionMotion")) {
-                  if (!this.mode.getSelectedValue().equals("LegitMotion")) {
-                     return;
-                  }
-
-                  if (!this.canLegitSprint()) {
-                     return;
-                  }
-               }
-
-               if ((!this.isSwordItem(item) || !NoSlowSwordOption.SPRINT.isSelected()) && (!this.isBowItem(item) || !NoSlowBowOption.SPRINT.isSelected())) {
-                  if (!this.isConsumableRestItem(item, currentHeldItem) || !NoSlowRestItemOption.SPRINT.isSelected()) {
-                     return;
-                  }
-               }
-
-               event.setOmniJumpSprint(true);
-            }
-         }
+      }
    }
 
    @Override
@@ -659,25 +659,25 @@ if (packet instanceof C08PacketPlayerBlockPlacement) {
       if (this.shouldSkipNoSlow(currentHeldItem)) {
          this.timeHelper.reset();
       } else if (this.timeHelper.reached(400L) || !this.startSlow.getValue()) {
-            Item item = currentHeldItem.getItem();
-            if (this.isSwordItem(item)) {
-               if (NoSlowSwordOption.SNEAK.isSelected()) {
-                  event.setSneak(true);
-                  event.setSneakForwardMultiplier(this.swordSneakForward.getValue());
-                  event.setSneakStrafeMultiplier(this.swordSneakStrafe.getValue());
-               }
-            } else if (this.isBowItem(item)) {
-               if (NoSlowBowOption.SNEAK.isSelected()) {
-                  event.setSneak(true);
-                  event.setSneakForwardMultiplier(this.bowSneakForward.getValue());
-                  event.setSneakStrafeMultiplier(this.bowSneakStrafe.getValue());
-               }
-            } else if (this.isConsumableRestItem(item, currentHeldItem) && NoSlowRestItemOption.SNEAK.isSelected()) {
-                  event.setSneak(true);
-                  event.setSneakForwardMultiplier(this.restSneakForward.getValue());
-                  event.setSneakStrafeMultiplier(this.restSneakStrafe.getValue());
-               }
+         Item item = currentHeldItem.getItem();
+         if (this.isSwordItem(item)) {
+            if (NoSlowSwordOption.SNEAK.isSelected()) {
+               event.setSneak(true);
+               event.setSneakForwardMultiplier(this.swordSneakForward.getValue());
+               event.setSneakStrafeMultiplier(this.swordSneakStrafe.getValue());
+            }
+         } else if (this.isBowItem(item)) {
+            if (NoSlowBowOption.SNEAK.isSelected()) {
+               event.setSneak(true);
+               event.setSneakForwardMultiplier(this.bowSneakForward.getValue());
+               event.setSneakStrafeMultiplier(this.bowSneakStrafe.getValue());
+            }
+         } else if (this.isConsumableRestItem(item, currentHeldItem) && NoSlowRestItemOption.SNEAK.isSelected()) {
+            event.setSneak(true);
+            event.setSneakForwardMultiplier(this.restSneakForward.getValue());
+            event.setSneakStrafeMultiplier(this.restSneakStrafe.getValue());
          }
+      }
    }
 
    @Override
@@ -686,71 +686,71 @@ if (packet instanceof C08PacketPlayerBlockPlacement) {
       if (this.shouldSkipNoSlow(currentHeldItem)) {
          this.timeHelper.reset();
       } else if (this.timeHelper.reached(400L) || !this.startSlow.getValue()) {
-            Item item = currentHeldItem.getItem();
-            if (this.isSwordItem(item)) {
-               if (this.mode.getSelectedValue().equals("Legit")) {
-                  event.setAllowSprint(NoSlowSwordOption.SPRINT.isSelected());
-               }
+         Item item = currentHeldItem.getItem();
+         if (this.isSwordItem(item)) {
+            if (this.mode.getSelectedValue().equals("Legit")) {
+               event.setAllowSprint(NoSlowSwordOption.SPRINT.isSelected());
+            }
 
-               if (NoSlowSwordOption.SLOWDOWN.isSelected()) {
-                  DoubleValue doubleSetting = this.swordSlowdownIntervalGround;
-                  DoubleValue doubleSetting2 = this.swordSlowdownIntervalAir;
-                  if (this.shouldApplySlowdownByInterval(this.swordSlowdownInterval, doubleSetting2, doubleSetting)) {
-                     if (this.switchOnlyEmptySlot.getValue() && NoSlowSwordOption.SWITCH.isSelected()) {
-                        if (this.findSwitchHotbarSlot(mc.thePlayer.inventory.currentItem) < 0) {
-                           return;
-                        }
-                     }
-
-                     event.setForwardMultiplier((float)this.swordForward.getValue());
-                     event.setStrafeMultiplier((float)this.swordStrafe.getValue());
-                  }
-               }
-            } else if (this.isBowItem(item)) {
-               if (this.mode.getSelectedValue().equals("Legit")) {
-                  event.setAllowSprint(NoSlowBowOption.SPRINT.isSelected());
-               }
-
-               if (NoSlowBowOption.SLOWDOWN.isSelected()) {
-                  DoubleValue doubleSetting3 = this.bowSlowdownIntervalGround;
-                  DoubleValue bowSlowdownIntervalAir2 = this.bowSlowdownIntervalAir;
-                  if (this.shouldApplySlowdownByInterval(this.bowSlowdownInterval, bowSlowdownIntervalAir2, doubleSetting3)) {
-                     if (this.switchOnlyEmptySlot.getValue() && NoSlowBowOption.SWITCH.isSelected()) {
-                        if (this.findSwitchHotbarSlot(mc.thePlayer.inventory.currentItem) < 0) {
-                           return;
-                        }
-                     }
-
-                     event.setForwardMultiplier((float)this.bowForward.getValue());
-                     event.setStrafeMultiplier((float)this.bowStrafe.getValue());
-                  }
-               }
-            } else if (this.isConsumableRestItem(item, currentHeldItem)) {
-                  if (NoSlowRestItemOption.UN_TOGGLE.isSelected() && this.shouldSendUnToggleRelease) {
-                     mc.thePlayer.sendQueue.addToSendQueue(new C07PacketPlayerDigging(C07PacketPlayerDigging.Action.RELEASE_USE_ITEM, BlockPos.ORIGIN, EnumFacing.UP));
-                     this.shouldSendUnToggleRelease = false;
-                  }
-
-                  if (this.mode.getSelectedValue().equals("Legit")) {
-                     event.setAllowSprint(NoSlowRestItemOption.SPRINT.isSelected());
-                  }
-
-                  if (NoSlowRestItemOption.SLOWDOWN.isSelected()) {
-                     DoubleValue doubleSetting4 = this.restSlowdownIntervalGround;
-                     DoubleValue doubleSetting5 = this.restSlowdownIntervalAir;
-                     if (this.shouldApplySlowdownByInterval(this.restSlowdownInterval, doubleSetting5, doubleSetting4)) {
-                        if (this.switchOnlyEmptySlot.getValue() && NoSlowRestItemOption.SWITCH.isSelected()) {
-                           if (this.findSwitchHotbarSlot(mc.thePlayer.inventory.currentItem) < 0) {
-                              return;
-                           }
-                        }
-
-                        event.setForwardMultiplier((float)this.restForward.getValue());
-                        event.setStrafeMultiplier((float)this.restStrafe.getValue());
+            if (NoSlowSwordOption.SLOWDOWN.isSelected()) {
+               DoubleValue doubleSetting = this.swordSlowdownIntervalGround;
+               DoubleValue doubleSetting2 = this.swordSlowdownIntervalAir;
+               if (this.shouldApplySlowdownByInterval(this.swordSlowdownInterval, doubleSetting2, doubleSetting)) {
+                  if (this.switchOnlyEmptySlot.getValue() && NoSlowSwordOption.SWITCH.isSelected()) {
+                     if (this.findSwitchHotbarSlot(mc.thePlayer.inventory.currentItem) < 0) {
+                        return;
                      }
                   }
+
+                  event.setForwardMultiplier((float)this.swordForward.getValue());
+                  event.setStrafeMultiplier((float)this.swordStrafe.getValue());
                }
+            }
+         } else if (this.isBowItem(item)) {
+            if (this.mode.getSelectedValue().equals("Legit")) {
+               event.setAllowSprint(NoSlowBowOption.SPRINT.isSelected());
+            }
+
+            if (NoSlowBowOption.SLOWDOWN.isSelected()) {
+               DoubleValue doubleSetting3 = this.bowSlowdownIntervalGround;
+               DoubleValue bowSlowdownIntervalAir2 = this.bowSlowdownIntervalAir;
+               if (this.shouldApplySlowdownByInterval(this.bowSlowdownInterval, bowSlowdownIntervalAir2, doubleSetting3)) {
+                  if (this.switchOnlyEmptySlot.getValue() && NoSlowBowOption.SWITCH.isSelected()) {
+                     if (this.findSwitchHotbarSlot(mc.thePlayer.inventory.currentItem) < 0) {
+                        return;
+                     }
+                  }
+
+                  event.setForwardMultiplier((float)this.bowForward.getValue());
+                  event.setStrafeMultiplier((float)this.bowStrafe.getValue());
+               }
+            }
+         } else if (this.isConsumableRestItem(item, currentHeldItem)) {
+            if (NoSlowRestItemOption.UN_TOGGLE.isSelected() && this.shouldSendUnToggleRelease) {
+               mc.thePlayer.sendQueue.addToSendQueue(new C07PacketPlayerDigging(C07PacketPlayerDigging.Action.RELEASE_USE_ITEM, BlockPos.ORIGIN, EnumFacing.UP));
+               this.shouldSendUnToggleRelease = false;
+            }
+
+            if (this.mode.getSelectedValue().equals("Legit")) {
+               event.setAllowSprint(NoSlowRestItemOption.SPRINT.isSelected());
+            }
+
+            if (NoSlowRestItemOption.SLOWDOWN.isSelected()) {
+               DoubleValue doubleSetting4 = this.restSlowdownIntervalGround;
+               DoubleValue doubleSetting5 = this.restSlowdownIntervalAir;
+               if (this.shouldApplySlowdownByInterval(this.restSlowdownInterval, doubleSetting5, doubleSetting4)) {
+                  if (this.switchOnlyEmptySlot.getValue() && NoSlowRestItemOption.SWITCH.isSelected()) {
+                     if (this.findSwitchHotbarSlot(mc.thePlayer.inventory.currentItem) < 0) {
+                        return;
+                     }
+                  }
+
+                  event.setForwardMultiplier((float)this.restForward.getValue());
+                  event.setStrafeMultiplier((float)this.restStrafe.getValue());
+               }
+            }
          }
+      }
    }
 
    @Override
@@ -832,36 +832,36 @@ if (packet instanceof C08PacketPlayerBlockPlacement) {
                mc.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(mc.thePlayer.inventory.getCurrentItem()));
             }
          } else if (this.isConsumableRestItem(item, currentHeldItem2)) {
-               if (NoSlowRestItemOption.INPUT.isSelected()) {
-                  this.sendCustomInputPacket();
-               }
+            if (NoSlowRestItemOption.INPUT.isSelected()) {
+               this.sendCustomInputPacket();
+            }
 
-               if (NoSlowRestItemOption.TOGGLE.isSelected()) {
-                  mc.thePlayer.sendQueue.addToSendQueue(new C07PacketPlayerDigging(C07PacketPlayerDigging.Action.RELEASE_USE_ITEM, BlockPos.ORIGIN, EnumFacing.DOWN));
-               }
+            if (NoSlowRestItemOption.TOGGLE.isSelected()) {
+               mc.thePlayer.sendQueue.addToSendQueue(new C07PacketPlayerDigging(C07PacketPlayerDigging.Action.RELEASE_USE_ITEM, BlockPos.ORIGIN, EnumFacing.DOWN));
+            }
 
-               if (NoSlowRestItemOption.SWITCH.isSelected() && (this.switchMode.getSelectedValue().equals("PrePosition") || this.switchMode.getSelectedValue().equals("PrePostPosition"))) {
-                  int n3 = this.findSwitchHotbarSlot(mc.thePlayer.inventory.currentItem);
-                  if (n3 >= 0 && !ClientManagers.moduleManager.scaffold.isToggled()) {
-                     mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(n3));
-                     if (this.switchMode.getSelectedValue().equals("PrePosition")) {
-                        mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(mc.thePlayer.inventory.currentItem));
-                     }
+            if (NoSlowRestItemOption.SWITCH.isSelected() && (this.switchMode.getSelectedValue().equals("PrePosition") || this.switchMode.getSelectedValue().equals("PrePostPosition"))) {
+               int n3 = this.findSwitchHotbarSlot(mc.thePlayer.inventory.currentItem);
+               if (n3 >= 0 && !ClientManagers.moduleManager.scaffold.isToggled()) {
+                  mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(n3));
+                  if (this.switchMode.getSelectedValue().equals("PrePosition")) {
+                     mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(mc.thePlayer.inventory.currentItem));
                   }
                }
-
-               if (NoSlowRestItemOption.SLOT.isSelected() && this.slotMode.getSelectedValue().equals("PrePosition")) {
-                  mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(mc.thePlayer.inventory.currentItem));
-               }
-
-               if (NoSlowRestItemOption.SPAM.isSelected() && this.spamMode.getSelectedValue().equals("PrePosition")) {
-                  mc.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(mc.thePlayer.inventory.getCurrentItem()));
-               }
-
-               if (NoSlowRestItemOption.SPAM2.isSelected() && MoveUtil.isMoving() && mc.thePlayer.ticksExisted % 5 == 0) {
-                  mc.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(new BlockPos(-1, -1, -1), 1, null, 0.0F, 0.0F, 0.0F));
-               }
             }
+
+            if (NoSlowRestItemOption.SLOT.isSelected() && this.slotMode.getSelectedValue().equals("PrePosition")) {
+               mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(mc.thePlayer.inventory.currentItem));
+            }
+
+            if (NoSlowRestItemOption.SPAM.isSelected() && this.spamMode.getSelectedValue().equals("PrePosition")) {
+               mc.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(mc.thePlayer.inventory.getCurrentItem()));
+            }
+
+            if (NoSlowRestItemOption.SPAM2.isSelected() && MoveUtil.isMoving() && mc.thePlayer.ticksExisted % 5 == 0) {
+               mc.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(new BlockPos(-1, -1, -1), 1, null, 0.0F, 0.0F, 0.0F));
+            }
+         }
       }
    }
 
@@ -870,30 +870,34 @@ if (packet instanceof C08PacketPlayerBlockPlacement) {
          if (stringValue.getValue() == stringValue2.getValue()) {
             if (stringValue.getValue() == 0.0) {
                return true;
-            } else {
-               int n = (int)(stringValue.getValue() + 1.0);
-               return booleansSetting.getSelectedValue().equalsIgnoreCase("TicksToNextSlowdownApply") == (this.usingTicks % n == 0);
             }
-         } else if (mc.thePlayer.onGround) {
+
+            int n = (int)(stringValue.getValue() + 1.0);
+            return booleansSetting.getSelectedValue().equalsIgnoreCase("TicksToNextSlowdownApply") == (this.usingTicks % n == 0);
+         }
+
+         if (mc.thePlayer.onGround) {
             if (stringValue2.getValue() == 0.0) {
                return true;
-            } else {
-               int n2 = (int)(stringValue2.getValue() + 1.0);
-               return booleansSetting.getSelectedValue().equalsIgnoreCase("TicksToNextSlowdownApply") == (this.groundUsingTicks % n2 == 0);
             }
-         } else if (stringValue.getValue() == 0.0) {
-            return true;
-         } else {
-            int n3 = (int)(stringValue.getValue() + 1.0);
-            return booleansSetting.getSelectedValue().equalsIgnoreCase("TicksToNextSlowdownApply") == (this.airUsingTicks % n3 == 0);
+
+            int n2 = (int)(stringValue2.getValue() + 1.0);
+            return booleansSetting.getSelectedValue().equalsIgnoreCase("TicksToNextSlowdownApply") == (this.groundUsingTicks % n2 == 0);
          }
-      } else {
-         return true;
+
+         if (stringValue.getValue() == 0.0) {
+            return true;
+         }
+
+         int n3 = (int)(stringValue.getValue() + 1.0);
+         return booleansSetting.getSelectedValue().equalsIgnoreCase("TicksToNextSlowdownApply") == (this.airUsingTicks % n3 == 0);
       }
+
+      return true;
    }
 
    private int findSwitchHotbarSlot(int n) {
-      ArrayList list = new ArrayList();
+      ArrayList<Integer> list = new ArrayList<>();
 
       for (int i = 36; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
          if (mc.thePlayer.inventoryContainer.getSlot(i).getStack() == null && i != n + 36) {
@@ -902,19 +906,23 @@ if (packet instanceof C08PacketPlayerBlockPlacement) {
       }
 
       if (!list.isEmpty()) {
-         return (Integer)list.get(DefaultRandomGenerator.instance.nextInt((byte)0, list.size() - 1));
-      } else if (this.switchOnlyEmptySlot.getValue()) {
-         return -1;
-      } else if (this.switchGomme.getValue()) {
-         return n + (n == 0 ? 1 : -1);
-      } else {
-         int n4 = DefaultRandomGenerator.instance.nextInt((byte)0, (byte)8);
-         if (n4 == n) {
-            this.findSwitchHotbarSlot(n);
-         }
-
-         return n4;
+         return list.get(DefaultRandomGenerator.instance.nextInt((byte)0, list.size() - 1));
       }
+
+      if (this.switchOnlyEmptySlot.getValue()) {
+         return -1;
+      }
+
+      if (this.switchGomme.getValue()) {
+         return n + (n == 0 ? 1 : -1);
+      }
+
+      int n4 = DefaultRandomGenerator.instance.nextInt((byte)0, (byte)8);
+      if (n4 == n) {
+         this.findSwitchHotbarSlot(n);
+      }
+
+      return n4;
    }
 
    private boolean canLegitSprint() {
@@ -990,26 +998,26 @@ if (packet instanceof C08PacketPlayerBlockPlacement) {
                mc.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(mc.thePlayer.inventory.getCurrentItem()));
             }
          } else if (this.isConsumableRestItem(item, currentHeldItem)) {
-               if (NoSlowRestItemOption.TOGGLE.isSelected()) {
-                  mc.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(mc.thePlayer.inventory.getCurrentItem()));
-               }
+            if (NoSlowRestItemOption.TOGGLE.isSelected()) {
+               mc.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(mc.thePlayer.inventory.getCurrentItem()));
+            }
 
-               if (NoSlowRestItemOption.SWITCH.isSelected() && this.switchMode.getSelectedValue().equals("PostPosition")) {
-                  int n3 = this.findSwitchHotbarSlot(mc.thePlayer.inventory.currentItem);
-                  if (n3 >= 0 && !ClientManagers.moduleManager.scaffold.isToggled()) {
-                     mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(n3));
-                     mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(mc.thePlayer.inventory.currentItem));
-                  }
-               }
-
-               if (NoSlowRestItemOption.SLOT.isSelected() && this.slotMode.getSelectedValue().equals("PostPosition")) {
+            if (NoSlowRestItemOption.SWITCH.isSelected() && this.switchMode.getSelectedValue().equals("PostPosition")) {
+               int n3 = this.findSwitchHotbarSlot(mc.thePlayer.inventory.currentItem);
+               if (n3 >= 0 && !ClientManagers.moduleManager.scaffold.isToggled()) {
+                  mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(n3));
                   mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(mc.thePlayer.inventory.currentItem));
                }
-
-               if (NoSlowBowOption.SPAM.isSelected() && this.spamMode.getSelectedValue().equals("PostPosition")) {
-                  mc.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(mc.thePlayer.inventory.getCurrentItem()));
-               }
             }
+
+            if (NoSlowRestItemOption.SLOT.isSelected() && this.slotMode.getSelectedValue().equals("PostPosition")) {
+               mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(mc.thePlayer.inventory.currentItem));
+            }
+
+            if (NoSlowBowOption.SPAM.isSelected() && this.spamMode.getSelectedValue().equals("PostPosition")) {
+               mc.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(mc.thePlayer.inventory.getCurrentItem()));
+            }
+         }
       }
    }
 
@@ -1038,13 +1046,13 @@ if (packet instanceof C08PacketPlayerBlockPlacement) {
                mc.getTimer().timerSpeed = 1.0F;
             }
          } else if (this.isConsumableRestItem(item, currentHeldItem)) {
-               if (NoSlowRestItemOption.TIMER.isSelected()) {
-                  mc.getTimer().timerSpeed = (float)this.timerRest.getValue();
-                  this.timerModified = true;
-               } else {
-                  mc.getTimer().timerSpeed = 1.0F;
-               }
+            if (NoSlowRestItemOption.TIMER.isSelected()) {
+               mc.getTimer().timerSpeed = (float)this.timerRest.getValue();
+               this.timerModified = true;
+            } else {
+               mc.getTimer().timerSpeed = 1.0F;
             }
+         }
       }
    }
 
@@ -1090,22 +1098,22 @@ if (packet instanceof C08PacketPlayerBlockPlacement) {
                mc.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(mc.thePlayer.inventory.getCurrentItem()));
             }
          } else if (this.isConsumableRestItem(item, currentHeldItem)) {
-               if (NoSlowRestItemOption.SWITCH.isSelected() && this.switchMode.getSelectedValue().equals("PostAttack")) {
-                  int n3 = this.findSwitchHotbarSlot(mc.thePlayer.inventory.currentItem);
-                  if (n3 >= 0 && !ClientManagers.moduleManager.scaffold.isToggled()) {
-                     mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(n3));
-                     mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(mc.thePlayer.inventory.currentItem));
-                  }
-               }
-
-               if (NoSlowRestItemOption.SLOT.isSelected() && this.slotMode.getSelectedValue().equals("PostAttack")) {
+            if (NoSlowRestItemOption.SWITCH.isSelected() && this.switchMode.getSelectedValue().equals("PostAttack")) {
+               int n3 = this.findSwitchHotbarSlot(mc.thePlayer.inventory.currentItem);
+               if (n3 >= 0 && !ClientManagers.moduleManager.scaffold.isToggled()) {
+                  mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(n3));
                   mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(mc.thePlayer.inventory.currentItem));
                }
-
-               if (NoSlowRestItemOption.SPAM.isSelected() && this.spamMode.getSelectedValue().equals("PostAttack")) {
-                  mc.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(mc.thePlayer.inventory.getCurrentItem()));
-               }
             }
+
+            if (NoSlowRestItemOption.SLOT.isSelected() && this.slotMode.getSelectedValue().equals("PostAttack")) {
+               mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(mc.thePlayer.inventory.currentItem));
+            }
+
+            if (NoSlowRestItemOption.SPAM.isSelected() && this.spamMode.getSelectedValue().equals("PostAttack")) {
+               mc.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(mc.thePlayer.inventory.getCurrentItem()));
+            }
+         }
       }
    }
 
@@ -1179,37 +1187,37 @@ if (packet instanceof C08PacketPlayerBlockPlacement) {
                mc.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(mc.thePlayer.inventory.getCurrentItem()));
             }
          } else if (this.isConsumableRestItem(item, currentHeldItem)) {
-               if (NoSlowRestItemOption.SWITCH.isSelected() && (this.switchMode.getSelectedValue().equals("PreAttack") || this.switchMode.getSelectedValue().equals("PrePostPosition"))) {
-                  int n3 = this.findSwitchHotbarSlot(mc.thePlayer.inventory.currentItem);
-                  if (n3 >= 0 && !ClientManagers.moduleManager.scaffold.isToggled()) {
-                     if (this.switchMode.getSelectedValue().equals("PreAttack")) {
-                        mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(n3));
-                     }
-
-                     mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(mc.thePlayer.inventory.currentItem));
-                     mc.playerController.currentPlayerItem = mc.thePlayer.inventory.currentItem;
+            if (NoSlowRestItemOption.SWITCH.isSelected() && (this.switchMode.getSelectedValue().equals("PreAttack") || this.switchMode.getSelectedValue().equals("PrePostPosition"))) {
+               int n3 = this.findSwitchHotbarSlot(mc.thePlayer.inventory.currentItem);
+               if (n3 >= 0 && !ClientManagers.moduleManager.scaffold.isToggled()) {
+                  if (this.switchMode.getSelectedValue().equals("PreAttack")) {
+                     mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(n3));
                   }
-               }
 
-               if (NoSlowRestItemOption.SLOT.isSelected() && this.slotMode.getSelectedValue().equals("PreAttack")) {
                   mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(mc.thePlayer.inventory.currentItem));
-               }
-
-               if (NoSlowRestItemOption.SPAM.isSelected() && this.spamMode.getSelectedValue().equals("PreAttack")) {
-                  mc.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(mc.thePlayer.inventory.getCurrentItem()));
-               }
-
-               if (NoSlowRestItemOption.BUG.isSelected()) {
-                  event.setAllowRightClick(false);
-                  if (this.bugBypassState != 3) {
-                     mc.thePlayer.sendQueue.addToSendQueueUnchecked(new C16PacketClientStatus(C16PacketClientStatus.EnumState.OPEN_INVENTORY_ACHIEVEMENT));
-                     mc.thePlayer.stopUsingItem();
-                     mc.thePlayer.closeScreen();
-                     event.cancel();
-                     this.bugBypassState = 3;
-                  }
+                  mc.playerController.currentPlayerItem = mc.thePlayer.inventory.currentItem;
                }
             }
+
+            if (NoSlowRestItemOption.SLOT.isSelected() && this.slotMode.getSelectedValue().equals("PreAttack")) {
+               mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(mc.thePlayer.inventory.currentItem));
+            }
+
+            if (NoSlowRestItemOption.SPAM.isSelected() && this.spamMode.getSelectedValue().equals("PreAttack")) {
+               mc.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(mc.thePlayer.inventory.getCurrentItem()));
+            }
+
+            if (NoSlowRestItemOption.BUG.isSelected()) {
+               event.setAllowRightClick(false);
+               if (this.bugBypassState != 3) {
+                  mc.thePlayer.sendQueue.addToSendQueueUnchecked(new C16PacketClientStatus(C16PacketClientStatus.EnumState.OPEN_INVENTORY_ACHIEVEMENT));
+                  mc.thePlayer.stopUsingItem();
+                  mc.thePlayer.closeScreen();
+                  event.cancel();
+                  this.bugBypassState = 3;
+               }
+            }
+         }
 
          this.lastUsedItemStack = currentHeldItem;
       }
@@ -1251,16 +1259,16 @@ if (packet instanceof C08PacketPlayerBlockPlacement) {
    private boolean isSwitchCustomItem(ItemStack stack) {
       if (stack == null) {
          return false;
-      } else {
-         Item item = stack.getItem();
-         if (!this.isBowItem(item) || !NoSlowBowOption.SWITCH_CUSTOM.isSelected()) {
-            if (!this.isConsumableRestItem(item, stack) || !NoSlowRestItemOption.SWITCH_CUSTOM.isSelected()) {
-               return false;
-            }
-         }
-
-         return true;
       }
+
+      Item item = stack.getItem();
+      if (!this.isBowItem(item) || !NoSlowBowOption.SWITCH_CUSTOM.isSelected()) {
+         if (!this.isConsumableRestItem(item, stack) || !NoSlowRestItemOption.SWITCH_CUSTOM.isSelected()) {
+            return false;
+         }
+      }
+
+      return true;
    }
 
    private boolean isConsumableRestItem(Item item, ItemStack stack) {
@@ -1390,6 +1398,4 @@ if (packet instanceof C08PacketPlayerBlockPlacement) {
    private boolean isSwordSlowdownIntervalGroundVisible() {
       return !this.swordSlowdownInterval.getSelectedValue().equals("None") && NoSlowSwordOption.SLOWDOWN.isSelected() && this.enableIntervals.getValue();
    }
-
-
 }

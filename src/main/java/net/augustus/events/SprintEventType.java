@@ -5,5 +5,4 @@ public enum SprintEventType {
    JUMP_SPRINT,
 
    SPRINT;
-
 }

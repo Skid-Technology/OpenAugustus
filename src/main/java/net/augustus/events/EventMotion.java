@@ -39,7 +39,6 @@ public class EventMotion extends AbstractEvent<MotionListener> {
       return this.yaw;
    }
 
-
    public void setPitch(float f) {
       this.pitch = f;
    }
@@ -98,7 +97,4 @@ public class EventMotion extends AbstractEvent<MotionListener> {
    public void setY(double d) {
       this.y = d;
    }
-
-
-
 }

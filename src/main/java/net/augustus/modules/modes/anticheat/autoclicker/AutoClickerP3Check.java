@@ -95,6 +95,4 @@ public class AutoClickerP3Check extends ModuleMode {
          }
       }
    }
-
-
 }

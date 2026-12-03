@@ -16,7 +16,7 @@ public class MovementRecorder extends Module {
    private final ModeSetting mode;
 
    public MovementRecorder() {
-       super("MovementRecorder", "MovementAufzeichner", Color.GREEN, Categorys.MOVEMENT);
+      super("MovementRecorder", "MovementAufzeichner", Color.GREEN, Categorys.MOVEMENT);
       BiFunction[] biFunctions = new BiFunction[]{
          (obj, obj2) -> new MovementRecordMode((MovementRecorder)obj, (SettingGroup)obj2),
          (obj3, obj4) -> new MovementReplayMode((MovementRecorder)obj3, (SettingGroup)obj4)
@@ -37,5 +37,4 @@ public class MovementRecorder extends Module {
    @Override
    public void updateEventSubscriptions() {
    }
-
 }

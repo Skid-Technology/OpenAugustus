@@ -9,9 +9,8 @@ import net.augustus.clickgui.ClickGuiScreen;
 import net.minecraft.client.gui.GuiChat;
 
 public class NoDiscordRPC extends Module {
-
    public NoDiscordRPC() {
-       super("NoDiscordRPC", "KeinDiscord", new Color(180, 246, 250), Categorys.MISC);
+      super("NoDiscordRPC", "KeinDiscord", new Color(180, 246, 250), Categorys.MISC);
    }
 
    public void onEnable() {
@@ -34,17 +33,14 @@ public class NoDiscordRPC extends Module {
       if (mc.theWorld != null) {
          if (mc.theWorld.isRemote) {
             DiscordRpcManager discordRpcManager = Augustus.getInstance().getDiscordRpcManager();
-            String str = "Ingame";
-            discordRpcManager.updatePresence("Playing lonely in singleplayer", str);
+            discordRpcManager.updatePresence("Playing lonely in singleplayer", "Ingame");
          } else {
             DiscordRpcManager discordRpcManager2 = Augustus.getInstance().getDiscordRpcManager();
-            String str3 = "Cheating";
-            discordRpcManager2.updatePresence("Maybe cheating on ReifenHD.net", str3);
+            discordRpcManager2.updatePresence("Maybe cheating on ReifenHD.net", "Cheating");
          }
       }
    }
 
    public void updateEventSubscriptions() {
    }
-
 }

@@ -4,7 +4,6 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.Vec3;
 
 public class BoxAngleBoundsUtil {
-
    public static final double lerpRange(double[] doubles, double d) {
       return doubles[0] + (doubles[1] - doubles[0]) * d;
    }

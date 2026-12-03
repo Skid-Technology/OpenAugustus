@@ -77,5 +77,4 @@ public class MultiplayerProtocolMenu {
    private static String formatBansDisplayLabel(StringValue booleansSetting) {
       return "Bans: §6" + booleansSetting.getSelectedValue();
    }
-
 }

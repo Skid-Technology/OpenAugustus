@@ -96,15 +96,13 @@ public class PolarFlyMode extends FlyMode {
             this.initDelayTimer.reset();
          } else {
             this.fly.setToggled(false);
-            String str = "§cInvalid starting pos for PolarFly. Please build two blocks up with air to all sites.";
-            this.fly.sendChatMessage(str);
+            this.fly.sendChatMessage("§cInvalid starting pos for PolarFly. Please build two blocks up with air to all sites.");
          }
       }
 
       if (this.waterBucketSlot >= 0) {
          Fly fly2 = this.fly;
-         float f = 90.0F;
-         ClientManagers.rotationController.requestPitch(f, (byte)-90, fly2);
+         ClientManagers.rotationController.requestPitch(90.0F, (byte)-90, fly2);
       }
    }
 
@@ -173,8 +171,7 @@ public class PolarFlyMode extends FlyMode {
          if (optionalInt.isPresent()) {
             this.waterBucketSlot = optionalInt.getAsInt() - 36;
          } else {
-            String str = "§cYou need a water bucket in your hotbar. Fly disabled.";
-            this.fly.sendChatMessage(str);
+            this.fly.sendChatMessage("§cYou need a water bucket in your hotbar. Fly disabled.");
             this.waterBucketSlot = -2;
             this.fly.setToggled(false);
          }
@@ -312,22 +309,22 @@ public class PolarFlyMode extends FlyMode {
    private boolean isNearOrigin(BlockPos pos) {
       if (this.flyingActive) {
          return false;
-      } else {
-         for (int i = -1; i <= 1; i++) {
-            for (int j = -2; j <= 0; j++) {
-               for (int k = -1; k <= 1; k++) {
-                  int n = this.originBlockPos.getX() + i;
-                  int n2 = this.originBlockPos.getY() + j;
-                  int n3 = this.originBlockPos.getZ() + k;
-                  if (n == pos.getX() && n2 == pos.getY() && n3 == pos.getZ()) {
-                     return true;
-                  }
+      }
+
+      for (int i = -1; i <= 1; i++) {
+         for (int j = -2; j <= 0; j++) {
+            for (int k = -1; k <= 1; k++) {
+               int n = this.originBlockPos.getX() + i;
+               int n2 = this.originBlockPos.getY() + j;
+               int n3 = this.originBlockPos.getZ() + k;
+               if (n == pos.getX() && n2 == pos.getY() && n3 == pos.getZ()) {
+                  return true;
                }
             }
          }
-
-         return false;
       }
+
+      return false;
    }
 
    private long getElapsedMs() {
@@ -343,8 +340,6 @@ public class PolarFlyMode extends FlyMode {
    }
 
    private void debugLog(String str) {
-      if (this.debugLogging) {
-      }
    }
 
    private boolean isAdjacentBlockSolid(BlockPos pos, EnumFacing facing) {
@@ -356,7 +351,6 @@ public class PolarFlyMode extends FlyMode {
    }
 
    private boolean hasClearAirAroundPlayer() {
-
       for (int i = -1; i <= 1; i++) {
          for (EnumFacing facing : EnumFacing.VALUES) {
             if (facing.getAxis().isHorizontal()) {
@@ -372,5 +366,4 @@ public class PolarFlyMode extends FlyMode {
 
       return true;
    }
-
 }

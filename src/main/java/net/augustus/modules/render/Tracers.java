@@ -47,7 +47,7 @@ public class Tracers extends Module implements OrientCameraListener, RenderListe
    public float cameraEyeHeight;
 
    public Tracers() {
-       super("Tracers", "Isotopenindikator", new Color(12, 58, 133), Categorys.RENDER);
+      super("Tracers", "Isotopenindikator", new Color(12, 58, 133), Categorys.RENDER);
       this.mode = new StringValue(this, "Mode", "Feet", new String[]{"Feet", "CrossHair"});
       BooleanValue booleanValue = new BooleanValue(this, "StaticColor", false);
       SettingVisibilityCondition condition = () -> {
@@ -127,7 +127,6 @@ public class Tracers extends Module implements OrientCameraListener, RenderListe
    }
 
    private void renderTracersPass(ShaderRenderPass shaderRenderPass) {
-
       for (int i = 0; i < this.targetEntities.size(); i++) {
          this.renderEntityTracer((EntityLivingBase)this.targetEntities.get(i), i, shaderRenderPass);
       }
@@ -144,6 +143,4 @@ public class Tracers extends Module implements OrientCameraListener, RenderListe
    private static boolean isColorVisible() {
       return ClientManagers.moduleManager.tracers.staticColor.getValue();
    }
-
-
 }

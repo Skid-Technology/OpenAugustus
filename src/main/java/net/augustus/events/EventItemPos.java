@@ -41,7 +41,6 @@ public class EventItemPos extends AbstractEvent<ItemPosListener> {
       return this.blockZ;
    }
 
-
    public void setBlockY(double d) {
       this.blockY = d;
    }

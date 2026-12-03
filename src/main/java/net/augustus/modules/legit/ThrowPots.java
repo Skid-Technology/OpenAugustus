@@ -23,19 +23,19 @@ public class ThrowPots extends Module implements SilentSlotListener, ClickListen
    private final RandomizedRangeSettings delayBetweenSwitchAndClick;
    private final RandomizedRangeSettings delayToSwitchToOriginalSlot;
    private final BooleanValue silentSlotSwitching;
-   private final ArrayList queuedPotions;
-   private final ArrayList potionKeybinds;
+   private final ArrayList<TuplePair> queuedPotions;
+   private final ArrayList<TuplePair> potionKeybinds;
    private int ticksSinceSlotSwitch;
    private int ticksSinceThrow;
    private boolean potionThrown;
 
    public ThrowPots() {
-       super("ThrowPots", "SchmeißeTränke", new Color(70, 139, 166), Categorys.LEGIT);
+      super("ThrowPots", "SchmeißeTränke", new Color(70, 139, 166), Categorys.LEGIT);
       this.delayBetweenSwitchAndClick = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "DelayBetweenSwitchAndClick", 1.0, 2.0, 0.0, 5.0, 0)).withoutNotInARow().markAllVisualOnly();
       this.delayToSwitchToOriginalSlot = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "DelayToSwitchToOriginalSlot", 1.0, 2.0, 0.0, 5.0, 0)).withoutNotInARow().markAllVisualOnly();
       this.silentSlotSwitching = new BooleanValue(this, "SilentSlotSwitching", true);
-      this.queuedPotions = new ArrayList();
-      this.potionKeybinds = new ArrayList();
+      this.queuedPotions = new ArrayList<>();
+      this.potionKeybinds = new ArrayList<>();
       this.ticksSinceSlotSwitch = 0;
       this.ticksSinceThrow = 0;
       this.potionThrown = false;
@@ -71,7 +71,7 @@ public class ThrowPots extends Module implements SilentSlotListener, ClickListen
       this.ticksSinceSlotSwitch++;
       this.ticksSinceThrow++;
       if (!this.queuedPotions.isEmpty() && this.canThrowPotion()) {
-         TuplePair tuplePair = (TuplePair)this.queuedPotions.get(0);
+         TuplePair tuplePair = this.queuedPotions.get(0);
          if (this.ticksSinceSlotSwitch > this.delayBetweenSwitchAndClick.getLastIntValue() && mc.thePlayer.inventory.currentItem == (Integer)tuplePair.getSecond() && !this.potionThrown) {
             event.addRightClicks((byte)1);
             this.potionThrown = true;
@@ -92,7 +92,7 @@ public class ThrowPots extends Module implements SilentSlotListener, ClickListen
 
    public void onPostSilentSlot() {
       if (!this.queuedPotions.isEmpty() && this.canThrowPotion()) {
-         TuplePair tuplePair = (TuplePair)this.queuedPotions.get(0);
+         TuplePair tuplePair = this.queuedPotions.get(0);
          if (mc.thePlayer.inventory.currentItem != (Integer)tuplePair.getSecond()) {
             this.resetThrowState();
          }
@@ -105,7 +105,7 @@ public class ThrowPots extends Module implements SilentSlotListener, ClickListen
    public void onToggleKey(EventKey event) {
       int keyCode = event.getKeyCode();
 
-      for (TuplePair tuplePair : (Iterable<TuplePair>)(this.potionKeybinds)) {
+      for (TuplePair tuplePair : this.potionKeybinds) {
          if (((KeybindSetting)tuplePair.getFirst()).getKeyCode() == keyCode) {
             int second = (Integer)tuplePair.getSecond();
             TuplePair tuplePair2 = this.findSplashPotionInHotbar(second);
@@ -129,13 +129,12 @@ public class ThrowPots extends Module implements SilentSlotListener, ClickListen
    }
 
    private TuplePair findSplashPotionInHotbar(int n) {
-
       for (int i = 0; i < 9; i++) {
          ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i + 36).getStack();
          if (stack != null && stack.getItem() instanceof ItemPotion && ItemPotion.isSplash(stack.getMetadata())) {
-            List effects = ((ItemPotion)stack.getItem()).getEffects(stack);
+            List<PotionEffect> effects = ((ItemPotion)stack.getItem()).getEffects(stack);
             if (!effects.isEmpty()) {
-               if (((PotionEffect)effects.get(0)).getPotionID() == n) {
+               if (effects.get(0).getPotionID() == n) {
                   return new TuplePair(stack, i);
                }
             }
@@ -144,5 +143,4 @@ public class ThrowPots extends Module implements SilentSlotListener, ClickListen
 
       return null;
    }
-
 }

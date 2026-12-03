@@ -18,7 +18,7 @@ public class TextInputSetting extends Setting {
    private long lastClickTimeMs;
 
    public TextInputSetting(Module module, String str, String str2, boolean flag, SettingGroup doubleValue) {
-       super(module, doubleValue, str);
+      super(module, doubleValue, str);
       this.labelWidth = -1;
       this.lastClickTimeMs = 0L;
       this.textField = new TextFieldComponent(str2, flag ? StringInputMode.HIDDEN : StringInputMode.DEFAULT);
@@ -47,7 +47,7 @@ public class TextInputSetting extends Setting {
    }
 
    public TextInputSetting(Module module, String str, boolean flag) {
-       this(module, str, "", flag);
+      this(module, str, "", flag);
    }
 
    private boolean matchesSettingName(Setting setting) {
@@ -82,7 +82,7 @@ public class TextInputSetting extends Setting {
    }
 
    public TextInputSetting(Module module, String str, String str2, SettingGroup doubleValue) {
-       this(module, str, str2, false, doubleValue);
+      this(module, str, str2, false, doubleValue);
    }
 
    @Override
@@ -91,23 +91,23 @@ public class TextInputSetting extends Setting {
    }
 
    public TextInputSetting(Module module, String str, String str2, boolean flag) {
-       this(module, str, str2, flag, null);
+      this(module, str, str2, flag, null);
    }
 
    public TextInputSetting(Module module, String str, SettingGroup doubleValue) {
-       this(module, str, "", false, doubleValue);
+      this(module, str, "", false, doubleValue);
    }
 
    public TextInputSetting(Module module, String str, String str2) {
-       this(module, str, str2, false, null);
+      this(module, str, str2, false, null);
    }
 
    public TextInputSetting(Module module, String str, boolean flag, SettingGroup doubleValue) {
-       this(module, str, "", flag, doubleValue);
+      this(module, str, "", flag, doubleValue);
    }
 
    public TextInputSetting(Module module, String str) {
-       this(module, str, "");
+      this(module, str, "");
    }
 
    public String getValue() {
@@ -134,5 +134,4 @@ public class TextInputSetting extends Setting {
    public void setTextFieldValue(String textFieldValue) {
       this.textField.setText(textFieldValue);
    }
-
 }

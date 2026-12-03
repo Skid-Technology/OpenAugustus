@@ -17,9 +17,8 @@ import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.renderer.GlStateManager;
 
 public class CustomGuiBGColor extends Module implements RenderGuiBackgroundListener {
-
    public CustomGuiBGColor() {
-       super("CustomGuiBGColor", "EinstellbareFenserHintergrundfarbe", new Color(235, 190, 127), Categorys.RENDER);
+      super("CustomGuiBGColor", "EinstellbareFenserHintergrundfarbe", new Color(235, 190, 127), Categorys.RENDER);
       new MultiOptionSetting(this, "Guis", CustomGuiBgScreenOption.values());
 
       for (CustomGuiBgScreenOption customGuiBgScreenOption : CustomGuiBgScreenOption.values()) {
@@ -75,5 +74,4 @@ public class CustomGuiBGColor extends Module implements RenderGuiBackgroundListe
          RenderUtil.drawRect(0, 0, screen.width, screen.height, CustomGuiBgScreenOption.getBackgroundColorSetting(customGuiBgScreenOption).getColorInt((byte)0));
       }
    }
-
 }

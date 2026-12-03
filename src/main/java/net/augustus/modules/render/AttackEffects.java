@@ -32,7 +32,7 @@ public class AttackEffects extends Module implements AttackEntityListener {
    }
 
    public AttackEffects() {
-       super("AttackEffects", "AngriffEffekte", new Color(36, 169, 176), Categorys.RENDER);
+      super("AttackEffects", "AngriffEffekte", new Color(36, 169, 176), Categorys.RENDER);
       this.particleSettingsMap = new HashMap();
 
       for (EnumParticleTypes enumParticleTypes : EnumParticleTypes.values()) {
@@ -87,5 +87,4 @@ public class AttackEffects extends Module implements AttackEntityListener {
 
       return sb.toString();
    }
-
 }

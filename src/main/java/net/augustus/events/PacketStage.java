@@ -7,5 +7,4 @@ public enum PacketStage {
    READ_NETTY,
 
    READ;
-
 }

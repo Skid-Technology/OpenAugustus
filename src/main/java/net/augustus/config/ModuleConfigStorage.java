@@ -660,15 +660,21 @@ public class ModuleConfigStorage extends JsonConfigFile {
          for (int i = start; i < n; i++) {
             char ch = s.charAt(i);
             if (inString) {
-               if (escaped) escaped = false;
-               else if (ch == '\\') escaped = true;
-               else if (ch == '"') inString = false;
-            } else {
-               if (ch == '"') inString = true;
-               else if (ch == '[') depth++;
-               else if (ch == ']') {
-                  depth--;
-                  if (depth == 0) return i + 1;
+               if (escaped) {
+                  escaped = false;
+               } else if (ch == '\\') {
+                  escaped = true;
+               } else if (ch == '"') {
+                  inString = false;
+               }
+            } else if (ch == '"') {
+               inString = true;
+            } else if (ch == '[') {
+               depth++;
+            } else if (ch == ']') {
+               depth--;
+               if (depth == 0) {
+                  return i + 1;
                }
             }
          }

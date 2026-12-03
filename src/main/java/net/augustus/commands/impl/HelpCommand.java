@@ -5,7 +5,6 @@ import net.augustus.commands.Command;
 import net.minecraft.util.ChatComponentText;
 
 public class HelpCommand extends Command {
-
    public HelpCommand() {
       super("help");
    }
@@ -17,10 +16,8 @@ public class HelpCommand extends Command {
       for (Command command2 : (Iterable<Command>)(Augustus.getInstance().getCommandManager().getCommands())) {
          command2.helpMessage();
       }
-
    }
 
    public void helpMessage() {
    }
-
 }

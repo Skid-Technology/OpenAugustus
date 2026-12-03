@@ -27,7 +27,7 @@ public class ProxyEntry extends AbstractFeature {
    private final IntegerProperty ping;
 
    public ProxyEntry(ProxyEntry proxyEntry) {
-       this(proxyEntry.getHost(), proxyEntry.getPort(), proxyEntry.getUsername(), proxyEntry.getPassword());
+      this(proxyEntry.getHost(), proxyEntry.getPort(), proxyEntry.getUsername(), proxyEntry.getPassword());
       this.setPing(proxyEntry.getPing());
       this.proxyType.setValue(proxyEntry.getProxyType());
    }
@@ -35,14 +35,14 @@ public class ProxyEntry extends AbstractFeature {
    public boolean matches(ProxyEntry proxyEntry) {
       if (proxyEntry != null) {
          if (proxyEntry.getHost() == null) {
-if (this.getHost() != null) {
-if (proxyEntry.getHost() == null || this.getHost() == null || !proxyEntry.getHost().equals(this.getHost())) {
-               return false;
+            if (this.getHost() != null) {
+               if (proxyEntry.getHost() == null || this.getHost() == null || !proxyEntry.getHost().equals(this.getHost())) {
+                  return false;
+               }
             }
-}
-} else if (proxyEntry.getHost() == null || this.getHost() == null || !proxyEntry.getHost().equals(this.getHost())) {
-               return false;
-            }
+         } else if (proxyEntry.getHost() == null || this.getHost() == null || !proxyEntry.getHost().equals(this.getHost())) {
+            return false;
+         }
 
          if (proxyEntry.getPort() == this.getPort()
             && (
@@ -94,7 +94,7 @@ if (proxyEntry.getHost() == null || this.getHost() == null || !proxyEntry.getHos
    }
 
    public ProxyEntry() {
-       super(null);
+      super(null);
       this.marked = new BooleanProperty(this, "Marked", false);
       this.ip = new StringProperty(this, "IP", "");
       this.port = new IntegerProperty(this, "Port", 0);
@@ -107,7 +107,7 @@ if (proxyEntry.getHost() == null || this.getHost() == null || !proxyEntry.getHos
    }
 
    public ProxyEntry(String str, int n, String str2, String str3, ProxyProtocolType proxyProtocolType) {
-       this(str, n, str2, str3);
+      this(str, n, str2, str3);
       this.proxyType.setValue(proxyProtocolType.getDisplayName());
    }
 
@@ -116,7 +116,7 @@ if (proxyEntry.getHost() == null || this.getHost() == null || !proxyEntry.getHos
    }
 
    private ProxyEntry(String str, int n, String str2, String str3) {
-       super(str + ":" + n);
+      super(str + ":" + n);
       this.marked = new BooleanProperty(this, "Marked", false);
       this.ip = new StringProperty(this, "IP", "");
       this.port = new IntegerProperty(this, "Port", 0);
@@ -181,9 +181,9 @@ if (proxyEntry.getHost() == null || this.getHost() == null || !proxyEntry.getHos
    public boolean equals(Object obj) {
       if (obj instanceof ProxyEntry) {
          return this.matches((ProxyEntry)obj);
-      } else {
-         return super.equals(obj);
       }
+
+      return super.equals(obj);
    }
 
    public int getPort() {
@@ -197,5 +197,4 @@ if (proxyEntry.getHost() == null || this.getHost() == null || !proxyEntry.getHos
    public Proxy toJavaProxy() {
       return this.socketAddress == null ? null : new Proxy(Type.SOCKS, this.socketAddress);
    }
-
 }

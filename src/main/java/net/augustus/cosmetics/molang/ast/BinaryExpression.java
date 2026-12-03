@@ -1,6 +1,5 @@
 package net.augustus.cosmetics.molang.ast;
 
-
 import net.augustus.cosmetics.molang.MolangOperation;
 public class BinaryExpression implements MolangValue {
    public MolangOperation operation;

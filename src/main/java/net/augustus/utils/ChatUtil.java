@@ -12,7 +12,6 @@ import net.minecraft.network.PacketThreadUtil;
 import net.minecraft.util.IChatComponent;
 
 public class ChatUtil implements MC {
-
    private static void printRawChat(String str) {
       if (mc != null && mc.thePlayer != null && mc.theWorld != null && mc.ingameGUI != null && mc.ingameGUI.getChatGUI() != null) {
          IChatComponent component = parseChatComponent(str);
@@ -54,6 +53,4 @@ public class ChatUtil implements MC {
    public static void sendChat(double d) {
       sendChat(d + "");
    }
-
-
 }

@@ -40,7 +40,7 @@ public class MotionModifierSubMode extends AbstractSubMode implements PacketDela
    }
 
    public MotionModifierSubMode(Module module, SettingGroup doubleValue, String str) {
-       super(module, doubleValue, str);
+      super(module, doubleValue, str);
       this.dummy = new Dummy();
       this.motionModifierEngine = new MotionModifierEngine(this.dummy);
       this.motionModifierEngine.initRuleSettings();

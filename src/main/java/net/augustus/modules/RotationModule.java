@@ -35,13 +35,9 @@ public abstract class RotationModule extends Module implements MoveListener, Mov
    public boolean rotating;
 
    public RotationModule(String str, String str2, boolean flag, Color color2, Categorys categorys2) {
-       super(str, str2, flag, color2, categorys2);
-      RangeSetting rangeSetting = new RangeSetting(this, "YawSpeedInRotationModule", 30.0, 50.0, 0.0, 180.0, 0);
-      String str3 = "MaxYawSpeed";
-      this.yawSpeedInRotationModule = rangeSetting.withBoundNames("MinYawSpeed", str3);
-      RangeSetting rangeSetting2 = new RangeSetting(this, "PitchSpeedInRotationModule", 30.0, 50.0, 0.0, 180.0, 0);
-      String str5 = "MaxPitchSpeed";
-      this.pitchSpeedInRotationModule = rangeSetting2.withBoundNames("MinPitchSpeed", str5);
+      super(str, str2, flag, color2, categorys2);
+      this.yawSpeedInRotationModule = new RangeSetting(this, "YawSpeedInRotationModule", 30.0, 50.0, 0.0, 180.0, 0).withBoundNames("MinYawSpeed", "MaxYawSpeed");
+      this.pitchSpeedInRotationModule = new RangeSetting(this, "PitchSpeedInRotationModule", 30.0, 50.0, 0.0, 180.0, 0).withBoundNames("MinPitchSpeed", "MaxPitchSpeed");
       this.randomTypeInRotationModule = (StringValue)new StringValue(
          this, "RandomTypeInRotationModule", "SecureRandom", new String[]{"Random", "SecureRandom", "Gaussian", "Intave"}
       ).withDisplayName("RandomType");
@@ -58,13 +54,9 @@ public abstract class RotationModule extends Module implements MoveListener, Mov
    }
 
    public RotationModule(String str, String str2, Color color2, Categorys categorys2) {
-       super(str, str2, color2, categorys2);
-      RangeSetting rangeSetting = new RangeSetting(this, "YawSpeedInRotationModule", 30.0, 50.0, 0.0, 180.0, 0);
-      String str3 = "MaxYawSpeed";
-      this.yawSpeedInRotationModule = rangeSetting.withBoundNames("MinYawSpeed", str3);
-      RangeSetting rangeSetting2 = new RangeSetting(this, "PitchSpeedInRotationModule", 30.0, 50.0, 0.0, 180.0, 0);
-      String str5 = "MaxPitchSpeed";
-      this.pitchSpeedInRotationModule = rangeSetting2.withBoundNames("MinPitchSpeed", str5);
+      super(str, str2, color2, categorys2);
+      this.yawSpeedInRotationModule = new RangeSetting(this, "YawSpeedInRotationModule", 30.0, 50.0, 0.0, 180.0, 0).withBoundNames("MinYawSpeed", "MaxYawSpeed");
+      this.pitchSpeedInRotationModule = new RangeSetting(this, "PitchSpeedInRotationModule", 30.0, 50.0, 0.0, 180.0, 0).withBoundNames("MinPitchSpeed", "MaxPitchSpeed");
       this.randomTypeInRotationModule = (StringValue)new StringValue(
          this, "RandomTypeInRotationModule", "SecureRandom", new String[]{"Random", "SecureRandom", "Gaussian", "Intave"}
       ).withDisplayName("RandomType");
@@ -183,8 +175,8 @@ public abstract class RotationModule extends Module implements MoveListener, Mov
             f6 += this.computeRandomOffset(f5);
             break;
          case "OnlyRotation":
-            double d = (double)MathHelper.wrapAngleTo180_float(f - rotation.yaw);
-            double d2 = (double)MathHelper.wrapAngleTo180_float(f2 - rotation.pitch);
+            double d = MathHelper.wrapAngleTo180_float(f - rotation.yaw);
+            double d2 = MathHelper.wrapAngleTo180_float(f2 - rotation.pitch);
             if (!((double)(-f3) <= d) || !(d <= (double)f3) || !((double)(-f4) <= d2) || !(d2 <= (double)f4)) {
                f5 += this.computeRandomOffset(f6);
                f6 += this.computeRandomOffset(f5);
@@ -200,20 +192,20 @@ public abstract class RotationModule extends Module implements MoveListener, Mov
             float f13 = this.computeRandomOffset(f5);
             float f14 = this.computeRandomOffset(f5);
             RandomNumberGenerator instance = DefaultRandomGenerator.instance;
-            double d3 = (double)Math.max(f7, f8);
-            double d4 = (double)Math.min(f7, f8);
+            double d3 = Math.max(f7, f8);
+            double d4 = Math.min(f7, f8);
             f5 += instance.nextSecureFloat(d4, d3);
             instance = DefaultRandomGenerator.instance;
-            double d5 = (double)Math.max(f9, f10);
-            double d6 = (double)Math.min(f9, f10);
+            double d5 = Math.max(f9, f10);
+            double d6 = Math.min(f9, f10);
             f5 += instance.nextSecureFloat(d6, d5);
             instance = DefaultRandomGenerator.instance;
-            double d7 = (double)Math.max(f11, f12);
-            double d8 = (double)Math.min(f11, f12);
+            double d7 = Math.max(f11, f12);
+            double d8 = Math.min(f11, f12);
             f6 += instance.nextSecureFloat(d8, d7);
             instance = DefaultRandomGenerator.instance;
-            double d9 = (double)Math.max(f13, f14);
-            double d10 = (double)Math.min(f13, f14);
+            double d9 = Math.max(f13, f14);
+            double d10 = Math.min(f13, f14);
             f6 += instance.nextSecureFloat(d10, d9);
       }
 
@@ -236,9 +228,7 @@ public abstract class RotationModule extends Module implements MoveListener, Mov
             double d2 = -value;
             return DefaultRandomGenerator.instance.nextSecureFloat(d2, value);
          case "Intave":
-            double d3 = 2.0;
-            double d4 = 1.0;
-            return (float)((double)((float)((double)DefaultRandomGenerator.instance.nextSecureFloat(d4, d3) * value)) * Math.sin((double)f * Math.PI));
+            return (float)((double)((float)((double)DefaultRandomGenerator.instance.nextSecureFloat(1.0, 2.0) * value)) * Math.sin((double)f * Math.PI));
          default:
             return 1.0F;
       }
@@ -285,5 +275,4 @@ public abstract class RotationModule extends Module implements MoveListener, Mov
    private boolean isSilentMoveFixIntaveVisible() {
       return this.silentMoveFix.isVisible() && !this.silentMoveFix.getSelectedValue().equals("None");
    }
-
 }

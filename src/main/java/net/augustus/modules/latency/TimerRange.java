@@ -65,7 +65,7 @@ public class TimerRange extends Module implements PacketDelayListener, MoveInput
    private final ArrayList forwardMovePatterns;
 
    public TimerRange() {
-       super("TimerRange", "ZeitDistanz", new Color(23, 233, 123), Categorys.LATENCY);
+      super("TimerRange", "ZeitDistanz", new Color(23, 233, 123), Categorys.LATENCY);
       this.timerBalanceMs = 0L;
       this.balanceRecoveryTimer = new TimeHelper();
       this.activationDelayTimer = new TimeHelper();
@@ -323,8 +323,4 @@ public class TimerRange extends Module implements PacketDelayListener, MoveInput
          }
       }
    }
-
-
-
-
 }

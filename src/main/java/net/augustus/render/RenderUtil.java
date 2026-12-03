@@ -247,7 +247,7 @@ public class RenderUtil implements MC {
    public static void drawTileEntityEspBox(TileEntity tileEntity, int n, float f, float f2, double d, boolean flag) {
       BlockPos pos = tileEntity.getPos();
       double d2 = (double)((float)pos.getX() + 0.0625F);
-      double y = (double)pos.getY();
+      double y = pos.getY();
       double d3 = (double)((float)pos.getZ() + 0.0625F);
       double d4 = (double)((float)pos.getX() + 0.9375F);
       double d5 = (double)((float)pos.getY() + 0.875F);
@@ -450,7 +450,6 @@ public class RenderUtil implements MC {
       worldRenderer.pos(d4, d5, d3).endVertex();
       instance.draw();
    }
-
 
    public static void drawWireframeBox(AxisAlignedBB box) {
       drawWireframeBox(box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ);
@@ -1091,7 +1090,7 @@ public class RenderUtil implements MC {
 
    public static void scissorRect(float x, float y, float x2, float y2) {
       ScaledResolution sr = new ScaledResolution(mc);
-      float scaleFactor = (float)sr.getScaleFactor();
+      float scaleFactor = sr.getScaleFactor();
       GL11.glScissor(
          (int)(x * scaleFactor), (int)((sr.getScaledHeight_double() - (double)y2) * (double)scaleFactor), (int)((x2 - x) * scaleFactor), (int)((y2 - y) * scaleFactor)
       );
@@ -1362,7 +1361,4 @@ public class RenderUtil implements MC {
          (float)(glColor >> 16 & 0xFF) / 255.0F, (float)(glColor >> 8 & 0xFF) / 255.0F, (float)(glColor & 0xFF) / 255.0F, (float)(glColor >> 24 & 0xFF) / 255.0F
       );
    }
-
-
-
 }

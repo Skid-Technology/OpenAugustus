@@ -10,9 +10,9 @@ public class FastLadderMotionModifier extends MotionModifierEngine {
    public final MotionModifierFastLadderMode motionModifierFastLadderMode;
 
    public FastLadderMotionModifier(MotionModifierFastLadderMode mode, Module module, FastLadder fastLadder2) {
-       super(module);
-       this.motionModifierFastLadderMode = mode;
-       this.fastLadder = fastLadder2;
+      super(module);
+      this.motionModifierFastLadderMode = mode;
+      this.fastLadder = fastLadder2;
    }
 
    @Override

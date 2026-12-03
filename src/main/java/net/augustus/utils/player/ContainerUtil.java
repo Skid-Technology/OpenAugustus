@@ -16,29 +16,28 @@ import net.minecraft.inventory.Slot;
 import net.minecraft.util.ChatComponentTranslation;
 
 public class ContainerUtil implements MC {
-
    public static boolean isValidChest(GuiChest guiChest, String str, boolean flag, StringListSetting stringListSetting) {
       if (str.equals("Always")) {
          return true;
-      } else {
-         String name = guiChest.lowerChestInventory.getName();
-         boolean flag2 = false;
-         if (guiChest.lowerChestInventory instanceof InventoryBasic) {
-            InventoryBasic lowerChestInventory = (InventoryBasic)guiChest.lowerChestInventory;
-
-            try {
-               String asString = IChatComponent.Serializer.componentToJsonObject(lowerChestInventory.getDisplayNameComponent()).get("translate").getAsString();
-               flag2 = asString.equals("container.enderchest") && !flag || asString.equals("container.chestDouble") || asString.equals("container.chest");
-            } catch (Exception e) {
-            }
-         }
-
-         return name.equals(new ChatComponentTranslation("container.enderchest", new Object[0]).getUnformattedText()) && !flag
-            || name.equals(new ChatComponentTranslation("container.chestDouble", new Object[0]).getUnformattedText())
-            || name.equals(new ChatComponentTranslation("container.chest", new Object[0]).getUnformattedText())
-            || flag2
-            || str.equals("CustomChest") && ((AbstractListSetting)stringListSetting).contains(name);
       }
+
+      String name = guiChest.lowerChestInventory.getName();
+      boolean flag2 = false;
+      if (guiChest.lowerChestInventory instanceof InventoryBasic) {
+         InventoryBasic lowerChestInventory = (InventoryBasic)guiChest.lowerChestInventory;
+
+         try {
+            String asString = IChatComponent.Serializer.componentToJsonObject(lowerChestInventory.getDisplayNameComponent()).get("translate").getAsString();
+            flag2 = asString.equals("container.enderchest") && !flag || asString.equals("container.chestDouble") || asString.equals("container.chest");
+         } catch (Exception e) {
+         }
+      }
+
+      return name.equals(new ChatComponentTranslation("container.enderchest", new Object[0]).getUnformattedText()) && !flag
+         || name.equals(new ChatComponentTranslation("container.chestDouble", new Object[0]).getUnformattedText())
+         || name.equals(new ChatComponentTranslation("container.chest", new Object[0]).getUnformattedText())
+         || flag2
+         || str.equals("CustomChest") && ((AbstractListSetting)stringListSetting).contains(name);
    }
 
    public static void shiftClickSlot(Container container, String str, Slot slot, Runnable runnable) {
@@ -141,6 +140,4 @@ public class ContainerUtil implements MC {
       int slotNumber = slot.slotNumber;
       mc.playerController.windowClick(windowId, slotNumber, n, 0, mc.thePlayer);
    }
-
-
 }

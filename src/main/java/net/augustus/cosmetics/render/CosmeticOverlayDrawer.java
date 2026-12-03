@@ -6,7 +6,6 @@ import net.minecraft.client.renderer.WorldRenderer;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 
 public class CosmeticOverlayDrawer {
-
    public static void drawTexturedQuad(float f, float f2, float f3, float f4) {
       float f5 = 0.0F;
       float f6 = 0.0F;

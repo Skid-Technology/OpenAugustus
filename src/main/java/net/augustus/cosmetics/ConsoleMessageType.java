@@ -16,7 +16,6 @@ public enum ConsoleMessageType {
       return this.prefix;
    }
 
-
    public Color getColor() {
       return this.color;
    }
@@ -25,6 +24,4 @@ public enum ConsoleMessageType {
       this.color = color2;
       this.prefix = str;
    }
-
-
 }

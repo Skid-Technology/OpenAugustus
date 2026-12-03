@@ -6,7 +6,7 @@ import net.augustus.cosmetics.ui.CosmeticsWidgetList;
 import java.util.ArrayList;
 
 public class CosmeticsMenuGui {
-   private ArrayList tabs = new ArrayList();
+   private ArrayList<CosmeticsMenuTab> tabs = new ArrayList<>();
    private boolean popupOpen;
    private int height;
    private static CosmeticsMenuHook menuHook;
@@ -48,7 +48,7 @@ public class CosmeticsMenuGui {
       }
 
       if (this.tabs.size() > this.selectedTabIndex) {
-         CosmeticsMenuTab cosmeticsMenuTab = (CosmeticsMenuTab)this.tabs.get(this.selectedTabIndex);
+         CosmeticsMenuTab cosmeticsMenuTab = this.tabs.get(this.selectedTabIndex);
          if (!cosmeticsMenuTab.isListLayout()) {
             cosmeticsMenuTab.getElements().forEach(obj -> dispatchKeyTyped(typedChar, keyCode, (CosmeticsMenuElement)obj));
          }
@@ -79,7 +79,7 @@ public class CosmeticsMenuGui {
       return 22;
    }
 
-   public ArrayList getTabs() {
+   public ArrayList<CosmeticsMenuTab> getTabs() {
       return this.tabs;
    }
 
@@ -93,14 +93,14 @@ public class CosmeticsMenuGui {
 
    public void refreshLayout() {
       if (this.tabs.size() - 1 >= this.selectedTabIndex) {
-         for (CosmeticsMenuTab cosmeticsMenuTab : (Iterable<CosmeticsMenuTab>)(this.tabs)) {
+         for (CosmeticsMenuTab cosmeticsMenuTab : this.tabs) {
             for (int i = 0; i < cosmeticsMenuTab.getElements().size(); i++) {
                ((CosmeticsMenuElement)cosmeticsMenuTab.getElements().get(i)).attachToGui(this, i);
             }
          }
 
          this.gridScrollRow = 0;
-         int size = ((CosmeticsMenuTab)this.tabs.get(this.selectedTabIndex)).getElements().size();
+         int size = this.tabs.get(this.selectedTabIndex).getElements().size();
          this.gridScrollable = size > this.gridColumns * this.visibleGridRows;
          this.totalGridRows = Math.round((float)size / (float)this.gridColumns);
       }
@@ -111,8 +111,8 @@ public class CosmeticsMenuGui {
       this.gridScrollRow = this.gridScrollRow + this.visibleGridRows > this.totalGridRows ? this.totalGridRows - this.visibleGridRows : this.gridScrollRow;
       this.gridScrollRow = this.gridScrollRow < 0 ? 0 : this.gridScrollRow;
 
-      for (int i = 0; i < ((CosmeticsMenuTab)this.tabs.get(this.selectedTabIndex)).getElements().size(); i++) {
-         CosmeticsMenuElement cosmeticsMenuElement = (CosmeticsMenuElement)((CosmeticsMenuTab)this.tabs.get(this.selectedTabIndex)).getElements().get(i);
+      for (int i = 0; i < this.tabs.get(this.selectedTabIndex).getElements().size(); i++) {
+         CosmeticsMenuElement cosmeticsMenuElement = (CosmeticsMenuElement)(this.tabs.get(this.selectedTabIndex)).getElements().get(i);
          if (i < this.gridScrollRow * this.gridColumns || i > (this.gridScrollRow + this.visibleGridRows) * this.gridColumns) {
             cosmeticsMenuElement.setHovered(false);
          }
@@ -135,8 +135,6 @@ public class CosmeticsMenuGui {
    }
 
    public void onTick() {
-      if (this.tabs.size() > this.selectedTabIndex && ((CosmeticsMenuTab)this.tabs.get(this.selectedTabIndex)).isListLayout()) {
-      }
    }
 
    public int getScrollbarTopY() {
@@ -153,7 +151,7 @@ public class CosmeticsMenuGui {
                this.scrollGrid(n3);
             }
 
-            if (((CosmeticsMenuTab)this.tabs.get(this.selectedTabIndex)).isListLayout() && this.mainWidgetList.isScrollable() && n < this.getContentRightX()) {
+            if (this.tabs.get(this.selectedTabIndex).isListLayout() && this.mainWidgetList.isScrollable() && n < this.getContentRightX()) {
                this.mainWidgetList.scroll(n3);
             }
 
@@ -163,7 +161,6 @@ public class CosmeticsMenuGui {
          }
       }
    }
-
 
    public boolean isScrollable() {
       return this.gridScrollable || this.mainWidgetList.isScrollable();
@@ -181,7 +178,7 @@ public class CosmeticsMenuGui {
       if (n >= this.getSidebarLeftX() && n <= this.getContentLeftX() && n2 >= this.getHeaderHeight() + 2 && n2 <= this.getHeight()) {
          int n3 = this.tabScrollOffset + (n2 - this.getHeaderHeight() + 2) / 21;
          if (this.tabs.size() > n3) {
-            CosmeticsMenuTab cosmeticsMenuTab = (CosmeticsMenuTab)this.tabs.get(n3);
+            CosmeticsMenuTab cosmeticsMenuTab = this.tabs.get(n3);
             if (cosmeticsMenuTab == DIVIDER_TAB || cosmeticsMenuTab == SPACER_TAB) {
                return;
             }
@@ -222,7 +219,7 @@ public class CosmeticsMenuGui {
 
       this.popupOpen = flag;
 
-      for (CosmeticsMenuElement cosmeticsMenuElement2 : (Iterable<CosmeticsMenuElement>)(((CosmeticsMenuTab)this.tabs.get(this.selectedTabIndex)).getElements())) {
+      for (CosmeticsMenuElement cosmeticsMenuElement2 : (Iterable<CosmeticsMenuElement>)(this.tabs.get(this.selectedTabIndex).getElements())) {
          cosmeticsMenuElement2.setInteractable(!this.popupOpen);
          if (!flag && cosmeticsMenuElement2 instanceof CosmeticsMenuEntry) {
             ((CosmeticsMenuEntry)cosmeticsMenuElement2).withPopupActive(false);
@@ -256,7 +253,7 @@ public class CosmeticsMenuGui {
          this.popupWidgetList.layout(this.getContentRightX() + (this.isScrollable() ? 5 : 0), this.getHeight(), this.selectedRowIndex);
       }
 
-      if (this.tabs.size() > this.selectedTabIndex && ((CosmeticsMenuTab)this.tabs.get(this.selectedTabIndex)).isListLayout()) {
+      if (this.tabs.size() > this.selectedTabIndex && this.tabs.get(this.selectedTabIndex).isListLayout()) {
          CosmeticsWidgetList mainWidgetList2 = this.mainWidgetList;
          int height3 = this.getHeight();
          mainWidgetList2.layout(this.getContentLeftX(), height3);
@@ -266,7 +263,7 @@ public class CosmeticsMenuGui {
    public String getSelectedTabTitle() {
       String str;
       if (this.tabs.size() > this.selectedTabIndex) {
-         str = ((CosmeticsMenuTab)this.tabs.get(this.selectedTabIndex)).getEffectiveTitle();
+         str = this.tabs.get(this.selectedTabIndex).getEffectiveTitle();
       } else {
          str = "";
       }
@@ -281,7 +278,7 @@ public class CosmeticsMenuGui {
 
       this.handleTabClick(mouseX, mouseY);
       if (this.tabs.size() > this.selectedTabIndex) {
-         CosmeticsMenuTab cosmeticsMenuTab = (CosmeticsMenuTab)this.tabs.get(this.selectedTabIndex);
+         CosmeticsMenuTab cosmeticsMenuTab = this.tabs.get(this.selectedTabIndex);
          if (!cosmeticsMenuTab.isListLayout()) {
             cosmeticsMenuTab.getElements().forEach(obj -> {
                ((CosmeticsMenuElement)obj).mouseClicked(mouseX, mouseY, mouseButton);
@@ -310,7 +307,7 @@ public class CosmeticsMenuGui {
 
    public void mouseReleased(int mouseX, int mouseY, int state) {
       if (this.tabs.size() > this.selectedTabIndex) {
-         CosmeticsMenuTab cosmeticsMenuTab = (CosmeticsMenuTab)this.tabs.get(this.selectedTabIndex);
+         CosmeticsMenuTab cosmeticsMenuTab = this.tabs.get(this.selectedTabIndex);
          if (!cosmeticsMenuTab.isListLayout()) {
             cosmeticsMenuTab.getElements().forEach(obj -> ((CosmeticsMenuElement)obj).mouseReleased(mouseX, mouseY));
          }
@@ -326,7 +323,7 @@ public class CosmeticsMenuGui {
    }
 
    public CosmeticsMenuTab getSelectedTab() {
-      return (CosmeticsMenuTab)this.tabs.get(this.selectedTabIndex);
+      return this.tabs.get(this.selectedTabIndex);
    }
 
    private static void dispatchKeyTyped(char ch, int n, CosmeticsMenuElement cosmeticsMenuElement) {
@@ -360,7 +357,7 @@ public class CosmeticsMenuGui {
             }
 
             for (int j = this.tabScrollOffset; j < this.tabs.size(); j++) {
-               CosmeticsMenuTab cosmeticsMenuTab = (CosmeticsMenuTab)this.tabs.get(j);
+               CosmeticsMenuTab cosmeticsMenuTab = this.tabs.get(j);
                if (n3 + b + b > this.height) {
                   break;
                }
@@ -410,21 +407,19 @@ public class CosmeticsMenuGui {
                n3 += b;
             }
 
-            if (this.gridScrollable && !((CosmeticsMenuTab)this.tabs.get(this.selectedTabIndex)).isListLayout()) {
+            if (this.gridScrollable && !this.tabs.get(this.selectedTabIndex).isListLayout()) {
                this.renderer.drawGridScrollbar();
             }
 
-            if ((this.popupOpen || ((CosmeticsMenuTab)this.tabs.get(this.selectedTabIndex)).isListLayout()) && this.mainWidgetList.isScrollable()) {
+            if ((this.popupOpen || this.tabs.get(this.selectedTabIndex).isListLayout()) && this.mainWidgetList.isScrollable()) {
                CosmeticsWidgetList mainWidgetList2 = this.mainWidgetList;
                this.renderer.drawListScrollbar(mainWidgetList2);
             }
 
             if (this.popupOpen) {
-               float f3 = 180.0F;
-               this.renderer.setPopupOverlay(true, f3);
+               this.renderer.setPopupOverlay(true, 180.0F);
                this.popupWidgetList.draw(obj, n, n2, (short)150);
-               float f4 = 0.0F;
-               this.renderer.setPopupOverlay(false, f4);
+               this.renderer.setPopupOverlay(false, 0.0F);
             }
          }
       }
@@ -437,7 +432,4 @@ public class CosmeticsMenuGui {
    public int getHeight() {
       return this.height;
    }
-
-
-
 }

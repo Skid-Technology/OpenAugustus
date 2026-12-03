@@ -31,7 +31,7 @@ public class CustomPacketCriticalsMode extends CriticalsMode implements AttackEn
    private int attackIntervalCounter;
 
    public CustomPacketCriticalsMode(Criticals criticals, SettingGroup doubleValue) {
-       super(criticals, doubleValue, "CustomPacket");
+      super(criticals, doubleValue, "CustomPacket");
       this.useC06 = (BooleanValue)new BooleanValue(this.parentModule, "UseC06", false, this.modeSetting).withVisibility(() -> this.isSelected());
       this.interval = new DoubleValue(this.parentModule, "Interval", 3.0, 0.0, 10.0, 0, this.modeSetting).visibleWhen(() -> this.isSelected());
       this.sendFirst = (BooleanValue)new BooleanValue(this.parentModule, "SendFirst", true, this.modeSetting).withVisibility(() -> this.isSelected());
@@ -143,5 +143,4 @@ public class CustomPacketCriticalsMode extends CriticalsMode implements AttackEn
    private boolean isFirstOnGroundVisible() {
       return this.isSelected() && this.sendFirst.getValue();
    }
-
 }

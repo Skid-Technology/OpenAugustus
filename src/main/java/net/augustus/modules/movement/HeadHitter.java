@@ -18,7 +18,7 @@ public class HeadHitter extends Module implements MoveInputListener, UpdateListe
    private final BooleanValue inInventory;
 
    public HeadHitter() {
-       super("HeadHitter", "KopfStoßer", new Color(230, 250, 175), Categorys.MOVEMENT);
+      super("HeadHitter", "KopfStoßer", new Color(230, 250, 175), Categorys.MOVEMENT);
       this.onlyWhileMoving = new BooleanValue(this, "OnlyWhileMoving", true);
       this.onlyWhileJumping = new BooleanValue(this, "OnlyWhileJumping", true);
       this.notWhileSneaking = new BooleanValue(this, "NotWhileSneaking", true);
@@ -57,5 +57,4 @@ public class HeadHitter extends Module implements MoveInputListener, UpdateListe
          && (MoveUtil.isMoving() || !this.onlyWhileMoving.getValue())
          && mc.theWorld.getBlockState(mc.thePlayer.posX, mc.thePlayer.lastGroundY + 2.0, mc.thePlayer.posZ).getBlock().isFullBlock();
    }
-
 }

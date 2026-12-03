@@ -6,7 +6,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.util.ResourceLocation;
 
 public class MinecraftCosmeticModelLoader extends CosmeticModelLoader {
-
    @Override
    public void registerModelTexture(String str, BufferedImage image) {
       ResourceLocation location = new ResourceLocation("morecosmetics/" + str);
@@ -14,10 +13,6 @@ public class MinecraftCosmeticModelLoader extends CosmeticModelLoader {
    }
 
    public MinecraftCosmeticModelLoader() {
-       super();
+      super();
    }
-
-
-
-
 }

@@ -125,9 +125,9 @@ public class ClickPatternRecorder implements TickListener, MC {
          this.recorderThread = new Thread(() -> this.recordLoop());
          this.recorderThread.start();
          return true;
-      } else {
-         return false;
       }
+
+      return false;
    }
 
    public synchronized boolean isRunning() {
@@ -135,7 +135,7 @@ public class ClickPatternRecorder implements TickListener, MC {
    }
 
    private void recordLoop() {
-      ArrayList list = new ArrayList();
+      ArrayList<Integer> list = new ArrayList<>();
       int keyCode = mc.gameSettings.keyBindAttack.getKeyCode();
       long currentTimeMs = System.currentTimeMillis();
       boolean flag = false;
@@ -158,7 +158,7 @@ public class ClickPatternRecorder implements TickListener, MC {
             JsonArray array = new JsonArray();
             JsonArray array2 = new JsonArray();
 
-            for (int n : (Iterable<Integer>)(list)) {
+            for (int n : list) {
                array.add(n);
             }
 
@@ -208,5 +208,4 @@ public class ClickPatternRecorder implements TickListener, MC {
          }
       }
    }
-
 }

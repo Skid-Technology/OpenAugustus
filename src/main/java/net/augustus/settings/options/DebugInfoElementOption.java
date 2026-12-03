@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum DebugInfoElementOption implements SelectableOption {
    FPS("FPS"),
@@ -17,9 +16,9 @@ public enum DebugInfoElementOption implements SelectableOption {
    DATE("Date"),
    TIME("Time");
 
-private boolean selected = true;
+   private boolean selected = true;
    private final String name;
-private DebugInfoElementOption(String str) {
+   private DebugInfoElementOption(String str) {
       this.name = str;
    }
 

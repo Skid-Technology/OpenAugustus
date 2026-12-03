@@ -5,7 +5,6 @@ import java.util.List;
 import net.augustus.modules.Module;
 
 public abstract class AbstractListSetting extends Setting {
-
    public int size() {
       return this.getList().size();
    }
@@ -48,7 +47,7 @@ public abstract class AbstractListSetting extends Setting {
    }
 
    public AbstractListSetting(Module module, String str) {
-       super(module, null, str, false);
+      super(module, null, str, false);
       ClientManagers.settingManager.getSettings().add(this);
    }
 }

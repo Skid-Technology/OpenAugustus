@@ -33,7 +33,7 @@ public class AutoUse extends Module implements SilentSlotListener, ClickListener
    private boolean usingItem;
 
    public AutoUse() {
-       super("AutoUse", "AutomatischeBenutzung", new Color(162, 242, 184), Categorys.PLAYER);
+      super("AutoUse", "AutomatischeBenutzung", new Color(162, 242, 184), Categorys.PLAYER);
       this.minimumDelayBetweenUsages = new RandomizedRangeSettings(this, "Minimum delay between usages", 10.0, 20.0, 0.0, 200.0, 2);
       this.tickDelayAfterSlotSwitch = new RandomizedRangeSettings(this, "Tick delay after slot switch", 2.0, 4.0, 0.0, 10.0, 0);
       this.tickDelayBeforeBackswitch = new RandomizedRangeSettings(this, "Tick delay before backswitch", 2.0, 4.0, 0.0, 10.0, 0);
@@ -146,5 +146,4 @@ public class AutoUse extends Module implements SilentSlotListener, ClickListener
 
       return -1;
    }
-
 }

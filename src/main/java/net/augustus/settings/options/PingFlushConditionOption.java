@@ -23,11 +23,11 @@ public enum PingFlushConditionOption implements SelectableOption {
    SLOT_SWITCH("SlotSwitch", false),
    WORLD_CHANGE("WorldChange", false);
 
-private final String name;
+   private final String name;
    private boolean selected = true;
    private DoubleValue flushDurationSetting;
    private final TimeHelper timeHelper = new TimeHelper();
-private PingFlushConditionOption(String str, boolean flag) {
+   private PingFlushConditionOption(String str, boolean flag) {
       this.name = str;
       this.selected = flag;
    }

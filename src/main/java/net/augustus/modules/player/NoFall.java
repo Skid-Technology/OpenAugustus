@@ -68,7 +68,7 @@ public class NoFall extends Module implements ClickListener, TickListener, Packe
    private final TimeHelper timeHelper;
 
    public NoFall() {
-       super("NoFall", "KeinFallen", new Color(222, 80, 95, 255), Categorys.PLAYER);
+      super("NoFall", "KeinFallen", new Color(222, 80, 95, 255), Categorys.PLAYER);
       this.mode = new StringValue(
          this, "Mode", "OnGround2", new String[]{"OnGround1", "OnGround2", "NoGround", "Stop", "Legit", "Verus", "AAC3", "Collision", "Vulcan"}
       );
@@ -388,21 +388,21 @@ public class NoFall extends Module implements ClickListener, TickListener, Packe
       OptionalInt optionalInt = containerSlotQuery.filterItem(predicate).findFirstSlotIndex();
       if (optionalInt.isPresent()) {
          return optionalInt.getAsInt() - 36;
-      } else {
-         if (this.useWebs.getValue()) {
-            containerSlotQuery = ContainerSlotQuery.of(mc.thePlayer.inventoryContainer);
-            containerSlotQuery = containerSlotQuery.fromSlot((byte)36);
-            Predicate predicate2 = obj2 -> {
-               return obj2 != null && obj2.equals(Item.getItemById(30)) && !mc.thePlayer.isInWater();
-            };
-            OptionalInt optionalInt2 = containerSlotQuery.filterItem(predicate2).findFirstSlotIndex();
-            if (optionalInt2.isPresent()) {
-               return optionalInt2.getAsInt() - 36;
-            }
-         }
-
-         return -1;
       }
+
+      if (this.useWebs.getValue()) {
+         containerSlotQuery = ContainerSlotQuery.of(mc.thePlayer.inventoryContainer);
+         containerSlotQuery = containerSlotQuery.fromSlot((byte)36);
+         Predicate predicate2 = obj2 -> {
+            return obj2 != null && obj2.equals(Item.getItemById(30)) && !mc.thePlayer.isInWater();
+         };
+         OptionalInt optionalInt2 = containerSlotQuery.filterItem(predicate2).findFirstSlotIndex();
+         if (optionalInt2.isPresent()) {
+            return optionalInt2.getAsInt() - 36;
+         }
+      }
+
+      return -1;
    }
 
    private boolean isSneakWhileItemPlaceVisible() {
@@ -424,6 +424,4 @@ public class NoFall extends Module implements ClickListener, TickListener, Packe
    private boolean isMinFallDistVisible() {
       return this.mode.getSelectedValue().equals("OnGround1");
    }
-
-
 }

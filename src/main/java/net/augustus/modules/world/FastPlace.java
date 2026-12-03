@@ -42,7 +42,7 @@ public class FastPlace extends Module implements ClickListener, SilentSlotListen
    private int postEdgePauseTicks;
 
    public FastPlace() {
-       super("FastPlace", "SchnellPlatzierung", new Color(54, 144, 217), Categorys.WORLD);
+      super("FastPlace", "SchnellPlatzierung", new Color(54, 144, 217), Categorys.WORLD);
       this.items = (MultiOptionSetting)(new MultiOptionSetting(this, "Items", FastPlaceItemOption.values())).markVisualOnly();
       this.onlyOnClick = (BooleanValue)(new BooleanValue(this, "OnlyOnClick", true)).markVisualOnly();
       this.placedBlockThisTick = false;
@@ -66,8 +66,7 @@ public class FastPlace extends Module implements ClickListener, SilentSlotListen
             this.autoSwap = (BooleanValue)(new BooleanValue(this, "AutoSwap", false, settingGroup)).markVisualOnly();
             this.onlyInAir = (BooleanValue)(new BooleanValue(this, "OnlyInAir", false, settingGroup)).markVisualOnly();
             BooleanValue booleanValue = new BooleanValue(this, "OnlyIfMotionIsPositive", false, settingGroup);
-            BooleanValue onlyInAir2 = this.onlyInAir;
-            this.onlyIfMotionIsPositive = (BooleanValue)((BooleanValue)booleanValue.withVisibility(() -> onlyInAir2.getValue())).markVisualOnly();
+            this.onlyIfMotionIsPositive = (BooleanValue)((BooleanValue)booleanValue.withVisibility(this.onlyInAir::getValue)).markVisualOnly();
          }
       }
    }
@@ -224,6 +223,4 @@ public class FastPlace extends Module implements ClickListener, SilentSlotListen
       fastPlaceItemOption.cpsRange.nextValue();
       fastPlaceItemOption.doubleClickCpsRange.nextValue();
    }
-
-
 }

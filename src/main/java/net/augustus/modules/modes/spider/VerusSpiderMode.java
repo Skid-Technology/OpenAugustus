@@ -7,7 +7,6 @@ import net.augustus.modules.movement.Spider;
 import net.augustus.settings.SettingGroup;
 
 public class VerusSpiderMode extends AbstractSpiderMode implements MotionListener {
-
    public VerusSpiderMode(Spider spider, SettingGroup doubleValue) {
       super(spider, doubleValue, "Verus");
    }
@@ -37,5 +36,4 @@ public class VerusSpiderMode extends AbstractSpiderMode implements MotionListene
          }
       }
    }
-
 }

@@ -22,8 +22,4 @@ public abstract class GeoKeyframeEvent {
       this.animationTick = d;
       this.controller = geoAnimationController;
    }
-
-
-
-
 }

@@ -1,9 +1,7 @@
 package net.augustus.cosmetics.molang.functions;
 
-
 import net.augustus.cosmetics.molang.ast.MolangValue;
 public class SqrtFunction extends MolangFunction {
-
    @Override
    public double get() {
       return Math.sqrt(this.getArg((byte)0));
@@ -15,6 +13,6 @@ public class SqrtFunction extends MolangFunction {
    }
 
    public SqrtFunction(MolangValue[] molangValues, String str) throws Exception {
-       super(molangValues, str);
+      super(molangValues, str);
    }
 }

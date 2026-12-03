@@ -31,14 +31,12 @@ public class Blur extends Module implements RenderEntityListener {
    private final MultiOptionSetting itemsToBlur;
 
    public Blur() {
-       super("Blur", "Unschärfe", new Color(170, 181, 182, 255), Categorys.RENDER);
+      super("Blur", "Unschärfe", new Color(170, 181, 182, 255), Categorys.RENDER);
       this.modesNew = (StringValue)new StringValue(this, "ModesNew", "Kawase", new String[]{"Kawase", "Gaussian", "Box"}).withDisplayName("Modes");
       this.sigma = new DoubleValue(this, "Sigma", 7.0, 4.0, 30.0, 1);
       this.inScreens = new BooleanValue(this, "InScreens", true);
       this.blurEntities = new BooleanValue(this, "BlurEntities", false);
-      TargetSelectionSettings targetSelectionSettings2 = new TargetSelectionSettings(this, TargetFilterPresets.createRenderFilterWithSelf()).withTargetsDisplayName("Entities");
-      BooleanValue blurEntities2 = this.blurEntities;
-      this.entities = targetSelectionSettings2.withVisibility(() -> blurEntities2.getValue());
+      this.entities = new TargetSelectionSettings(this, TargetFilterPresets.createRenderFilterWithSelf()).withTargetsDisplayName("Entities").withVisibility(this.blurEntities::getValue);
       this.itemsToBlur = new MultiOptionSetting(this, "ItemsToBlur", BlurItemOption.values());
    }
 
@@ -73,5 +71,4 @@ public class Blur extends Module implements RenderEntityListener {
    private static void renderEntityBlurPass(EventRenderEntity event, EntityLivingBase entity, RendererLivingEntity rendererLivingEntity, Entity entity2, ShaderRenderPass shaderRenderPass) {
       event.renderEntityModel(entity, rendererLivingEntity, entity2.lastTickPosX + (entity2.posX - entity2.lastTickPosX) * (double)mc.getTimer().renderPartialTicks, entity2.lastTickPosY + (entity2.posY - entity2.lastTickPosY) * (double)mc.getTimer().renderPartialTicks, entity2.lastTickPosZ + (entity2.posZ - entity2.lastTickPosZ) * (double)mc.getTimer().renderPartialTicks, true);
    }
-
 }

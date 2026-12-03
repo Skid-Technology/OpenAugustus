@@ -14,10 +14,10 @@ public enum PanicCategoryOption implements SelectableOption {
    MISC("Misc", Categorys.MISC),
    FUN("Fun", Categorys.FUN);
 
-private final String name;
+   private final String name;
    private final Categorys categorys;
    private boolean selected;
-private PanicCategoryOption(String str, Categorys categorys2) {
+   private PanicCategoryOption(String str, Categorys categorys2) {
       this.name = str;
       this.categorys = categorys2;
    }

@@ -62,7 +62,6 @@ public class GeoModelRenderer {
             transformedNormal.z *= -1.0F;
          }
 
-
          for (GeoVertex geoVertex : geoQuad.vertices) {
             MATRIX_STACK.transformVertex(geoVertex);
             GeoVector3f transformedPosition = geoVertex.transformedPosition;
@@ -172,11 +171,8 @@ public class GeoModelRenderer {
       GlStateManager.disableCull();
       GlStateManager.enableRescaleNormal();
 
-      for (GeoBone geoBone : (Iterable<GeoBone>)(cosmeticModel2.getGeoModel().topLevelBones)) {
-         float f5 = 1.0F;
-         float f6 = 1.0F;
-         float f7 = 1.0F;
-         this.renderRecursively(geoBone, 1.0F, f7, f6, f5);
+      for (GeoBone geoBone : cosmeticModel2.getGeoModel().topLevelBones) {
+         this.renderRecursively(geoBone, 1.0F, 1.0F, 1.0F, 1.0F);
       }
 
       GlStateManager.disableRescaleNormal();

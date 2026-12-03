@@ -36,7 +36,7 @@ public class NamedOptionSetting extends Setting {
    }
 
    public NamedOptionSetting(Module module, String str, EnumSettingOption enumSettingOption, EnumSettingOption[] enumSettingOptions) {
-       this(str, module, null, enumSettingOption, enumSettingOptions);
+      this(str, module, null, enumSettingOption, enumSettingOptions);
    }
 
    private void updateLabelWidth() {
@@ -46,7 +46,7 @@ public class NamedOptionSetting extends Setting {
    }
 
    private NamedOptionSetting(String str, Module module, SettingGroup doubleValue, EnumSettingOption enumSettingOption, EnumSettingOption[] enumSettingOptions) {
-       super(module, doubleValue, str);
+      super(module, doubleValue, str);
       this.optionsByName = new HashMap();
       this.s = (StringProperty)((StringProperty)new StringProperty(this, "S", "").withOnValueChanged(obj -> this.selectOptionByName((String)obj))).withValueSupplier(() -> this.selectedOption.getDisplayName());
       this.renderedHeight = 0;
@@ -66,7 +66,6 @@ public class NamedOptionSetting extends Setting {
 
    @Override
    public void render(int n, int n2, int n3, int n4, int n5, int n6, CustomFontUtil customFontUtil, boolean flag) {
-
       try {
          customFontUtil = FontManager.consolas30Booleans;
          super.render(n, n2, n3, n4, n5, n6, customFontUtil, flag);
@@ -75,7 +74,7 @@ public class NamedOptionSetting extends Setting {
             String str = this.getDisplayName() + ": ";
             int colorInt = ClientManagers.moduleManager.clickGui.textColor.getColorInt((byte)0);
             int colorInt2 = ClientManagers.moduleManager.clickGui.hoverTextColor.getColorInt((byte)0);
-            double d = (double)n3;
+            double d = n3;
             customFontUtil.drawString(str, d, (double)n4, colorInt);
             int n7 = n3 + this.labelWidth;
             int n8 = n4;
@@ -101,7 +100,7 @@ public class NamedOptionSetting extends Setting {
                      n7 += num;
                      if (flag3) {
                         d = (double)n7;
-                        double d6 = (double)n8;
+                        double d6 = n8;
                         double d7 = d;
                         customFontUtil.drawString(", ", d7, d6, colorInt);
                         n7 += SEPARATOR_WIDTH;
@@ -203,7 +202,7 @@ public class NamedOptionSetting extends Setting {
    }
 
    public NamedOptionSetting(Module module, String str, EnumSettingOption enumSettingOption, EnumSettingOption[] enumSettingOptions, SettingGroup doubleValue) {
-       this(str, module, doubleValue, enumSettingOption, enumSettingOptions);
+      this(str, module, doubleValue, enumSettingOption, enumSettingOptions);
 
       for (EnumSettingOption enumSettingOption2 : enumSettingOptions) {
          this.optionsByName.put(enumSettingOption2.getDisplayName(), enumSettingOption2);
@@ -247,5 +246,4 @@ public class NamedOptionSetting extends Setting {
          PacketThreadUtil.runOnMainThreadImmediate(() -> this.applyOptionsOnMainThread(enumSettingOptions));
       }
    }
-
 }

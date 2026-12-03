@@ -11,7 +11,7 @@ public class RawMouseInput extends Module {
    private static boolean active = false;
 
    public RawMouseInput() {
-       super("RawMouseInput", "RohMausEingabe", new Color(255, 211, 99), Categorys.MISC);
+      super("RawMouseInput", "RohMausEingabe", new Color(255, 211, 99), Categorys.MISC);
    }
 
    public void onEnable() {
@@ -37,5 +37,4 @@ public class RawMouseInput extends Module {
    public static void setActive(boolean flag) {
       active = flag;
    }
-
 }

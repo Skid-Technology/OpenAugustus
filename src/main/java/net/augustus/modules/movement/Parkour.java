@@ -21,11 +21,9 @@ public class Parkour extends Module implements MoveInputListener, TickListener {
    private final BooleanValue mouseSensi;
 
    public Parkour() {
-       super("Parkour", "Parkur", new Color(245, 103, 167), Categorys.MOVEMENT);
+      super("Parkour", "Parkur", new Color(245, 103, 167), Categorys.MOVEMENT);
       this.diagonal = new BooleanValue(this, "Diagonal", false);
-      BooleanValue booleanValue = new BooleanValue(this, "MouseSensi", true);
-      BooleanValue diagonal2 = this.diagonal;
-      this.mouseSensi = (BooleanValue)booleanValue.withVisibility(() -> diagonal2.getValue());
+      this.mouseSensi = (BooleanValue)new BooleanValue(this, "MouseSensi", true).withVisibility(this.diagonal::getValue);
    }
 
    @Override
@@ -84,6 +82,4 @@ public class Parkour extends Module implements MoveInputListener, TickListener {
       int strafeAxis = KeyboardInputUtil.getStrafeAxis();
       return strafeAxis != 0 ? strafeAxis : 1;
    }
-
-
 }

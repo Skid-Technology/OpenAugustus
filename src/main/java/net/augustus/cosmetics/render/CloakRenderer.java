@@ -34,7 +34,7 @@ public class CloakRenderer {
       double d2 = clientPlayer.prevChasingPosY + (clientPlayer.chasingPosY - clientPlayer.prevChasingPosY) * (double)f - (clientPlayer.prevPosY + (clientPlayer.posY - clientPlayer.prevPosY) * (double)f);
       double d3 = clientPlayer.prevChasingPosZ + (clientPlayer.chasingPosZ - clientPlayer.prevChasingPosZ) * (double)f - (clientPlayer.prevPosZ + (clientPlayer.posZ - clientPlayer.prevPosZ) * (double)f);
       float f2 = clientPlayer.prevRenderYawOffset + (clientPlayer.renderYawOffset - clientPlayer.prevRenderYawOffset) * f;
-      double d4 = (double)CosmeticMathHelper.sin(f2 * 3.1415927F / 180.0F);
+      double d4 = CosmeticMathHelper.sin(f2 * 3.1415927F / 180.0F);
       double d5 = (double)(-CosmeticMathHelper.cos(f2 * 3.1415927F / 180.0F));
       float f3 = (float)d2 * 10.0F;
       f3 = CosmeticMathHelper.clampFloat(f3, -6.0F, 32.0F);
@@ -67,8 +67,4 @@ public class CloakRenderer {
       this.cloakModel.render(0.0625F);
       GlStateManager.popMatrix();
    }
-
-
-
-
 }

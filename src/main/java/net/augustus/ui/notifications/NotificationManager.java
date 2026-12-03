@@ -9,7 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.PacketThreadUtil;
 
 public class NotificationManager {
-   private static final List ACTIVE_NOTIFICATIONS = new CopyOnWriteArrayList();
+   private static final List<HudNotification> ACTIVE_NOTIFICATIONS = new CopyOnWriteArrayList<>();
 
    private static void enqueueOnMainThread(String str, String str2, NotificationLevel notificationLevel) {
       addOrStackNotification(str, str2, notificationLevel);
@@ -18,7 +18,7 @@ public class NotificationManager {
    public static void updateNotifications() {
       Notifications notifications = Augustus.getInstance().getModuleManager().notifications;
 
-      for (HudNotification hudNotification : (Iterable<HudNotification>)(ACTIVE_NOTIFICATIONS)) {
+      for (HudNotification hudNotification : ACTIVE_NOTIFICATIONS) {
          if (hudNotification.stackCount > 0) {
             TimeHelper elapsedTimer = hudNotification.elapsedTimer;
             elapsedTimer.setLastTime(System.currentTimeMillis() - 750L);
@@ -49,9 +49,8 @@ public class NotificationManager {
    }
 
    public static void renderNotifications() {
-
       for (int i = 0; i < ACTIVE_NOTIFICATIONS.size(); i++) {
-         ((HudNotification)ACTIVE_NOTIFICATIONS.get(i)).render(i);
+         ACTIVE_NOTIFICATIONS.get(i).render(i);
       }
    }
 
@@ -63,10 +62,9 @@ public class NotificationManager {
       }
    }
 
-
    private static void addOrStackNotification(String str, String str2, NotificationLevel notificationLevel) {
       if (Augustus.getInstance().getModuleManager().notifications.avoidDuplications.getValue()) {
-         for (HudNotification hudNotification : (Iterable<HudNotification>)(ACTIVE_NOTIFICATIONS)) {
+         for (HudNotification hudNotification : ACTIVE_NOTIFICATIONS) {
             if (hudNotification.getDescription().equals(str2) && hudNotification.getTitle().equals(str)) {
                hudNotification.incrementStack();
                return;

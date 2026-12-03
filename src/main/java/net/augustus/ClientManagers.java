@@ -18,8 +18,6 @@ public class ClientManagers {
       moduleRegistry = Augustus.getInstance().getModuleRegistry();
    }
 
-
-
    static {
       rotationController = Augustus.getInstance().getRotationController();
       settingManager = Augustus.getInstance().getSettingManager();

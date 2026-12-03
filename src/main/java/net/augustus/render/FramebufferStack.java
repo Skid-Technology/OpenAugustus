@@ -21,9 +21,9 @@ public class FramebufferStack {
    }
 
    public static void popFramebuffer() {
-      Stack stack = (Stack)FRAMEBUFFER_STACK.get();
+      Stack<Integer> stack = (Stack)FRAMEBUFFER_STACK.get();
       if (!stack.isEmpty()) {
-         int n = (Integer)stack.pop();
+         int n = stack.pop();
          bindFramebuffer(n);
       }
    }

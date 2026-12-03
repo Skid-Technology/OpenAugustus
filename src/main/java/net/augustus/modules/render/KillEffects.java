@@ -36,7 +36,7 @@ public class KillEffects extends Module implements LoadWorldListener, AttackEnti
    private final Map particleSettingsMap;
 
    public KillEffects() {
-       super("KillEffects", "TötungsEffekte", new Color(168, 255, 176), Categorys.RENDER);
+      super("KillEffects", "TötungsEffekte", new Color(168, 255, 176), Categorys.RENDER);
       this.executionMode = new StringValue(this, "ExecutionMode", "RemovedEntity", new String[]{"RemovedEntity", "ZeroHealth"});
       this.flash = new BooleanValue(this, "Flash", true);
       this.dragonDeathSound = new BooleanValue(this, "Dragon Death Sound", true);
@@ -181,5 +181,4 @@ public class KillEffects extends Module implements LoadWorldListener, AttackEnti
 
       return sb.toString();
    }
-
 }

@@ -66,7 +66,4 @@ public class GraphPoint {
    public GraphPoint(double d, double d2) {
       this(null, d, d2, true, true, false);
    }
-
-
-
 }

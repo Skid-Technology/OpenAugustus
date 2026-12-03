@@ -1,6 +1,5 @@
 package net.augustus.events.listeners;
 
-
 import net.augustus.events.EventManager;
 import net.augustus.events.EventTimerUpdate;
 public interface TimerUpdateListener {

@@ -14,10 +14,10 @@ public enum DisablerPingSpoofPacketOption implements SelectableOption {
    C13PacketPlayerAbilities("C13PlayerAbilities", C13PacketPlayerAbilities.class),
    C16PacketClientStatus("C16ClientStatus", C16PacketClientStatus.class);
 
-private String name;
+   private String name;
    private boolean selected;
    private Class packetClass;
-private DisablerPingSpoofPacketOption(String str, Class clazz) {
+   private DisablerPingSpoofPacketOption(String str, Class clazz) {
       this.name = str;
       this.packetClass = clazz;
    }

@@ -18,7 +18,4 @@ public class GeoAnimation {
       this.particleKeyFrames = new ArrayList();
       this.customInstructionKeyframes = new ArrayList();
    }
-
-
-
 }

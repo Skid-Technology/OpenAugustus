@@ -33,5 +33,4 @@ public class EventNightVision extends AbstractEvent<NightVisionListener> {
    public void setEnabled(boolean flag) {
       this.enabled = flag;
    }
-
 }

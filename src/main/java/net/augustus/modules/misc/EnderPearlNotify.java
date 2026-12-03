@@ -23,7 +23,7 @@ public class EnderPearlNotify extends Module implements TickListener, LoadWorldL
    private final HashMap notifiedCooldowns;
 
    public EnderPearlNotify() {
-       super("EnderPearlNotify", "PerlenWarnung", new Color(66, 224, 245), Categorys.MISC);
+      super("EnderPearlNotify", "PerlenWarnung", new Color(66, 224, 245), Categorys.MISC);
       this.deadPlayers = (BooleanValue)(new BooleanValue(this, "DeadPlayers", true)).markVisualOnly();
       this.notifyDelay = (DoubleValue)(new DoubleValue(this, "NotifyDelay", 4000.0, 0.0, 10000.0, 0)).markVisualOnly();
       this.notifiedCooldowns = new HashMap();
@@ -83,5 +83,4 @@ public class EnderPearlNotify extends Module implements TickListener, LoadWorldL
 
       this.notifiedCooldowns.put(player.getName(), (long)((double)System.currentTimeMillis() + this.notifyDelay.getValue()));
    }
-
 }

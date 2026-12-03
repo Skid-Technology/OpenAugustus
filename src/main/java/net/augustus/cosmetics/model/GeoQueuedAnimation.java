@@ -20,11 +20,13 @@ public class GeoQueuedAnimation {
    public boolean equals(Object obj) {
       if (obj == this) {
          return true;
-      } else if (!(obj instanceof GeoQueuedAnimation)) {
-         return false;
-      } else {
-         GeoQueuedAnimation geoQueuedAnimation = (GeoQueuedAnimation)obj;
-         return geoQueuedAnimation.loop == this.loop && geoQueuedAnimation.animationName.equals(this.animationName);
       }
+
+      if (!(obj instanceof GeoQueuedAnimation)) {
+         return false;
+      }
+
+      GeoQueuedAnimation geoQueuedAnimation = (GeoQueuedAnimation)obj;
+      return geoQueuedAnimation.loop == this.loop && geoQueuedAnimation.animationName.equals(this.animationName);
    }
 }

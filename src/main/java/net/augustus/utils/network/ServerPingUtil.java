@@ -58,5 +58,4 @@ public class ServerPingUtil implements MC {
    private static synchronized void setCachedPing(int n) {
       cachedPing = n;
    }
-
 }

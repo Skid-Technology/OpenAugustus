@@ -74,5 +74,4 @@ public class Grim117VelocityMode extends VelocityMode implements PacketListener,
          }
       }
    }
-
 }

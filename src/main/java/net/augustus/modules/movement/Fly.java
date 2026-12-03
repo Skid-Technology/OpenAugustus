@@ -143,7 +143,7 @@ public class Fly
    private static final FeatureListJsonCodec JSON_CODEC = new FeatureListJsonCodec();
 
    public Fly() {
-       super("Fly", "Fliegen", new Color(123, 240, 156), Categorys.MOVEMENT);
+      super("Fly", "Fliegen", new Color(123, 240, 156), Categorys.MOVEMENT);
       this.spawnedEnderDragon = null;
       this.mode = new StringValue(this, "Mode", "", new String[0]);
       this.waitForDamage = (BooleanValue)new BooleanValue(this, "WaitForDamage", true).withVisibility(() -> this.isWaitForDamageVisible());
@@ -186,9 +186,7 @@ public class Fly
       this.spigotFlyKickBypass = new BooleanValue(this, "SpigotFlyKickBypass", false);
       this.disableAtSetback = new BooleanValue(this, "DisableAtSetback", false);
       this.enderDragon = (BooleanValue)new BooleanValue(this, "EnderDragon", false).withChangeListener(() -> this.despawnEnderDragon());
-      BooleanValue booleanValue10 = new BooleanValue(this, "EnderDragonSound", false);
-      BooleanValue enderDragon3 = this.enderDragon;
-      this.enderDragonSound = (BooleanValue)booleanValue10.withVisibility(() -> enderDragon3.getValue());
+      this.enderDragonSound = (BooleanValue)new BooleanValue(this, "EnderDragonSound", false).withVisibility(this.enderDragon::getValue);
       this.distanceFormat = new DecimalFormat("0.0");
       this.lastPosition = new Vec3(0.0, 0.0, 0.0);
       this.flyStartTimeMs = 0L;
@@ -505,21 +503,23 @@ public class Fly
       JsonObject json = ClientFileUtil.readJsonObject(this.customModesDir, file.getName(), (Runnable)null);
       if (json == null) {
          return null;
-      } else {
-         JSON_CODEC.setFeatures2(new Module[]{motionModifierFlyMode.dummy});
-         if (!JSON_CODEC.deserializeFromObject(json, true, obj2 -> true)) {
-            System.out.println("Failed to read fly");
-            return null;
-         } else if (!flag) {
-            return motionModifierFlyMode;
-         } else {
-            try {
-               this.customModeHashes.put(str, MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file.toPath())));
-               return motionModifierFlyMode;
-            } catch (IOException | NoSuchAlgorithmException e) {
-               throw new RuntimeException(e);
-            }
-         }
+      }
+
+      JSON_CODEC.setFeatures2(new Module[]{motionModifierFlyMode.dummy});
+      if (!JSON_CODEC.deserializeFromObject(json, true, obj2 -> true)) {
+         System.out.println("Failed to read fly");
+         return null;
+      }
+
+      if (!flag) {
+         return motionModifierFlyMode;
+      }
+
+      try {
+         this.customModeHashes.put(str, MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file.toPath())));
+         return motionModifierFlyMode;
+      } catch (IOException | NoSuchAlgorithmException e) {
+         throw new RuntimeException(e);
       }
    }
 
@@ -632,5 +632,4 @@ public class Fly
    public static BooleanValue getEnderDragonSoundSetting(Fly fly) {
       return fly.enderDragonSound;
    }
-
 }

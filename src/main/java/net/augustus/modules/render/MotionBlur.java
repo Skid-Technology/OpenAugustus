@@ -20,7 +20,7 @@ public class MotionBlur extends Module implements TickListener {
    private boolean pendingGpuWarning;
 
    public MotionBlur() {
-       super("MotionBlur", "BewegungsUnschärfe", new Color(50, 168, 151), Categorys.RENDER);
+      super("MotionBlur", "BewegungsUnschärfe", new Color(50, 168, 151), Categorys.RENDER);
       this.frameMultiplier = new DoubleValue(this, "Frame Multiplier", 50.0, 0.0, 100.0, 1).visibleWhen(() -> GpuVendorDetector.isNvidia());
       this.additionalFramePrecision = new DoubleValue(this, "Additional frame precision", 0.0, 0.0, 100.0, 1).visibleWhen(() -> GpuVendorDetector.isNvidia());
       this.brightness = new DoubleValue(this, "Brightness", 50.0, 5.0, 100.0, 1).visibleWhen(() -> GpuVendorDetector.isNvidia());
@@ -79,5 +79,4 @@ public class MotionBlur extends Module implements TickListener {
 
       return f / 1000.0F;
    }
-
 }

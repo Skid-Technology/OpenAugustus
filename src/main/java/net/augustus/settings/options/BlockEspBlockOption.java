@@ -57,5 +57,4 @@ public class BlockEspBlockOption implements SelectableOption {
    public static void initOptionColorSetting(BlockEspBlockOption blockEspBlockOption) {
       blockEspBlockOption.initColorSetting();
    }
-
 }

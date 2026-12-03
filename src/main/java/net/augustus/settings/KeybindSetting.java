@@ -33,7 +33,7 @@ public class KeybindSetting extends Setting {
    }
 
    public KeybindSetting(Module module, String str) {
-       super(module, null, str);
+      super(module, null, str);
       this.k = new IntegerProperty(this, "K", 0);
    }
 
@@ -98,7 +98,7 @@ public class KeybindSetting extends Setting {
    }
 
    public KeybindSetting(Module module, String str, SettingGroup doubleValue) {
-       super(module, doubleValue, str);
+      super(module, doubleValue, str);
       this.k = new IntegerProperty(this, "K", 0);
    }
 
@@ -130,5 +130,4 @@ public class KeybindSetting extends Setting {
       this.setDisplayName(str);
       return this;
    }
-
 }

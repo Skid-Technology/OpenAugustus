@@ -16,7 +16,6 @@ public class EventBlockPlace extends CancellableEvent<BlockPlaceListener> {
       }
    }
 
-
    public void reset(BlockPlaceStage blockPlaceStage) {
       this.stage = blockPlaceStage;
       this.setCancelled(false);

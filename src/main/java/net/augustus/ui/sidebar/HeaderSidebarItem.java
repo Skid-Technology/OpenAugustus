@@ -1,6 +1,5 @@
 package net.augustus.ui.sidebar;
 
-
 import net.augustus.ui.menu.ContextMenuItem;
 public class HeaderSidebarItem implements ContextMenuItem {
    private final String headerText;

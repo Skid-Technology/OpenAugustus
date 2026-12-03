@@ -33,7 +33,6 @@ public class EventBlockChange extends AbstractEvent<BlockChangeListener> {
       return this.blockPos;
    }
 
-
    @Override
    public void call(BlockChangeListener listener) {
       listener.onBlockChange(this);

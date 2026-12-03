@@ -25,7 +25,6 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 
 public class PathBlockValidator {
-
    public static boolean canStandAt(
       World world,
       int n,
@@ -141,14 +140,18 @@ public class PathBlockValidator {
       Block block = state.getBlock();
       if (block == Blocks.air) {
          return true;
-      } else if (d == 0.8 && block instanceof BlockCarpet) {
+      }
+
+      if (d == 0.8 && block instanceof BlockCarpet) {
          return false;
-      } else if (!(block instanceof BlockTrapDoor) && !(block instanceof BlockDoor)) {
+      }
+
+      if (!(block instanceof BlockTrapDoor) && !(block instanceof BlockDoor)) {
          if (block == Blocks.web) {
             return !flag3;
-         } else if (block == Blocks.fire || block == Blocks.tripwire || block == Blocks.cocoa || block instanceof BlockEndPortal || block instanceof BlockSkull
-            )
-          {
+         }
+
+         if (block == Blocks.fire || block == Blocks.tripwire || block == Blocks.cocoa || block instanceof BlockEndPortal || block instanceof BlockSkull) {
             return false;
          } else if (flag3 && block instanceof BlockLiquid) {
             return false;
@@ -182,36 +185,54 @@ public class PathBlockValidator {
       Block block = state.getBlock();
       if (block == Blocks.air) {
          return false;
-      } else if (block.isNormalCube()) {
+      }
+
+      if (block.isNormalCube()) {
          return true;
-      } else if (block == Blocks.ladder) {
+      }
+
+      if (block == Blocks.ladder) {
          return true;
-      } else if (block == Blocks.farmland) {
+      }
+
+      if (block == Blocks.farmland) {
          return true;
-      } else if (block == Blocks.ender_chest || block == Blocks.chest || block == Blocks.trapped_chest) {
+      }
+
+      if (block == Blocks.ender_chest || block == Blocks.chest || block == Blocks.trapped_chest) {
          return true;
-      } else if (block instanceof BlockTrapDoor) {
+      }
+
+      if (block instanceof BlockTrapDoor) {
          return !(Boolean)state.getValue(BlockTrapDoor.OPEN);
-      } else if (!isWater(block)) {
+      }
+
+      if (!isWater(block)) {
          if (block.getMaterial() == Material.glass || block == Blocks.tnt || block.getMaterial() == Material.ice || block == Blocks.cactus) {
             return true;
-         } else if (block instanceof BlockLeaves) {
-            return true;
-         } else if (block instanceof BlockSlab) {
-            return true;
-         } else {
-            return block instanceof BlockIce ? true : block instanceof BlockStairs;
          }
-      } else {
-         Block block2 = world.getBlockState2(n, n2 + 1, n3).getBlock();
-         if (block2 == Blocks.waterlily || block2 == Blocks.carpet) {
+
+         if (block instanceof BlockLeaves) {
             return true;
-         } else if (flag2) {
-            return isWater(block2);
-         } else {
-            return !hasAdjacentFlowingLiquid(n, n2, n3, state, world) && block != Blocks.flowing_water ? isWater(block2) ^ flag : isWater(block2) && !flag;
          }
+
+         if (block instanceof BlockSlab) {
+            return true;
+         }
+
+         return block instanceof BlockIce ? true : block instanceof BlockStairs;
       }
+
+      Block block2 = world.getBlockState2(n, n2 + 1, n3).getBlock();
+      if (block2 == Blocks.waterlily || block2 == Blocks.carpet) {
+         return true;
+      }
+
+      if (flag2) {
+         return isWater(block2);
+      }
+
+      return !hasAdjacentFlowingLiquid(n, n2, n3, state, world) && block != Blocks.flowing_water ? isWater(block2) ^ flag : isWater(block2) && !flag;
    }
 
    public static boolean isBlockPassable(
@@ -239,14 +260,14 @@ public class PathBlockValidator {
    public static boolean hasAdjacentFlowingLiquid(int n, int n2, int n3, IBlockState state, IBlockAccess world) {
       if (!(state.getBlock() instanceof BlockLiquid)) {
          return false;
-      } else {
-         return (Integer)state.getValue(BlockLiquid.LEVEL) != 0
-            ? true
-            : isFlowingLiquid(world.getBlockState2(n + 1, n2, n3))
-               || isFlowingLiquid(world.getBlockState2(n - 1, n2, n3))
-               || isFlowingLiquid(world.getBlockState2(n, n2, n3 + 1))
-               || isFlowingLiquid(world.getBlockState2(n, n2, n3 - 1));
       }
+
+      return (Integer)state.getValue(BlockLiquid.LEVEL) != 0
+         ? true
+         : isFlowingLiquid(world.getBlockState2(n + 1, n2, n3))
+            || isFlowingLiquid(world.getBlockState2(n - 1, n2, n3))
+            || isFlowingLiquid(world.getBlockState2(n, n2, n3 + 1))
+            || isFlowingLiquid(world.getBlockState2(n, n2, n3 - 1));
    }
 
    public static boolean canPassThroughCorner(

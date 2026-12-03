@@ -32,7 +32,7 @@ public class LiquidGlassTargetHudMode extends AbstractTargetHudMode {
    private final ColorSetting glowColor;
 
    public LiquidGlassTargetHudMode(TargetHud targetHud, SettingGroup doubleValue) {
-       super(targetHud, doubleValue, "LiquidGlass", false);
+      super(targetHud, doubleValue, "LiquidGlass", false);
       String str = this.getName() + "GlassColor";
       Color color = new Color(255, 255, 255, 40);
       String str2 = str;
@@ -227,5 +227,4 @@ public class LiquidGlassTargetHudMode extends AbstractTargetHudMode {
 
       this.renderHealthBar(clientPlayer, shaderRenderPass);
    }
-
 }

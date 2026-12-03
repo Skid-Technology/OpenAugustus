@@ -43,17 +43,11 @@ public class VClip extends Module implements TickListener, PacketListener {
    private boolean receivedInitialSetback;
 
    public VClip() {
-       super("VClip", "VKlammer", new Color(63, 255, 0, 255), Categorys.MOVEMENT);
+      super("VClip", "VKlammer", new Color(63, 255, 0, 255), Categorys.MOVEMENT);
       this.distance = new DoubleValue(this, "Distance", -6.0, -10.0, 10.0, 2).visibleWhen(() -> isManualDistanceVisible());
       this.smartDistance = new BooleanValue(this, "SmartDistance", true);
-      DoubleValue maxSmartDistanceSetting = new DoubleValue(this, "MaxSmartDistance", -9.9, -10.0, -1.0, 2);
-      BooleanValue smartDistance2 = this.smartDistance;
-      BooleanValue booleanValue = smartDistance2;
-      this.maxSmartDistance = maxSmartDistanceSetting.visibleWhen(() -> booleanValue.getValue());
-      DoubleValue distanceToHeadBlockSetting = new DoubleValue(this, "DistanceToHeadBlock", 0.1, 0.0, 1.0, 2);
-      smartDistance2 = this.smartDistance;
-      BooleanValue booleanValue2 = smartDistance2;
-      this.distanceToHeadBlock = distanceToHeadBlockSetting.visibleWhen(() -> booleanValue2.getValue());
+      this.maxSmartDistance = new DoubleValue(this, "MaxSmartDistance", -9.9, -10.0, -1.0, 2).visibleWhen(this.smartDistance::getValue);
+      this.distanceToHeadBlock = new DoubleValue(this, "DistanceToHeadBlock", 0.1, 0.0, 1.0, 2).visibleWhen(this.smartDistance::getValue);
       this.intave = new BooleanValue(this, "Intave", false);
       this.intaveClipping = false;
       this.intavePacketPhase = 0;
@@ -219,5 +213,4 @@ public class VClip extends Module implements TickListener, PacketListener {
    private static boolean isManualDistanceVisible() {
       return !ClientManagers.moduleManager.vClip.smartDistance.getValue();
    }
-
 }

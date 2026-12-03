@@ -26,7 +26,7 @@ public class FastStop extends Module implements MoveInputListener, UpdateListene
    public final BooleanValue notWhileFlying;
 
    public FastStop() {
-       super("FastStop", "SchnellesStoppen", new Color(102, 212, 255), Categorys.MOVEMENT);
+      super("FastStop", "SchnellesStoppen", new Color(102, 212, 255), Categorys.MOVEMENT);
       this.onGround = new SettingGroup(this, "OnGround");
       this.modesOnGround = new ModeSetting(
          this,
@@ -95,5 +95,4 @@ public class FastStop extends Module implements MoveInputListener, UpdateListene
    private FastStopMode getActiveMode() {
       return mc.thePlayer.onGround ? (FastStopMode)this.modesOnGround.getAbstractSubMode() : (FastStopMode)this.modesInAir.getAbstractSubMode();
    }
-
 }

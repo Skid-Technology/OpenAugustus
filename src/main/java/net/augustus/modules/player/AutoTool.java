@@ -47,7 +47,7 @@ public class AutoTool extends Module implements SilentSlotListener, AttackEntity
    public static boolean forceToolSwitch = false;
 
    public AutoTool() {
-       super("AutoTool", "AutoWerkzeug", new Color(237, 237, 0), Categorys.PLAYER);
+      super("AutoTool", "AutoWerkzeug", new Color(237, 237, 0), Categorys.PLAYER);
       this.tools = new BooleanValue(this, "Tools", true);
       this.sword = new BooleanValue(this, "Sword", false);
       this.delayBeforeSwitch = new RandomizedRangeSettings(this, "DelayBeforeSwitch", 0.0, 0.0, 0.0, 5.0, 0);
@@ -212,9 +212,7 @@ public class AutoTool extends Module implements SilentSlotListener, AttackEntity
 
          if (hit == null || hit.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) {
             Rotation previousRotation = ClientManagers.rotationController.getPreviousRotation();
-            double d = 1.0;
-            double d2 = 6.0;
-            MovingObjectPosition hit2 = RayTraceUtil.rayTraceEntity(1.0F, previousRotation, d2, d);
+            MovingObjectPosition hit2 = RayTraceUtil.rayTraceEntity(1.0F, previousRotation, 6.0, 1.0);
             return hit2 != null && hit2.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && hit2.entityHit instanceof EntityLivingBase;
          }
       }
@@ -233,7 +231,7 @@ public class AutoTool extends Module implements SilentSlotListener, AttackEntity
    private double scoreMiningTool(ItemStack stack, MovingObjectPosition hit) {
       double d = 0.0;
       if (stack != null && (stack.getItem() instanceof ItemTool || stack.getItem() instanceof ItemSword || stack.getItem() instanceof ItemShears)) {
-         double strVsBlock = (double)stack.getItem().getStrVsBlock(stack, mc.theWorld.getBlockState(hit.getBlockPos()).getBlock());
+         double strVsBlock = stack.getItem().getStrVsBlock(stack, mc.theWorld.getBlockState(hit.getBlockPos()).getBlock());
          Item item = stack.getItem();
          if (!(item instanceof ItemAxe) && !(item instanceof ItemPickaxe) && !(stack.getItem() instanceof ItemSpade)) {
             d = strVsBlock;
@@ -245,9 +243,9 @@ public class AutoTool extends Module implements SilentSlotListener, AttackEntity
          d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.silkTouch.effectId, stack) / 11.0;
          d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.sharpness.effectId, stack) / 33.0;
          return d - (double)stack.getItemDamage() / 10000.0;
-      } else {
-         return 1.0;
       }
+
+      return 1.0;
    }
 
    private double scoreWeapon(ItemStack stack) {
@@ -269,5 +267,4 @@ public class AutoTool extends Module implements SilentSlotListener, AttackEntity
 
       return d;
    }
-
 }
