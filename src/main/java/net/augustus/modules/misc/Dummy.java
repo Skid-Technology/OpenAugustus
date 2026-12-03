@@ -3,9 +3,8 @@ package net.augustus.modules.misc;
 import net.augustus.modules.Module;
 
 public class Dummy extends Module {
-
    public Dummy() {
-       super("Dummy");
+      super("Dummy");
    }
 
    @Override

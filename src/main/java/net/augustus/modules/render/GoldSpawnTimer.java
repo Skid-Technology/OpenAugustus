@@ -36,14 +36,12 @@ public class GoldSpawnTimer extends Module implements RenderListener, TickListen
    private boolean trackingActive;
 
    public GoldSpawnTimer() {
-       super("GoldSpawnTimer", "GoldEntstehungsUhr", new Color(140, 255, 190), Categorys.RENDER);
+      super("GoldSpawnTimer", "GoldEntstehungsUhr", new Color(140, 255, 190), Categorys.RENDER);
       this.xCoord = new DoubleValue(this, "X-Coord", 0.0, 0.0, 100.0, 2);
       this.yCoord = new DoubleValue(this, "Y-Coord", 0.0, 0.0, 100.0, 2);
       this.scale = new DoubleValue(this, "Scale", 2.0, 0.5, 4.0, 2);
       this.backGround = new BooleanValue(this, "BackGround", true);
-      ColorSetting colorSetting = new ColorSetting(this, "BackgroundColor", new Color(0, 0, 0, 150));
-      BooleanValue backGround2 = this.backGround;
-      this.backgroundColor = (ColorSetting)colorSetting.withVisibility(() -> backGround2.getValue());
+      this.backgroundColor = (ColorSetting)new ColorSetting(this, "BackgroundColor", new Color(0, 0, 0, 150)).withVisibility(this.backGround::getValue);
       this.blurShadowSettings = new BlurShadowSettings(this).withCustomShadowColor(Color.black);
       this.languageCommandSent = false;
       this.roundStartTimeMs = 0L;
@@ -137,5 +135,4 @@ public class GoldSpawnTimer extends Module implements RenderListener, TickListen
          RenderUtil.drawRect(n, n2, n + n3, n2 + n4, n5);
       }
    }
-
 }

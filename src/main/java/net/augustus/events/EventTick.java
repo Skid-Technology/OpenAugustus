@@ -15,7 +15,6 @@ public class EventTick extends AbstractEvent<TickListener> {
       event.setPhase(tickPhase);
    }
 
-
    @Override
    public void call(TickListener listener) {
       switch (this.phase) {

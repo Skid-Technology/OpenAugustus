@@ -7,7 +7,6 @@ public class EventChunkUnload extends AbstractEvent<ChunkUnloadListener> {
    public static final int ID = 64;
    private long chunkKey;
 
-
    private void setChunkKey(long l) {
       this.chunkKey = l;
    }

@@ -67,6 +67,4 @@ public enum AutoJumpBlockOption implements SelectableOption {
    public static BooleanValue setOnlyWhileSprintingSetting(AutoJumpBlockOption autoJumpBlockOption, BooleanValue booleanValue) {
       return autoJumpBlockOption.onlyWhileSprintingSetting = booleanValue;
    }
-
-
 }

@@ -54,8 +54,7 @@ public class RandomizedRangeSettings extends SettingComposite {
                double d12 = Math.max(0.0, d10);
                d5 = instance2.nextDouble(0.0, d12);
             } else {
-               double d14 = 0.0;
-               d5 = DefaultRandomGenerator.instance.nextDouble(d14, d4);
+               d5 = DefaultRandomGenerator.instance.nextDouble(0.0, d4);
             }
 
             if (d5 < d2) {
@@ -93,8 +92,7 @@ public class RandomizedRangeSettings extends SettingComposite {
                double d10 = Math.max(0.0, d9);
                d5 = instance2.nextSecureDouble(0.0, d10);
             } else {
-               double d12 = 0.0;
-               d5 = DefaultRandomGenerator.instance.nextSecureDouble(d12, d4);
+               d5 = DefaultRandomGenerator.instance.nextSecureDouble(0.0, d4);
             }
 
             if (d5 < d2) {
@@ -129,7 +127,7 @@ public class RandomizedRangeSettings extends SettingComposite {
    }
 
    public RandomizedRangeSettings(Module module, String str, double d, double d2, double d3, double d4, int n) {
-       super();
+      super();
       this.outliersEnabled = null;
       this.outlierValueRange = null;
       this.outlierIntervalRange = null;
@@ -174,7 +172,7 @@ public class RandomizedRangeSettings extends SettingComposite {
    }
 
    public RandomizedRangeSettings(Module module, String str, double d, double d2, double d3, double d4, int n, SettingGroup doubleValue) {
-       super();
+      super();
       this.outliersEnabled = null;
       this.outlierValueRange = null;
       this.outlierIntervalRange = null;
@@ -271,8 +269,7 @@ public class RandomizedRangeSettings extends SettingComposite {
       };
       this.outlierValueRange = (RangeSetting)this.registerSetting(rangeSetting3.visibleWhen(condition));
       RangeSetting rangeSetting5 = new RangeSetting(this.parentModule, this.baseName + "OutlierDelay", d5, d6, 0.0, 100.0, 0, this.parentGroup);
-      String str3 = "MaxOutlierInterval";
-      rangeSetting5 = rangeSetting5.withBoundNames("MinOutlierInterval", str3);
+      rangeSetting5 = rangeSetting5.withBoundNames("MinOutlierInterval", "MaxOutlierInterval");
       SettingVisibilityCondition condition2 = () -> {
          return this.outliersEnabled.getValue();
       };
@@ -363,31 +360,31 @@ public class RandomizedRangeSettings extends SettingComposite {
    private double sampleRawDouble(RangeSetting rangeSetting2, boolean flag) {
       if (this.normalDistributionEnabled != null && this.normalDistributionEnabled.getValue()) {
          return MathHelper.clamp_double(this.sampleFromDistribution(rangeSetting2), rangeSetting2.getMinValue(), rangeSetting2.getMaxValue());
-      } else {
-         double d2;
-         if (flag) {
-            d2 = DefaultRandomGenerator.instance.nextSecureDouble(rangeSetting2.getMinValue(), rangeSetting2.getMaxValue());
-         } else {
-            d2 = DefaultRandomGenerator.instance.nextDouble(rangeSetting2.getMinValue(), rangeSetting2.getMaxValue());
-         }
-
-         return d2;
       }
+
+      double d2;
+      if (flag) {
+         d2 = DefaultRandomGenerator.instance.nextSecureDouble(rangeSetting2.getMinValue(), rangeSetting2.getMaxValue());
+      } else {
+         d2 = DefaultRandomGenerator.instance.nextDouble(rangeSetting2.getMinValue(), rangeSetting2.getMaxValue());
+      }
+
+      return d2;
    }
 
    private int sampleRawInt(RangeSetting rangeSetting2, boolean flag, boolean flag2) {
       if (this.normalDistributionEnabled != null && this.normalDistributionEnabled.getValue()) {
          return MathHelper.clamp_int((int)Math.round(this.sampleFromDistribution(rangeSetting2)), (int)rangeSetting2.getMinValue(), (int)rangeSetting2.getMaxValue());
-      } else {
-         int n2;
-         if (flag) {
-            n2 = (int)DefaultRandomGenerator.instance.nextSecureIntAsDouble(rangeSetting2.getMinValue(flag2), rangeSetting2.getMaxValue(flag2));
-         } else {
-            n2 = DefaultRandomGenerator.instance.nextInt(rangeSetting2.getMinValue(flag2), rangeSetting2.getMaxValue(flag2));
-         }
-
-         return n2;
       }
+
+      int n2;
+      if (flag) {
+         n2 = (int)DefaultRandomGenerator.instance.nextSecureIntAsDouble(rangeSetting2.getMinValue(flag2), rangeSetting2.getMaxValue(flag2));
+      } else {
+         n2 = DefaultRandomGenerator.instance.nextInt(rangeSetting2.getMinValue(flag2), rangeSetting2.getMaxValue(flag2));
+      }
+
+      return n2;
    }
 
    public int nextInt(boolean flag) {
@@ -478,19 +475,17 @@ public class RandomizedRangeSettings extends SettingComposite {
          }
 
          return MathStatisticsUtil.lerp(rangeSetting2.getMinValue(), rangeSetting2.getMaxValue(), Math.random());
-      } else {
-         for (int j = 0; j < 50; j++) {
-            double d4 = this.random.nextGaussian() * this.sigmaSetting.getValue();
-            double d5 = d4 + MathStatisticsUtil.lerp(rangeSetting2.getMinValue(), rangeSetting2.getMaxValue(), this.centerSetting.getValue() / 100.0);
-            d4 = (double)((int)d5);
-            if (d4 <= rangeSetting2.getMaxValue() && d5 >= rangeSetting2.getMinValue()) {
-               return d5;
-            }
-         }
-
-         return MathStatisticsUtil.lerp(rangeSetting2.getMinValue(), rangeSetting2.getMaxValue(), Math.random());
       }
+
+      for (int j = 0; j < 50; j++) {
+         double d4 = this.random.nextGaussian() * this.sigmaSetting.getValue();
+         double d5 = d4 + MathStatisticsUtil.lerp(rangeSetting2.getMinValue(), rangeSetting2.getMaxValue(), this.centerSetting.getValue() / 100.0);
+         d4 = (double)((int)d5);
+         if (d4 <= rangeSetting2.getMaxValue() && d5 >= rangeSetting2.getMinValue()) {
+            return d5;
+         }
+      }
+
+      return MathStatisticsUtil.lerp(rangeSetting2.getMinValue(), rangeSetting2.getMaxValue(), Math.random());
    }
-
-
 }

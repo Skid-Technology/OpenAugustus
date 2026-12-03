@@ -38,7 +38,6 @@ public class EventLiquidJump extends AbstractEvent<LiquidJumpListener> {
       this.lavaMotionY = d;
    }
 
-
    public void setWaterMotionY(double d) {
       this.waterMotionY = d;
    }

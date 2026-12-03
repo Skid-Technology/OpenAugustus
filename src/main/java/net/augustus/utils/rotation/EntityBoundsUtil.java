@@ -6,7 +6,6 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 
 public class EntityBoundsUtil {
-
    public static AxisAlignedBB getEntityBoundingBox(Entity entity, boolean flag) {
       return getEntityBoundingBoxAt(entity, entity.getInterpolatedPos(1.0F), flag);
    }
@@ -30,17 +29,17 @@ public class EntityBoundsUtil {
    public static AxisAlignedBB createBoundingBox(Vec3 vec, float f, float f2, float f3) {
       if (vec == null) {
          return null;
-      } else {
-         f2 /= 2.0F;
-         return new AxisAlignedBB(
-            vec.xCoord - (double)f2 - (double)f,
-            vec.yCoord - (double)f,
-            vec.zCoord - (double)f2 - (double)f,
-            vec.xCoord + (double)f2 + (double)f,
-            vec.yCoord + (double)f3 + (double)f,
-            vec.zCoord + (double)f2 + (double)f
-         );
       }
+
+      f2 /= 2.0F;
+      return new AxisAlignedBB(
+         vec.xCoord - (double)f2 - (double)f,
+         vec.yCoord - (double)f,
+         vec.zCoord - (double)f2 - (double)f,
+         vec.xCoord + (double)f2 + (double)f,
+         vec.yCoord + (double)f3 + (double)f,
+         vec.zCoord + (double)f2 + (double)f
+      );
    }
 
    public static double wrapAngle180(double d) {
@@ -75,11 +74,6 @@ public class EntityBoundsUtil {
 
    public static AxisAlignedBB createPlayerBoundingBox(Vec3 vec, boolean flag) {
       float f = flag ? 0.1F : 0.0F;
-      float f2 = 1.8F;
-      return createBoundingBox(vec, f, 0.6F, f2);
+      return createBoundingBox(vec, f, 0.6F, 1.8F);
    }
-
-
-
-
 }

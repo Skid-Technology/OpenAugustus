@@ -26,67 +26,67 @@ public class ProxyChecker {
       TuplePair tuplePair = pingProxySocket(proxyEntry);
       if ((Integer)tuplePair.getSecond() >= 5000) {
          return tuplePair;
-      } else {
-         CopyOnWriteArrayList copyOnWriteArrayList = new CopyOnWriteArrayList();
+      }
 
-         for (String str : MINECRAFT_TEST_SERVERS) {
-            copyOnWriteArrayList.add(CompletableFuture.supplyAsync(() -> {
-               double currentTimeMs = (double)System.currentTimeMillis();
-               boolean[] flags = new boolean[]{false};
-               ServerAddress serverAddress = ServerAddress.fromString(str);
-               NetworkManager networkManager = null;
+      CopyOnWriteArrayList<CompletableFuture> copyOnWriteArrayList = new CopyOnWriteArrayList<>();
+
+      for (String str : MINECRAFT_TEST_SERVERS) {
+         copyOnWriteArrayList.add(CompletableFuture.supplyAsync(() -> {
+            double currentTimeMs = System.currentTimeMillis();
+            boolean[] flags = new boolean[]{false};
+            ServerAddress serverAddress = ServerAddress.fromString(str);
+            NetworkManager networkManager = null;
+
+            try {
+               networkManager = NetworkManager.createNetworkManagerAndConnect(InetAddress.getByName(serverAddress.getIP()), serverAddress.getPort(), false);
+               networkManager.setNetHandler(new ProxyStatusClientHandler(flags, networkManager));
 
                try {
-                  networkManager = NetworkManager.createNetworkManagerAndConnect(InetAddress.getByName(serverAddress.getIP()), serverAddress.getPort(), false);
-                  networkManager.setNetHandler(new ProxyStatusClientHandler(flags, networkManager));
-
-                  try {
-                     networkManager.sendPacket(new C00Handshake(47, serverAddress.getIP(), serverAddress.getPort(), EnumConnectionState.STATUS));
-                     networkManager.sendPacket(new C00PacketServerQuery());
-                  } catch (Exception e) {
-                     return false;
-                  }
-               } catch (Exception e2) {
+                  networkManager.sendPacket(new C00Handshake(47, serverAddress.getIP(), serverAddress.getPort(), EnumConnectionState.STATUS));
+                  networkManager.sendPacket(new C00PacketServerQuery());
+               } catch (Exception e) {
                   return false;
                }
+            } catch (Exception e2) {
+               return false;
+            }
 
-               if (networkManager == null) {
-                  return false;
-               } else {
-                  while ((double)System.currentTimeMillis() - currentTimeMs < 5000.0) {
-                     try {
-                        Thread.sleep(50L);
-                     } catch (InterruptedException e3) {
-                     }
+            if (networkManager == null) {
+               return false;
+            }
 
-                     if (flags[0]) {
-                        return true;
-                     }
-                  }
-
-                  return false;
+            while ((double)System.currentTimeMillis() - currentTimeMs < 5000.0) {
+               try {
+                  Thread.sleep(50L);
+               } catch (InterruptedException e3) {
                }
-            }));
-         }
 
-         while (!copyOnWriteArrayList.isEmpty()) {
-            for (CompletableFuture completableFuture : (Iterable<CompletableFuture>)(copyOnWriteArrayList)) {
-               if (completableFuture.isDone()) {
-                  try {
-                     if ((Boolean)completableFuture.get()) {
-                        return tuplePair;
-                     }
-                  } catch (ExecutionException | InterruptedException e4) {
-                     e4.printStackTrace();
-                  }
-
-                  copyOnWriteArrayList.remove(completableFuture);
+               if (flags[0]) {
+                  return true;
                }
             }
-         }
 
-         return new TuplePair("Failed to reach proxy", 5000);
+            return false;
+         }));
       }
+
+      while (!copyOnWriteArrayList.isEmpty()) {
+         for (CompletableFuture completableFuture : copyOnWriteArrayList) {
+            if (completableFuture.isDone()) {
+               try {
+                  if ((Boolean)completableFuture.get()) {
+                     return tuplePair;
+                  }
+               } catch (ExecutionException | InterruptedException e4) {
+                  e4.printStackTrace();
+               }
+
+               copyOnWriteArrayList.remove(completableFuture);
+            }
+         }
+      }
+
+      return new TuplePair("Failed to reach proxy", 5000);
    }
 
    public static TuplePair pingProxySocket(ProxyEntry proxyEntry) {
@@ -136,24 +136,23 @@ public class ProxyChecker {
          Augustus.getInstance().setProxy(proxyEntry2);
          PacketThreadUtil.runOnMainThread(() -> AccountAuthenticator.playFailureSound());
          return tuplePair;
-      } else {
-         PacketThreadUtil.runOnMainThread(() -> AccountAuthenticator.playSuccessSound());
-         ProxyEntry proxyEntry3 = new ProxyEntry(proxyEntry);
-
-         for (ProxyEntry proxyEntry4 : (Iterable<ProxyEntry>)(ProxyManagerScreen.proxies)) {
-            if (proxyEntry4.matches(proxyEntry3)) {
-               proxyEntry4.setPing(proxyEntry3.getPing());
-               break;
-            }
-         }
-
-         if (!ProxyManagerScreen.proxies.contains(proxyEntry3)) {
-            ProxyManagerScreen.proxies.add(proxyEntry3);
-            ProxyManagerScreen.proxyListEntries.put(proxyEntry3, new ProxyListEntry(proxyEntry3));
-         }
-
-         return tuplePair;
       }
-   }
 
+      PacketThreadUtil.runOnMainThread(() -> AccountAuthenticator.playSuccessSound());
+      ProxyEntry proxyEntry3 = new ProxyEntry(proxyEntry);
+
+      for (ProxyEntry proxyEntry4 : ProxyManagerScreen.proxies) {
+         if (proxyEntry4.matches(proxyEntry3)) {
+            proxyEntry4.setPing(proxyEntry3.getPing());
+            break;
+         }
+      }
+
+      if (!ProxyManagerScreen.proxies.contains(proxyEntry3)) {
+         ProxyManagerScreen.proxies.add(proxyEntry3);
+         ProxyManagerScreen.proxyListEntries.put(proxyEntry3, new ProxyListEntry(proxyEntry3));
+      }
+
+      return tuplePair;
+   }
 }

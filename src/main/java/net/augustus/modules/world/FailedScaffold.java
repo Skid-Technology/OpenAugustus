@@ -73,7 +73,7 @@ public class FailedScaffold extends Module implements TickListener, MoveInputLis
    private int predictTicksCount;
    private BlockPos targetBlockPos;
    private EventMoveInput lastMoveInput;
-   private ArrayList plannedSimSteps;
+   private ArrayList<ScaffoldSimStep> plannedSimSteps;
    private float strafeYawOffset;
    private int offGroundTicks;
    private int sneakTickCounter;
@@ -84,7 +84,7 @@ public class FailedScaffold extends Module implements TickListener, MoveInputLis
    private final ActionRateAccumulator dcpsAccumulator;
 
    public FailedScaffold() {
-       super("FailedScaffold", "NeuGerüst", new Color(182, 194, 207), Categorys.WORLD);
+      super("FailedScaffold", "NeuGerüst", new Color(182, 194, 207), Categorys.WORLD);
       this.rotations = new SettingGroup(this, "Rotations");
       this.yawSpeed = new RangeSetting(this, "YawSpeed", 30.0, 50.0, 0.0, 180.0, 0, this.rotations);
       this.pitchSpeed = new RangeSetting(this, "PitchSpeed", 30.0, 50.0, 0.0, 180.0, 0, this.rotations);
@@ -93,20 +93,11 @@ public class FailedScaffold extends Module implements TickListener, MoveInputLis
       this.movement = new SettingGroup(this, "Movement");
       this.sneaking = new SettingGroup(this, "Sneaking", this.movement);
       this.sneak = new BooleanValue(this, "Sneak", false, this.sneaking);
-      BooleanValue booleanValue = new BooleanValue(this, "RemoveSneakStop", false, this.sneaking);
-      BooleanValue sneak2 = this.sneak;
-      BooleanValue booleanValue2 = sneak2;
-      this.removeSneakStop = (BooleanValue)booleanValue.withVisibility(() -> booleanValue2.getValue());
-      BooleanValue booleanValue3 = new BooleanValue(this, "OneStackForward", false, this.sneaking);
-      sneak2 = this.sneak;
-      BooleanValue booleanValue4 = sneak2;
-      this.oneStackForward = (BooleanValue)booleanValue3.withVisibility(() -> booleanValue4.getValue());
+      this.removeSneakStop = (BooleanValue)new BooleanValue(this, "RemoveSneakStop", false, this.sneaking).withVisibility(this.sneak::getValue);
+      this.oneStackForward = (BooleanValue)new BooleanValue(this, "OneStackForward", false, this.sneaking).withVisibility(this.sneak::getValue);
       this.minOffGroundSneakTickForward = new RangeSetting(this, "MinOffGroundSneakTickForward", 1.0, 2.0, 0.0, 12.0, 0, this.sneaking).visibleWhen(() -> this.isMinOffGroundSneakForwardVisible());
       this.maxOffGroundSneakTickForward = new RangeSetting(this, "MaxOffGroundSneakTickForward", 10.0, 11.0, 0.0, 12.0, 0, this.sneaking).visibleWhen(() -> this.isMaxOffGroundSneakForwardVisible());
-      BooleanValue booleanValue5 = new BooleanValue(this, "OneStackDiagonal", false, this.sneaking);
-      sneak2 = this.sneak;
-      BooleanValue booleanValue6 = sneak2;
-      this.oneStackDiagonal = (BooleanValue)booleanValue5.withVisibility(() -> booleanValue6.getValue());
+      this.oneStackDiagonal = (BooleanValue)new BooleanValue(this, "OneStackDiagonal", false, this.sneaking).withVisibility(this.sneak::getValue);
       RangeSetting rangeSetting3 = new RangeSetting(this, "MinOffGroundSneakTickDiagonal", 1.0, 2.0, 0.0, 12.0, 0, this.sneaking);
       SettingVisibilityCondition condition6 = () -> {
          return this.sneak.getValue() && this.oneStackDiagonal.getValue();
@@ -117,41 +108,20 @@ public class FailedScaffold extends Module implements TickListener, MoveInputLis
          return this.sneak.getValue() && this.oneStackDiagonal.getValue();
       };
       this.maxOffGroundSneakTickDiagonal = rangeSetting4.visibleWhen(condition7);
-      RangeSetting rangeSetting5 = new RangeSetting(this, "SneakTicks", 1.0, 2.0, 0.0, 10.0, 0, this.sneaking);
-      sneak2 = this.sneak;
-      BooleanValue booleanValue7 = sneak2;
-      this.sneakTicks = rangeSetting5.visibleWhen(() -> booleanValue7.getValue());
-      RangeSetting rangeSetting6 = new RangeSetting(this, "StartSneakDistToBlock", 0.05, 0.2, -0.2, 0.5, 2, this.sneaking);
-      sneak2 = this.sneak;
-      BooleanValue booleanValue8 = sneak2;
-      this.startSneakDistToBlock = rangeSetting6.visibleWhen(() -> booleanValue8.getValue());
-      RangeSetting rangeSetting7 = new RangeSetting(this, "SneakBlocksForward", 1.0, 2.0, 0.0, 15.0, 0, this.sneaking);
-      sneak2 = this.sneak;
-      BooleanValue booleanValue9 = sneak2;
-      this.sneakBlocksForward = rangeSetting7.visibleWhen(() -> booleanValue9.getValue());
-      RangeSetting rangeSetting8 = new RangeSetting(this, "SneakBlocksDiagonal", 1.0, 2.0, 0.0, 15.0, 0, this.sneaking);
-      sneak2 = this.sneak;
-      BooleanValue booleanValue10 = sneak2;
-      this.sneakBlocksDiagonal = rangeSetting8.visibleWhen(() -> booleanValue10.getValue());
-      DoubleValue sneakSlowDownSetting = new DoubleValue(this, "SneakSlowDown", 0.3, 0.3, 1.0, 2, this.sneaking);
-      sneak2 = this.sneak;
-      BooleanValue booleanValue11 = sneak2;
-      this.sneakSlowDown = sneakSlowDownSetting.visibleWhen(() -> booleanValue11.getValue());
+      this.sneakTicks = new RangeSetting(this, "SneakTicks", 1.0, 2.0, 0.0, 10.0, 0, this.sneaking).visibleWhen(this.sneak::getValue);
+      this.startSneakDistToBlock = new RangeSetting(this, "StartSneakDistToBlock", 0.05, 0.2, -0.2, 0.5, 2, this.sneaking).visibleWhen(this.sneak::getValue);
+      this.sneakBlocksForward = new RangeSetting(this, "SneakBlocksForward", 1.0, 2.0, 0.0, 15.0, 0, this.sneaking).visibleWhen(this.sneak::getValue);
+      this.sneakBlocksDiagonal = new RangeSetting(this, "SneakBlocksDiagonal", 1.0, 2.0, 0.0, 15.0, 0, this.sneaking).visibleWhen(this.sneak::getValue);
+      this.sneakSlowDown = new DoubleValue(this, "SneakSlowDown", 0.3, 0.3, 1.0, 2, this.sneaking).visibleWhen(this.sneak::getValue);
       this.sameY = new BooleanValue(this, "SameY", false);
-      BooleanValue booleanValue12 = new BooleanValue(this, "AutoJump", false);
-      sneak2 = this.sameY;
-      BooleanValue booleanValue13 = sneak2;
-      this.autoJump = (BooleanValue)booleanValue12.withVisibility(() -> booleanValue13.getValue());
-      BooleanValue booleanValue14 = new BooleanValue(this, "TellyBridge", false);
-      sneak2 = this.sameY;
-      BooleanValue booleanValue15 = sneak2;
-      this.tellyBridge = (BooleanValue)booleanValue14.withVisibility(() -> booleanValue15.getValue());
+      this.autoJump = (BooleanValue)new BooleanValue(this, "AutoJump", false).withVisibility(this.sameY::getValue);
+      this.tellyBridge = (BooleanValue)new BooleanValue(this, "TellyBridge", false).withVisibility(this.sameY::getValue);
       this.rotationUtil = new RotationUtil();
       this.timeHelper = new TimeHelper();
       this.predictTicksCount = 1;
       this.targetBlockPos = null;
       this.lastMoveInput = null;
-      this.plannedSimSteps = new ArrayList();
+      this.plannedSimSteps = new ArrayList<>();
       this.strafeYawOffset = 45.0F;
       this.offGroundTicks = 0;
       this.sneakTickCounter = 0;
@@ -198,7 +168,7 @@ public class FailedScaffold extends Module implements TickListener, MoveInputLis
          if (flag) {
             this.predictTicksCount = (int)this.predictTicks.getValue();
             double[] doubles = PlayerUtil.capturePlayerState();
-            ArrayList list = new ArrayList();
+            ArrayList<ScaffoldSimStep> list = new ArrayList<>();
             ScaffoldSimStep scaffoldSimStep2 = this.advanceSimStep(this.createInitialSimStep());
             list.add(scaffoldSimStep2);
             double[] doubles2 = new double[]{mc.thePlayer.posX, mc.thePlayer.posY, mc.thePlayer.posZ};
@@ -213,7 +183,7 @@ public class FailedScaffold extends Module implements TickListener, MoveInputLis
                System.out.println("Last: " + doubles2[0] + " " + doubles2[2] + "  " + scaffoldSimStep2.getYaw() + " " + scaffoldSimStep2.getMoveInput().isSneak());
                PlayerUtil.restorePlayerState(doubles2);
                if (i < this.predictTicksCount - 1) {
-                  scaffoldSimStep2 = this.advanceSimStep((ScaffoldSimStep)list.get(list.size() - 1));
+                  scaffoldSimStep2 = this.advanceSimStep(list.get(list.size() - 1));
                   list.add(scaffoldSimStep2);
                }
             }
@@ -242,7 +212,7 @@ public class FailedScaffold extends Module implements TickListener, MoveInputLis
             }
 
             if (!list2.isEmpty()) {
-               ScaffoldSimStep scaffoldSimStep4 = (ScaffoldSimStep)list.get(0);
+               ScaffoldSimStep scaffoldSimStep4 = list.get(0);
                ScaffoldRaycastResult scaffoldRaycastResult = this.selectBestRaycastResult(list2, scaffoldSimStep4.getYaw(), vec);
                ClientManagers.rotationController.requestRotation(new float[]{scaffoldSimStep4.getYaw(), scaffoldRaycastResult.pitch}, (byte)-1, this);
                this.plannedSimSteps = list;
@@ -261,7 +231,7 @@ public class FailedScaffold extends Module implements TickListener, MoveInputLis
             this.applySimStepState(scaffoldSimStep6);
             ClientManagers.rotationController.requestRotation(new Rotation(scaffoldSimStep6.getYaw(), f), (byte)-1, this);
          } else {
-            ClientManagers.rotationController.requestRotation(new Rotation(((ScaffoldSimStep)this.plannedSimSteps.get(0)).getYaw(), f), (byte)-1, this);
+            ClientManagers.rotationController.requestRotation(new Rotation(this.plannedSimSteps.get(0).getYaw(), f), (byte)-1, this);
          }
       }
    }
@@ -269,7 +239,7 @@ public class FailedScaffold extends Module implements TickListener, MoveInputLis
    @Override
    public void onPreMoveInput(EventMoveInput event) {
       if (!this.plannedSimSteps.isEmpty()) {
-         event.copyFrom(((ScaffoldSimStep)this.plannedSimSteps.get(0)).getMoveInput());
+         event.copyFrom(this.plannedSimSteps.get(0).getMoveInput());
       }
 
       this.lastMoveInput = new EventMoveInput(event);
@@ -419,11 +389,8 @@ public class FailedScaffold extends Module implements TickListener, MoveInputLis
       float pitch = ClientManagers.rotationController.getPreviousRotation().pitch;
       if (!this.timeHelper.reached(200L)) {
          RotationUtil rotationUtil2 = this.rotationUtil;
-         float f = 24.0F;
-         float f2 = 18.0F;
-         float f3 = DefaultRandomGenerator.instance.nextFloat(f2, f);
-         float f4 = 80.34F;
-         pitch = rotationUtil2.updatePitchWithIntaveSin(f3, ClientManagers.rotationController.getPreviousRotation().pitch, f4);
+         float f3 = DefaultRandomGenerator.instance.nextFloat(18.0F, 24.0F);
+         pitch = rotationUtil2.updatePitchWithIntaveSin(f3, ClientManagers.rotationController.getPreviousRotation().pitch, 80.34F);
       }
 
       return RotationUtil.applyPitchGcd(pitch, ClientManagers.rotationController.getPreviousRotation().pitch);
@@ -443,9 +410,9 @@ public class FailedScaffold extends Module implements TickListener, MoveInputLis
       if (hit != null && hit.getBlockPos() != null && hit.hitVec != null) {
          double d = hit.hitVec.yCoord % 1.0;
          return Math.abs(0.5 - d);
-      } else {
-         return 100.0;
       }
+
+      return 100.0;
    }
 
    private float getBackwardYaw() {
@@ -475,7 +442,7 @@ public class FailedScaffold extends Module implements TickListener, MoveInputLis
       Vec3 vectorForRotation = mc.thePlayer.getVectorForRotation(Augustus.getInstance().getYawPitchHelper().realPitch, Augustus.getInstance().getYawPitchHelper().realYaw - 180.0F + tellyYawOffset);
       double d = (mc.thePlayer.prevPosX - mc.thePlayer.posX == 0.0 ? vectorForRotation.xCoord : mc.thePlayer.prevPosX - mc.thePlayer.posX) * 2.0;
       double d2 = (mc.thePlayer.prevPosZ - mc.thePlayer.posZ == 0.0 ? vectorForRotation.zCoord : mc.thePlayer.prevPosZ - mc.thePlayer.posZ) * 2.0;
-      ArrayList list = new ArrayList();
+      ArrayList<BlockPlacementData> list = new ArrayList<>();
       ArrayList list2 = new ArrayList();
       float f = this.sameY.getValue() ? (float)(mc.thePlayer.posY - mc.thePlayer.lastGroundY) : 0.0F;
       float f2 = this.sameY.getValue() ? 4.5F : 1.0F;
@@ -520,54 +487,54 @@ public class FailedScaffold extends Module implements TickListener, MoveInputLis
          )
       );
       if (!list.isEmpty()) {
-         return (BlockPlacementData)list.get(0);
-      } else {
-         for (float k = 0.5F + f; k < 4.0F + f; k++) {
-            double d8 = mc.thePlayer.posX + d;
-            double d9 = mc.thePlayer.posY - (double)k;
-            double d10 = mc.thePlayer.posZ + d2;
-            double d11 = d8 - mc.thePlayer.posX;
-            double d12 = d10 - mc.thePlayer.posZ;
-            float f7 = (float)(MathHelper.atan2(d12, d11) * 180.0 / Math.PI - 90.0);
-            float f8 = (float)(-(MathHelper.atan2(0.0, (double)MathHelper.sqrt_double(d11 * d11 + d12 * d12)) * 180.0 / Math.PI));
-            float f9 = RotationUtil.updateAngle(ClientManagers.rotationController.getPreviousRotation().yaw, f7, 180.0F);
-            float f10 = RotationUtil.updateAngle(ClientManagers.rotationController.getPreviousRotation().pitch, f8, 180.0F);
+         return list.get(0);
+      }
 
-            for (float m = 0.0F; m <= 360.0F; m++) {
-               Vec3 vectorForRotation3 = mc.thePlayer.getVectorForRotation(f10, f9 + m);
-               MovingObjectPosition hit2 = mc.theWorld
-                  .rayTraceBlocks(d8, d9, d10, d8 + vectorForRotation3.xCoord * 4.5, d9 + vectorForRotation3.yCoord * 4.5, d10 + vectorForRotation3.zCoord * 4.5, false, false, true);
-               if (hit2 != null
-                  && hit2.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK
-                  && hit2.getBlockPos() != null
-                  && BlockUtil.isSolidBlock(hit2.getBlockPos())
-                  && !list2.contains(hit2.getBlockPos())
-                  && !BlockUtil.isWalkableBlock(hit2.getBlockPos().up())) {
-                  list.add(new BlockPlacementData(hit2.getBlockPos(), hit2.sideHit, hit2.hitVec));
-                  list2.add(hit2.getBlockPos());
-               }
+      for (float k = 0.5F + f; k < 4.0F + f; k++) {
+         double d8 = mc.thePlayer.posX + d;
+         double d9 = mc.thePlayer.posY - (double)k;
+         double d10 = mc.thePlayer.posZ + d2;
+         double d11 = d8 - mc.thePlayer.posX;
+         double d12 = d10 - mc.thePlayer.posZ;
+         float f7 = (float)(MathHelper.atan2(d12, d11) * 180.0 / Math.PI - 90.0);
+         float f8 = (float)(-(MathHelper.atan2(0.0, (double)MathHelper.sqrt_double(d11 * d11 + d12 * d12)) * 180.0 / Math.PI));
+         float f9 = RotationUtil.updateAngle(ClientManagers.rotationController.getPreviousRotation().yaw, f7, 180.0F);
+         float f10 = RotationUtil.updateAngle(ClientManagers.rotationController.getPreviousRotation().pitch, f8, 180.0F);
+
+         for (float m = 0.0F; m <= 360.0F; m++) {
+            Vec3 vectorForRotation3 = mc.thePlayer.getVectorForRotation(f10, f9 + m);
+            MovingObjectPosition hit2 = mc.theWorld
+               .rayTraceBlocks(d8, d9, d10, d8 + vectorForRotation3.xCoord * 4.5, d9 + vectorForRotation3.yCoord * 4.5, d10 + vectorForRotation3.zCoord * 4.5, false, false, true);
+            if (hit2 != null
+               && hit2.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK
+               && hit2.getBlockPos() != null
+               && BlockUtil.isSolidBlock(hit2.getBlockPos())
+               && !list2.contains(hit2.getBlockPos())
+               && !BlockUtil.isWalkableBlock(hit2.getBlockPos().up())) {
+               list.add(new BlockPlacementData(hit2.getBlockPos(), hit2.sideHit, hit2.hitVec));
+               list2.add(hit2.getBlockPos());
             }
-         }
-
-         list.sort(
-            Comparator.comparingDouble(
-               obj2 -> mc.thePlayer.getDistance((double)((BlockPlacementData)obj2).getBlockPos().getX() + 0.5, (double)((BlockPlacementData)obj2).getBlockPos().getY() + 0.5, (double)((BlockPlacementData)obj2).getBlockPos().getZ() + 0.5)
-            )
-         );
-         if (!list.isEmpty()) {
-            return (BlockPlacementData)list.get(0);
-         } else {
-            for (int idx = 1; idx < 4; idx++) {
-               BlockPos pos2 = new BlockPos(mc.thePlayer.posX, mc.thePlayer.posY - (double)idx, mc.thePlayer.posZ);
-               if (BlockUtil.isSolidBlock(pos2)) {
-                  return new BlockPlacementData(pos2, EnumFacing.UP, new Vec3((double)pos2.getX() + 0.5, (double)(pos2.getY() + 1), (double)pos2.getZ() + 0.5));
-               }
-            }
-
-            System.out.println("Null");
-            return null;
          }
       }
+
+      list.sort(
+         Comparator.comparingDouble(
+            obj2 -> mc.thePlayer.getDistance((double)((BlockPlacementData)obj2).getBlockPos().getX() + 0.5, (double)((BlockPlacementData)obj2).getBlockPos().getY() + 0.5, (double)((BlockPlacementData)obj2).getBlockPos().getZ() + 0.5)
+         )
+      );
+      if (!list.isEmpty()) {
+         return list.get(0);
+      }
+
+      for (int idx = 1; idx < 4; idx++) {
+         BlockPos pos2 = new BlockPos(mc.thePlayer.posX, mc.thePlayer.posY - (double)idx, mc.thePlayer.posZ);
+         if (BlockUtil.isSolidBlock(pos2)) {
+            return new BlockPlacementData(pos2, EnumFacing.UP, new Vec3((double)pos2.getX() + 0.5, (double)(pos2.getY() + 1), (double)pos2.getZ() + 0.5));
+         }
+      }
+
+      System.out.println("Null");
+      return null;
    }
 
    private boolean shouldStrafeYaw(float f, BlockPos pos) {
@@ -619,6 +586,4 @@ public class FailedScaffold extends Module implements TickListener, MoveInputLis
    private boolean isMinOffGroundSneakForwardVisible() {
       return this.sneak.getValue() && this.oneStackForward.getValue();
    }
-
-
 }

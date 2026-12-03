@@ -21,12 +21,7 @@ public interface MotionListener {
 
    static void postPostMotion() {
       StateTypes post = StateTypes.POST;
-      double d = 0.0;
-      double d2 = 0.0;
-      double d3 = 0.0;
-      float f = 0.0F;
-      float f2 = 0.0F;
-      EventMotion.reset(MOTION_EVENT, false, f2, f, d3, d2, d, post);
+      EventMotion.reset(MOTION_EVENT, false, 0.0F, 0.0F, 0.0, 0.0, 0.0, post);
       EventManager.getEventBus().post(18, MOTION_EVENT);
    }
 }

@@ -22,7 +22,7 @@ public class PathFinderDebug extends Module implements RenderListener, TickListe
    public java.util.ArrayList highlightedBlocks;
 
    public PathFinderDebug() {
-       super("PathFinderDebug", "WegSucherEntwicklungsHelfer", Color.WHITE, Categorys.RENDER);
+      super("PathFinderDebug", "WegSucherEntwicklungsHelfer", Color.WHITE, Categorys.RENDER);
       this.lastStartPosKey = "";
       this.computedPath = new java.util.ArrayList();
       this.highlightedBlocks = new java.util.ArrayList();
@@ -71,11 +71,9 @@ public class PathFinderDebug extends Module implements RenderListener, TickListe
 
       for (BlockPos pos : (Iterable<BlockPos>)(this.highlightedBlocks)) {
          int n = ColorUtil.packRgba(0, 0, 1, 25);
-         float f2 = 0.3F;
-         RenderUtil.drawBlockEspBox(pos, n, 0.3F, f2);
+         RenderUtil.drawBlockEspBox(pos, n, 0.3F, 0.3F);
       }
 
       RenderUtil.end3DRender();
    }
-
 }

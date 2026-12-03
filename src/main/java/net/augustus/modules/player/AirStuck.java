@@ -39,12 +39,11 @@ public class AirStuck extends Module implements MoveEntityListener, MoveInputLis
    private boolean shouldMarkDead;
 
    public AirStuck() {
-       super("AirStuck", "LuftStecken", new Color(78, 186, 112), Categorys.PLAYER);
+      super("AirStuck", "LuftStecken", new Color(78, 186, 112), Categorys.PLAYER);
       this.mode = new StringValue(this, "Mode", "NewNoRotate", new String[]{"NewNoRotate", "NoRotate", "CanRotate", "Intave", "Dead"});
       this.motionstopLegacy = new BooleanValue(this, "MotionStop (Legacy)", false);
       BooleanValue booleanValue = new BooleanValue(this, "Sneak", true);
-      BooleanValue motionstopLegacy2 = this.motionstopLegacy;
-      this.sneak = (BooleanValue)booleanValue.withVisibility(() -> motionstopLegacy2.getValue());
+      this.sneak = (BooleanValue)booleanValue.withVisibility(this.motionstopLegacy::getValue);
       this.delayIncomingPackets = new BooleanValue(this, "DelayIncomingPackets", true);
       booleanValue = new BooleanValue(this, "OnlyInAir", true);
       this.onlyInAir = (BooleanValue)booleanValue.withVisibility(() -> this.isOnlyInAirVisible());
@@ -211,5 +210,4 @@ public class AirStuck extends Module implements MoveEntityListener, MoveInputLis
    private boolean isOnlyInAirVisible() {
       return !this.mode.getSelectedValue().equals("Intave");
    }
-
 }

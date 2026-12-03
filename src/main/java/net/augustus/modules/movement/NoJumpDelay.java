@@ -13,7 +13,7 @@ public class NoJumpDelay extends Module implements UpdateListener {
    private final DoubleValue chance;
 
    public NoJumpDelay() {
-       super("NoJumpDelay", "KeineSprungVerzögerung", new Color(235, 64, 52), Categorys.MOVEMENT);
+      super("NoJumpDelay", "KeineSprungVerzögerung", new Color(235, 64, 52), Categorys.MOVEMENT);
       this.whileScaffold = new BooleanValue(this, "WhileScaffold", true);
       this.chance = new DoubleValue(this, "Chance", 100.0, 0.0, 100.0, 0);
    }
@@ -33,5 +33,4 @@ public class NoJumpDelay extends Module implements UpdateListener {
          mc.thePlayer.setJumpTicks(0);
       }
    }
-
 }

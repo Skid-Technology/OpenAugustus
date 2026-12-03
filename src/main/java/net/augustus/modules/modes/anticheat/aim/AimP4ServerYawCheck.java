@@ -19,8 +19,7 @@ public class AimP4ServerYawCheck extends ModuleMode {
          if ((double)NumberFormatUtil.angleDistance(this.lastYaw, ClientManagers.rotationController.getPreviousRotation().yaw) > 0.5) {
             if (this.isMotionAboveThreshold(0.04)) {
                if (this.antiCheatPlayerData.getTargetEntity() != null) {
-                  double d2 = 0.04;
-                  if (this.isPlayerMovingFasterThan(this.antiCheatPlayerData, d2)) {
+                  if (this.isPlayerMovingFasterThan(this.antiCheatPlayerData, 0.04)) {
                      float f = NumberFormatUtil.angleDistance(this.antiCheatPlayerData.getServerYawToTarget(), ClientManagers.rotationController.getPreviousRotation().yaw);
                      this.yawDiffHistory.add(f);
 
@@ -62,6 +61,4 @@ public class AimP4ServerYawCheck extends ModuleMode {
 
    public void onTick() {
    }
-
-
 }

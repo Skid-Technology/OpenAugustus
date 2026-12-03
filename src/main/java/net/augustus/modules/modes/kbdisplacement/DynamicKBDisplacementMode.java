@@ -18,7 +18,7 @@ public class DynamicKBDisplacementMode extends KBDisplacementMode {
    public final ModeSetting dynamicFallbackMode;
 
    public DynamicKBDisplacementMode(KBDisplacement kbDisplacement, SettingGroup doubleValue) {
-       super(kbDisplacement, doubleValue, "Dynamic");
+      super(kbDisplacement, doubleValue, "Dynamic");
       this.minFallDownDistance = new DoubleValue(this.parentModule, "MinFallDownDistance", 20.0, 0.0, 100.0, 0, this.modeSetting).visibleWhen(() -> this.isSelected());
       this.candidates = new DoubleValue(this.parentModule, "Candidates", 16.0, 4.0, 36.0, 0, this.modeSetting).visibleWhen(() -> this.isSelected());
       this.dynamicFallbackMode = new ModeSetting(
@@ -50,5 +50,4 @@ public class DynamicKBDisplacementMode extends KBDisplacementMode {
    public static BiFunction factory() {
       return (obj, obj2) -> new DynamicKBDisplacementMode((KBDisplacement)obj, (SettingGroup)obj2);
    }
-
 }

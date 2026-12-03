@@ -19,7 +19,7 @@ public class ShuffleMode extends Module implements TickListener {
    public boolean activatedOnce;
 
    public ShuffleMode() {
-       super("ShuffleMode", "MischMode", new Color(102, 242, 207), Categorys.FUN);
+      super("ShuffleMode", "MischMode", new Color(102, 242, 207), Categorys.FUN);
       this.audioPlayer = new JavaFxAudioPlayer();
       this.activatedOnce = false;
       this.setLoadFromConfig(false);
@@ -77,14 +77,13 @@ public class ShuffleMode extends Module implements TickListener {
    public void onTick() {
       if (!this.audioPlayer.isPlaying()) {
          try {
-            String str = "sounds/shuffle.mp3";
-            this.audioPlayer.playResource(str, true);
+            this.audioPlayer.playResource("sounds/shuffle.mp3", true);
             this.audioPlayer.setCycleCount((short)10000);
          } catch (Exception e) {
          }
       }
 
-      ArrayList list = new ArrayList();
+      ArrayList<String> list = new ArrayList<>();
 
       for (Module module : (Iterable<Module>)(ClientManagers.moduleManager.getModules())) {
          list.add(module.getModuleName());
@@ -94,11 +93,10 @@ public class ShuffleMode extends Module implements TickListener {
       int n = 0;
 
       for (Module module2 : (Iterable<Module>)(ClientManagers.moduleManager.getModules())) {
-         module2.setName((String)list.get(n));
+         module2.setName(list.get(n));
          n++;
       }
 
       ClientManagers.moduleManager.sortModules();
    }
-
 }

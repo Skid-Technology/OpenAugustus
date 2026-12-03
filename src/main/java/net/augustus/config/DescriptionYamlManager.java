@@ -70,9 +70,8 @@ public class DescriptionYamlManager {
    }
 
    public Map loadFromFile(String str) {
-
       try (FileInputStream fileInputStream = new FileInputStream(str)) {
-         Map map = (Map)this.yaml.load(fileInputStream);
+         Map map = this.yaml.load(fileInputStream);
          HashMap map2 = new HashMap();
 
          for (Entry entry : (Iterable<Entry>)(map.entrySet())) {
@@ -89,7 +88,6 @@ public class DescriptionYamlManager {
                }
 
                if (value2.containsKey("settings")) {
-
                   for (Entry entry3 : (Iterable<Entry>)(((Map)value2.get("settings")).entrySet())) {
                      String key3 = (String)entry3.getKey();
                      String str4 = ((String)entry3.getValue()).trim();
@@ -110,7 +108,6 @@ public class DescriptionYamlManager {
    }
 
    public void applyDescriptions(Map map) {
-
       for (Module module : (Iterable<Module>)(ClientManagers.moduleManager.getModules())) {
          String str = module.getCategorys().name().toLowerCase(Locale.ROOT) + "." + ((FeatureBase)module).getName().toLowerCase(Locale.ROOT);
          if (map.containsKey(str)) {
@@ -128,8 +125,4 @@ public class DescriptionYamlManager {
          }
       }
    }
-
-
-
-
 }

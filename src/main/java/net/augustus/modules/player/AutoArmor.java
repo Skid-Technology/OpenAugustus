@@ -58,10 +58,10 @@ public class AutoArmor extends Module implements ClickListener, TickListener, Re
    private final TimeHelper hotbarStartTimer;
    private final TimeHelper invStartTimer;
    private final ArrayList queuedActions;
-   private ArrayList chestplates;
-   private ArrayList helmets;
-   private ArrayList boots;
-   private ArrayList leggings;
+   private ArrayList<ItemStack> chestplates;
+   private ArrayList<ItemStack> helmets;
+   private ArrayList<ItemStack> boots;
+   private ArrayList<ItemStack> leggings;
    private boolean interactionBlocked;
    private boolean allArmorEquipped;
    public long equipDelayMs;
@@ -70,7 +70,7 @@ public class AutoArmor extends Module implements ClickListener, TickListener, Re
    private int hotbarEquipSlot;
 
    public AutoArmor() {
-       super("AutoArmor", "AutoRüstung", new Color(23, 123, 208, 255), Categorys.PLAYER);
+      super("AutoArmor", "AutoRüstung", new Color(23, 123, 208, 255), Categorys.PLAYER);
       this.mode = new StringValue(this, "Mode", "OpenInv", new String[]{"OpenInv", "SpoofInv", "Basic"});
       this.noMove = (BooleanValue)new BooleanValue(this, "NoMove", false).withVisibility(() -> this.isNoMoveVisible());
       this.interactCheck = (BooleanValue)new BooleanValue(this, "InteractCheck", false).withVisibility(() -> this.isInteractCheckVisible());
@@ -171,21 +171,14 @@ public class AutoArmor extends Module implements ClickListener, TickListener, Re
       if (mc.currentScreen != null) {
          this.hotbarStartTimer.reset();
       }
-
-      if (this.eventToClick.getSelectedValue().equals("EventTick") && !this.mode.getSelectedValue().equals("SpoofInv")) {
-      }
    }
 
    @Override
    public void onDropItem() {
-      if (this.eventToClick.getSelectedValue().equals("EventTick") && this.mode.getSelectedValue().equals("SpoofInv")) {
-      }
    }
 
    @Override
    public void onRender3D(float partialTicks) {
-      if (this.eventToClick.getSelectedValue().equals("EventRender")) {
-      }
    }
 
    @Override
@@ -199,10 +192,10 @@ public class AutoArmor extends Module implements ClickListener, TickListener, Re
    }
 
    public void updateHotbarArmor() {
-      this.chestplates = new ArrayList();
-      this.helmets = new ArrayList();
-      this.leggings = new ArrayList();
-      this.boots = new ArrayList();
+      this.chestplates = new ArrayList<>();
+      this.helmets = new ArrayList<>();
+      this.leggings = new ArrayList<>();
+      this.boots = new ArrayList<>();
       long l3 = (long)(this.hStartDelay.getValue() + (double)DefaultRandomGenerator.instance.nextLong(-35L, 35L));
       ItemStack stack = null;
       ItemStack stack2 = null;
@@ -259,7 +252,7 @@ public class AutoArmor extends Module implements ClickListener, TickListener, Re
             }
          }
 
-         for (ItemStack stack11 : (Iterable<ItemStack>)(this.helmets)) {
+         for (ItemStack stack11 : this.helmets) {
             if (stack == null) {
                if (stack5 != null) {
                   if (this.scoreArmor(stack11) > this.scoreArmor(stack5)) {
@@ -279,7 +272,7 @@ public class AutoArmor extends Module implements ClickListener, TickListener, Re
             }
          }
 
-         for (ItemStack stack12 : (Iterable<ItemStack>)(this.chestplates)) {
+         for (ItemStack stack12 : this.chestplates) {
             if (stack3 == null) {
                if (stack7 != null) {
                   if (this.scoreArmor(stack12) > this.scoreArmor(stack7)) {
@@ -299,7 +292,7 @@ public class AutoArmor extends Module implements ClickListener, TickListener, Re
             }
          }
 
-         for (ItemStack stack13 : (Iterable<ItemStack>)(this.leggings)) {
+         for (ItemStack stack13 : this.leggings) {
             if (stack4 == null) {
                if (stack8 != null) {
                   if (this.scoreArmor(stack13) > this.scoreArmor(stack8)) {
@@ -319,7 +312,7 @@ public class AutoArmor extends Module implements ClickListener, TickListener, Re
             }
          }
 
-         for (ItemStack stack14 : (Iterable<ItemStack>)(this.boots)) {
+         for (ItemStack stack14 : this.boots) {
             if (stack2 == null) {
                if (stack6 != null) {
                   if (this.scoreArmor(stack14) > this.scoreArmor(stack6)) {
@@ -399,10 +392,10 @@ public class AutoArmor extends Module implements ClickListener, TickListener, Re
    }
 
    public void updateInventoryArmor(boolean flag, ArrayList list) {
-      this.chestplates = new ArrayList();
-      this.helmets = new ArrayList();
-      this.leggings = new ArrayList();
-      this.boots = new ArrayList();
+      this.chestplates = new ArrayList<>();
+      this.helmets = new ArrayList<>();
+      this.leggings = new ArrayList<>();
+      this.boots = new ArrayList<>();
       long l3 = DefaultRandomGenerator.instance.nextLong(-25L, 25L);
       long l4 = 0L;
       if (flag) {
@@ -465,7 +458,7 @@ public class AutoArmor extends Module implements ClickListener, TickListener, Re
             }
          }
 
-         for (ItemStack stack10 : (Iterable<ItemStack>)(this.helmets)) {
+         for (ItemStack stack10 : this.helmets) {
             if (stack == null) {
                if (stack5 != null) {
                   if (this.scoreArmor(stack10) > this.scoreArmor(stack5)) {
@@ -491,7 +484,7 @@ public class AutoArmor extends Module implements ClickListener, TickListener, Re
             }
          }
 
-         for (ItemStack stack11 : (Iterable<ItemStack>)(this.chestplates)) {
+         for (ItemStack stack11 : this.chestplates) {
             if (stack3 == null) {
                if (stack7 != null) {
                   if (this.scoreArmor(stack11) > this.scoreArmor(stack7)) {
@@ -517,7 +510,7 @@ public class AutoArmor extends Module implements ClickListener, TickListener, Re
             }
          }
 
-         for (ItemStack stack12 : (Iterable<ItemStack>)(this.leggings)) {
+         for (ItemStack stack12 : this.leggings) {
             if (stack4 == null) {
                if (stack8 != null) {
                   if (this.scoreArmor(stack12) > this.scoreArmor(stack8)) {
@@ -543,7 +536,7 @@ public class AutoArmor extends Module implements ClickListener, TickListener, Re
             }
          }
 
-         for (ItemStack stack13 : (Iterable<ItemStack>)(this.boots)) {
+         for (ItemStack stack13 : this.boots) {
             if (stack2 == null) {
                if (stack6 != null) {
                   if (this.scoreArmor(stack13) > this.scoreArmor(stack6)) {
@@ -570,8 +563,6 @@ public class AutoArmor extends Module implements ClickListener, TickListener, Re
          }
 
          this.allArmorEquipped = stack6 == null && stack8 == null && stack7 == null && stack5 == null;
-         if (this.invStartTimer.reached(l4)) {
-         }
 
          if (flag && this.allArmorEquipped) {
             this.currentTargetSlot = -1;
@@ -585,8 +576,8 @@ public class AutoArmor extends Module implements ClickListener, TickListener, Re
       GuiInventory currentScreen = (GuiInventory)mc.currentScreen;
       Slot slot = currentScreen.inventorySlots.getSlot(n2);
       Slot slot2 = currentScreen.inventorySlots.getSlot(n);
-      double d = (double)Math.abs(slot.xDisplayPosition + 2 + currentScreen.guiLeft - (slot2.xDisplayPosition + 2 + currentScreen.guiLeft));
-      double d2 = (double)Math.abs(slot.yDisplayPosition + 2 + currentScreen.guiTop - (slot2.yDisplayPosition + 2 + currentScreen.guiTop));
+      double d = Math.abs(slot.xDisplayPosition + 2 + currentScreen.guiLeft - (slot2.xDisplayPosition + 2 + currentScreen.guiLeft));
+      double d2 = Math.abs(slot.yDisplayPosition + 2 + currentScreen.guiTop - (slot2.yDisplayPosition + 2 + currentScreen.guiTop));
       return Math.sqrt(d * d + d2 * d2);
    }
 
@@ -657,16 +648,6 @@ public class AutoArmor extends Module implements ClickListener, TickListener, Re
          try {
             Slot slot = mc.thePlayer.inventoryContainer.getSlot(n);
             GuiInventory currentScreen = (GuiInventory)mc.currentScreen;
-            if (this.smartDelay.getValue()) {
-               double d = Math.abs((double)(slot.xDisplayPosition + 2 + currentScreen.guiLeft) - InventoryUtil.getLastCursorPos().x);
-               double d2 = Math.abs((double)(slot.yDisplayPosition + 2 + currentScreen.guiTop) - InventoryUtil.getLastCursorPos().y);
-               double d3 = Math.sqrt(d * d + d2 * d2);
-               double d4 = this.delay.getMinValue() + this.delay.getMaxValue() - this.delay.getMinValue() / 2.0;
-               double d5 = d3 / 30.0;
-               if (d3 > 36.0) {
-               }
-            }
-
             InventoryUtil.setLastCursorPos((double)(slot.xDisplayPosition + 2 + currentScreen.guiLeft), (double)(slot.yDisplayPosition + 2 + currentScreen.guiTop));
             switch (this.clickMode.getSelectedValue()) {
                case "Basic":
@@ -707,16 +688,6 @@ public class AutoArmor extends Module implements ClickListener, TickListener, Re
       if (mc.currentScreen instanceof GuiInventory) {
          GuiInventory currentScreen = (GuiInventory)mc.currentScreen;
          Slot slot = currentScreen.inventorySlots.getSlot(n);
-         if (this.smartDelay.getValue()) {
-            double d = Math.abs((double)(slot.xDisplayPosition + 2 + currentScreen.guiLeft) - InventoryUtil.getLastCursorPos().x);
-            double d2 = Math.abs((double)(slot.yDisplayPosition + 2 + currentScreen.guiTop) - InventoryUtil.getLastCursorPos().y);
-            double d3 = Math.sqrt(d * d + d2 * d2);
-            double d4 = this.delay.getMinValue() + this.delay.getMaxValue() - this.delay.getMinValue() / 2.0;
-            double d5 = d3 / 30.0;
-            if (d3 > 36.0) {
-            }
-         }
-
          InventoryUtil.setLastCursorPos((double)(slot.xDisplayPosition + 2 + currentScreen.guiLeft), (double)(slot.yDisplayPosition + 2 + currentScreen.guiTop));
       }
 
@@ -783,5 +754,4 @@ public class AutoArmor extends Module implements ClickListener, TickListener, Re
    private boolean isNoMoveVisible() {
       return this.mode.getSelectedValue().equals("SpoofInv");
    }
-
 }

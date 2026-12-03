@@ -15,7 +15,7 @@ public class LegacyAnimations extends Module {
    private final BooleanValue rod;
 
    public LegacyAnimations() {
-       super("LegacyAnimations", "AlteAnimationen", new Color(50, 168, 104), Categorys.RENDER);
+      super("LegacyAnimations", "AlteAnimationen", new Color(50, 168, 104), Categorys.RENDER);
       this.heartAnimationMode = new StringValue(this, "HeartAnimationMode", "Default", new String[]{"Default", "Legacy", "Minimal"});
       this.damageAnimation = new BooleanValue(this, "DamageAnimation", true);
       this.itemHeld = new BooleanValue(this, "ItemHeld", false);
@@ -65,6 +65,4 @@ public class LegacyAnimations extends Module {
          && !mc.thePlayer.isEating()
          && !mc.thePlayer.isBlocking();
    }
-
-
 }

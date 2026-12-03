@@ -111,5 +111,4 @@ public enum MoreKbModeOption implements SelectableOption {
    public static DoubleValue getChanceSetting(MoreKbModeOption moreKbModeOption) {
       return moreKbModeOption.chanceSetting;
    }
-
 }

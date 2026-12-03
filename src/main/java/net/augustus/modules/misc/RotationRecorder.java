@@ -71,7 +71,7 @@ public class RotationRecorder extends Module implements TickListener, ClickListe
    private boolean velocityReceived;
 
    public RotationRecorder() {
-       super("RotationRecorder", "DrehungsAufzeichner", new Color(252, 186, 3), Categorys.MISC);
+      super("RotationRecorder", "DrehungsAufzeichner", new Color(252, 186, 3), Categorys.MISC);
       this.createNewDatasetIfTargetIsNull = new BooleanValue(this, "Create new dataset if target is null", true);
       this.frameRecording = new BooleanValue(this, "FrameRecording", true);
       this.recordPredictions = (BooleanValue)new BooleanValue(this, "Record Predictions", false).withVisibility(() -> this.isRecordPredictionsVisible());
@@ -172,7 +172,6 @@ public class RotationRecorder extends Module implements TickListener, ClickListe
    }
 
    private void writeCompressedFrames() {
-
       try {
          this.outputStream.write(compressData(this.recordedFrames.toString().getBytes(StandardCharsets.UTF_8)));
          this.outputStream.flush();
@@ -326,9 +325,9 @@ public class RotationRecorder extends Module implements TickListener, ClickListe
                               Augustus.getInstance().getYawPitchHelper().realPitch
                            );
                            return Math.sqrt((double)(angleDiffToPos[0] * angleDiffToPos[0] + angleDiffToPos[1] * angleDiffToPos[1]));
-                        } else {
-                           return 1000.0;
                         }
+
+                        return 1000.0;
                      }
                   )
                )
@@ -345,7 +344,6 @@ public class RotationRecorder extends Module implements TickListener, ClickListe
    }
 
    public static byte[] decompressData(byte[] bytes) {
-
       try {
          Inflater inflater = new Inflater(true);
          inflater.setInput(bytes);
@@ -382,5 +380,4 @@ public class RotationRecorder extends Module implements TickListener, ClickListe
    private boolean isRecordPredictionsVisible() {
       return !this.frameRecording.getValue();
    }
-
 }

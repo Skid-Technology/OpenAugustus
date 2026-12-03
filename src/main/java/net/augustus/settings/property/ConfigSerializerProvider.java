@@ -1,6 +1,5 @@
 package net.augustus.settings.property;
 
-
 import net.augustus.settings.property.codec.JsonListPropertyCodec;
 import net.augustus.settings.property.codec.JsonPropertyCodec;
 import net.augustus.settings.property.serializer.ArrayPropertySerializer;

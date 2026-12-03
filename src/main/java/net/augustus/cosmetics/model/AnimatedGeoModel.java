@@ -80,19 +80,16 @@ public abstract class AnimatedGeoModel implements IGeoAnimatableModel {
    }
 
    public AnimatedGeoModel(GeoModel geoModel, GeoAnimationFile geoAnimationFile) {
-       super();
+      super();
       this.crashWhenOutOfBounds = false;
       this.animationProcessor = new GeoAnimationProcessor(this);
       this.animationProcessor.clearModelRendererList();
 
-      for (GeoBone geoBone : (Iterable<GeoBone>)(geoModel.topLevelBones)) {
+      for (GeoBone geoBone : geoModel.topLevelBones) {
          this.registerBoneRecursively(geoBone);
       }
 
       this.currentModel = geoModel;
       this.animationFile = geoAnimationFile;
    }
-
-
-
 }

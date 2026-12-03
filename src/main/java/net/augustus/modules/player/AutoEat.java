@@ -32,7 +32,7 @@ public class AutoEat extends Module implements ClickListener, PacketListener, Si
    private final BooleanValue notWhileScaffold;
 
    public AutoEat() {
-       super("AutoEat", "AutomatischEssen", new Color(252, 186, 3), Categorys.PLAYER);
+      super("AutoEat", "AutomatischEssen", new Color(252, 186, 3), Categorys.PLAYER);
       this.timeHelper = new TimeHelper();
       this.foodHotbarSlot = -1;
       this.previousFoodHotbarSlot = -1;
@@ -118,5 +118,4 @@ public class AutoEat extends Module implements ClickListener, PacketListener, Si
          && (!ClientManagers.moduleManager.killAura.isToggled() || ClientManagers.moduleManager.killAura.target == null || !this.notWhileKillAura.getValue())
          && (!ClientManagers.moduleManager.scaffold.isToggled() || !this.notWhileScaffold.getValue());
    }
-
 }

@@ -11,7 +11,7 @@ public enum GuiMoveScreenOption implements SelectableOption {
    DEATH_SCREEN("DeathScreen", true),
    OTHER_SCREENS("OtherScreens", true);
 
-private final String name;
+   private final String name;
    private boolean selected;
    private StringValue modeSetting;
    private BooleanValue sneakSetting;
@@ -24,7 +24,7 @@ private final String name;
    private BooleanValue sprintJumpBoostSetting;
    private DoubleValue forwardMotionMultiplierSetting;
    private DoubleValue diagonalMotionMultiplierSetting;
-private GuiMoveScreenOption(String str, boolean flag) {
+   private GuiMoveScreenOption(String str, boolean flag) {
       this.name = str;
       this.selected = flag;
    }

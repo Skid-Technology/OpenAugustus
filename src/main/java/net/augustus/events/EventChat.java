@@ -24,5 +24,4 @@ public class EventChat extends CancellableEvent<ChatListener> {
    public static void reset(EventChat event, String str) {
       event.reset(str);
    }
-
 }

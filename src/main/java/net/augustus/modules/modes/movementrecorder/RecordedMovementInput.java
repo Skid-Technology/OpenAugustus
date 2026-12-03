@@ -151,5 +151,4 @@ public class RecordedMovementInput {
          + ", Sneak: "
          + this.sneaking;
    }
-
 }

@@ -31,5 +31,4 @@ public class MolangValueExpression extends MolangExpression {
    public String toString() {
       return (this.returns ? "return " : "") + this.value.toString();
    }
-
 }

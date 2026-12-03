@@ -4,10 +4,4 @@ public enum GeoPlayState {
    STOP,
 
    CONTINUE;
-
-
-
-
-
-
 }

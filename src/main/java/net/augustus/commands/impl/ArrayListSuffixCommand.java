@@ -1,11 +1,8 @@
 package net.augustus.commands.impl;
 
-
-
 import net.augustus.ClientManagers;
 import net.augustus.commands.Command;
 public class ArrayListSuffixCommand extends Command {
-
    public void commandAction(String[] args, String rawMessage) {
       if (args.length == 2) {
          String str3 = args[1];
@@ -23,5 +20,4 @@ public class ArrayListSuffixCommand extends Command {
    public void helpMessage() {
       this.sendChat("§c" + this.getCommand() + " §7(Set custom arraylist suffix)");
    }
-
 }

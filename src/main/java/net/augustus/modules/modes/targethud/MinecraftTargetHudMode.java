@@ -71,8 +71,8 @@ public class MinecraftTargetHudMode extends AbstractTargetHudMode {
          float f = (float)(-this.getHalfWidth());
          int n;
          float f2 = (float)(-this.getHalfHeight());
-         float halfWidth = (float)this.getHalfWidth();
-         float halfHeight = (float)this.getHalfHeight();
+         float halfWidth = this.getHalfWidth();
+         float halfHeight = this.getHalfHeight();
          BlurShadowSettings blurShadowSettings = ((TargetHud)this.parentModule).blurShadowSettings;
          int n2 = ColorUtil.resolvePassColor(shaderRenderPass, colorInt);
          RenderUtil.drawRoundedRect(f, f2, halfWidth, halfHeight, 10.0F, 1, blurShadowSettings.resolvePassColor(shaderRenderPass, n2));
@@ -169,5 +169,4 @@ public class MinecraftTargetHudMode extends AbstractTargetHudMode {
          GlStateManager.popMatrix();
       }
    }
-
 }

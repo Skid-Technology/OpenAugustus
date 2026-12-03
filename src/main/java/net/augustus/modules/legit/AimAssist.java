@@ -87,7 +87,7 @@ public class AimAssist extends Module implements LoadWorldListener, TickListener
    private long lastFrameTimeMs;
 
    public AimAssist() {
-       super("AimAssist", "Ziehlhilfe", new Color(66, 135, 245), Categorys.LEGIT);
+      super("AimAssist", "Ziehlhilfe", new Color(66, 135, 245), Categorys.LEGIT);
       this.preAimRange = (new RandomizedRangeSettings(this, "Pre aim range", 5.0, 5.0, 0.0, 10.0, 1)).withoutNotInARow();
       this.mode = new StringValue(this, "Mode", "Stable", new String[]{"Stable", "Experimental"});
       this.stableModeCondition = () -> this.isStableMode();
@@ -131,9 +131,7 @@ public class AimAssist extends Module implements LoadWorldListener, TickListener
       this.verticalFov = (DoubleValue)(new DoubleValue(this, "Vertical fov", 90.0, 0.0, 180.0, 0)).markVisualOnly();
       this.click = (BooleanValue)(new BooleanValue(this, "Click", true)).markVisualOnly();
       this.diggingCheck = (BooleanValue)(new BooleanValue(this, "Digging check", true)).markVisualOnly();
-      DoubleValue aimTickDelayAfterDigging2 = new DoubleValue(this, "Aim tick delay after digging", 0.0, 0.0, 20.0, 0);
-      BooleanValue diggingCheck2 = this.diggingCheck;
-      this.aimTickDelayAfterDigging = (DoubleValue)aimTickDelayAfterDigging2.visibleWhen(() -> diggingCheck2.getValue()).markVisualOnly();
+      this.aimTickDelayAfterDigging = (DoubleValue)new DoubleValue(this, "Aim tick delay after digging", 0.0, 0.0, 20.0, 0).visibleWhen(this.diggingCheck::getValue).markVisualOnly();
       this.targetSelectionSettings = (new TargetSelectionSettings(this, TargetFilterPresets.createCombatFilter())).withSorting();
       this.selectTargetThroughWalls = new BooleanValue(this, "SelectTargetThroughWalls", true);
       this.weaponFilterSettings = new WeaponFilterSettings(this);
@@ -197,8 +195,7 @@ public class AimAssist extends Module implements LoadWorldListener, TickListener
       double zCoord = vec.zCoord;
       Rotation rotation = new Rotation(this.getYaw(), this.getPitch());
       float partialTicks2 = event.getPartialTicks();
-      float f = 180.0F;
-      Rotation rotation3 = RotationUtil.getInterpolatedRotationsToPos(xCoord, yCoord, zCoord, rotation, 180.0F, f, false, partialTicks2);
+      Rotation rotation3 = RotationUtil.getInterpolatedRotationsToPos(xCoord, yCoord, zCoord, rotation, 180.0F, 180.0F, false, partialTicks2);
       double shortestSignedAngleDelta = EntityBoundsUtil.getShortestSignedAngleDelta(
          (double)MathHelper.wrapAngleTo180_float(mc.thePlayer.rotationYaw), MathHelper.wrapAngleTo180_double((double)rotation3.yaw)
       );
@@ -497,5 +494,4 @@ public class AimAssist extends Module implements LoadWorldListener, TickListener
    private boolean isStableMode() {
       return this.mode.getSelectedValue().equals("Stable");
    }
-
 }

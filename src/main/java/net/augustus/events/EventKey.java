@@ -26,7 +26,6 @@ public class EventKey extends CancellableEvent<KeyListener> {
       return this.mouse;
    }
 
-
    @Override
    public void call(KeyListener listener) {
       if (this.source == KeyInputSource.TOGGLE_UTIL) {

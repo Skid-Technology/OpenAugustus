@@ -43,7 +43,7 @@ public class GuiMove extends Module implements SprintListener, MoveInputListener
    private GuiMoveScreenOption activeScreenOption;
 
    public GuiMove() {
-       super("GuiMove", "BenutzeroberflächenBewegung", new Color(11, 143, 125), Categorys.PLAYER);
+      super("GuiMove", "BenutzeroberflächenBewegung", new Color(11, 143, 125), Categorys.PLAYER);
       this.guis = new MultiOptionSetting(this, "Guis", GuiMoveScreenOption.values());
       this.timeHelper = new TimeHelper();
       this.activeScreenOption = null;
@@ -99,7 +99,7 @@ public class GuiMove extends Module implements SprintListener, MoveInputListener
       }
 
       if (this.getMode().equals("Resprint") && this.canMoveInGui()) {
-if (this.isValidKeyCode(mc.gameSettings.keyBindForward.getKeyCode())) {
+         if (this.isValidKeyCode(mc.gameSettings.keyBindForward.getKeyCode())) {
             KeyBinding.setKeyBindState(mc.gameSettings.keyBindForward.getKeyCode(), this.isKeyDownSafe(mc.gameSettings.keyBindForward.getKeyCode()));
          }
 
@@ -120,12 +120,12 @@ if (this.isValidKeyCode(mc.gameSettings.keyBindForward.getKeyCode())) {
                KeyBinding.setKeyBindState(mc.gameSettings.keyBindSneak.getKeyCode(), this.isKeyDownSafe(mc.gameSettings.keyBindSneak.getKeyCode()));
             }
          }
-if (this.isJumpEnabled() && this.isValidKeyCode(mc.gameSettings.keyBindJump.getKeyCode())) {
-KeyBinding.setKeyBindState(mc.gameSettings.keyBindJump.getKeyCode(), this.isKeyDownSafe(mc.gameSettings.keyBindJump.getKeyCode()));
-} else if (this.isValidKeyCode(mc.gameSettings.keyBindJump.getKeyCode())) {
+         if (this.isJumpEnabled() && this.isValidKeyCode(mc.gameSettings.keyBindJump.getKeyCode())) {
+            KeyBinding.setKeyBindState(mc.gameSettings.keyBindJump.getKeyCode(), this.isKeyDownSafe(mc.gameSettings.keyBindJump.getKeyCode()));
+         } else if (this.isValidKeyCode(mc.gameSettings.keyBindJump.getKeyCode())) {
             KeyBinding.setKeyBindState(mc.gameSettings.keyBindJump.getKeyCode(), false);
          }
-}
+      }
 
       if (this.canMoveInGui()) {
          if (this.isSneakMotionWhileMoving()) {
@@ -208,7 +208,6 @@ KeyBinding.setKeyBindState(mc.gameSettings.keyBindJump.getKeyCode(), this.isKeyD
    }
 
    private boolean isKeyDownSafe(int n) {
-
       try {
          return KeyboardInputUtil.isKeyDown(n);
       } catch (Exception e) {
@@ -345,6 +344,4 @@ KeyBinding.setKeyBindState(mc.gameSettings.keyBindJump.getKeyCode(), this.isKeyD
    private double getDiagonalMotionMultiplier() {
       return this.activeScreenOption == null ? 1.0 : GuiMoveScreenOption.getDiagonalMotionMultiplierSetting(this.activeScreenOption).getValue();
    }
-
-
 }

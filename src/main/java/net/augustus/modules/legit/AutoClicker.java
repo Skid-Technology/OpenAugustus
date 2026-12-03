@@ -85,7 +85,7 @@ public class AutoClicker extends Module implements ClickModuleContext, LoadWorld
    private boolean enduranceExhausted;
 
    public AutoClicker() {
-       super("AutoClicker", "SelbstständigerClicker", new Color(82, 186, 74), Categorys.LEGIT);
+      super("AutoClicker", "SelbstständigerClicker", new Color(82, 186, 74), Categorys.LEGIT);
       BiFunction[] biFunctions = new BiFunction[]{
          (obj, obj2) -> new DeviationClickPatternMode((Module)obj, (SettingGroup)obj2),
          (obj3, obj4) -> new DragClickPatternMode((Module)obj3, (SettingGroup)obj4),
@@ -112,20 +112,14 @@ public class AutoClicker extends Module implements ClickModuleContext, LoadWorld
       this.delayClicksAfterClosingGuiScreen = (new RandomizedRangeSettings(this, "DelayClicksAfterClosingGuiScreen", 3.0, 5.0, 1.0, 20.0, 0)).withoutNotInARow();
       this.reduceCPSIfYouCanNotHitATargett = (BooleanValue)new BooleanValue(this, "ReduceCPSIfYouCanNotHitATargett", false).withDisplayName("ReduceCPSIfYouCanNotHitATarget");
       this.critFix = new BooleanValue(this, "CritFix", true);
-      BooleanValue booleanValue2 = new BooleanValue(this, "CritFixPacketCheck", true);
-      BooleanValue critFix2 = this.critFix;
-      BooleanValue booleanValue3 = critFix2;
-      this.critFixPacketCheck = (BooleanValue)booleanValue2.withVisibility(() -> booleanValue3.getValue());
+      this.critFixPacketCheck = (BooleanValue)new BooleanValue(this, "CritFixPacketCheck", true).withVisibility(this.critFix::getValue);
       this.onlyOnTarget = new BooleanValue(this, "OnlyOnTarget", false);
       this.perfectHit = new BooleanValue(this, "PerfectHit", false);
       this.noLoopHit = new BooleanValue(this, "NoLoopHit", false);
       this.attackFriends = new BooleanValue(this, "AttackFriends", false);
       this.longClick = (BooleanValue)new BooleanValue(this, "LongClick", false).withVisibility(() -> this.isLongClickVisible());
       this.breakBlocks = (BooleanValue)(new BooleanValue(this, "BreakBlocks", false)).markVisualOnly();
-      DoubleValue breakTickDelaySetting = new DoubleValue(this, "BreakTickDelay", 5.0, 0.0, 20.0, 0);
-      critFix2 = this.breakBlocks;
-      BooleanValue booleanValue5 = critFix2;
-      this.breakTickDelay = (DoubleValue)breakTickDelaySetting.visibleWhen(() -> booleanValue5.getValue()).markVisualOnly();
+      this.breakTickDelay = (DoubleValue)new DoubleValue(this, "BreakTickDelay", 5.0, 0.0, 20.0, 0).visibleWhen(this.breakBlocks::getValue).markVisualOnly();
       this.onlyOnClick = (BooleanValue)(new BooleanValue(this, "OnlyOnClick", true)).markVisualOnly();
       this.weaponFilterSettings = new WeaponFilterSettings(this);
       this.ignoreClickDelay = false;
@@ -143,7 +137,7 @@ public class AutoClicker extends Module implements ClickModuleContext, LoadWorld
    }
 
    public AutoClicker(boolean flag) {
-       super("AutoClicker");
+      super("AutoClicker");
       BiFunction[] biFunctions = new BiFunction[]{
          (obj, obj2) -> new DeviationClickPatternMode((Module)obj, (SettingGroup)obj2),
          (obj3, obj4) -> new DragClickPatternMode((Module)obj3, (SettingGroup)obj4),
@@ -170,20 +164,14 @@ public class AutoClicker extends Module implements ClickModuleContext, LoadWorld
       this.delayClicksAfterClosingGuiScreen = (new RandomizedRangeSettings(this, "DelayClicksAfterClosingGuiScreen", 3.0, 5.0, 1.0, 20.0, 0)).withoutNotInARow();
       this.reduceCPSIfYouCanNotHitATargett = (BooleanValue)new BooleanValue(this, "ReduceCPSIfYouCanNotHitATargett", false).withDisplayName("ReduceCPSIfYouCanNotHitATarget");
       this.critFix = new BooleanValue(this, "CritFix", true);
-      BooleanValue booleanValue2 = new BooleanValue(this, "CritFixPacketCheck", true);
-      BooleanValue critFix2 = this.critFix;
-      BooleanValue booleanValue3 = critFix2;
-      this.critFixPacketCheck = (BooleanValue)booleanValue2.withVisibility(() -> booleanValue3.getValue());
+      this.critFixPacketCheck = (BooleanValue)new BooleanValue(this, "CritFixPacketCheck", true).withVisibility(this.critFix::getValue);
       this.onlyOnTarget = new BooleanValue(this, "OnlyOnTarget", false);
       this.perfectHit = new BooleanValue(this, "PerfectHit", false);
       this.noLoopHit = new BooleanValue(this, "NoLoopHit", false);
       this.attackFriends = new BooleanValue(this, "AttackFriends", false);
       this.longClick = (BooleanValue)new BooleanValue(this, "LongClick", false).withVisibility(() -> this.isLongClickVisible());
       this.breakBlocks = (BooleanValue)(new BooleanValue(this, "BreakBlocks", false)).markVisualOnly();
-      DoubleValue breakTickDelaySetting = new DoubleValue(this, "BreakTickDelay", 5.0, 0.0, 20.0, 0);
-      critFix2 = this.breakBlocks;
-      BooleanValue booleanValue5 = critFix2;
-      this.breakTickDelay = (DoubleValue)breakTickDelaySetting.visibleWhen(() -> booleanValue5.getValue()).markVisualOnly();
+      this.breakTickDelay = (DoubleValue)new DoubleValue(this, "BreakTickDelay", 5.0, 0.0, 20.0, 0).visibleWhen(this.breakBlocks::getValue).markVisualOnly();
       this.onlyOnClick = (BooleanValue)(new BooleanValue(this, "OnlyOnClick", true)).markVisualOnly();
       this.weaponFilterSettings = new WeaponFilterSettings(this);
       this.ignoreClickDelay = false;
@@ -397,9 +385,9 @@ public class AutoClicker extends Module implements ClickModuleContext, LoadWorld
       AbstractClickPatternMode abstractSubMode = (AbstractClickPatternMode)this.mode.getAbstractSubMode();
       if (abstractSubMode == null) {
          return 0;
-      } else {
-         return abstractSubMode.computeClicks((EventClick)null);
       }
+
+      return abstractSubMode.computeClicks((EventClick)null);
    }
 
    private boolean isTargetingFriend() {
@@ -463,7 +451,9 @@ public class AutoClicker extends Module implements ClickModuleContext, LoadWorld
    private boolean checkTimingAndEndurance(double d, int n) {
       if (!this.timing.getSelectedValue().equals("Other")) {
          return true;
-      } else if (this.enduranceTicks <= this.endurance.getLastIntValue() && !this.enduranceExhausted) {
+      }
+
+      if (this.enduranceTicks <= this.endurance.getLastIntValue() && !this.enduranceExhausted) {
          if (mc.ticksLookingAtEntity == 1) {
             this.loseDelay.nextValue();
             this.prediction.nextValue();
@@ -472,48 +462,48 @@ public class AutoClicker extends Module implements ClickModuleContext, LoadWorld
          if ((mc.objectMouseOver == null || mc.objectMouseOver.typeOfHit != MovingObjectPosition.MovingObjectType.ENTITY) && mc.ticksNotLookingAtEntity > this.loseDelay.getLastIntValue()) {
             if (this.enduranceTicks > this.endurance.getLastIntValue() / 2) {
                return false;
-            } else {
-               MovingObjectPosition hit = RayTraceUtil.rayTrace(
-                  1.0F, mc.thePlayer.rotationYaw, mc.thePlayer.rotationPitch, 10.0, 6.0, 1.0
-               );
-               if (hit != null && hit.entityHit instanceof EntityLivingBase) {
-                  EntityLivingBase entityHit = (EntityLivingBase)hit.entityHit;
-
-                  for (int i = 1; i < n; i++) {
-                     AxisAlignedBB box = RotationUtil.createEntityBoxAt(entityHit, EntityMovementPredictor.extrapolateLinearHorizontal((EntityLivingBase)hit.entityHit, i));
-                     double[] doubles = PlayerUtil.predictPlayerPosition(i - 1, mc.thePlayer);
-                     Vec3 vec2 = new Vec3(doubles[0], doubles[1] + (double)mc.thePlayer.getEyeHeight(), doubles[2]);
-                     if (vec2.distanceTo(RotationUtil.clampPointToBox(vec2, box)) < d) {
-                        return true;
-                     }
-                  }
-
-                  return false;
-               } else {
-                  return false;
-               }
             }
-         } else {
-            return true;
-         }
-      } else {
-         if (!this.enduranceExhausted) {
-            this.endurance.nextValue();
+
+            MovingObjectPosition hit = RayTraceUtil.rayTrace(
+               1.0F, mc.thePlayer.rotationYaw, mc.thePlayer.rotationPitch, 10.0, 6.0, 1.0
+            );
+            if (hit != null && hit.entityHit instanceof EntityLivingBase) {
+               EntityLivingBase entityHit = (EntityLivingBase)hit.entityHit;
+
+               for (int i = 1; i < n; i++) {
+                  AxisAlignedBB box = RotationUtil.createEntityBoxAt(entityHit, EntityMovementPredictor.extrapolateLinearHorizontal((EntityLivingBase)hit.entityHit, i));
+                  double[] doubles = PlayerUtil.predictPlayerPosition(i - 1, mc.thePlayer);
+                  Vec3 vec2 = new Vec3(doubles[0], doubles[1] + (double)mc.thePlayer.getEyeHeight(), doubles[2]);
+                  if (vec2.distanceTo(RotationUtil.clampPointToBox(vec2, box)) < d) {
+                     return true;
+                  }
+               }
+
+               return false;
+            }
+
+            return false;
          }
 
-         this.enduranceExhausted = true;
-         return false;
+         return true;
       }
+
+      if (!this.enduranceExhausted) {
+         this.endurance.nextValue();
+      }
+
+      this.enduranceExhausted = true;
+      return false;
    }
 
    private EntityLivingBase resolveCurrentTarget() {
       if (ClientManagers.moduleManager.aimBot.isToggled() && ClientManagers.moduleManager.aimBot.target != null) {
          return ClientManagers.moduleManager.aimBot.target;
-      } else {
-         return mc.objectMouseOver != null && mc.objectMouseOver.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && mc.objectMouseOver.entityHit instanceof EntityLivingBase
-            ? (EntityLivingBase)mc.objectMouseOver.entityHit
-            : null;
       }
+
+      return mc.objectMouseOver != null && mc.objectMouseOver.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && mc.objectMouseOver.entityHit instanceof EntityLivingBase
+         ? (EntityLivingBase)mc.objectMouseOver.entityHit
+         : null;
    }
 
    private boolean isInstantClickMode() {
@@ -529,14 +519,13 @@ public class AutoClicker extends Module implements ClickModuleContext, LoadWorld
    public int applyHitReduction(int n) {
       if (!this.shouldReduceCpsForTarget()) {
          return n;
-      } else {
-         if (ClientManagers.moduleManager.debug.devToggleF != null && ClientManagers.moduleManager.debug.devToggleF.getValue() && ClientManagers.moduleManager.debug.isToggled()) {
-            String str = "Reduce hits";
-            ClientManagers.moduleManager.debug.sendChatMessage(str);
-         }
-
-         return 0;
       }
+
+      if (ClientManagers.moduleManager.debug.devToggleF != null && ClientManagers.moduleManager.debug.devToggleF.getValue() && ClientManagers.moduleManager.debug.isToggled()) {
+         ClientManagers.moduleManager.debug.sendChatMessage("Reduce hits");
+      }
+
+      return 0;
    }
 
    @Override
@@ -573,5 +562,4 @@ public class AutoClicker extends Module implements ClickModuleContext, LoadWorld
    private boolean isTimingValuesVisible() {
       return !this.timing.getSelectedValue().equals("Always");
    }
-
 }

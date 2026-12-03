@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum ProjectilesItemOption implements SelectableOption {
    ARROW("Arrow"),
@@ -11,9 +10,9 @@ public enum ProjectilesItemOption implements SelectableOption {
    POTION("Potion"),
    FIRE_BALL("FireBall");
 
-private final String name;
+   private final String name;
    private boolean selected = true;
-private ProjectilesItemOption(String str) {
+   private ProjectilesItemOption(String str) {
       this.name = str;
    }
 

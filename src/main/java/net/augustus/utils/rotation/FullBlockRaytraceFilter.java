@@ -15,16 +15,16 @@ public class FullBlockRaytraceFilter {
    public boolean isBlockRaytraceable(Block block) {
       if (!this.active) {
          return true;
-      } else {
-         return block instanceof BlockSlab
-            ? false
-            : block.getBlockBoundsMinX() == 0.0
-               && block.getBlockBoundsMinY() == 0.0
-               && block.getBlockBoundsMinZ() == 0.0
-               && block.getBlockBoundsMaxX() == 1.0
-               && block.getBlockBoundsMaxY() == 1.0
-               && block.getBlockBoundsMaxZ() == 1.0;
       }
+
+      return block instanceof BlockSlab
+         ? false
+         : block.getBlockBoundsMinX() == 0.0
+            && block.getBlockBoundsMinY() == 0.0
+            && block.getBlockBoundsMinZ() == 0.0
+            && block.getBlockBoundsMaxX() == 1.0
+            && block.getBlockBoundsMaxY() == 1.0
+            && block.getBlockBoundsMaxZ() == 1.0;
    }
 
    private FullBlockRaytraceFilter() {

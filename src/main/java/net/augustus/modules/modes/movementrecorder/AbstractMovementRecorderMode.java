@@ -8,7 +8,6 @@ import net.augustus.settings.SettingGroup;
 import net.minecraft.util.MathHelper;
 
 public abstract class AbstractMovementRecorderMode extends AbstractSubMode {
-
    public AbstractMovementRecorderMode(MovementRecorder movementRecorder, SettingGroup doubleValue, String str) {
       super(movementRecorder, doubleValue, str);
    }
@@ -30,7 +29,4 @@ public abstract class AbstractMovementRecorderMode extends AbstractSubMode {
 
       return list;
    }
-
-
-
 }

@@ -60,24 +60,17 @@ public class FreeCam extends Module implements ClickListener, MoveInputListener,
    public float cameraPitch;
 
    public FreeCam() {
-       super("FreeCam", "FreieKamera", new Color(235, 116, 52), Categorys.MOVEMENT);
+      super("FreeCam", "FreieKamera", new Color(235, 116, 52), Categorys.MOVEMENT);
       this.speed = (DoubleValue)(new DoubleValue(this, "Speed", 1.0, 0.0, 4.0, 2)).markVisualOnly();
       this.spectatorRender = (BooleanValue)(new BooleanValue(this, "Spectator Render", false)).markVisualOnly();
       this.updateRaytrace = (BooleanValue)(new BooleanValue(this, "Update Raytrace", false)).markVisualOnly();
       this.showRealPlayerModel = (BooleanValue)(new BooleanValue(this, "Show real Player Model", true)).markVisualOnly();
-      DoubleValue doubleSetting = new DoubleValue(this, "Minimum distance to show player model", 1.0, 0.0, 10.0, 1);
-      BooleanValue showRealPlayerModel2 = this.showRealPlayerModel;
-      BooleanValue booleanValue = showRealPlayerModel2;
-      this.minimumDistanceToShowPlayerModel = (DoubleValue)doubleSetting.visibleWhen(() -> booleanValue.getValue()).markVisualOnly();
+      this.minimumDistanceToShowPlayerModel = (DoubleValue)new DoubleValue(this, "Minimum distance to show player model", 1.0, 0.0, 10.0, 1).visibleWhen(this.showRealPlayerModel::getValue).markVisualOnly();
       this.displayCoordinates = (BooleanValue)(new BooleanValue(this, "Display Coordinates", false)).markVisualOnly();
       ColorSetting colorSetting = new ColorSetting(this, "Highlight Color", new Color(5, 245, 69, 50));
-      showRealPlayerModel2 = this.displayCoordinates;
-      BooleanValue booleanValue2 = showRealPlayerModel2;
-      this.highlightColor = (ColorSetting)((ColorSetting)colorSetting.withVisibility(() -> booleanValue2.getValue())).markVisualOnly();
+      this.highlightColor = (ColorSetting)((ColorSetting)colorSetting.withVisibility(this.displayCoordinates::getValue)).markVisualOnly();
       ColorSetting colorSetting2 = new ColorSetting(this, "Text Color", new Color(255, 255, 255, 255));
-      showRealPlayerModel2 = this.displayCoordinates;
-      BooleanValue booleanValue3 = showRealPlayerModel2;
-      this.textColor = (ColorSetting)((ColorSetting)colorSetting2.withVisibility(() -> booleanValue3.getValue())).markVisualOnly();
+      this.textColor = (ColorSetting)((ColorSetting)colorSetting2.withVisibility(this.displayCoordinates::getValue)).markVisualOnly();
       this.pendingDisable = false;
       this.cameraPos = new Vec3(0.0, 0.0, 0.0);
       this.prevCameraPos = new Vec3(0.0, 0.0, 0.0);
@@ -273,6 +266,4 @@ public class FreeCam extends Module implements ClickListener, MoveInputListener,
          event.setShouldRender(true);
       }
    }
-
-
 }

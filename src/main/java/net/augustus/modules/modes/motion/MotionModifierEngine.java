@@ -110,7 +110,7 @@ public class MotionModifierEngine {
    }
 
    public MotionModifierEngine(Module module) {
-       super();
+      super();
       this.rulesByPhase = new HashMap();
       this.preUpdateGroundTicks = 0;
       this.preUpdateGroundLooped = false;
@@ -459,7 +459,7 @@ public class MotionModifierEngine {
             }
 
             if (settings.editMultiplyXZ != null && settings.editMultiplyXZ.getValue()) {
-               double d10 = (double)DefaultRandomGenerator.instance.nextFloat(settings.multiplyXZ.getMinValue(), settings.multiplyXZ.getMaxValue());
+               double d10 = DefaultRandomGenerator.instance.nextFloat(settings.multiplyXZ.getMinValue(), settings.multiplyXZ.getMaxValue());
                MC.mc.thePlayer.motionX *= d10;
                MC.mc.thePlayer.motionZ *= d10;
             }
@@ -480,7 +480,6 @@ public class MotionModifierEngine {
    }
 
    private void applyLifecyclePhaseRule(String str) {
-
       try {
          this.applyUpdateRule((MotionModifierRuleSettings)((HashMap)((HashMap)this.rulesByPhase.get(str)).get(str)).get(str));
       } catch (Exception e) {
@@ -541,6 +540,4 @@ public class MotionModifierEngine {
          }
       }
    }
-
-
 }

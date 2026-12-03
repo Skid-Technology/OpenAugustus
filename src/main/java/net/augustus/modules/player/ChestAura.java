@@ -62,14 +62,14 @@ public class ChestAura extends Module implements MoveListener, ClickListener, Ti
    private final BooleanValue notWhileInventoryIsFull;
    private final BooleanValue onlyOnGround;
    private final BooleanValue moveFix;
-   private final ArrayList openedChestPositions;
+   private final ArrayList<Vec3> openedChestPositions;
    private final TimeHelper timeHelper;
    private TileEntity targetChest;
    private Vec3 clickedChestPos;
    private WorldClient lastWorld;
 
    public ChestAura() {
-       super("ChestAura", "TruhenAura", new Color(134, 227, 145), Categorys.PLAYER);
+      super("ChestAura", "TruhenAura", new Color(134, 227, 145), Categorys.PLAYER);
       this.preRange = new DoubleValue(this, "PreRange", 6.0, 0.0, 10.0, 1);
       this.range = new DoubleValue(this, "Range", 4.5, 4.5, 6.0, 2);
       this.yawSpeed = new RangeSetting(this, "YawSpeed", 30.0, 50.0, 0.0, 180.0, 0);
@@ -81,7 +81,7 @@ public class ChestAura extends Module implements MoveListener, ClickListener, Ti
       this.notWhileInventoryIsFull = new BooleanValue(this, "NotWhileInventoryIsFull", false);
       this.onlyOnGround = new BooleanValue(this, "OnlyOnGround", false);
       this.moveFix = new BooleanValue(this, "MoveFix", false);
-      this.openedChestPositions = new ArrayList();
+      this.openedChestPositions = new ArrayList<>();
       this.timeHelper = new TimeHelper();
       this.targetChest = null;
       this.clickedChestPos = null;
@@ -287,7 +287,7 @@ public class ChestAura extends Module implements MoveListener, ClickListener, Ti
       Entity renderViewEntity = mc.getRenderViewEntity();
       if (renderViewEntity != null && mc.theWorld != null) {
          mc.pointedEntity = (Entity)null;
-         double blockReachDistance = (double)mc.playerController.getBlockReachDistance();
+         double blockReachDistance = mc.playerController.getBlockReachDistance();
          blockReachDistance = Math.max(blockReachDistance, this.range.getValue());
          if (this.throughWalls.getValue()) {
             Minecraft mc2 = mc;
@@ -323,7 +323,7 @@ public class ChestAura extends Module implements MoveListener, ClickListener, Ti
          mc.entityRenderer.pointedEntity = null;
          Vec3 vec2 = null;
          float f4 = 1.0F;
-         List list = mc.theWorld
+         List<Entity> list = mc.theWorld
             .getEntitiesInAABBexcluding(
                renderViewEntity,
                renderViewEntity.getEntityBoundingBox()
@@ -334,7 +334,7 @@ public class ChestAura extends Module implements MoveListener, ClickListener, Ti
          double d2 = d;
 
          for (int i = 0; i < list.size(); i++) {
-            Entity entity = (Entity)list.get(i);
+            Entity entity = list.get(i);
             float collisionBorderSize = entity.getCollisionBorderSize();
             AxisAlignedBB box = entity.getEntityBoundingBox().expand((double)collisionBorderSize, (double)collisionBorderSize, (double)collisionBorderSize);
             MovingObjectPosition hit5 = box.calculateIntercept(positionEyes, vec);
@@ -384,7 +384,7 @@ public class ChestAura extends Module implements MoveListener, ClickListener, Ti
       if (tileEntity instanceof TileEntityChest || tileEntity instanceof TileEntityEnderChest) {
          Vec3 vec = new Vec3((double)tileEntity.getPos().getX() + 0.5, (double)tileEntity.getPos().getY() + 0.5, (double)tileEntity.getPos().getZ() + 0.5);
          if (mc.thePlayer.getDistance(vec.xCoord, vec.yCoord, vec.zCoord) < this.preRange.getValue()) {
-            for (Vec3 vec2 : (Iterable<Vec3>)(this.openedChestPositions)) {
+            for (Vec3 vec2 : this.openedChestPositions) {
                if (vec2 != null && vec.xCoord == vec2.xCoord && vec.yCoord == vec2.yCoord && vec.zCoord == vec2.zCoord) {
                   return false;
                }
@@ -400,5 +400,4 @@ public class ChestAura extends Module implements MoveListener, ClickListener, Ti
 
       return false;
    }
-
 }

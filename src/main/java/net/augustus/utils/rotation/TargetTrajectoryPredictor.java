@@ -62,24 +62,28 @@ public class TargetTrajectoryPredictor implements MC {
    public Vec3 predictTargetPosition(EntityLivingBase entity, int n, int n2) {
       if (this.positionHistoryProvider != null) {
          return this.positionHistoryProvider.getTargetPositionAtTick(n, n2);
-      } else if (entity.positionHistory.size() != 0 && entity.motionSnapshotHistory.size() != 0) {
+      }
+
+      if (entity.positionHistory.size() != 0 && entity.motionSnapshotHistory.size() != 0) {
          if (mc.thePlayer.ticksExisted - n2 > entity.positionHistory.size() - 1) {
             return (Vec3)entity.positionHistory.get((byte)0);
-         } else if (n < n2 && n >= 0) {
+         }
+
+         if (n < n2 && n >= 0) {
             int n3 = mc.thePlayer.ticksExisted - n;
             int n4 = n2 - n;
             if (n3 > entity.motionSnapshotHistory.getEntries().size() - 1) {
                return EntityMovementPredictor.predictPositionFromSnapshot(entity, (EntityMotionSnapshot)entity.motionSnapshotHistory.get((byte)0), n4);
-            } else {
-               return EntityMovementPredictor.predictPositionFromSnapshot(entity, (EntityMotionSnapshot)entity.motionSnapshotHistory.getFromEnd(n3), n4);
             }
-         } else {
-            int n5 = mc.thePlayer.ticksExisted - n2;
-            return (Vec3)entity.positionHistory.getFromEnd(n5);
+
+            return EntityMovementPredictor.predictPositionFromSnapshot(entity, (EntityMotionSnapshot)entity.motionSnapshotHistory.getFromEnd(n3), n4);
          }
-      } else {
-         return entity.getInterpolatedPos(1.0F);
+
+         int n5 = mc.thePlayer.ticksExisted - n2;
+         return (Vec3)entity.positionHistory.getFromEnd(n5);
       }
+
+      return entity.getInterpolatedPos(1.0F);
    }
 
    public Vec3 predictPlayerPosition(EntityPlayerSP player, int n, int n2) {
@@ -89,30 +93,36 @@ public class TargetTrajectoryPredictor implements MC {
    public Vec3 predictPlayerPositionAtTick(EntityPlayerSP player, int n, int n2, int n3) {
       if (this.positionHistoryProvider != null) {
          return this.positionHistoryProvider.getPlayerPositionAtTick(n, n2, n3);
-      } else if (player.tickSnapshotHistory.size() == 0) {
+      }
+
+      if (player.tickSnapshotHistory.size() == 0) {
          return player.getInterpolatedPos(1.0F);
-      } else if (player.ticksExisted - n3 > player.tickSnapshotHistory.getEntries().size() - 1) {
+      }
+
+      if (player.ticksExisted - n3 > player.tickSnapshotHistory.getEntries().size() - 1) {
          return ((PlayerTickSnapshot)player.tickSnapshotHistory.get((byte)0)).position;
-      } else if (n >= n3) {
+      }
+
+      if (n >= n3) {
          int n4 = player.ticksExisted - n3;
          return ((PlayerTickSnapshot)player.tickSnapshotHistory.getFromEnd(n4)).position;
-      } else {
-         int n5 = player.ticksExisted - n;
-         int n6 = n3 - n;
-         if (player.tickSnapshotHistory.size() <= n5) {
-            return player.getInterpolatedPos(1.0F);
-         } else {
-            ArrayList list = new ArrayList();
-
-            for (int i = 0; i <= n2 - n; i++) {
-               list.add(player.tickSnapshotHistory.getFromEnd(i));
-            }
-
-            Collections.reverse(list);
-            double[] doubles = PlayerUtil.simulatePlayerSnapshotsFinal(player, list, n6 - 1, false);
-            return new Vec3(doubles[0], doubles[1], doubles[2]);
-         }
       }
+
+      int n5 = player.ticksExisted - n;
+      int n6 = n3 - n;
+      if (player.tickSnapshotHistory.size() <= n5) {
+         return player.getInterpolatedPos(1.0F);
+      }
+
+      ArrayList list = new ArrayList();
+
+      for (int i = 0; i <= n2 - n; i++) {
+         list.add(player.tickSnapshotHistory.getFromEnd(i));
+      }
+
+      Collections.reverse(list);
+      double[] doubles = PlayerUtil.simulatePlayerSnapshotsFinal(player, list, n6 - 1, false);
+      return new Vec3(doubles[0], doubles[1], doubles[2]);
    }
 
    public TargetTrajectoryPredictor() {
@@ -122,8 +132,8 @@ public class TargetTrajectoryPredictor implements MC {
    public Vec3 getPredictedEntityPosition(EntityLivingBase entity, int n, int n2) {
       if (entity == mc.thePlayer) {
          return this.predictPlayerPosition(mc.thePlayer, n, n2);
-      } else {
-         return this.predictTargetPosition(entity, n, n2);
       }
+
+      return this.predictTargetPosition(entity, n, n2);
    }
 }

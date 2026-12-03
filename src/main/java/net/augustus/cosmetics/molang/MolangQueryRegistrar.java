@@ -1,10 +1,7 @@
 package net.augustus.cosmetics.molang;
 
-
-
 import net.augustus.cosmetics.molang.ast.MolangVariable;
 public class MolangQueryRegistrar {
-
    public static void registerVars(MolangParser molangParser) {
       molangParser.register(new MolangVariable("query.anim_time", 0.0));
       molangParser.register(new MolangVariable("query.actor_count", 0.0));
@@ -19,8 +16,4 @@ public class MolangQueryRegistrar {
       molangParser.register(new MolangVariable("query.is_on_fire", 0.0));
       molangParser.register(new MolangVariable("query.ground_speed", 0.0));
    }
-
-
-
-
 }

@@ -68,7 +68,7 @@ public class CtrvKalmanFilter {
    }
 
    public CtrvKalmanFilter() {
-       super();
+      super();
       this.stateDim = 5;
       this.measurementDim = 2;
       this.state = new double[5];

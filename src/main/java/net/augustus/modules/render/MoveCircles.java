@@ -29,30 +29,24 @@ public class MoveCircles extends Module implements RenderListener, UpdateListene
    private final DoubleValue fadeOutTime;
    private final DoubleValue ticksBetweenCircles;
    private final BooleanValue onlyAfterJump;
-   private final CopyOnWriteArrayList activeCircles;
+   private final CopyOnWriteArrayList<MoveCircleEffect> activeCircles;
    private boolean wasOnGround;
    private int circleCounter;
    private int ticksSinceLastCircle;
 
    public MoveCircles() {
-       super("MoveCircles", "BewegungsKreise", new Color(245, 152, 217), Categorys.RENDER);
+      super("MoveCircles", "BewegungsKreise", new Color(245, 152, 217), Categorys.RENDER);
       this.circleRadius = new DoubleValue(this, "CircleRadius", 1.5, 0.1, 3.0, 2);
       this.circleWidth = new DoubleValue(this, "CircleWidth", 1.0, 0.1, 7.0, 2);
       this.circleColor = new ColorSetting(this, "CircleColor", new Color(75, 209, 242));
       this.circleAnimation = new StringValue(this, "CircleAnimation", "easeInSine", AnimationUtil.getEasingNames(false));
       this.animationTime = new DoubleValue(this, "AnimationTime", 500.0, 50.0, 1500.0, 0);
       this.fadeOut = new BooleanValue(this, "FadeOut", true);
-      StringValue setting = new StringValue(this, "FadeOutAnimation", "easeInSine", AnimationUtil.getEasingNames(false));
-      BooleanValue fadeOut2 = this.fadeOut;
-      BooleanValue booleanValue = fadeOut2;
-      this.fadeOutAnimation = (StringValue)setting.withVisibility(() -> booleanValue.getValue());
-      DoubleValue fadeOutTimeSetting = new DoubleValue(this, "FadeOutTime", 500.0, 50.0, 1500.0, 0);
-      fadeOut2 = this.fadeOut;
-      BooleanValue booleanValue2 = fadeOut2;
-      this.fadeOutTime = fadeOutTimeSetting.visibleWhen(() -> booleanValue2.getValue());
+      this.fadeOutAnimation = (StringValue)new StringValue(this, "FadeOutAnimation", "easeInSine", AnimationUtil.getEasingNames(false)).withVisibility(this.fadeOut::getValue);
+      this.fadeOutTime = new DoubleValue(this, "FadeOutTime", 500.0, 50.0, 1500.0, 0).visibleWhen(this.fadeOut::getValue);
       this.ticksBetweenCircles = new DoubleValue(this, "TicksBetweenCircles", 5.0, 0.0, 10.0, 0);
       this.onlyAfterJump = new BooleanValue(this, "OnlyAfterJump", false);
-      this.activeCircles = new CopyOnWriteArrayList();
+      this.activeCircles = new CopyOnWriteArrayList<>();
       this.circleCounter = 0;
       this.ticksSinceLastCircle = 0;
    }
@@ -77,7 +71,7 @@ public class MoveCircles extends Module implements RenderListener, UpdateListene
    public void onPostUpdate() {
       if (mc.thePlayer.onGround && (double)this.ticksSinceLastCircle >= this.ticksBetweenCircles.getValue() && (!this.onlyAfterJump.getValue() || this.wasOnGround != mc.thePlayer.onGround)) {
          this.ticksSinceLastCircle = 0;
-         CopyOnWriteArrayList activeCircles2 = this.activeCircles;
+         CopyOnWriteArrayList<MoveCircleEffect> activeCircles2 = this.activeCircles;
          double posX = mc.thePlayer.posX;
          double posY = mc.thePlayer.posY;
          double posZ = mc.thePlayer.posZ;
@@ -99,7 +93,7 @@ public class MoveCircles extends Module implements RenderListener, UpdateListene
       if (!this.activeCircles.isEmpty()) {
          RenderUtil.begin3DRender();
 
-         for (MoveCircleEffect moveCircleEffect : (Iterable<MoveCircleEffect>)(this.activeCircles)) {
+         for (MoveCircleEffect moveCircleEffect : this.activeCircles) {
             if (moveCircleEffect.expandAnimation.getLinearProgress() >= 1.0) {
                if (this.fadeOut.getValue()) {
                   if (moveCircleEffect.lastExpandProgress < 1.0) {
@@ -147,5 +141,4 @@ public class MoveCircles extends Module implements RenderListener, UpdateListene
    public static StringValue getCircleAnimationSetting(MoveCircles moveCircles) {
       return moveCircles.circleAnimation;
    }
-
 }

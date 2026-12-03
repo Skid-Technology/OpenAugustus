@@ -76,8 +76,4 @@ public abstract class CosmeticsMenuElement {
 
    public void onValueChanged(Object obj) {
    }
-
-
-
-
 }

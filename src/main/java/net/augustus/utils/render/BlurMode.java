@@ -13,8 +13,8 @@ public enum BlurMode implements BlurPass {
             new ShaderProgram(RenderSystemAssetLoader.loadAssetString("legacy.vert"), RenderSystemAssetLoader.loadAssetString("impl/kawase/downsample.frag"))
          ));
 
-private final String displayName;
-private final BlurPass blurPass;
+   private final String displayName;
+   private final BlurPass blurPass;
 
    @Override
    public Framebuffer applyBlurToFramebuffer(Framebuffer framebuffer, int n) {
@@ -22,7 +22,6 @@ private final BlurPass blurPass;
    }
 
    public static BlurMode fromName(String str) {
-
       for (BlurMode blurMode : values()) {
          if (blurMode.getDisplayName().equalsIgnoreCase(str)) {
             return blurMode;
@@ -45,6 +44,4 @@ private final BlurPass blurPass;
       this.displayName = str;
       this.blurPass = blurPass2;
    }
-
-
 }

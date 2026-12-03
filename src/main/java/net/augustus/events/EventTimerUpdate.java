@@ -37,5 +37,4 @@ public class EventTimerUpdate extends AbstractEvent<TimerUpdateListener> {
    public void setElapsedTicks(int n) {
       this.elapsedTicks = n;
    }
-
 }

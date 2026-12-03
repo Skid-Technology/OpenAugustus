@@ -14,7 +14,7 @@ public class StringSetSetting extends AbstractSetSetting {
    }
 
    public StringSetSetting(Module module, String str) {
-       super(module, str);
+      super(module, str);
       this.setProperty = new StringSetProperty(this, "S", new HashSet());
    }
 
@@ -29,7 +29,7 @@ public class StringSetSetting extends AbstractSetSetting {
    }
 
    public StringSetSetting(Module module, String str, Set set) {
-       super(module, str);
+      super(module, str);
       this.setProperty = new StringSetProperty(this, "S", new HashSet());
       this.setSet(set);
       this.setProperty.setDefaultValue(set);

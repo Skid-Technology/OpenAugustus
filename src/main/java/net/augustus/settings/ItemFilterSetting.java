@@ -20,7 +20,7 @@ public class ItemFilterSetting {
    }
 
    public ItemFilterSetting(Module module, String str, SettingGroup doubleValue, SettingVisibilityCondition condition, UnaryFunction unaryFunction) {
-       super();
+      super();
       this.itemOptions = new HashMap();
 
       for (ResourceLocation location : (Iterable<ResourceLocation>)(Item.itemRegistry.getKeys())) {

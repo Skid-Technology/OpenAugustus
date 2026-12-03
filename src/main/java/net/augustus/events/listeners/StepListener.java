@@ -16,8 +16,7 @@ public interface StepListener {
    void onPostStep();
 
    static void postPostStep(StateTypes stateTypes) {
-      float f = 0.0F;
-      EventStep.reset(STEP_EVENT, f, stateTypes);
+      EventStep.reset(STEP_EVENT, 0.0F, stateTypes);
       EventManager.getEventBus().post(37, STEP_EVENT);
    }
 

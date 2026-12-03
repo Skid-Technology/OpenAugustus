@@ -1,6 +1,5 @@
 package net.augustus.cosmetics.model;
 
-
 public class GeoAnimationPoint {
    public final Double animationStartValue;
    public final Double animationEndTick;

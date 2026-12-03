@@ -52,15 +52,15 @@ public class TPAura extends Module implements TickListener, RenderListener, Move
    public final BooleanValue legit;
    public final BooleanValue groundSpoof;
    public final TimeHelper timeHelper;
-   public ArrayList pathNodes;
-   public ArrayList teleportPositions;
-   public ArrayList blockedRaySegments;
+   public ArrayList<PathNode> pathNodes;
+   public ArrayList<Vec3> teleportPositions;
+   public ArrayList<Vec3[][]> blockedRaySegments;
    private Rotation currentRotation;
    public boolean teleporting;
    public boolean aimingAtTarget;
 
    public TPAura() {
-       super("TPAura", "Ferntötung mittels Teleportation", Color.RED, Categorys.COMBAT);
+      super("TPAura", "Ferntötung mittels Teleportation", Color.RED, Categorys.COMBAT);
       this.maxDistance = new DoubleValue(this, "MaxDistance", 50.0, 3.0, 150.0, 0);
       this.maxTeleportDistance = new DoubleValue(this, "MaxTeleportDistance", 5.0, 2.0, 9.0, 0);
       this.attacksPerSecond = new DoubleValue(this, "AttacksPerSecond", 2.0, 1.0, 20.0, 0);
@@ -74,7 +74,7 @@ public class TPAura extends Module implements TickListener, RenderListener, Move
       this.legit = new BooleanValue(this, "Legit", false);
       this.groundSpoof = new BooleanValue(this, "GroundSpoof", false);
       this.timeHelper = new TimeHelper();
-      this.blockedRaySegments = new ArrayList();
+      this.blockedRaySegments = new ArrayList<>();
       this.currentRotation = new Rotation();
       this.teleporting = false;
       this.aimingAtTarget = false;
@@ -102,14 +102,12 @@ public class TPAura extends Module implements TickListener, RenderListener, Move
          this.timeHelper.reset();
          this.teleporting = true;
          double d2 = this.maxDistance.getValue() * this.maxDistance.getValue();
-         ArrayList list = new ArrayList();
+         ArrayList<Entity> list = new ArrayList<>();
 
          for (Entity entity : (Iterable<Entity>)(mc.theWorld.loadedEntityList)) {
             if (entity != mc.thePlayer && entity instanceof EntityLivingBase) {
                EntityLivingBase entity2 = (EntityLivingBase)entity;
-               if (!(entity.getDistanceSqToEntity(mc.thePlayer) > d2) && !((double)entity2.hurtTime > this.minhurttime.getValue()) && !(entity instanceof EntityPlayerSP)
-                  )
-                {
+               if (!(entity.getDistanceSqToEntity(mc.thePlayer) > d2) && !((double)entity2.hurtTime > this.minhurttime.getValue()) && !(entity instanceof EntityPlayerSP)) {
                   if (CombatTargetUtil.isValidTarget(entity, TPAuraTargetOption.PLAYER.isSelected(), TPAuraTargetOption.MOB.isSelected(), TPAuraTargetOption.ANIMAL.isSelected(), TPAuraTargetOption.VILLAGER.isSelected(), false, TPAuraTargetOption.INVISIBLE.isSelected(), true, true, true, TPAuraTargetOption.DEAD.isSelected(), true)) {
                      list.add(entity);
                   }
@@ -128,9 +126,9 @@ public class TPAura extends Module implements TickListener, RenderListener, Move
             }
 
             ArrayList list2 = new ArrayList();
-            this.pathNodes = new ArrayList();
-            this.teleportPositions = new ArrayList();
-            this.blockedRaySegments = new ArrayList();
+            this.pathNodes = new ArrayList<>();
+            this.teleportPositions = new ArrayList<>();
+            this.blockedRaySegments = new ArrayList<>();
             this.teleportPositions.add(mc.thePlayer.getInterpolatedPos(1.0F));
             int n2 = 100;
             boolean value = this.fly.getValue();
@@ -140,12 +138,12 @@ public class TPAura extends Module implements TickListener, RenderListener, Move
             while (n2 > 0) {
                ArrayList list3 = new ArrayList();
 
-               for (Entity entity3 : (Iterable<Entity>)(list)) {
+               for (Entity entity3 : list) {
                   Vec3 interpolatedPos3 = entity3.getInterpolatedPos(1.0F);
                   PathBlockPos pathBlockPos2 = new PathBlockPos((int)Math.floor(interpolatedPos3.xCoord), (int)Math.floor(interpolatedPos3.yCoord), (int)Math.floor(interpolatedPos3.zCoord));
                   AStarPathFinder aStarPathFinder = new AStarPathFinder(pathBlockPos, pathBlockPos2, false, false, value);
                   aStarPathFinder.allowDiagonals = false;
-                  ArrayList list4 = aStarPathFinder.computePath(true, l);
+                  ArrayList<PathNode> list4 = aStarPathFinder.computePath(true, l);
                   list3.add(entity3);
                   if (list4 != null && !list4.isEmpty()) {
                      Collections.reverse(list4);
@@ -155,7 +153,7 @@ public class TPAura extends Module implements TickListener, RenderListener, Move
                      Vec3 vec;
                      do {
                         n3 = this.findFarthestReachableNode(list4, interpolatedPos2, n3 + 1);
-                        vec = ((PathNode)list4.get(n3)).getPos().toVec3().addVector(0.5, 0.0, 0.5);
+                        vec = list4.get(n3).getPos().toVec3().addVector(0.5, 0.0, 0.5);
                         if (n3 == list4.size() - 1) {
                            vec = interpolatedPos3;
                         }
@@ -228,14 +226,14 @@ public class TPAura extends Module implements TickListener, RenderListener, Move
       } else {
          boolean flag;
          if (!this.groundSpoof.getValue()) {
-if (!EntityMovementPredictor.isOnGroundAtBox(mc.thePlayer, EntityBoundsUtil.createPlayerBoundingBox(vec, false))) {
-flag = false;
-} else {
-flag = true;
-}
-} else {
-flag = true;
-}
+            if (!EntityMovementPredictor.isOnGroundAtBox(mc.thePlayer, EntityBoundsUtil.createPlayerBoundingBox(vec, false))) {
+               flag = false;
+            } else {
+               flag = true;
+            }
+         } else {
+            flag = true;
+         }
 
          boolean flag3 = flag;
          mc.thePlayer.sendQueue.addToSendQueue(new C03PacketPlayer.C04PacketPlayerPosition(vec.xCoord, vec.yCoord, vec.zCoord, flag3));
@@ -254,14 +252,14 @@ flag = true;
          for (Vec3 vec3 : (Iterable<Vec3>)(list)) {
             boolean flag;
             if (!this.groundSpoof.getValue()) {
-if (!EntityMovementPredictor.isOnGroundAtBox(mc.thePlayer, EntityBoundsUtil.createPlayerBoundingBox(vec3, false))) {
-flag = false;
-} else {
-flag = true;
-}
-} else {
-flag = true;
-}
+               if (!EntityMovementPredictor.isOnGroundAtBox(mc.thePlayer, EntityBoundsUtil.createPlayerBoundingBox(vec3, false))) {
+                  flag = false;
+               } else {
+                  flag = true;
+               }
+            } else {
+               flag = true;
+            }
 
             boolean flag3 = flag;
             mc.thePlayer.sendQueue.addToSendQueue(new C03PacketPlayer.C04PacketPlayerPosition(vec3.xCoord, vec3.yCoord, vec3.zCoord, flag3));
@@ -320,7 +318,6 @@ flag = true;
    }
 
    private int findFarthestReachableNode(ArrayList list, Vec3 vec, int n) {
-
       for (int i = n; i < list.size(); i++) {
          Vec3 vec2 = ((PathNode)list.get(i)).getPos().toVec3().addVector(0.5, 0.0, 0.5);
          if ((vec2.squareDistanceTo(vec) > this.maxTeleportDistance.getValue() * this.maxTeleportDistance.getValue() || this.isPathBlocked(vec, vec2))) {
@@ -379,7 +376,7 @@ flag = true;
 
          GL11.glBegin(3);
 
-         for (PathNode pathNode : (Iterable<PathNode>)(this.pathNodes)) {
+         for (PathNode pathNode : this.pathNodes) {
             Vec3 vec = pathNode.getPos().toVec3();
             GL11.glVertex3d(vec.xCoord + 0.5, vec.yCoord + 0.01, vec.zCoord + 0.5);
          }
@@ -388,7 +385,7 @@ flag = true;
          GlStateManager.color(1.0F, 1.0F, 1.0F, 0.9F);
          GL11.glBegin(3);
 
-         for (Vec3 vec2 : (Iterable<Vec3>)(this.teleportPositions)) {
+         for (Vec3 vec2 : this.teleportPositions) {
             GL11.glVertex3d(vec2.xCoord, vec2.yCoord + 0.01, vec2.zCoord);
          }
 
@@ -396,7 +393,7 @@ flag = true;
          if (this.debuglines.getValue()) {
             GlStateManager.color(0.0F, 0.0F, 1.0F, 0.4F);
 
-            for (Vec3[][] vecsArr : (Iterable<Vec3[][]>)(this.blockedRaySegments)) {
+            for (Vec3[][] vecsArr : this.blockedRaySegments) {
                for (Vec3[] vecs : vecsArr) {
                   GL11.glBegin(3);
                   GL11.glVertex3d(vecs[0].xCoord, vecs[0].yCoord, vecs[0].zCoord);
@@ -416,6 +413,4 @@ flag = true;
       GlStateManager.disableBlend();
       GL11.glDisable(2848);
    }
-
-
 }

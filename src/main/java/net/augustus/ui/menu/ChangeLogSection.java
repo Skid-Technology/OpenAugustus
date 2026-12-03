@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft;
 
 public class ChangeLogSection {
    private final String versionTitle;
-   private final List entries;
+   private final List<ChangelogEntry> entries;
 
    public int calculateHeight() {
       int n = Minecraft.getMinecraft().fontRendererObj.FONT_HEIGHT + 1;
@@ -14,14 +14,14 @@ public class ChangeLogSection {
       n2 += n;
       n2 += n;
 
-      for (ChangelogEntry changelogEntry : (Iterable<ChangelogEntry>)(this.entries)) {
+      for (ChangelogEntry changelogEntry : this.entries) {
          n2 += changelogEntry.getLines().length * n;
       }
 
       return n2;
    }
 
-   public List getEntries() {
+   public List<ChangelogEntry> getEntries() {
       return this.entries;
    }
 

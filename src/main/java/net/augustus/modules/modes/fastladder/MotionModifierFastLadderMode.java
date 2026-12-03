@@ -19,7 +19,7 @@ public class MotionModifierFastLadderMode extends FastLadderMode implements Moti
    private final MotionModifierEngine motionModifierEngine;
 
    public MotionModifierFastLadderMode(FastLadder fastLadder, SettingGroup doubleValue, String str) {
-       super(fastLadder, doubleValue, str);
+      super(fastLadder, doubleValue, str);
       this.dummy = new Dummy();
       this.motionModifierEngine = new FastLadderMotionModifier(this, this.dummy, fastLadder);
       this.motionModifierEngine.initRuleSettings();

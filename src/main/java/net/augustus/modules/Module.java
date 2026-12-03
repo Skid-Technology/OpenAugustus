@@ -76,7 +76,7 @@ public abstract class Module extends AbstractFeature implements MC, Comparable {
    private final BooleanValue keyHoldMode;
 
    public Module(String str) {
-       super(null, str);
+      super(null, str);
       BooleanProperty booleanProperty = new BooleanProperty(this, "M_T", false);
       Consumer<Boolean> consumer = bool -> this.onTogglePropertyChanged(bool);
       this.toggledProperty = (BooleanProperty)booleanProperty.withOnValueChanged(consumer);
@@ -128,7 +128,7 @@ public abstract class Module extends AbstractFeature implements MC, Comparable {
    }
 
    public Module(String str, String str2, Color color2, Categorys categorys2) {
-       super(ModuleSettingsConfigSection.abstractFeature, str);
+      super(ModuleSettingsConfigSection.abstractFeature, str);
       BooleanProperty booleanProperty = new BooleanProperty(this, "M_T", false);
       Consumer<Boolean> consumer = bool -> this.onTogglePropertyChanged(bool);
       this.toggledProperty = (BooleanProperty)booleanProperty.withOnValueChanged(consumer);
@@ -182,7 +182,7 @@ public abstract class Module extends AbstractFeature implements MC, Comparable {
    }
 
    public Module(String str, String str2, boolean flag, Color color2, Categorys categorys2) {
-       super(ModuleSettingsConfigSection.abstractFeature, str);
+      super(ModuleSettingsConfigSection.abstractFeature, str);
       BooleanProperty booleanProperty = new BooleanProperty(this, "M_T", false);
       Consumer<Boolean> consumer = bool -> this.onTogglePropertyChanged(bool);
       this.toggledProperty = (BooleanProperty)booleanProperty.withOnValueChanged(consumer);
@@ -254,7 +254,6 @@ public abstract class Module extends AbstractFeature implements MC, Comparable {
       if (this.toggledProperty.isLocked()) {
          return;
       }
-
 
       if (this.alwaysEnabled) {
          this.toggledProperty.setValue(Boolean.valueOf(false));
@@ -401,20 +400,20 @@ public abstract class Module extends AbstractFeature implements MC, Comparable {
    private String formatSpacedName(String str) {
       if (!ClientManagers.moduleManager.arrayList.spacing.getValue()) {
          return str;
-      } else {
-         StringBuilder sb = new StringBuilder();
+      }
 
-         for (int i = 0; i < str.length(); i++) {
-            char ch = str.charAt(i);
-            if (i != 0 && Character.isUpperCase(ch) && i + 1 < str.length() && Character.isLowerCase(str.charAt(i + 1))) {
-               sb.append(" ");
-            }
+      StringBuilder sb = new StringBuilder();
 
-            sb.append(ch);
+      for (int i = 0; i < str.length(); i++) {
+         char ch = str.charAt(i);
+         if (i != 0 && Character.isUpperCase(ch) && i + 1 < str.length() && Character.isLowerCase(str.charAt(i + 1))) {
+            sb.append(" ");
          }
 
-         return sb.toString();
+         sb.append(ch);
       }
+
+      return sb.toString();
    }
 
    public double getNameWidth() {
@@ -638,8 +637,8 @@ public abstract class Module extends AbstractFeature implements MC, Comparable {
       this.keyBindHeight = (int)customFontUtil.getFontHeight() + 1;
       this.keyBindWidth = (int)customFontUtil.getStringWidth(str2) + 4;
       int colorInt = Augustus.getInstance().getModuleManager().clickGui.textColor.getColorInt((byte)0);
-      double d = (double)n;
-      double d2 = (double)n2;
+      double d = n;
+      double d2 = n2;
       int keyBindHeight2 = this.keyBindHeight;
       int keyBindWidth2 = this.keyBindWidth;
       int keyBindY2 = this.keyBindY;

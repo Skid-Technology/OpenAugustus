@@ -7,7 +7,6 @@ import net.augustus.settings.SettingGroup;
 import net.minecraft.potion.Potion;
 
 public abstract class CriticalsMode extends AbstractSubMode {
-
    public CriticalsMode(Criticals criticals, SettingGroup doubleValue, String str) {
       super(criticals, doubleValue, str);
    }
@@ -26,7 +25,4 @@ public abstract class CriticalsMode extends AbstractSubMode {
          && !mc.thePlayer.isPotionActive(Potion.blindness)
          && mc.thePlayer.ridingEntity == null;
    }
-
-
-
 }

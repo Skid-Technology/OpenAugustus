@@ -72,11 +72,9 @@ public class TimerRangeV2 extends Module implements GameLoopListener, PacketDela
    private boolean extremeDelayActive;
 
    public TimerRangeV2() {
-       super("TimerRangeV2", "ZeitDistanzV2", new Color(23, 233, 123), Categorys.LATENCY);
+      super("TimerRangeV2", "ZeitDistanzV2", new Color(23, 233, 123), Categorys.LATENCY);
       this.dynamicLagTicks = new BooleanValue(this, "DynamicLagTicks", true);
-      DoubleValue lagTickDiffSetting = new DoubleValue(this, "LagTickDiff", 3.0, 0.0, 10.0, 0);
-      BooleanValue dynamicLagTicks2 = this.dynamicLagTicks;
-      this.lagTickDiff = lagTickDiffSetting.visibleWhen(() -> dynamicLagTicks2.getValue());
+      this.lagTickDiff = new DoubleValue(this, "LagTickDiff", 3.0, 0.0, 10.0, 0).visibleWhen(this.dynamicLagTicks::getValue);
       DoubleValue lagTicksSetting = new DoubleValue(this, "LagTicks", 1.0, 0.0, 10.0, 0);
       SettingVisibilityCondition condition2 = () -> {
          return !this.dynamicLagTicks.getValue();
@@ -331,9 +329,9 @@ public class TimerRangeV2 extends Module implements GameLoopListener, PacketDela
          ToDoubleFunction toDoubleFunction = this.targetSelection.createTargetComparatorKey(ClientManagers.rotationController.getPreviousRotation(), ClientManagers.moduleManager.range.isCombatRangeActive() ? ClientManagers.moduleManager.range.getCurrentRange() : 3.0);
          Optional optional = entityTargetSelector.sortBy(toDoubleFunction).findBest();
          return optional.isPresent() && optional.get() instanceof EntityLivingBase ? (EntityLivingBase)optional.get() : null;
-      } else {
-         return activeTarget;
       }
+
+      return activeTarget;
    }
 
    private boolean simulateTimerAdvantage(EntityLivingBase entity, int n, int n2) {
@@ -476,9 +474,9 @@ public class TimerRangeV2 extends Module implements GameLoopListener, PacketDela
          float f6 = (float)(MathHelper.atan2(d7 - doubles[5], d8) * 180.0 / Math.PI - 90.0);
          int n8 = 1 + EnchantmentHelper.getKnockbackModifier(mc.thePlayer);
          vec12 = vec12.addVector(
-            (double)(-MathHelper.sin(f6 * (float) Math.PI / 180.0F) * (float)n8 * 0.5F),
+            (double)(-MathHelper.sin(f6 * (float)Math.PI / 180.0F) * (float)n8 * 0.5F),
             0.1,
-            (double)(MathHelper.cos(f6 * (float) Math.PI / 180.0F) * (float)n8 * 0.5F)
+            (double)(MathHelper.cos(f6 * (float)Math.PI / 180.0F) * (float)n8 * 0.5F)
          );
          f3 = 0.91F;
          if (flag) {
@@ -519,8 +517,8 @@ public class TimerRangeV2 extends Module implements GameLoopListener, PacketDela
             );
             double d10 = vec12.xCoord * -1.0;
             float f12 = (float)(MathHelper.atan2(vec12.zCoord * -1.0, d10) * 180.0 / Math.PI - 90.0);
-            float f13 = MathHelper.sin(f12 * (float) Math.PI / 180.0F);
-            float f14 = MathHelper.cos(f12 * (float) Math.PI / 180.0F);
+            float f13 = MathHelper.sin(f12 * (float)Math.PI / 180.0F);
+            float f14 = MathHelper.cos(f12 * (float)Math.PI / 180.0F);
             vec12 = vec12.addVector((double)(f9 * f14 - f10 * f13), 0.0, (double)(f10 * f14 + f9 * f13));
          }
 
@@ -568,9 +566,9 @@ public class TimerRangeV2 extends Module implements GameLoopListener, PacketDela
             && mc.thePlayer.getDistanceToEntityBox(entity) > 3.0F;
          this.predictedTargetBox = flag2 ? box : null;
          return flag2;
-      } else {
-         return false;
       }
+
+      return false;
    }
 
    private void resetStageAndCooldown() {
@@ -585,5 +583,4 @@ public class TimerRangeV2 extends Module implements GameLoopListener, PacketDela
    public AxisAlignedBB getPredictedTargetBox() {
       return this.predictedTargetBox;
    }
-
 }

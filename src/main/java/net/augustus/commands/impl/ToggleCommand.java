@@ -6,7 +6,6 @@ import net.augustus.modules.FeatureBase;
 import net.augustus.modules.Module;
 
 public class ToggleCommand extends Command {
-
    public void helpMessage() {
       this.sendChat("§c" + this.getCommand() + "§7 (Toggles a module)");
    }
@@ -36,6 +35,4 @@ public class ToggleCommand extends Command {
          this.sendChat("§7" + this.getCommand() + " [§2Module§7]");
       }
    }
-
-
 }

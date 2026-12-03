@@ -21,7 +21,6 @@ public class CosmeticTextureManager {
    private HashMap animatedTextures;
 
    private void downloadGifTask(String str, String str2, BufferedImage image, CosmeticImageProcessor cosmeticImageProcessor) {
-
       try {
          this.registerGifFrames(str2, CosmeticGifDecoder.decodeGifFrames(CosmeticsHttpUtil.openUrlStream(str, (short)5000, new Object[0])), image, cosmeticImageProcessor);
       } catch (Exception e) {
@@ -30,7 +29,6 @@ public class CosmeticTextureManager {
    }
 
    private void readLocalImageTask(String str, ResourceLocation location, CosmeticImageProcessor cosmeticImageProcessor, File file, BufferedImage image, String str2) {
-
       try {
          this.registerStaticTexture(str, location, cosmeticImageProcessor.processImage(ImageIO.read(file)), image);
       } catch (IOException e) {
@@ -73,7 +71,6 @@ public class CosmeticTextureManager {
          MoreCosmeticsCore.logInfo("File not found: " + str2);
       } else {
          MoreCosmeticsCore.EXECUTOR.execute(() -> {
-
             try {
                this.registerGifFrames(str, CosmeticGifDecoder.decodeGifFrames(FileUtils.openInputStream(file)), image, cosmeticImageProcessor);
             } catch (IOException e) {
@@ -91,7 +88,6 @@ public class CosmeticTextureManager {
    }
 
    private void downloadImageTask(String str, String str2, ResourceLocation location, CosmeticImageProcessor cosmeticImageProcessor, BufferedImage image) {
-
       try {
          this.registerStaticTexture(str2, location, cosmeticImageProcessor.processImage(ImageIO.read(CosmeticsHttpUtil.openUrlStream(str, (short)5000, new Object[0]))), TrustedHostWhitelist.isOfficialHost(str) ? null : image);
       } catch (Exception e) {
@@ -106,31 +102,33 @@ public class CosmeticTextureManager {
    public CosmeticBufferedTexture getOrLoadTexture(String str, String str2, BufferedImage image, CosmeticImageProcessor cosmeticImageProcessor) {
       if (this.animatedTextures.containsKey(str)) {
          return ((AnimatedCosmeticTexture)this.animatedTextures.get(str)).getCurrentFrame();
-      } else if (this.staticTextures.containsKey(str)) {
+      }
+
+      if (this.staticTextures.containsKey(str)) {
          return (CosmeticBufferedTexture)this.staticTextures.get(str);
-      } else {
-         this.staticTextures.put(str, null);
-         String str3 = str2.toLowerCase();
-         boolean flag = str3.startsWith("http");
-         boolean flag2 = str3.contains(".jpeg") || str3.contains(".jpg");
-         if (!str3.contains(".png") && !flag2) {
-            if (str3.contains(".gif")) {
-               if (flag) {
-                  this.loadRemoteGif(str, str2, image, cosmeticImageProcessor);
-               } else {
-                  this.loadLocalGif(str, str2, image, cosmeticImageProcessor);
-               }
-            } else if (flag) {
-               this.loadRemoteAutoDetect(str, str2, image, cosmeticImageProcessor);
+      }
+
+      this.staticTextures.put(str, null);
+      String str3 = str2.toLowerCase();
+      boolean flag = str3.startsWith("http");
+      boolean flag2 = str3.contains(".jpeg") || str3.contains(".jpg");
+      if (!str3.contains(".png") && !flag2) {
+         if (str3.contains(".gif")) {
+            if (flag) {
+               this.loadRemoteGif(str, str2, image, cosmeticImageProcessor);
+            } else {
+               this.loadLocalGif(str, str2, image, cosmeticImageProcessor);
             }
          } else if (flag) {
-            this.loadRemoteImage(str, str2, image, cosmeticImageProcessor);
-         } else {
-            this.loadLocalImage(str, str2, image, cosmeticImageProcessor);
+            this.loadRemoteAutoDetect(str, str2, image, cosmeticImageProcessor);
          }
-
-         return null;
+      } else if (flag) {
+         this.loadRemoteImage(str, str2, image, cosmeticImageProcessor);
+      } else {
+         this.loadLocalImage(str, str2, image, cosmeticImageProcessor);
       }
+
+      return null;
    }
 
    private void registerGifFrames(String str, CosmeticGifFrame[] cosmeticGifFrames, BufferedImage image, CosmeticImageProcessor cosmeticImageProcessor) {
@@ -165,7 +163,6 @@ public class CosmeticTextureManager {
    private void loadRemoteAutoDetect(String str, String str2, BufferedImage image, CosmeticImageProcessor cosmeticImageProcessor) {
       ResourceLocation location = new ResourceLocation(this.namespace + "/" + str.hashCode());
       MoreCosmeticsCore.EXECUTOR.execute(() -> {
-
          try {
             String[] strings = new String[1];
             InputStream in = CosmeticsHttpUtil.openUrlStream(str2, (short)5000, strings, (Object[])null);
@@ -218,5 +215,4 @@ public class CosmeticTextureManager {
       this.staticTextures.put(str, cosmeticBufferedTexture);
       Minecraft.getMinecraft().getTextureManager().loadTexture(location, cosmeticBufferedTexture);
    }
-
 }

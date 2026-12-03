@@ -62,7 +62,6 @@ public class Vec2d {
       return Math.sqrt(this.x * this.x + this.y * this.y);
    }
 
-
    public double angleDegrees(Vec2d vec2d) {
       double d = Math.acos(this.dot(vec2d) / (this.length() * vec2d.length())) * 180.0 / 3.141592653589793;
       return d > 180.0 ? 180.0 - d : d;

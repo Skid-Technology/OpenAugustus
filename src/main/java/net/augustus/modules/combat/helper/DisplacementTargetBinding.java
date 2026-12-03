@@ -1,6 +1,5 @@
 package net.augustus.modules.combat.helper;
 
-
 import net.augustus.modules.combat.KBDisplacementHotkeyGroup;
 public class DisplacementTargetBinding {
    public final KBDisplacementHotkeyGroup kbDisplacementHotkeyGroup;

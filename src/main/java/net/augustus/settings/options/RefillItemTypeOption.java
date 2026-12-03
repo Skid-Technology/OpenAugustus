@@ -55,28 +55,28 @@ public enum RefillItemTypeOption implements SelectableOption {
       return (List)containerSlotQuery.filterItemExact(Items.potionitem).toSlotIndexList().stream().filter(obj -> {
          ItemStack stack = MC.mc.thePlayer.inventoryContainer.getSlot((Integer)obj).getStack();
          if (stack != null && stack.getItem() instanceof ItemPotion) {
-            List effects = ((ItemPotion)stack.getItem()).getEffects(stack);
+            List<PotionEffect> effects = ((ItemPotion)stack.getItem()).getEffects(stack);
             if (effects != null && !effects.isEmpty()) {
-               return ((PotionEffect)effects.get(0)).getPotionID() == 6;
-            } else {
-               return false;
+               return (effects.get(0)).getPotionID() == 6;
             }
-         } else {
+
             return false;
          }
+
+         return false;
       }).sorted(Comparator.comparingDouble(obj2 -> {
          ItemStack stack2 = MC.mc.thePlayer.inventoryContainer.getSlot((Integer)obj2).getStack();
          if (stack2 != null && stack2.getItem() instanceof ItemPotion) {
-            List effects2 = ((ItemPotion)stack2.getItem()).getEffects(stack2);
+            List<PotionEffect> effects2 = ((ItemPotion)stack2.getItem()).getEffects(stack2);
             if (effects2 != null && !effects2.isEmpty()) {
-               PotionEffect potionEffect2 = (PotionEffect)effects2.get(0);
+               PotionEffect potionEffect2 = effects2.get(0);
                return potionEffect2.getPotionID() != 6 ? -10.0 : (double)potionEffect2.getAmplifier();
-            } else {
-               return -10.0;
             }
-         } else {
+
             return -10.0;
          }
+
+         return -10.0;
       })).collect(Collectors.toList());
    }
 
@@ -88,5 +88,4 @@ public enum RefillItemTypeOption implements SelectableOption {
       containerSlotQuery = containerSlotQuery.toSlot(n2);
       return containerSlotQuery.filterItemExact(Items.mushroom_stew).toSlotIndexList();
    }
-
 }

@@ -50,7 +50,7 @@ public class CustomCape extends Module implements TickListener {
    public final HashMap mojangCapeResources;
 
    public CustomCape() {
-       super("CustomCape", "KundenspezifischeKap", new Color(235, 146, 52), Categorys.RENDER);
+      super("CustomCape", "KundenspezifischeKap", new Color(235, 146, 52), Categorys.RENDER);
       this.customCapesDir = ClientPaths.CLIENT_DIR + File.separator + "customcapes";
       this.type = new StringValue(this, "Type", "LabyMod", new String[]{"Mojang", "LabyMod"});
       this.labyModCapes = (StringValue)new StringValue(this, "LabyModCapes", "Augustus", new String[0]).withVisibility(() -> this.isLabyModCapesVisible());
@@ -61,18 +61,9 @@ public class CustomCape extends Module implements TickListener {
       };
       this.mojangCapes = (StringValue)setting.withVisibility(condition3);
       this.capePhysics = new BooleanValue(this, "CapePhysics", true);
-      StringValue setting2 = new StringValue(this, "Style", "Smooth", new String[]{"Smooth", "Blocky"});
-      BooleanValue capePhysics2 = this.capePhysics;
-      BooleanValue booleanValue = capePhysics2;
-      this.style = (StringValue)setting2.withVisibility(() -> booleanValue.getValue());
-      StringValue setting3 = new StringValue(this, "Movement", "Simulation", new String[]{"Simulation", "Vanilla"});
-      capePhysics2 = this.capePhysics;
-      BooleanValue booleanValue2 = capePhysics2;
-      this.movement = (StringValue)setting3.withVisibility(() -> booleanValue2.getValue());
-      StringValue setting4 = new StringValue(this, "Wind", "None", new String[]{"None", "Waves"});
-      capePhysics2 = this.capePhysics;
-      BooleanValue booleanValue3 = capePhysics2;
-      this.wind = (StringValue)setting4.withVisibility(() -> booleanValue3.getValue());
+      this.style = (StringValue)new StringValue(this, "Style", "Smooth", new String[]{"Smooth", "Blocky"}).withVisibility(this.capePhysics::getValue);
+      this.movement = (StringValue)new StringValue(this, "Movement", "Simulation", new String[]{"Simulation", "Vanilla"}).withVisibility(this.capePhysics::getValue);
+      this.wind = (StringValue)new StringValue(this, "Wind", "None", new String[]{"None", "Waves"}).withVisibility(this.capePhysics::getValue);
       DoubleValue gravitySetting = new DoubleValue(this, "Gravity", 25.0, 5.0, 32.0, 0);
       SettingVisibilityCondition condition7 = () -> {
          return this.capePhysics.getValue() && this.movement.getSelectedValue().equals("Simulation");
@@ -186,8 +177,7 @@ public class CustomCape extends Module implements TickListener {
 
    public void loadMojangCapes() {
       java.util.ArrayList list = new java.util.ArrayList();
-      String str = "cape/mojang/";
-      List list2 = Arrays.asList(
+      List<String> list2 = Arrays.asList(
          "Birthday.png",
          "Cobalt.png",
          "dB.png",
@@ -234,10 +224,10 @@ public class CustomCape extends Module implements TickListener {
       );
       this.mojangCapeResources.clear();
 
-      for (String str2 : (Iterable<String>)(list2)) {
+      for (String str2 : list2) {
          String[] parts = str2.split("\\.");
          String str3 = str2.replace("." + parts[parts.length - 1], "");
-         this.mojangCapeResources.put(str3, new ResourceLocation("augustus", str + str2));
+         this.mojangCapeResources.put(str3, new ResourceLocation("augustus", "cape/mojang/" + str2));
          list.add(str3);
       }
 
@@ -272,7 +262,6 @@ public class CustomCape extends Module implements TickListener {
    }
 
    private void loadCapeFile(File file) {
-
       try {
          String name2 = file.getName();
          if (name2.endsWith(".png")) {
@@ -320,5 +309,4 @@ public class CustomCape extends Module implements TickListener {
    private boolean isLabyModCapesVisible() {
       return this.type.getSelectedValue().equals("LabyMod");
    }
-
 }

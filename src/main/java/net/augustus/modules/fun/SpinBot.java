@@ -42,18 +42,12 @@ public class SpinBot extends Module implements MoveListener, ClickListener, Tick
    private boolean spinning;
 
    public SpinBot() {
-       super("SpinBot", "Drehen", new Color(50, 168, 82), Categorys.FUN);
+      super("SpinBot", "Drehen", new Color(50, 168, 82), Categorys.FUN);
       this.yawSpeed = (new RandomizedRangeSettings(this, "YawSpeed", 90.0, 90.0, 0.0, 180.0, 1)).withoutNotInARow();
       this.pitchValue = (new RandomizedRangeSettings(this, "PitchValue", 90.0, 90.0, -90.0, 90.0, 1)).withoutNotInARow();
       this.serverside = new BooleanValue(this, "Serverside", true);
-      BooleanValue booleanValue = new BooleanValue(this, "MoveFix", false);
-      BooleanValue serverside2 = this.serverside;
-      BooleanValue booleanValue2 = serverside2;
-      this.moveFix = (BooleanValue)booleanValue.withVisibility(() -> booleanValue2.getValue());
-      MultiOptionSetting multiOptionSetting = new MultiOptionSetting(this, "StopSpinningOn", SpinBotStopConditionOption.values());
-      serverside2 = this.serverside;
-      BooleanValue booleanValue3 = serverside2;
-      this.stopSpinningOn = multiOptionSetting.visibleWhen(() -> booleanValue3.getValue());
+      this.moveFix = (BooleanValue)new BooleanValue(this, "MoveFix", false).withVisibility(this.serverside::getValue);
+      this.stopSpinningOn = new MultiOptionSetting(this, "StopSpinningOn", SpinBotStopConditionOption.values()).visibleWhen(this.serverside::getValue);
       this.unusedTimer = new TimeHelper();
       this.resumeSpinTimer = new TimeHelper();
       this.spinRotation = new Rotation();
@@ -93,34 +87,34 @@ public class SpinBot extends Module implements MoveListener, ClickListener, Tick
    private boolean canSpinNow() {
       if (!this.serverside.getValue()) {
          return true;
-      } else {
-         MovingObjectPosition hit = mc.thePlayer.rayTraceCustom(4.5, 1.0F, Augustus.getInstance().getYawPitchHelper().realYaw, Augustus.getInstance().getYawPitchHelper().realPitch);
-         if (!SpinBotStopConditionOption.CLICK.isSelected()
-            || !mc.gameSettings.keyBindUseItem.isKeyDown()
-               && !mc.gameSettings.keyBindAttack.isKeyDown()
-               && !MouseInputUtil.isButtonDown(0)
-               && !MouseInputUtil.isButtonDown(1)) {
-            if (hit != null && hit.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK) {
-               if (SpinBotStopConditionOption.CHEST.isSelected() && mc.theWorld.getBlockState(hit.getBlockPos()).getBlock() instanceof BlockChest) {
-                  return false;
-               }
+      }
 
-               if (SpinBotStopConditionOption.CRAFTER.isSelected() && mc.theWorld.getBlockState(hit.getBlockPos()).getBlock().equals(Block.getBlockById(58))) {
-                  return false;
-               }
-
-               if (SpinBotStopConditionOption.FURNACE.isSelected() && mc.theWorld.getBlockState(hit.getBlockPos()).getBlock().equals(Block.getBlockById(61))) {
-                  return false;
-               }
+      MovingObjectPosition hit = mc.thePlayer.rayTraceCustom(4.5, 1.0F, Augustus.getInstance().getYawPitchHelper().realYaw, Augustus.getInstance().getYawPitchHelper().realPitch);
+      if (!SpinBotStopConditionOption.CLICK.isSelected()
+         || !mc.gameSettings.keyBindUseItem.isKeyDown()
+            && !mc.gameSettings.keyBindAttack.isKeyDown()
+            && !MouseInputUtil.isButtonDown(0)
+            && !MouseInputUtil.isButtonDown(1)) {
+         if (hit != null && hit.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK) {
+            if (SpinBotStopConditionOption.CHEST.isSelected() && mc.theWorld.getBlockState(hit.getBlockPos()).getBlock() instanceof BlockChest) {
+               return false;
             }
 
-            return (!ClientManagers.moduleManager.killAura.isToggled() || ClientManagers.moduleManager.killAura.target == null || ClientManagers.moduleManager.killAura.noRotation.getValue())
-               && !BlockUtil.isScaffoldActiveAndValid()
-               && !ClientManagers.moduleManager.teleport.isToggled();
-         } else {
-            return false;
+            if (SpinBotStopConditionOption.CRAFTER.isSelected() && mc.theWorld.getBlockState(hit.getBlockPos()).getBlock().equals(Block.getBlockById(58))) {
+               return false;
+            }
+
+            if (SpinBotStopConditionOption.FURNACE.isSelected() && mc.theWorld.getBlockState(hit.getBlockPos()).getBlock().equals(Block.getBlockById(61))) {
+               return false;
+            }
          }
+
+         return (!ClientManagers.moduleManager.killAura.isToggled() || ClientManagers.moduleManager.killAura.target == null || ClientManagers.moduleManager.killAura.noRotation.getValue())
+            && !BlockUtil.isScaffoldActiveAndValid()
+            && !ClientManagers.moduleManager.teleport.isToggled();
       }
+
+      return false;
    }
 
    @Override
@@ -209,5 +203,4 @@ public class SpinBot extends Module implements MoveListener, ClickListener, Tick
    private boolean isMoveFixEnabled() {
       return this.moveFix.getValue();
    }
-
 }

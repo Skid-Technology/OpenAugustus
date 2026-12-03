@@ -22,7 +22,6 @@ public class EventStep extends AbstractEvent<StepListener> {
       }
    }
 
-
    private void reset(float f, StateTypes stateTypes) {
       this.stepHeight = f;
       this.state = stateTypes;

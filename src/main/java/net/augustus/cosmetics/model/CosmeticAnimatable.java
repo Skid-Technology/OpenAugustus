@@ -67,8 +67,4 @@ public class CosmeticAnimatable implements GeoAnimatable {
    public boolean hasDefaultAnimation() {
       return this.defaultAnimation != null;
    }
-
-
-
-
 }

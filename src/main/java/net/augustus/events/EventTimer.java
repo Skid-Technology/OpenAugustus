@@ -26,7 +26,6 @@ public class EventTimer extends AbstractEvent<TimerListener> {
       event.reset(n, f, timerEventType);
    }
 
-
    public void setExtraTicks(int n) {
       this.extraTicks = n;
    }

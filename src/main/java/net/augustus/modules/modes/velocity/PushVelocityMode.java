@@ -20,7 +20,7 @@ public class PushVelocityMode extends VelocityMode implements UpdateListener {
    private final HashMap hurtTimeEntries;
 
    public PushVelocityMode(Velocity velocity, SettingGroup doubleValue) {
-       super(velocity, doubleValue, "Push");
+      super(velocity, doubleValue, "Push");
       this.pushMode = (StringValue)new StringValue(this.parentModule, "PushMode", "Simple", new String[]{"Simple", "Expert"}, this.modeSetting).withVisibility(() -> this.isSelected());
       DoubleValue pushSetting = new DoubleValue(this.parentModule, "Push", 1.1, 0.01, 20.0, 2, this.modeSetting);
       pushSetting = pushSetting.named("PushMotion");
@@ -110,5 +110,4 @@ public class PushVelocityMode extends VelocityMode implements UpdateListener {
    private boolean isPushMotionVisible() {
       return this.isSelected() && this.isSimpleMode();
    }
-
 }

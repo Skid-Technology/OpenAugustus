@@ -48,8 +48,7 @@ public class OldMineplexSpeedMode extends SpeedMode {
          mc.thePlayer.jump();
          this.airTicks = 0;
          float movementYaw = MoveUtil.getMovementYaw();
-         double d = 0.0;
-         MoveUtil.setMotionWithOffsetAndSprint(-0.20000000298023224, d, movementYaw, true);
+         MoveUtil.setMotionWithOffsetAndSprint(-0.20000000298023224, 0.0, movementYaw, true);
          mc.getTimer().timerSpeed = 1.0F;
       } else if (this.isMoving()) {
          if (mc.thePlayer.isCollidedHorizontally) {

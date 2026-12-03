@@ -60,5 +60,4 @@ public class RandomSkinDerpMode extends SkinDerpMode implements TickListener {
    public static BiFunction factory() {
       return (obj, obj2) -> new RandomSkinDerpMode((SkinDerp)obj, (SettingGroup)obj2);
    }
-
 }

@@ -60,7 +60,6 @@ public class SettingNameManager {
       try (BufferedWriter writer = new BufferedWriter(new FileWriter(SETTINGS_NAMES_DIR + "English_New.txt"))) {
          for (Setting setting : (Iterable<Setting>)(ClientManagers.settingManager.getSettings())) {
             if (!setting.getParentModule().equals(ClientManagers.moduleManager.motionModifier) && !setting.getParentModule().equals(ClientManagers.moduleManager.clientAntiCheat)) {
-
                for (String str3 : setting.getTranslationKeys()) {
                   String str4 = setting.getParentModule().getCategorys().name().toLowerCase(Locale.ROOT)
                      + "."
@@ -166,15 +165,14 @@ public class SettingNameManager {
    public String resolveValidLanguage(String str, String[] strings) {
       if (strings.length < 1) {
          return "";
-      } else {
-         for (String str2 : strings) {
-            if (str2.equals(str)) {
-               return str;
-            }
-         }
-
-         return strings[0];
       }
-   }
 
+      for (String str2 : strings) {
+         if (str2.equals(str)) {
+            return str;
+         }
+      }
+
+      return strings[0];
+   }
 }

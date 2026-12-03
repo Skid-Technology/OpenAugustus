@@ -71,9 +71,7 @@ public class AirPlaceFlyMode extends FlyMode {
             && mc.thePlayer.getCurrentEquippedItem() != null
             && mc.thePlayer.getCurrentEquippedItem().getItem() instanceof ItemBlock
             && mc.playerController
-               .onPlayerRightClick(mc.thePlayer, mc.theWorld, mc.thePlayer.getCurrentEquippedItem(), pos, EnumFacing.UP, new Vec3(d, (double)pos.getY(), d2))
-            )
-          {
+               .onPlayerRightClick(mc.thePlayer, mc.theWorld, mc.thePlayer.getCurrentEquippedItem(), pos, EnumFacing.UP, new Vec3(d, (double)pos.getY(), d2))) {
             mc.thePlayer.swingItem();
          }
       }

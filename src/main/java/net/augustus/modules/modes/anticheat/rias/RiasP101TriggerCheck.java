@@ -50,5 +50,4 @@ public class RiasP101TriggerCheck extends ModuleMode {
    private void alertTrigger() {
       ChatUtil.sendChat(c);
    }
-
 }

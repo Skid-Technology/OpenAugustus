@@ -99,10 +99,10 @@ public class ClickPatternManager {
    public String resolvePatternName(String str) {
       if (this.patternsByName.isEmpty()) {
          return "";
-      } else {
-         ClickPattern clickPattern = (ClickPattern)this.patternsByName.get(str);
-         return clickPattern != null ? clickPattern.name : (String)this.patternsByName.keySet().iterator().next();
       }
+
+      ClickPattern clickPattern = (ClickPattern)this.patternsByName.get(str);
+      return clickPattern != null ? clickPattern.name : (String)this.patternsByName.keySet().iterator().next();
    }
 
    public void startWatchingAndLoad() {
@@ -167,5 +167,4 @@ public class ClickPatternManager {
          this.refreshPatternSelector();
       }
    }
-
 }

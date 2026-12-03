@@ -112,7 +112,7 @@ public class RotationUtil implements MC {
    public float turboMaxAcceleration;
    public static Vec3 debugAimPoint4Prev;
    public double bezierMaxAimpointAngleDiff;
-   private final ArrayList deltaCandidates;
+   private final ArrayList<RotationDeltaCandidate> deltaCandidates;
    public boolean bezierSkipYawOutOfReach;
    public double bezierMinPredictionInaccuracy;
    public double bezierAdditionalInaccuracy;
@@ -151,7 +151,7 @@ public class RotationUtil implements MC {
       float f12,
       float f13
    ) {
-      ArrayList list2 = new ArrayList();
+      ArrayList<RotationDeltaCandidate> list2 = new ArrayList<>();
 
       for (RotationDeltaCandidate rotationDeltaCandidate : (Iterable<RotationDeltaCandidate>)(list)) {
          double d = Math.abs((double)rotationDeltaCandidate.getYawDelta() - this.lastCandidateDelta[0]);
@@ -162,7 +162,7 @@ public class RotationUtil implements MC {
                && Math.abs(this.lastAdvancedRotation.pitch - f2 + rotationDeltaCandidate.getPitchDelta()) < f4) {
                if (rotationDeltaCandidate.computeDistanceToSegment(this.lastAdvancedRotation, this.previousAdvancedRotation, new Rotation(f, f2)) > 180.0F - f10) {
                   if (RotationDeltaCandidate.computeRotationDistance(rotationDeltaCandidate, this.lastAdvancedRotation, new Rotation(f + rotationDeltaCandidate.getYawDelta(), f2 + rotationDeltaCandidate.getPitchDelta())) > (double)f5) {
-                     double d6 = (double)f6;
+                     double d6 = f6;
                      if (this.isStrictlyBetween(d, d6, (double)f8)) {
                         d6 = (double)f7;
                         if (this.isStrictlyBetween(d2, d6, (double)f9)) {
@@ -183,7 +183,7 @@ public class RotationUtil implements MC {
                if (rotationDeltaCandidate2.exceedsThreshold((double)f12, (double)f13)) {
                   if (rotationDeltaCandidate2.computeDistanceToSegment(this.lastAdvancedRotation, this.previousAdvancedRotation, new Rotation(f, f2)) > 180.0F - f10) {
                      if (RotationDeltaCandidate.computeRotationDistance(rotationDeltaCandidate2, this.lastAdvancedRotation, new Rotation(f + rotationDeltaCandidate2.getYawDelta(), f2 + rotationDeltaCandidate2.getPitchDelta())) > (double)f5) {
-                        double d16 = (double)f6;
+                        double d16 = f6;
                         if (this.isStrictlyBetween(d11, d16, (double)f8)) {
                            d16 = (double)f7;
                            if (this.isStrictlyBetween(d12, d16, (double)f9)) {
@@ -204,7 +204,7 @@ public class RotationUtil implements MC {
             if (!rotationDeltaCandidate3.isDeviationBelow(f11)) {
                if (rotationDeltaCandidate3.exceedsThreshold((double)f12, (double)f13)) {
                   if (RotationDeltaCandidate.computeRotationDistance(rotationDeltaCandidate3, this.lastAdvancedRotation, new Rotation(f + rotationDeltaCandidate3.getYawDelta(), f2 + rotationDeltaCandidate3.getPitchDelta())) > (double)f5) {
-                     double d26 = (double)f6;
+                     double d26 = f6;
                      if (this.isStrictlyBetween(d21, d26, (double)f8 * 1.4)) {
                         d26 = (double)f7;
                         if (this.isStrictlyBetween(d22, d26, (double)f9 * 1.4)) {
@@ -218,7 +218,7 @@ public class RotationUtil implements MC {
 
          if (!list2.isEmpty()) {
             list2.sort(Comparator.comparingDouble(obj -> this.scoreCandidateByTurnAngleFallback1(f, f2, (RotationDeltaCandidate)obj)));
-            return (RotationDeltaCandidate)list2.get(0);
+            return list2.get(0);
          }
       }
 
@@ -228,7 +228,7 @@ public class RotationUtil implements MC {
             double d32 = Math.abs((double)rotationDeltaCandidate4.getPitchDelta() - this.lastCandidateDelta[1]);
             if (!rotationDeltaCandidate4.isDeviationBelow(f11)) {
                if (RotationDeltaCandidate.computeRotationDistance(rotationDeltaCandidate4, this.lastAdvancedRotation, new Rotation(f + rotationDeltaCandidate4.getYawDelta(), f2 + rotationDeltaCandidate4.getPitchDelta())) > (double)f5) {
-                  double d33 = (double)f6;
+                  double d33 = f6;
                   if (this.isStrictlyBetween(d31, d33, (double)f8 * 1.4)) {
                      d33 = (double)f7;
                      if (this.isStrictlyBetween(d32, d33, (double)f9 * 1.4)) {
@@ -241,7 +241,7 @@ public class RotationUtil implements MC {
 
          if (!list2.isEmpty()) {
             list2.sort(Comparator.comparingDouble(obj2 -> this.scoreCandidateByTurnAngleFallback(f, f2, (RotationDeltaCandidate)obj2)));
-            return (RotationDeltaCandidate)list2.get(0);
+            return list2.get(0);
          }
       }
 
@@ -257,10 +257,10 @@ public class RotationUtil implements MC {
 
       if (!list2.isEmpty()) {
          list2.sort(Comparator.comparingDouble(obj3 -> this.scoreCandidateByDistanceToLast(f, f2, (RotationDeltaCandidate)obj3)));
-         return (RotationDeltaCandidate)list2.get(0);
-      } else {
-         return this.selectLeastUsedCandidate(list, f, f2);
+         return list2.get(0);
       }
+
+      return this.selectLeastUsedCandidate(list, f, f2);
    }
 
    public static float updateYawWithGcd(float f, float f2, float f3) {
@@ -302,33 +302,24 @@ public class RotationUtil implements MC {
             double d8 = MathHelper.clamp_double(
                vec.zCoord + d2, entity.getEntityBoundingBox().minZ - (double)collisionBorderSize, entity.getEntityBoundingBox().maxZ + (double)collisionBorderSize
             );
-            double d9 = 0.1;
-            double d10 = -0.1;
-            double d11 = DefaultRandomGenerator.instance.nextDouble(d10, d9) * (double)mc.thePlayer.getDistanceToEntity(entity) / 1.5 + this.patternAimOffset.xCoord;
-            double d12 = 0.1;
-            double d13 = -0.1;
-            double d14 = DefaultRandomGenerator.instance.nextDouble(d13, d12) * (double)mc.thePlayer.getDistanceToEntity(entity) / 1.5 + this.patternAimOffset.yCoord;
-            double d15 = 0.1;
-            double d16 = -0.1;
-            double d17 = DefaultRandomGenerator.instance.nextDouble(d16, d15) * (double)mc.thePlayer.getDistanceToEntity(entity) / 1.5 + this.patternAimOffset.zCoord;
+            double d11 = DefaultRandomGenerator.instance.nextDouble(-0.1, 0.1) * (double)mc.thePlayer.getDistanceToEntity(entity) / 1.5 + this.patternAimOffset.xCoord;
+            double d14 = DefaultRandomGenerator.instance.nextDouble(-0.1, 0.1) * (double)mc.thePlayer.getDistanceToEntity(entity) / 1.5 + this.patternAimOffset.yCoord;
+            double d17 = DefaultRandomGenerator.instance.nextDouble(-0.1, 0.1) * (double)mc.thePlayer.getDistanceToEntity(entity) / 1.5 + this.patternAimOffset.zCoord;
             double d18 = MathHelper.clamp_double(vec.xCoord + d11, d3, d6);
             double d19 = MathHelper.clamp_double(vec.yCoord + d14, d4, d7);
             double d20 = MathHelper.clamp_double(vec.zCoord + d17, d5, d8);
             this.patternAimOffset = new Vec3(d18 - vec.xCoord, d19 - vec.yCoord, d20 - vec.zCoord);
             return new Vec3(d18, d19, d20);
          case "IntaveTest":
-            long l = (long)this.intaveTestResetIntervalMs;
+            long l = this.intaveTestResetIntervalMs;
             if (this.timeHelper.reached(l)) {
                this.intaveTestResetIntervalMs = DefaultRandomGenerator.instance.nextInt((short)500, (short)1000);
                double d21 = box.maxX - box.minX;
                double d22 = box.maxY - box.minY;
                double d23 = box.maxZ - box.minZ;
-               double d24 = 0.0;
-               this.intaveHitOffsetX = DefaultRandomGenerator.instance.nextDouble(d24, d21);
-               double d25 = 0.0;
-               this.intaveHitOffsetY = DefaultRandomGenerator.instance.nextDouble(d25, d22);
-               double d26 = 0.0;
-               this.intaveHitOffsetZ = DefaultRandomGenerator.instance.nextDouble(d26, d23);
+               this.intaveHitOffsetX = DefaultRandomGenerator.instance.nextDouble(0.0, d21);
+               this.intaveHitOffsetY = DefaultRandomGenerator.instance.nextDouble(0.0, d22);
+               this.intaveHitOffsetZ = DefaultRandomGenerator.instance.nextDouble(0.0, d23);
                this.timeHelper.reset();
             }
 
@@ -341,12 +332,8 @@ public class RotationUtil implements MC {
             float f7;
             float f8;
             if (flag) {
-               float f9 = 180.0F;
-               float f10 = 170.0F;
-               f7 = interpolateAngleIfLarge(f, f5, f3 / DefaultRandomGenerator.instance.nextFloat(f10, f9));
-               float f11 = 180.0F;
-               float f12 = 170.0F;
-               f8 = interpolateAngleIfLarge(f2, f6, f4 / DefaultRandomGenerator.instance.nextFloat(f12, f11));
+               f7 = interpolateAngleIfLarge(f, f5, f3 / DefaultRandomGenerator.instance.nextFloat(170.0F, 180.0F));
+               f8 = interpolateAngleIfLarge(f2, f6, f4 / DefaultRandomGenerator.instance.nextFloat(170.0F, 180.0F));
             } else {
                f7 = updateAngle(f, f5, f3);
                f8 = updateAngle(f2, f6, f4);
@@ -374,17 +361,11 @@ public class RotationUtil implements MC {
                double d33 = MathHelper.clamp_double(
                   vec.zCoord + d27, entity.getEntityBoundingBox().minZ - (double)collisionBorderSize, entity.getEntityBoundingBox().maxZ + (double)collisionBorderSize
                );
-               double d34 = 0.1;
-               double d35 = -0.1;
-               double d36 = DefaultRandomGenerator.instance.nextDouble(d35, d34) * (double)mc.thePlayer.getDistanceToEntity(entity) / 1.5
+               double d36 = DefaultRandomGenerator.instance.nextDouble(-0.1, 0.1) * (double)mc.thePlayer.getDistanceToEntity(entity) / 1.5
                   + this.patternAimOffset.xCoord;
-               double d37 = 0.1;
-               double d38 = -0.1;
-               double d39 = DefaultRandomGenerator.instance.nextDouble(d38, d37) * (double)mc.thePlayer.getDistanceToEntity(entity) / 1.5
+               double d39 = DefaultRandomGenerator.instance.nextDouble(-0.1, 0.1) * (double)mc.thePlayer.getDistanceToEntity(entity) / 1.5
                   + this.patternAimOffset.yCoord;
-               double d40 = 0.1;
-               double d41 = -0.1;
-               double d42 = DefaultRandomGenerator.instance.nextDouble(d41, d40) * (double)mc.thePlayer.getDistanceToEntity(entity) / 1.5
+               double d42 = DefaultRandomGenerator.instance.nextDouble(-0.1, 0.1) * (double)mc.thePlayer.getDistanceToEntity(entity) / 1.5
                   + this.patternAimOffset.zCoord;
                double d43 = MathHelper.clamp_double(vec.xCoord + d36, d28, d31);
                double d44 = MathHelper.clamp_double(vec.yCoord + d39, d29, d32);
@@ -442,12 +423,8 @@ public class RotationUtil implements MC {
       float f5 = updateAngle(rotation.yaw, f3, f);
       float f6 = updateAngle(rotation.pitch, f4, f2);
       if (flag) {
-         double d7 = 1.5;
-         double d8 = -1.5;
-         f5 += DefaultRandomGenerator.instance.nextFloat(d8, d7);
-         double d9 = 1.5;
-         double d10 = -1.5;
-         f6 += DefaultRandomGenerator.instance.nextFloat(d10, d9);
+         f5 += DefaultRandomGenerator.instance.nextFloat(-1.5, 1.5);
+         f6 += DefaultRandomGenerator.instance.nextFloat(-1.5, 1.5);
       }
 
       return new Rotation(f5, f6);
@@ -500,7 +477,9 @@ public class RotationUtil implements MC {
          rotation.yaw = f;
          rotation.pitch = f2;
          return rotation;
-      } else if (str.equals("Default")) {
+      }
+
+      if (str.equals("Default")) {
          float f7 = mc.gameSettings.mouseSensitivity * 0.6F + 0.2F;
          float f8 = f7 * f7 * f7 * 8.0F;
          int n = (int)((6.667 * (double)f - 6.667 * (double)f3) / (double)f8);
@@ -512,64 +491,64 @@ public class RotationUtil implements MC {
          rotation.yaw = f11;
          rotation.pitch = f13;
          return rotation;
-      } else {
-         int framesPerTick = ClientManagers.moduleManager.rotationHandler.framesPerTick;
-         float f14 = mc.gameSettings.mouseSensitivity * 0.6F + 0.2F;
-         float f15 = f14 * f14 * f14 * 8.0F;
-         float f16 = f3;
-         float f17 = f4;
-         int n3 = (int)Math.round(
-            6.6666665F
-               * EntityBoundsUtil.getShortestSignedAngleDelta(MathHelper.wrapAngleTo180_double((double)f3), MathHelper.wrapAngleTo180_double((double)f))
-               / (double)f15
-         );
-         int n4 = Math.round((6.6666665F * f2 - 6.6666665F * f4) / f15 * -1.0F);
-         int n5 = 0;
-         int n6 = 0;
-         double d = 0.0;
-         double d2 = 0.0;
-         double d3 = (double)n3 / (double)framesPerTick;
-         double d4 = (double)n4 / (double)framesPerTick;
-         ArrayList list = new ArrayList();
-         ArrayList list2 = new ArrayList();
-
-         for (int i = 0; i < framesPerTick - 1; i++) {
-            d += d3;
-            d2 += d4;
-            int n7 = (int)Math.round(d - (double)n5);
-            int n8 = (int)Math.round(d2 - (double)n6);
-            list.add(n7);
-            list2.add(n8);
-            n5 += n7;
-            n6 += n8;
-         }
-
-         Collections.shuffle(list);
-         Collections.shuffle(list2);
-
-         for (int j = 0; j < list.size(); j++) {
-            float f18 = (float)((Integer)list.get(j)).intValue() * f15;
-            float f19 = (float)((Integer)list2.get(j)).intValue() * f15;
-            float f20 = (float)((double)f16 + (double)f18 * 0.15);
-            float f22 = MathHelper.clamp_float((float)((double)f17 - (double)f19 * 0.15), -90.0F, 90.0F);
-            f16 = f20;
-            f17 = f22;
-         }
-
-         int n9 = (int)(
-            6.6666665F
-               * EntityBoundsUtil.getShortestSignedAngleDelta(MathHelper.wrapAngleTo180_double((double)f16), MathHelper.wrapAngleTo180_double((double)f))
-               / (double)f15
-         );
-         int n10 = (int)((6.6666665F * f2 - 6.6666665F * f17) / f15) * -1;
-         float f23 = (float)n9 * f15;
-         float f24 = (float)n10 * f15;
-         float f25 = (float)((double)f16 + (double)f23 * 0.15);
-         float f27 = MathHelper.clamp_float((float)((double)f17 - (double)f24 * 0.15), -90.0F, 90.0F);
-         rotation.yaw = f25;
-         rotation.pitch = f27;
-         return rotation;
       }
+
+      int framesPerTick = ClientManagers.moduleManager.rotationHandler.framesPerTick;
+      float f14 = mc.gameSettings.mouseSensitivity * 0.6F + 0.2F;
+      float f15 = f14 * f14 * f14 * 8.0F;
+      float f16 = f3;
+      float f17 = f4;
+      int n3 = (int)Math.round(
+         6.6666665F
+            * EntityBoundsUtil.getShortestSignedAngleDelta(MathHelper.wrapAngleTo180_double((double)f3), MathHelper.wrapAngleTo180_double((double)f))
+            / (double)f15
+      );
+      int n4 = Math.round((6.6666665F * f2 - 6.6666665F * f4) / f15 * -1.0F);
+      int n5 = 0;
+      int n6 = 0;
+      double d = 0.0;
+      double d2 = 0.0;
+      double d3 = (double)n3 / (double)framesPerTick;
+      double d4 = (double)n4 / (double)framesPerTick;
+      ArrayList<Integer> list = new ArrayList<>();
+      ArrayList<Integer> list2 = new ArrayList<>();
+
+      for (int i = 0; i < framesPerTick - 1; i++) {
+         d += d3;
+         d2 += d4;
+         int n7 = (int)Math.round(d - (double)n5);
+         int n8 = (int)Math.round(d2 - (double)n6);
+         list.add(n7);
+         list2.add(n8);
+         n5 += n7;
+         n6 += n8;
+      }
+
+      Collections.shuffle(list);
+      Collections.shuffle(list2);
+
+      for (int j = 0; j < list.size(); j++) {
+         float f18 = (float)(list.get(j)).intValue() * f15;
+         float f19 = (float)(list2.get(j)).intValue() * f15;
+         float f20 = (float)((double)f16 + (double)f18 * 0.15);
+         float f22 = MathHelper.clamp_float((float)((double)f17 - (double)f19 * 0.15), -90.0F, 90.0F);
+         f16 = f20;
+         f17 = f22;
+      }
+
+      int n9 = (int)(
+         6.6666665F
+            * EntityBoundsUtil.getShortestSignedAngleDelta(MathHelper.wrapAngleTo180_double((double)f16), MathHelper.wrapAngleTo180_double((double)f))
+            / (double)f15
+      );
+      int n10 = (int)((6.6666665F * f2 - 6.6666665F * f17) / f15) * -1;
+      float f23 = (float)n9 * f15;
+      float f24 = (float)n10 * f15;
+      float f25 = (float)((double)f16 + (double)f23 * 0.15);
+      float f27 = MathHelper.clamp_float((float)((double)f17 - (double)f24 * 0.15), -90.0F, 90.0F);
+      rotation.yaw = f25;
+      rotation.pitch = f27;
+      return rotation;
    }
 
    public static Rotation applyGcdFix(float f, float f2, Rotation rotation) {
@@ -674,11 +653,13 @@ public class RotationUtil implements MC {
       float f2 = MathHelper.wrapAngleTo180_float(f);
       if ((double)f2 > 77.5 && (double)f2 < 102.5) {
          return true;
-      } else if ((double)f2 > 167.5 || f2 < -167.0F) {
-         return true;
-      } else {
-         return (double)f2 < -77.5 && (double)f2 > -102.5 ? true : (double)f2 > -12.5 && (double)f2 < 12.5;
       }
+
+      if ((double)f2 > 167.5 || f2 < -167.0F) {
+         return true;
+      }
+
+      return (double)f2 < -77.5 && (double)f2 > -102.5 ? true : (double)f2 > -12.5 && (double)f2 < 12.5;
    }
 
    public static float applyYawGcd(float f, float f2) {
@@ -687,8 +668,8 @@ public class RotationUtil implements MC {
 
    public Rotation computeNoise1Rotation(EntityLivingBase entity, EntityLivingBase entity2, float f, float f2, double d, double d2, Vec3 vec) {
       f = MathHelper.wrapAngleTo180_float(f);
-      double d3 = (double)f;
-      double d4 = (double)f2;
+      double d3 = f;
+      double d4 = f2;
       if (this.lastNoiseTick != entity2.ticksExisted - 1) {
          Vec2d vec2d = new Vec2d(
             EntityBoundsUtil.getShortestSignedAngleDelta(MathHelper.wrapAngleTo180_double((double)mc.thePlayer.getLastReportedYaw()), (double)f) / 3.0,
@@ -726,15 +707,15 @@ public class RotationUtil implements MC {
          mc.thePlayer.movementInput.sneak,
          MoveInputStage.PRE
       );
-      ArrayList list = PlayerUtil.predictPlayerTrajectory(n, thePlayer, posX, posY, posZ, event);
-      ArrayList list2 = EntityMovementPredictor.predictTrajectoryFromServerPos(entity, list.size());
+      ArrayList<Vec3> list = PlayerUtil.predictPlayerTrajectory(n, thePlayer, posX, posY, posZ, event);
+      ArrayList<Vec3> list2 = EntityMovementPredictor.predictTrajectoryFromServerPos(entity, list.size());
       list.add(mc.thePlayer.getInterpolatedPos(1.0F));
       list2.add(entity.getInterpolatedPos(1.0F));
       int n2 = Math.min(list.size(), list2.size());
 
       for (int i = 0; i < n2; i++) {
-         AxisAlignedBB box = EntityBoundsUtil.createPlayerBoundingBox((Vec3)list2.get(i), true);
-         double[] pitchRange = HitboxAngleUtil.getPitchRange(((Vec3)list.get(i)).addVector(0.0, (double)entity2.getEyeHeight(), 0.0), box);
+         AxisAlignedBB box = EntityBoundsUtil.createPlayerBoundingBox(list2.get(i), true);
+         double[] pitchRange = HitboxAngleUtil.getPitchRange(list.get(i).addVector(0.0, (double)entity2.getEyeHeight(), 0.0), box);
          d7 = Math.min(pitchRange[0], d7);
          d8 = Math.max(pitchRange[1], d8);
       }
@@ -824,11 +805,9 @@ public class RotationUtil implements MC {
          double length = vec2d4.length();
          double d27 = 1.0;
          double d28 = 1.0;
-         boolean flag4 = false;
          if (Math.random() < 0.9 && this.mouseVelocity.length() < 13.333333333333334) {
             if (this.mouseVelocity.angleDegrees(vec2d4) < 70.0) {
                d26 = Math.min(d26, length) / 5.0;
-               flag4 = true;
             }
          }
 
@@ -856,7 +835,6 @@ public class RotationUtil implements MC {
             length2 = -0.5 * (d28 * d28 / (d31 * d31)) + d28 * d28 / d31;
             if (length2 > Math.abs(vec2d4.y)) {
                vec2d6.y *= -1.0;
-               boolean flag5 = true;
             }
          }
 
@@ -870,12 +848,8 @@ public class RotationUtil implements MC {
       }
 
       if (this.noiseTestJitterEnabled) {
-         float f6 = 2.0F;
-         float f7 = -2.0F;
-         f += DefaultRandomGenerator.instance.nextFloat(f7, f6);
-         float f8 = 2.0F;
-         float f9 = -2.0F;
-         f2 += DefaultRandomGenerator.instance.nextFloat(f9, f8);
+         f += DefaultRandomGenerator.instance.nextFloat(-2.0F, 2.0F);
+         f2 += DefaultRandomGenerator.instance.nextFloat(-2.0F, 2.0F);
       }
 
       return new Rotation(f, f2);
@@ -1014,8 +988,7 @@ public class RotationUtil implements MC {
          }
 
          vec2d4 = vec2d4.add(vec2d2);
-         double d16 = 0.0;
-         this.mouseVelocity = this.mouseVelocity.scale(d16).add(vec2d4.scale(1.0));
+         this.mouseVelocity = this.mouseVelocity.scale(0.0).add(vec2d4.scale(1.0));
          double d18 = this.mouseVelocity.x * 0.15 * 1.0;
          double d19 = this.mouseVelocity.y * 0.15 * 1.0;
          this.lastSubstepMouseDeltas[i] = new double[]{this.mouseVelocity.x * 1.0 / (double)f2, this.mouseVelocity.y * 1.0 / (double)f2};
@@ -1027,10 +1000,10 @@ public class RotationUtil implements MC {
    }
 
    public static Vec3 getLookVector(float f, float f2) {
-      float f3 = MathHelper.cos(-f2 * (float) (Math.PI / 180.0) - (float) Math.PI);
-      float f4 = MathHelper.sin(-f2 * (float) (Math.PI / 180.0) - (float) Math.PI);
-      float f5 = -MathHelper.cos(-f * (float) (Math.PI / 180.0));
-      float f6 = MathHelper.sin(-f * (float) (Math.PI / 180.0));
+      float f3 = MathHelper.cos(-f2 * (float)(Math.PI / 180.0) - (float)Math.PI);
+      float f4 = MathHelper.sin(-f2 * (float)(Math.PI / 180.0) - (float)Math.PI);
+      float f5 = -MathHelper.cos(-f * (float)(Math.PI / 180.0));
+      float f6 = MathHelper.sin(-f * (float)(Math.PI / 180.0));
       return new Vec3((double)(f4 * f5), (double)f6, (double)(f3 * f5));
    }
 
@@ -1056,9 +1029,7 @@ public class RotationUtil implements MC {
             double d3 = -d;
             return DefaultRandomGenerator.instance.nextSecureFloat(d3, d);
          case "Intave":
-            double d4 = 2.0;
-            double d5 = 1.0;
-            return (float)((double)((float)((double)DefaultRandomGenerator.instance.nextSecureFloat(d5, d4) * d)) * Math.sin((double)f * Math.PI));
+            return (float)((double)((float)((double)DefaultRandomGenerator.instance.nextSecureFloat(1.0, 2.0) * d)) * Math.sin((double)f * Math.PI));
          default:
             return 1.0F;
       }
@@ -1123,10 +1094,8 @@ public class RotationUtil implements MC {
    public float updatePitchWithIntaveSin(float f, float f2, float f3) {
       float f4 = updateAngle(f2, f3, f);
       if (f4 != f3) {
-         double d = (double)f4;
-         float f5 = 2.0F;
-         float f6 = 1.0F;
-         f4 = (float)(d + (double)DefaultRandomGenerator.instance.nextFloat(f6, f5) * Math.sin((double)mc.thePlayer.rotationYaw * Math.PI));
+         double d = f4;
+         f4 = (float)(d + (double)DefaultRandomGenerator.instance.nextFloat(1.0F, 2.0F) * Math.sin((double)mc.thePlayer.rotationYaw * Math.PI));
       }
 
       return applyPitchGcd(f4, f2);
@@ -1144,7 +1113,6 @@ public class RotationUtil implements MC {
    }
 
    public Rotation stepKinematicAngles(double d, double d2, double d3, double d4, double d5, double d6, double d7, double d8) {
-
       for (int i = 0; i < 3; i++) {
          double shortestSignedAngleDelta = EntityBoundsUtil.getShortestSignedAngleDelta(d, d3);
          double d10 = d4 - d2;
@@ -1236,12 +1204,12 @@ public class RotationUtil implements MC {
             d4 = Math.acos((d * d + d2 * d2 - d3 * d3) / (2.0 * d * d2));
             d5 = d4 * (180.0 / Math.PI);
             return !Double.isFinite(d5) ? 0.0 : (double)((float)d5);
-         } else {
-            return 0.0;
          }
-      } else {
+
          return 0.0;
       }
+
+      return 0.0;
    }
 
    public static float quantizeAngleDelta(float f, float f2) {
@@ -1304,95 +1272,93 @@ public class RotationUtil implements MC {
       float f17
    ) {
       if (this.lastAdvancedRotation == null) {
-         double d3 = 2.0;
-         f += this.sampleRandomOffset(str, d3, f2);
-         double d4 = 2.0;
-         f2 += this.sampleRandomOffset(str, d4, f);
+         f += this.sampleRandomOffset(str, 2.0, f2);
+         f2 += this.sampleRandomOffset(str, 2.0, f);
          this.lastAdvancedRotation = new Rotation(f, f2);
          return new Rotation(f, f2);
-      } else if (!flag && this.lastSelectedCandidate != null) {
+      }
+
+      if (!flag && this.lastSelectedCandidate != null) {
          f += this.lastSelectedCandidate.getYawDelta();
          f2 += this.lastSelectedCandidate.getPitchDelta();
          return new Rotation(f, f2);
-      } else {
-         Rotation rotation = applyGcdFix(updateAngle(f3, f5, 180.0F), updateAngle(f4, f6, 180.0F), f3, f4);
-         double d5 = 0.0;
-         MovingObjectPosition hit = RayTraceUtil.rayTraceEntity(1.0F, rotation, d2, d5);
-         boolean flag5 = hit != null && hit.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && hit.entityHit instanceof EntityLivingBase;
-         ArrayList list = new ArrayList();
-         if (flag2) {
-            if (this.rollPercentageChance((int)d)) {
-               if (flag5) {
-                  MovingObjectPosition hit2 = RayTraceUtil.rayTraceEntity(1.0F, f3, f4, d2, 0.0);
-                  if (hit2 != null
-                     && hit2.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY
-                     && hit2.entityHit instanceof EntityLivingBase
-                     && hit2.entityHit.equals(entity)) {
-                     this.previousAdvancedRotation = this.lastAdvancedRotation;
-                     this.lastAdvancedRotation = new Rotation(f3, f4);
-                     return new Rotation(f3, f4);
-                  }
-               } else {
-                  if (Math.abs(f - f3) < 5.0F && Math.abs(f2 - f4) < 5.0F) {
-                     this.previousAdvancedRotation = this.lastAdvancedRotation;
-                     this.lastAdvancedRotation = new Rotation(f3, f4);
-                     return new Rotation(f3, f4);
-                  }
-
-                  MovingObjectPosition hit3 = RayTraceUtil.rayTraceEntity(1.0F, f3, f4, 200.0, 0.0);
-                  if (hit3 != null
-                     && hit3.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY
-                     && hit3.entityHit instanceof EntityLivingBase
-                     && hit3.entityHit.equals(entity)) {
-                     this.previousAdvancedRotation = this.lastAdvancedRotation;
-                     this.lastAdvancedRotation = new Rotation(f3, f4);
-                     return new Rotation(f3, f4);
-                  }
-               }
-            }
-         }
-
-         if (flag5 && flag4 && entity.hurtTime > 3) {
-            if (CombatOptimizationUtil.shouldReduceSprintKnockback(entity, applyYawGcd(updateAngle(f3, f5, 180.0F), f3))) {
-               flag5 = false;
-            }
-         }
-
-         if (flag5) {
-            for (RotationDeltaCandidate rotationDeltaCandidate : (Iterable<RotationDeltaCandidate>)(this.deltaCandidates)) {
-               rotation = applyGcdFix(f + rotationDeltaCandidate.getYawDelta(), f2 + rotationDeltaCandidate.getPitchDelta(), f3, f4);
-               double d6 = 0.0;
-               MovingObjectPosition hit4 = RayTraceUtil.rayTraceEntity(1.0F, rotation, d2, d6);
-               if (hit4 != null && hit4.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && hit4.entityHit instanceof EntityLivingBase) {
-                  list.add(rotationDeltaCandidate);
-               }
-            }
-         } else {
-            list.addAll(this.deltaCandidates);
-         }
-
-         this.ticksSincePitchReset++;
-         RotationDeltaCandidate rotationDeltaCandidate2 = this.selectBestDeltaCandidate(list.isEmpty() ? this.deltaCandidates : list, f, f2, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, f17);
-         RotationDeltaCandidate.incrementHitCount(rotationDeltaCandidate2);
-         f += rotationDeltaCandidate2.getYawDelta();
-         f2 += rotationDeltaCandidate2.getPitchDelta();
-         this.lastSelectedCandidate = rotationDeltaCandidate2;
-         this.previousAdvancedRotation = this.lastAdvancedRotation;
-         this.lastAdvancedRotation = new Rotation(f, f2);
-         this.lastCandidateDelta = new double[]{(double)rotationDeltaCandidate2.getYawDelta(), (double)rotationDeltaCandidate2.getPitchDelta()};
-         if (randomizedRangeSettings2 != null && !flag5 && flag3 && this.ticksSincePitchReset > randomizedRangeSettings2.getLastIntValue()) {
-            randomizedRangeSettings2.nextValue();
-            this.ticksSincePitchReset = 0;
-            float collisionBorderSize = entity.getCollisionBorderSize();
-            AxisAlignedBB box = entity.getEntityBoundingBox().expand((double)collisionBorderSize, (double)collisionBorderSize, (double)collisionBorderSize);
-            double[] pitchRange = HitboxAngleUtil.getPitchRange(mc.thePlayer.getPositionEyes(1.0F), box);
-            pitchRange[0] = MathHelper.clamp_double(pitchRange[0] - randomizedRangeSettings.nextValue(), -90.0, 90.0);
-            pitchRange[1] = MathHelper.clamp_double(pitchRange[1] + randomizedRangeSettings.nextValue(), -90.0, 90.0);
-            f2 = (float)(Math.abs((double)f2 - pitchRange[0]) < Math.abs((double)f2 - pitchRange[1]) ? pitchRange[0] : pitchRange[1]);
-         }
-
-         return new Rotation(f, f2);
       }
+
+      Rotation rotation = applyGcdFix(updateAngle(f3, f5, 180.0F), updateAngle(f4, f6, 180.0F), f3, f4);
+      MovingObjectPosition hit = RayTraceUtil.rayTraceEntity(1.0F, rotation, d2, 0.0);
+      boolean flag5 = hit != null && hit.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && hit.entityHit instanceof EntityLivingBase;
+      ArrayList list = new ArrayList();
+      if (flag2) {
+         if (this.rollPercentageChance((int)d)) {
+            if (flag5) {
+               MovingObjectPosition hit2 = RayTraceUtil.rayTraceEntity(1.0F, f3, f4, d2, 0.0);
+               if (hit2 != null
+                  && hit2.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY
+                  && hit2.entityHit instanceof EntityLivingBase
+                  && hit2.entityHit.equals(entity)) {
+                  this.previousAdvancedRotation = this.lastAdvancedRotation;
+                  this.lastAdvancedRotation = new Rotation(f3, f4);
+                  return new Rotation(f3, f4);
+               }
+            } else {
+               if (Math.abs(f - f3) < 5.0F && Math.abs(f2 - f4) < 5.0F) {
+                  this.previousAdvancedRotation = this.lastAdvancedRotation;
+                  this.lastAdvancedRotation = new Rotation(f3, f4);
+                  return new Rotation(f3, f4);
+               }
+
+               MovingObjectPosition hit3 = RayTraceUtil.rayTraceEntity(1.0F, f3, f4, 200.0, 0.0);
+               if (hit3 != null
+                  && hit3.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY
+                  && hit3.entityHit instanceof EntityLivingBase
+                  && hit3.entityHit.equals(entity)) {
+                  this.previousAdvancedRotation = this.lastAdvancedRotation;
+                  this.lastAdvancedRotation = new Rotation(f3, f4);
+                  return new Rotation(f3, f4);
+               }
+            }
+         }
+      }
+
+      if (flag5 && flag4 && entity.hurtTime > 3) {
+         if (CombatOptimizationUtil.shouldReduceSprintKnockback(entity, applyYawGcd(updateAngle(f3, f5, 180.0F), f3))) {
+            flag5 = false;
+         }
+      }
+
+      if (flag5) {
+         for (RotationDeltaCandidate rotationDeltaCandidate : this.deltaCandidates) {
+            rotation = applyGcdFix(f + rotationDeltaCandidate.getYawDelta(), f2 + rotationDeltaCandidate.getPitchDelta(), f3, f4);
+            MovingObjectPosition hit4 = RayTraceUtil.rayTraceEntity(1.0F, rotation, d2, 0.0);
+            if (hit4 != null && hit4.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && hit4.entityHit instanceof EntityLivingBase) {
+               list.add(rotationDeltaCandidate);
+            }
+         }
+      } else {
+         list.addAll(this.deltaCandidates);
+      }
+
+      this.ticksSincePitchReset++;
+      RotationDeltaCandidate rotationDeltaCandidate2 = this.selectBestDeltaCandidate(list.isEmpty() ? this.deltaCandidates : list, f, f2, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, f17);
+      RotationDeltaCandidate.incrementHitCount(rotationDeltaCandidate2);
+      f += rotationDeltaCandidate2.getYawDelta();
+      f2 += rotationDeltaCandidate2.getPitchDelta();
+      this.lastSelectedCandidate = rotationDeltaCandidate2;
+      this.previousAdvancedRotation = this.lastAdvancedRotation;
+      this.lastAdvancedRotation = new Rotation(f, f2);
+      this.lastCandidateDelta = new double[]{(double)rotationDeltaCandidate2.getYawDelta(), (double)rotationDeltaCandidate2.getPitchDelta()};
+      if (randomizedRangeSettings2 != null && !flag5 && flag3 && this.ticksSincePitchReset > randomizedRangeSettings2.getLastIntValue()) {
+         randomizedRangeSettings2.nextValue();
+         this.ticksSincePitchReset = 0;
+         float collisionBorderSize = entity.getCollisionBorderSize();
+         AxisAlignedBB box = entity.getEntityBoundingBox().expand((double)collisionBorderSize, (double)collisionBorderSize, (double)collisionBorderSize);
+         double[] pitchRange = HitboxAngleUtil.getPitchRange(mc.thePlayer.getPositionEyes(1.0F), box);
+         pitchRange[0] = MathHelper.clamp_double(pitchRange[0] - randomizedRangeSettings.nextValue(), -90.0, 90.0);
+         pitchRange[1] = MathHelper.clamp_double(pitchRange[1] + randomizedRangeSettings.nextValue(), -90.0, 90.0);
+         f2 = (float)(Math.abs((double)f2 - pitchRange[0]) < Math.abs((double)f2 - pitchRange[1]) ? pitchRange[0] : pitchRange[1]);
+      }
+
+      return new Rotation(f, f2);
    }
 
    public static Rotation applyMouseDeltas(int n, int n2, float f, float f2) {
@@ -1502,438 +1468,424 @@ public class RotationUtil implements MC {
    ) {
       if (entity == null) {
          return new Rotation(f, f2);
+      }
+
+      RandomNumberGenerator instance = DefaultRandomGenerator.instance;
+      float f15 = instance.nextFloat(randomizedRangeSettings3.getMinValue(), randomizedRangeSettings3.getMaxValue());
+      instance = DefaultRandomGenerator.instance;
+      float f16 = instance.nextFloat(randomizedRangeSettings4.getMinValue(), randomizedRangeSettings4.getMaxValue());
+      Vec3 vec2;
+      if (flag2 && vec != null) {
+         vec2 = vec;
       } else {
-         RandomNumberGenerator instance = DefaultRandomGenerator.instance;
-         float f15 = instance.nextFloat(randomizedRangeSettings3.getMinValue(), randomizedRangeSettings3.getMaxValue());
-         instance = DefaultRandomGenerator.instance;
-         float f16 = instance.nextFloat(randomizedRangeSettings4.getMinValue(), randomizedRangeSettings4.getMaxValue());
-         Vec3 vec2;
-         if (flag2 && vec != null) {
-            vec2 = vec;
-         } else {
-            vec2 = this.selectEntityAimPoint(entity, str3, n, n2, n3, n4, new Rotation(f, f2));
-         }
+         vec2 = this.selectEntityAimPoint(entity, str3, n, n2, n3, n4, new Rotation(f, f2));
+      }
 
-         Vec3 vec3 = vec2;
-         Vec3 vec4 = new Vec3(
-            vec3.xCoord - mc.thePlayer.posX, vec3.yCoord - (mc.thePlayer.posY + (double)mc.thePlayer.getEyeHeight()), vec3.zCoord - mc.thePlayer.posZ
-         );
-         if (!str2.equals("None")) {
-            vec3 = this.applyAimPointPattern(entity, vec3, str2, f, f2, f15, f16, flag, d);
-         }
+      Vec3 vec3 = vec2;
+      Vec3 vec4 = new Vec3(
+         vec3.xCoord - mc.thePlayer.posX, vec3.yCoord - (mc.thePlayer.posY + (double)mc.thePlayer.getEyeHeight()), vec3.zCoord - mc.thePlayer.posZ
+      );
+      if (!str2.equals("None")) {
+         vec3 = this.applyAimPointPattern(entity, vec3, str2, f, f2, f15, f16, flag, d);
+      }
 
-         this.aimDeltaX = vec3.xCoord - mc.thePlayer.posX;
-         this.aimDeltaY = vec3.yCoord - (mc.thePlayer.posY + (double)mc.thePlayer.getEyeHeight());
-         this.aimDeltaZ = vec3.zCoord - mc.thePlayer.posZ;
-         float f17 = (float)(Math.atan2(this.aimDeltaZ, this.aimDeltaX) * 180.0 / Math.PI - 90.0);
-         float f18 = (float)(
-            -(MathHelper.atan2(this.aimDeltaY, (double)MathHelper.sqrt_double(this.aimDeltaX * this.aimDeltaX + this.aimDeltaZ * this.aimDeltaZ)) * 180.0 / Math.PI)
-         );
-         float f19 = (float)(Math.atan2(vec4.zCoord, vec4.xCoord) * 180.0 / Math.PI - 90.0);
-         float f20 = (float)(
-            -(MathHelper.atan2(vec4.yCoord, (double)MathHelper.sqrt_double(vec4.xCoord * vec4.xCoord + vec4.zCoord * vec4.zCoord)) * 180.0 / Math.PI)
-         );
-         boolean flag11 = false;
-         if (str.equals("Noise")) {
-            Rotation rotation3 = this.computeNoise1Rotation(entity, mc.thePlayer, f, f2, (double)f17, (double)f18, new Vec3(this.aimDeltaX, this.aimDeltaY, this.aimDeltaZ));
-            f17 = rotation3.yaw;
-            f18 = rotation3.pitch;
+      this.aimDeltaX = vec3.xCoord - mc.thePlayer.posX;
+      this.aimDeltaY = vec3.yCoord - (mc.thePlayer.posY + (double)mc.thePlayer.getEyeHeight());
+      this.aimDeltaZ = vec3.zCoord - mc.thePlayer.posZ;
+      float f17 = (float)(Math.atan2(this.aimDeltaZ, this.aimDeltaX) * 180.0 / Math.PI - 90.0);
+      float f18 = (float)(
+         -(MathHelper.atan2(this.aimDeltaY, (double)MathHelper.sqrt_double(this.aimDeltaX * this.aimDeltaX + this.aimDeltaZ * this.aimDeltaZ)) * 180.0 / Math.PI)
+      );
+      float f19 = (float)(Math.atan2(vec4.zCoord, vec4.xCoord) * 180.0 / Math.PI - 90.0);
+      float f20 = (float)(
+         -(MathHelper.atan2(vec4.yCoord, (double)MathHelper.sqrt_double(vec4.xCoord * vec4.xCoord + vec4.zCoord * vec4.zCoord)) * 180.0 / Math.PI)
+      );
+      boolean flag11 = false;
+      if (str.equals("Noise")) {
+         Rotation rotation3 = this.computeNoise1Rotation(entity, mc.thePlayer, f, f2, (double)f17, (double)f18, new Vec3(this.aimDeltaX, this.aimDeltaY, this.aimDeltaZ));
+         f17 = rotation3.yaw;
+         f18 = rotation3.pitch;
+         flag11 = true;
+      } else if (str.equals("Noise2")) {
+         this.bezierRotationEngine.aimSpeed = this.bezierAimSpeed;
+         this.bezierRotationEngine.minReactionTime = this.bezierMinReactionTime;
+         this.bezierRotationEngine.maxReactionTime = this.bezierMaxReactionTime;
+         this.bezierRotationEngine.attentionWindow = this.bezierAttentionWindow;
+         this.bezierRotationEngine.additionalInaccuracy = this.bezierAdditionalInaccuracy;
+         this.bezierRotationEngine.superCorrectionProbability = this.bezierSuperCorrectionProbability;
+         this.bezierRotationEngine.superCorrectionDelay = this.bezierSuperCorrectionDelay;
+         this.bezierRotationEngine.preDecelerationFactor = this.bezierPreDecelerationFactor;
+         this.bezierRotationEngine.postDecelerationFactor = this.bezierPostDecelerationFactor;
+         this.bezierRotationEngine.additionalAccuracy = this.bezierAdditionalAccuracy;
+         this.bezierRotationEngine.minOrthogonalScale = this.bezierMinOrthogonalScale;
+         this.bezierRotationEngine.maxOrthogonalScale = this.bezierMaxOrthogonalScale;
+         this.bezierRotationEngine.maxAimpointAngleDiff = this.bezierMaxAimpointAngleDiff;
+         this.bezierRotationEngine.skipYawOutOfReach = this.bezierSkipYawOutOfReach;
+         this.bezierRotationEngine.skipPitchOutOfReach = this.bezierSkipPitchOutOfReach;
+         this.bezierRotationEngine.maxOrthogonalMovement = this.bezierMaxOrthogonalMovement;
+         this.bezierRotationEngine.duplicateEndControlPoint = this.bezierDuplicateEndControlPoint;
+         this.bezierRotationEngine.minPredictionInaccuracy = this.bezierMinPredictionInaccuracy;
+         this.bezierRotationEngine.maxPredictionInaccuracy = this.bezierMaxPredictionInaccuracy;
+         this.bezierRotationEngine.predictionInaccuracySmoothness = this.bezierPredictionInaccuracySmoothness;
+         this.bezierRotationEngine.bestVecPitchInterpolation = this.bezierBestVecPitchInterpolation;
+         this.bezierRotationEngine.minRotationOnTarget = this.bezierMinRotationOnTarget;
+         this.bezierRotationEngine.maxRotationOnTarget = this.bezierMaxRotationOnTarget;
+         this.bezierRotationEngine.minLookaheadTicks = this.bezierMinLookaheadTicks;
+         this.bezierRotationEngine.maxLookaheadTicks = this.bezierMaxLookaheadTicks;
+         this.bezierRotationEngine.minYawOffset = this.bezierMinYawOffset;
+         this.bezierRotationEngine.maxYawOffset = this.bezierMaxYawOffset;
+         this.bezierRotationEngine.minPitchOffset = this.bezierMinPitchOffset;
+         this.bezierRotationEngine.maxPitchOffset = this.bezierMaxPitchOffset;
+         this.bezierRotationEngine.yawOffsetSpeed = this.bezierYawOffsetSpeed;
+         this.bezierRotationEngine.pitchOffsetSpeed = this.bezierPitchOffsetSpeed;
+         this.bezierRotationEngine.adaptCurveIfNeeded = this.bezierAdaptCurveIfNeeded;
+         this.bezierRotationEngine.applyRecordedMouseJitter = this.bezierApplyRecordedMouseJitter;
+         Rotation rotation4 = this.bezierRotationEngine.computeRotation(entity, mc.thePlayer, f, f2, (double)f17, (double)f18, new Vec3(this.aimDeltaX, this.aimDeltaY, this.aimDeltaZ), vec3);
+         f17 = rotation4.yaw;
+         f18 = rotation4.pitch;
+         flag11 = true;
+      } else if (str.equals("Turbo")) {
+         this.predictiveAimSolver.minTargetResponseTicks = this.turboMinTargetResponseTicks;
+         this.predictiveAimSolver.maxTargetResponseTicks = this.turboMaxTargetResponseTicks;
+         this.predictiveAimSolver.minPlayerResponseTicks = this.turboMinPlayerResponseTicks;
+         this.predictiveAimSolver.maxPlayerResponseTicks = this.turboMaxPlayerResponseTicks;
+         this.predictiveAimSolver.minAcceleration = this.turboMinAcceleration;
+         this.predictiveAimSolver.maxAcceleration = this.turboMaxAcceleration;
+         this.predictiveAimSolver.minAimSpeed = this.turboMinAimSpeed;
+         this.predictiveAimSolver.maxAimSpeed = this.turboMaxAimSpeed;
+         this.predictiveAimSolver.minLeadDistanceScale = this.turboMinLeadDistanceScale;
+         this.predictiveAimSolver.betterAccelerationFactor = this.turboBetterAccelerationFactor;
+         Rotation rotation5 = this.predictiveAimSolver.computeRotation(entity, mc.thePlayer, f, f2, (double)f17, (double)f18, new Vec3(this.aimDeltaX, this.aimDeltaY, this.aimDeltaZ), vec3);
+         f17 = rotation5.yaw;
+         f18 = rotation5.pitch;
+         flag11 = true;
+      } else if (str.equals("Noise3")) {
+         if (this.uNoise3RotationEngine != null) {
+            Rotation rotation6 = this.uNoise3RotationEngine.computeRotation(entity, mc.thePlayer, f, f2, (double)f17, (double)f18, new Vec3(this.aimDeltaX, this.aimDeltaY, this.aimDeltaZ), vec3);
+            f17 = rotation6.yaw;
+            f18 = rotation6.pitch;
             flag11 = true;
-         } else if (str.equals("Noise2")) {
-            this.bezierRotationEngine.aimSpeed = this.bezierAimSpeed;
-            this.bezierRotationEngine.minReactionTime = this.bezierMinReactionTime;
-            this.bezierRotationEngine.maxReactionTime = this.bezierMaxReactionTime;
-            this.bezierRotationEngine.attentionWindow = this.bezierAttentionWindow;
-            this.bezierRotationEngine.additionalInaccuracy = this.bezierAdditionalInaccuracy;
-            this.bezierRotationEngine.superCorrectionProbability = this.bezierSuperCorrectionProbability;
-            this.bezierRotationEngine.superCorrectionDelay = this.bezierSuperCorrectionDelay;
-            this.bezierRotationEngine.preDecelerationFactor = this.bezierPreDecelerationFactor;
-            this.bezierRotationEngine.postDecelerationFactor = this.bezierPostDecelerationFactor;
-            this.bezierRotationEngine.additionalAccuracy = this.bezierAdditionalAccuracy;
-            this.bezierRotationEngine.minOrthogonalScale = this.bezierMinOrthogonalScale;
-            this.bezierRotationEngine.maxOrthogonalScale = this.bezierMaxOrthogonalScale;
-            this.bezierRotationEngine.maxAimpointAngleDiff = this.bezierMaxAimpointAngleDiff;
-            this.bezierRotationEngine.skipYawOutOfReach = this.bezierSkipYawOutOfReach;
-            this.bezierRotationEngine.skipPitchOutOfReach = this.bezierSkipPitchOutOfReach;
-            this.bezierRotationEngine.maxOrthogonalMovement = this.bezierMaxOrthogonalMovement;
-            this.bezierRotationEngine.duplicateEndControlPoint = this.bezierDuplicateEndControlPoint;
-            this.bezierRotationEngine.minPredictionInaccuracy = this.bezierMinPredictionInaccuracy;
-            this.bezierRotationEngine.maxPredictionInaccuracy = this.bezierMaxPredictionInaccuracy;
-            this.bezierRotationEngine.predictionInaccuracySmoothness = this.bezierPredictionInaccuracySmoothness;
-            this.bezierRotationEngine.bestVecPitchInterpolation = this.bezierBestVecPitchInterpolation;
-            this.bezierRotationEngine.minRotationOnTarget = this.bezierMinRotationOnTarget;
-            this.bezierRotationEngine.maxRotationOnTarget = this.bezierMaxRotationOnTarget;
-            this.bezierRotationEngine.minLookaheadTicks = this.bezierMinLookaheadTicks;
-            this.bezierRotationEngine.maxLookaheadTicks = this.bezierMaxLookaheadTicks;
-            this.bezierRotationEngine.minYawOffset = this.bezierMinYawOffset;
-            this.bezierRotationEngine.maxYawOffset = this.bezierMaxYawOffset;
-            this.bezierRotationEngine.minPitchOffset = this.bezierMinPitchOffset;
-            this.bezierRotationEngine.maxPitchOffset = this.bezierMaxPitchOffset;
-            this.bezierRotationEngine.yawOffsetSpeed = this.bezierYawOffsetSpeed;
-            this.bezierRotationEngine.pitchOffsetSpeed = this.bezierPitchOffsetSpeed;
-            this.bezierRotationEngine.adaptCurveIfNeeded = this.bezierAdaptCurveIfNeeded;
-            this.bezierRotationEngine.applyRecordedMouseJitter = this.bezierApplyRecordedMouseJitter;
-            Rotation rotation4 = this.bezierRotationEngine.computeRotation(entity, mc.thePlayer, f, f2, (double)f17, (double)f18, new Vec3(this.aimDeltaX, this.aimDeltaY, this.aimDeltaZ), vec3);
-            f17 = rotation4.yaw;
-            f18 = rotation4.pitch;
-            flag11 = true;
-         } else if (str.equals("Turbo")) {
-            this.predictiveAimSolver.minTargetResponseTicks = this.turboMinTargetResponseTicks;
-            this.predictiveAimSolver.maxTargetResponseTicks = this.turboMaxTargetResponseTicks;
-            this.predictiveAimSolver.minPlayerResponseTicks = this.turboMinPlayerResponseTicks;
-            this.predictiveAimSolver.maxPlayerResponseTicks = this.turboMaxPlayerResponseTicks;
-            this.predictiveAimSolver.minAcceleration = this.turboMinAcceleration;
-            this.predictiveAimSolver.maxAcceleration = this.turboMaxAcceleration;
-            this.predictiveAimSolver.minAimSpeed = this.turboMinAimSpeed;
-            this.predictiveAimSolver.maxAimSpeed = this.turboMaxAimSpeed;
-            this.predictiveAimSolver.minLeadDistanceScale = this.turboMinLeadDistanceScale;
-            this.predictiveAimSolver.betterAccelerationFactor = this.turboBetterAccelerationFactor;
-            Rotation rotation5 = this.predictiveAimSolver.computeRotation(entity, mc.thePlayer, f, f2, (double)f17, (double)f18, new Vec3(this.aimDeltaX, this.aimDeltaY, this.aimDeltaZ), vec3);
-            f17 = rotation5.yaw;
-            f18 = rotation5.pitch;
-            flag11 = true;
-         } else if (str.equals("Noise3")) {
-            if (this.uNoise3RotationEngine != null) {
-               Rotation rotation6 = this.uNoise3RotationEngine.computeRotation(entity, mc.thePlayer, f, f2, (double)f17, (double)f18, new Vec3(this.aimDeltaX, this.aimDeltaY, this.aimDeltaZ), vec3);
-               f17 = rotation6.yaw;
-               f18 = rotation6.pitch;
+         }
+      } else if (str.equals("AI")) {
+         if (this.aiRotationPredictor != null && this.aiRotationPredictor.isReady()) {
+            EntityPlayerSP thePlayer5 = mc.thePlayer;
+            Rotation rotation7 = this.aiRotationPredictor.predict(thePlayer5, entity);
+            if (rotation7 != null) {
+               this.aiRotationPredictor.recordRotationDelta(ClientManagers.rotationController.getPreviousRotation().yaw - ClientManagers.rotationController.getLastTickRotation().yaw, ClientManagers.rotationController.getPreviousRotation().pitch - ClientManagers.rotationController.getLastTickRotation().pitch);
+               float f25 = MathHelper.clamp_float(f2 + rotation7.pitch, -90.0F, 90.0F);
+               f17 = f + rotation7.yaw;
+               f18 = f25;
                flag11 = true;
             }
-         } else if (str.equals("AI")) {
-            if (this.aiRotationPredictor != null && this.aiRotationPredictor.isReady()) {
-               EntityPlayerSP thePlayer5 = mc.thePlayer;
-               Rotation rotation7 = this.aiRotationPredictor.predict(thePlayer5, entity);
-               if (rotation7 != null) {
-                  this.aiRotationPredictor.recordRotationDelta(ClientManagers.rotationController.getPreviousRotation().yaw - ClientManagers.rotationController.getLastTickRotation().yaw, ClientManagers.rotationController.getPreviousRotation().pitch - ClientManagers.rotationController.getLastTickRotation().pitch);
-                  float f25 = MathHelper.clamp_float(f2 + rotation7.pitch, -90.0F, 90.0F);
-                  f17 = f + rotation7.yaw;
-                  f18 = f25;
-                  flag11 = true;
-               }
+         }
+      } else if (str.equals("LegitTest")) {
+         f17 = mc.thePlayer.rotationYaw;
+         f18 = mc.thePlayer.rotationPitch;
+         flag11 = true;
+      }
+
+      TimerRangeV2 timerRangeV2 = Augustus.getInstance().getModuleManager().timerRangeV2;
+      if (timerRangeV2.hasPredictedTargetBox() && ClientManagers.moduleManager.killAura.timerRangeV2Fix.getValue()) {
+         Vec3 nearestPointInBox = getNearestPointInBox(timerRangeV2.getPredictedTargetBox());
+         Vec3 vec10 = new Vec3(mc.thePlayer.posX, mc.thePlayer.posY + (double)mc.thePlayer.getEyeHeight(), mc.thePlayer.posZ);
+         Rotation rotation8 = new Rotation(f, f2);
+         Rotation rotationsBetweenPoints = getRotationsBetweenPoints(nearestPointInBox, vec10, rotation8, 180.0F, 180.0F);
+         f17 = rotationsBetweenPoints.yaw;
+         f18 = rotationsBetweenPoints.pitch;
+      }
+
+      if (flag10 && this.aimDeltaX == 0.0 && this.aimDeltaZ == 0.0) {
+         f17 = f;
+         if (this.aimDeltaY == 0.0) {
+            f18 = f2;
+         }
+      }
+
+      this.updateTargetRotationHistory(entity, updateAngle(f, f17, 180.0F), updateAngle(f2, f18, 180.0F));
+      float f31;
+      float f32;
+      if (flag) {
+         f31 = interpolateAngleIfLarge(f, f17, f15 / DefaultRandomGenerator.instance.nextFloat(170.0F, 180.0F));
+         f32 = interpolateAngleIfLarge(f2, f18, f16 / DefaultRandomGenerator.instance.nextFloat(170.0F, 180.0F));
+      } else {
+         float f37 = (float)randomizedRangeSettings.nextDouble();
+         float f38 = (float)randomizedRangeSettings2.nextDouble();
+         double d27 = randomizedRangeSettings.getMinValue() + (randomizedRangeSettings.getMaxValue() - randomizedRangeSettings.getMinValue()) / 2.0;
+         double d29 = randomizedRangeSettings2.getMinValue() + (randomizedRangeSettings2.getMaxValue() - randomizedRangeSettings2.getMinValue()) / 2.0;
+         float f39 = updateAngle(f, f17, 180.0F);
+         float f40 = updateAngle(f2, f18, 180.0F);
+         float f41 = f39 - f;
+         float f42 = f40 - f2;
+         double d30 = flag9 ? (double)Math.abs(this.previousTargetRotation.yaw - this.currentTargetRotation.yaw) : 0.0;
+         double d31 = Math.abs((double)f41 / Math.max(this.lastYawSpeed, 1.0));
+         double d32 = Math.abs((this.lastYawSpeed - d30) / d27);
+         float f43 = MathHelper.clamp_float((float)(Math.abs(this.lastYawSpeed) + (double)(d31 > d32 ? f37 : -f37)), 0.0F, f15);
+         f31 = updateAngle(f, f17, flag11 ? 180.0F : f43);
+         d30 = flag9 ? (double)Math.abs(this.previousTargetRotation.pitch - this.currentTargetRotation.pitch) : 0.0;
+         d31 = Math.abs((double)f42 / Math.max(this.lastPitchSpeed, 1.0));
+         d32 = Math.abs((this.lastPitchSpeed - d30) / d29);
+         float f44 = MathHelper.clamp_float((float)(Math.abs(this.lastPitchSpeed) + (double)(d31 > d32 ? f38 : -f38)), 0.0F, f16);
+         f32 = updateAngle(f2, f18, flag11 ? 180.0F : f44);
+         this.lastYawSpeed = (double)Math.abs(f31 - f);
+         this.lastPitchSpeed = (double)Math.abs(f32 - f2);
+      }
+
+      double shortestSignedAngleDelta = EntityBoundsUtil.getShortestSignedAngleDelta(MathHelper.wrapAngleTo180_double((double)f), MathHelper.wrapAngleTo180_double((double)f17));
+      double d34 = (double)(f18 - f2);
+      switch (str) {
+         case "Basic":
+            double d35 = f3;
+            f31 += this.sampleRandomOffset(str4, d35, f32);
+            double d36 = f3;
+            f32 += this.sampleRandomOffset(str4, d36, f31);
+            break;
+         case "OnlyRotation":
+            if (!((double)(-f15) <= shortestSignedAngleDelta) || !(shortestSignedAngleDelta <= (double)f15) || !((double)(-f16) <= d34) || !(d34 <= (double)f16)) {
+               double d37 = f3;
+               f31 += this.sampleRandomOffset(str4, d37, f32);
+               double d38 = f3;
+               f32 += this.sampleRandomOffset(str4, d38, f31);
             }
-         } else if (str.equals("LegitTest")) {
-            f17 = mc.thePlayer.rotationYaw;
-            f18 = mc.thePlayer.rotationPitch;
-            flag11 = true;
-         }
-
-         TimerRangeV2 timerRangeV2 = Augustus.getInstance().getModuleManager().timerRangeV2;
-         if (timerRangeV2.hasPredictedTargetBox() && ClientManagers.moduleManager.killAura.timerRangeV2Fix.getValue()) {
-            Vec3 nearestPointInBox = getNearestPointInBox(timerRangeV2.getPredictedTargetBox());
-            Vec3 vec10 = new Vec3(mc.thePlayer.posX, mc.thePlayer.posY + (double)mc.thePlayer.getEyeHeight(), mc.thePlayer.posZ);
-            Rotation rotation8 = new Rotation(f, f2);
-            float f26 = 180.0F;
-            Rotation rotationsBetweenPoints = getRotationsBetweenPoints(nearestPointInBox, vec10, rotation8, 180.0F, f26);
-            f17 = rotationsBetweenPoints.yaw;
-            f18 = rotationsBetweenPoints.pitch;
-         }
-
-         if (flag10 && this.aimDeltaX == 0.0 && this.aimDeltaZ == 0.0) {
-            f17 = f;
-            if (this.aimDeltaY == 0.0) {
-               f18 = f2;
-            }
-         }
-
-         this.updateTargetRotationHistory(entity, updateAngle(f, f17, 180.0F), updateAngle(f2, f18, 180.0F));
-         float f31;
-         float f32;
-         if (flag) {
-            float f33 = 180.0F;
-            float f34 = 170.0F;
-            f31 = interpolateAngleIfLarge(f, f17, f15 / DefaultRandomGenerator.instance.nextFloat(f34, f33));
-            float f35 = 180.0F;
-            float f36 = 170.0F;
-            f32 = interpolateAngleIfLarge(f2, f18, f16 / DefaultRandomGenerator.instance.nextFloat(f36, f35));
-         } else {
-            float f37 = (float)randomizedRangeSettings.nextDouble();
-            float f38 = (float)randomizedRangeSettings2.nextDouble();
-            double d27 = randomizedRangeSettings.getMinValue() + (randomizedRangeSettings.getMaxValue() - randomizedRangeSettings.getMinValue()) / 2.0;
-            double d29 = randomizedRangeSettings2.getMinValue() + (randomizedRangeSettings2.getMaxValue() - randomizedRangeSettings2.getMinValue()) / 2.0;
-            float f39 = updateAngle(f, f17, 180.0F);
-            float f40 = updateAngle(f2, f18, 180.0F);
-            float f41 = f39 - f;
-            float f42 = f40 - f2;
-            double d30 = flag9 ? (double)Math.abs(this.previousTargetRotation.yaw - this.currentTargetRotation.yaw) : 0.0;
-            double d31 = Math.abs((double)f41 / Math.max(this.lastYawSpeed, 1.0));
-            double d32 = Math.abs((this.lastYawSpeed - d30) / d27);
-            float f43 = MathHelper.clamp_float((float)(Math.abs(this.lastYawSpeed) + (double)(d31 > d32 ? f37 : -f37)), 0.0F, f15);
-            f31 = updateAngle(f, f17, flag11 ? 180.0F : f43);
-            d30 = flag9 ? (double)Math.abs(this.previousTargetRotation.pitch - this.currentTargetRotation.pitch) : 0.0;
-            d31 = Math.abs((double)f42 / Math.max(this.lastPitchSpeed, 1.0));
-            d32 = Math.abs((this.lastPitchSpeed - d30) / d29);
-            float f44 = MathHelper.clamp_float((float)(Math.abs(this.lastPitchSpeed) + (double)(d31 > d32 ? f38 : -f38)), 0.0F, f16);
-            f32 = updateAngle(f2, f18, flag11 ? 180.0F : f44);
-            this.lastYawSpeed = (double)Math.abs(f31 - f);
-            this.lastPitchSpeed = (double)Math.abs(f32 - f2);
-         }
-
-         double shortestSignedAngleDelta = EntityBoundsUtil.getShortestSignedAngleDelta(MathHelper.wrapAngleTo180_double((double)f), MathHelper.wrapAngleTo180_double((double)f17));
-         double d34 = (double)(f18 - f2);
-         switch (str) {
-            case "Basic":
-               double d35 = (double)f3;
-               f31 += this.sampleRandomOffset(str4, d35, f32);
-               double d36 = (double)f3;
-               f32 += this.sampleRandomOffset(str4, d36, f31);
-               break;
-            case "OnlyRotation":
-               if (!((double)(-f15) <= shortestSignedAngleDelta) || !(shortestSignedAngleDelta <= (double)f15) || !((double)(-f16) <= d34) || !(d34 <= (double)f16)) {
-                  double d37 = (double)f3;
-                  f31 += this.sampleRandomOffset(str4, d37, f32);
-                  double d38 = (double)f3;
-                  f32 += this.sampleRandomOffset(str4, d38, f31);
+            break;
+         case "Doubled":
+            float f45 = this.sampleRandomOffset(str4, (double)f3, f32);
+            float f46 = this.sampleRandomOffset(str4, (double)f3, f32);
+            float f47 = this.sampleRandomOffset(str4, (double)f3, f32);
+            float f48 = this.sampleRandomOffset(str4, (double)f3, f32);
+            float f49 = this.sampleRandomOffset(str4, (double)f3, f31);
+            float f50 = this.sampleRandomOffset(str4, (double)f3, f31);
+            float f51 = this.sampleRandomOffset(str4, (double)f3, f31);
+            float f52 = this.sampleRandomOffset(str4, (double)f3, f31);
+            RandomNumberGenerator instance2 = DefaultRandomGenerator.instance;
+            double d47 = Math.max(f45, f46);
+            double d48 = Math.min(f45, f46);
+            f31 += instance2.nextSecureFloat(d48, d47);
+            RandomNumberGenerator instance3 = DefaultRandomGenerator.instance;
+            double d49 = Math.max(f47, f48);
+            double d50 = Math.min(f47, f48);
+            f31 += instance3.nextSecureFloat(d50, d49);
+            RandomNumberGenerator instance4 = DefaultRandomGenerator.instance;
+            double d51 = Math.max(f49, f50);
+            double d52 = Math.min(f49, f50);
+            f32 += instance4.nextSecureFloat(d52, d51);
+            RandomNumberGenerator instance5 = DefaultRandomGenerator.instance;
+            double d53 = Math.max(f51, f52);
+            double d54 = Math.min(f51, f52);
+            f32 += instance5.nextSecureFloat(d54, d53);
+            break;
+         case "Hybrid":
+            double d56 = this.sampleRandomOffset(str4, (double)f3, f32);
+            double d58 = this.sampleRandomOffset(str4, (double)f3, f31);
+            MovingObjectPosition hit = RayTraceUtil.rayTraceEntity(1.0F, f31, f32, d, 0.0);
+            if (hit != null && hit.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY) {
+               for (int i = 1; i < 10; i += 1) {
+                  MovingObjectPosition hit2 = RayTraceUtil.rayTraceEntity(
+                     1.0F, (float)((double)f31 + d56 / (double)i), (float)((double)f32 + d58 / (double)i), d, 0.0
+                  );
+                  if (hit.typeOfHit != MovingObjectPosition.MovingObjectType.ENTITY || hit2.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY) {
+                     f31 += (float)(d56 / (double)i);
+                     f32 += (float)(d58 / (double)i);
+                     break;
+                  }
                }
-               break;
-            case "Doubled":
-               float f45 = this.sampleRandomOffset(str4, (double)f3, f32);
-               float f46 = this.sampleRandomOffset(str4, (double)f3, f32);
-               float f47 = this.sampleRandomOffset(str4, (double)f3, f32);
-               float f48 = this.sampleRandomOffset(str4, (double)f3, f32);
-               float f49 = this.sampleRandomOffset(str4, (double)f3, f31);
-               float f50 = this.sampleRandomOffset(str4, (double)f3, f31);
-               float f51 = this.sampleRandomOffset(str4, (double)f3, f31);
-               float f52 = this.sampleRandomOffset(str4, (double)f3, f31);
-               RandomNumberGenerator instance2 = DefaultRandomGenerator.instance;
-               double d47 = (double)Math.max(f45, f46);
-               double d48 = (double)Math.min(f45, f46);
-               f31 += instance2.nextSecureFloat(d48, d47);
-               RandomNumberGenerator instance3 = DefaultRandomGenerator.instance;
-               double d49 = (double)Math.max(f47, f48);
-               double d50 = (double)Math.min(f47, f48);
-               f31 += instance3.nextSecureFloat(d50, d49);
-               RandomNumberGenerator instance4 = DefaultRandomGenerator.instance;
-               double d51 = (double)Math.max(f49, f50);
-               double d52 = (double)Math.min(f49, f50);
-               f32 += instance4.nextSecureFloat(d52, d51);
-               RandomNumberGenerator instance5 = DefaultRandomGenerator.instance;
-               double d53 = (double)Math.max(f51, f52);
-               double d54 = (double)Math.min(f51, f52);
-               f32 += instance5.nextSecureFloat(d54, d53);
-               break;
-            case "Hybrid":
-               double d56 = (double)this.sampleRandomOffset(str4, (double)f3, f32);
-               double d58 = (double)this.sampleRandomOffset(str4, (double)f3, f31);
-               MovingObjectPosition hit = RayTraceUtil.rayTraceEntity(1.0F, f31, f32, d, 0.0);
-               if (hit != null && hit.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY) {
-                  for (int i = 1; i < 10; i += 1) {
-                     MovingObjectPosition hit2 = RayTraceUtil.rayTraceEntity(
-                        1.0F, (float)((double)f31 + d56 / (double)i), (float)((double)f32 + d58 / (double)i), d, 0.0
-                     );
-                     if (hit.typeOfHit != MovingObjectPosition.MovingObjectType.ENTITY || hit2.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY) {
-                        f31 += (float)(d56 / (double)i);
-                        f32 += (float)(d58 / (double)i);
+            } else {
+               f31 += (float)d56;
+               f32 += (float)d58;
+            }
+            break;
+         case "Circle":
+            double d59;
+            if (this.circleRandomPhase > 360.0) {
+               d59 = 0.0;
+            } else {
+               d59 = this.circleRandomPhase + DefaultRandomGenerator.instance.nextDouble(0.2, 0.7);
+            }
+
+            this.circleRandomPhase = d59;
+            MovingObjectPosition hit3 = RayTraceUtil.rayTraceEntity(1.0F, updateAngle(f, f17, 180.0F), updateAngle(f2, f18, 180.0F), d, 0.0);
+            boolean flag12 = hit3 != null && hit3.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && hit3.entityHit instanceof EntityLivingBase;
+            double d62 = 0.0;
+            int n7 = 0;
+            if (flag12) {
+               for (float j = 7.0F; j >= 0.0F; j -= 0.1F) {
+                  float f53 = (float)(Math.sin(this.circleRandomPhase) * (double)j);
+                  float f54 = (float)(Math.cos(this.circleRandomPhase) * (double)j);
+                  Rotation rotation10 = applyGcdFix(f31 + f53, f32 + f54, f, f2);
+                  float yaw = rotation10.yaw;
+                  float pitch = rotation10.pitch;
+                  MovingObjectPosition hit4 = RayTraceUtil.rayTraceEntity(1.0F, yaw, pitch, d, 0.0);
+                  if (hit4 != null && hit4.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && hit4.entityHit instanceof EntityLivingBase) {
+                     n7 += 1;
+                     if (n7 >= 2) {
+                        f31 += f53;
+                        f32 += f54;
                         break;
                      }
-                  }
-               } else {
-                  f31 += (float)d56;
-                  f32 += (float)d58;
-               }
-               break;
-            case "Circle":
-               double d59;
-               if (this.circleRandomPhase > 360.0) {
-                  d59 = 0.0;
-               } else {
-                  double d60 = 0.7;
-                  double d61 = 0.2;
-                  d59 = this.circleRandomPhase + DefaultRandomGenerator.instance.nextDouble(d61, d60);
-               }
-
-               this.circleRandomPhase = d59;
-               MovingObjectPosition hit3 = RayTraceUtil.rayTraceEntity(1.0F, updateAngle(f, f17, 180.0F), updateAngle(f2, f18, 180.0F), d, 0.0);
-               boolean flag12 = hit3 != null && hit3.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && hit3.entityHit instanceof EntityLivingBase;
-               double d62 = 0.0;
-               int n7 = 0;
-               if (flag12) {
-                  for (float j = 7.0F; j >= 0.0F; j -= 0.1F) {
-                     float f53 = (float)(Math.sin(this.circleRandomPhase) * (double)j);
-                     float f54 = (float)(Math.cos(this.circleRandomPhase) * (double)j);
-                     Rotation rotation10 = applyGcdFix(f31 + f53, f32 + f54, f, f2);
-                     float yaw = rotation10.yaw;
-                     float pitch = rotation10.pitch;
-                     MovingObjectPosition hit4 = RayTraceUtil.rayTraceEntity(1.0F, yaw, pitch, d, 0.0);
-                     if (hit4 != null && hit4.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && hit4.entityHit instanceof EntityLivingBase) {
-                        n7 += 1;
-                        if (n7 >= 2) {
-                           f31 += f53;
-                           f32 += f54;
-                           break;
-                        }
-                     } else {
-                        n7 = 0;
-                     }
-                  }
-               } else {
-                  d62 = 9.0;
-                  double d63 = Math.sin(this.circleRandomPhase) * d62;
-                  double d64 = Math.cos(this.circleRandomPhase) * d62;
-                  f31 = (float)((double)f31 + d63);
-                  f32 = (float)((double)f32 + d64);
-               }
-               break;
-            case "Advanced":
-               Rotation rotation11 = this.computeAdvancedRotation(
-                  true,
-                  entity,
-                  f31,
-                  f32,
-                  f,
-                  f2,
-                  str4,
-                  f17,
-                  f18,
-                  d2,
-                  flag7,
-                  flag8,
-                  randomizedRangeSettings5,
-                  randomizedRangeSettings6,
-                  d,
-                  flag6,
-                  f4,
-                  f5,
-                  f6,
-                  f7,
-                  f8,
-                  f9,
-                  f10,
-                  f11,
-                  f12,
-                  f13,
-                  f14
-               );
-               if (this.aimDeltaX != 0.0 || this.aimDeltaZ != 0.0) {
-                  f31 = rotation11.yaw;
-               }
-
-               if (this.aimDeltaX != 0.0 || this.aimDeltaZ != 0.0 || this.aimDeltaY != 0.0) {
-                  f32 = rotation11.pitch;
-               }
-               break;
-            case "PolarTest":
-               Rotation rotation12 = this.computePolarTestRotation(entity, f, f2, f31, f32, f17, f18, d);
-               f31 = rotation12.yaw;
-               f32 = rotation12.pitch;
-         }
-
-         if (flag4) {
-            boolean flag14 = false;
-            if (flag5) {
-               MovingObjectPosition hit5 = RayTraceUtil.rayTraceEntity(1.0F, updateAngle(f, f17, 180.0F), updateAngle(f2, f18, 180.0F), 6.0, 0.0);
-               flag14 = hit5 != null && hit5.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && hit5.entityHit instanceof EntityLivingBase;
-            }
-
-            if (!flag14) {
-               f32 += (float)(Math.sin(0.06981317007977318 * (double)(updateAngle(f, f17, 180.0F) - f31)) * 8.0);
-            }
-         }
-
-         if (flag3 && n5 > 9) {
-            double d65 = 0.5;
-            double d66 = -0.5;
-            f31 = f + DefaultRandomGenerator.instance.nextFloat(d66, d65);
-            double d67 = 0.5;
-            double d68 = -0.5;
-            f32 = f2 + DefaultRandomGenerator.instance.nextFloat(d68, d67);
-         }
-
-         Rotation rotation13 = applyGcdFix(f31, f32, f, f2);
-         f31 = rotation13.yaw;
-         f32 = rotation13.pitch;
-         if (timerRangeV2.hasPredictedTargetBox() && this.bezierRotationEngine != null && ClientManagers.moduleManager.killAura.timerRangeV2Fix.getValue()) {
-            this.bezierRotationEngine.syncCurrentRotation(f31, f32, false);
-            double d69 = (double)f32;
-            this.bezierRotationEngine.overrideTargetPitch(d69);
-         }
-
-         Vec3 vec12 = new Vec3(this.aimDeltaX, this.aimDeltaY, this.aimDeltaZ);
-         if ((!str5.equals("None")
-            && (str5.equals("Always") || entity.hurtTime <= 2 || CombatOptimizationUtil.shouldReduceSprintKnockback(entity, f))
-            && Math.random() <= (double)n6 / 100.0) && (vec12.length() <= d || (double)mc.thePlayer.getDistanceToEntityBox(entity) <= d)) {
-            MovingObjectPosition hit6 = RayTraceUtil.rayTraceEntity(1.0F, f31, f32, d, 0.0);
-            if (hit6 != null && !(hit6.entityHit instanceof EntityLivingBase)) {
-               hit6 = RayTraceUtil.rayTraceEntity(1.0F, f31, f32, 6.0, 0.0);
-               MovingObjectPosition hit7 = RayTraceUtil.rayTraceEntity(1.0F, f19, f20, 6.0, 0.0);
-               if (hit6 != null && hit7 != null && hit6.entityHit instanceof EntityLivingBase && hit7.entityHit == hit6.entityHit) {
-                  Vec3 positionEyes = mc.thePlayer.getPositionEyes(1.0F);
-                  AxisAlignedBB box = EntityBoundsUtil.createPlayerBoundingBox(entity.getInterpolatedPos(1.0F), true);
-                  double[] yawRange = HitboxAngleUtil.getYawRange(positionEyes, box);
-                  double[] pitchRange = HitboxAngleUtil.getPitchRange(positionEyes, box);
-                  double length = hit6.hitVec.subtract(positionEyes).length();
-                  double normalizedYawInBox = HitboxAngleUtil.getNormalizedYawInBox(box, positionEyes, MathHelper.wrapAngleTo180_double((double)f19));
-                  double normalizedPitchInBox = HitboxAngleUtil.getNormalizedPitchInBox(box, positionEyes, (double)f20);
-                  double normalizedYawInBox2 = HitboxAngleUtil.getNormalizedYawInBox(box, positionEyes, MathHelper.wrapAngleTo180_double((double)f));
-                  double normalizedPitchInBox2 = HitboxAngleUtil.getNormalizedPitchInBox(box, positionEyes, (double)f2);
-                  Rotation rotation14 = null;
-                  Rotation rotation15 = null;
-
-                  for (int k = 0; k <= 50; k += 1) {
-                     double d74 = MathStatisticsUtil.lerp(normalizedYawInBox2, normalizedYawInBox, (double)k / 50.0);
-                     double d75 = MathStatisticsUtil.lerp(normalizedPitchInBox2, normalizedPitchInBox, (double)k / 50.0);
-                     double d76 = MathHelper.wrapAngleTo180_double(HitboxAngleUtil.lerpRange(yawRange, d74));
-                     double d77 = HitboxAngleUtil.lerpRange(pitchRange, d75);
-                     Rotation rotation16 = applyGcdFix(updateAngle(f, (float)d76, 180.0F), (float)d77, f, f2);
-                     hit6 = RayCastUtil.rayCast(1.0F, rotation16.yaw, rotation16.pitch);
-                     if (hit6 != null && hit6.entityHit instanceof EntityLivingBase) {
-                        AxisAlignedBB entityBoundingBox = hit6.entityHit.getEntityBoundingBox();
-                        Vec3 hitVec = hit6.hitVec;
-                        this.intaveHitOffsetX = hitVec.xCoord - entityBoundingBox.minX;
-                        this.intaveHitOffsetY = hitVec.yCoord - entityBoundingBox.minY;
-                        this.intaveHitOffsetZ = hitVec.zCoord - entityBoundingBox.minZ;
-                        this.timeHelper.reset();
-                        if (!(hit6.hitVec.subtract(positionEyes).length() > d3)) {
-                           if (rotation14 == null) {
-                              for (int m = ClientManagers.rotationController.getRotationHistory().getEntries().size() - 1; m >= 0 && rotation15 == null; m -= 1) {
-                                 Rotation rotation17 = (Rotation)ClientManagers.rotationController.getRotationHistory().get(m);
-                                 if (rotation14 == null && !rotation16.equalsRotation(rotation17)) {
-                                    rotation14 = rotation17;
-                                 } else if (rotation14 != null && !rotation14.equalsRotation(rotation17)) {
-                                    rotation15 = rotation17;
-                                 }
-                              }
-
-                              if (rotation14 == null) {
-                                 rotation14 = ClientManagers.rotationController.getPreviousRotation();
-                              }
-
-                              if (rotation15 == null) {
-                                 rotation15 = ClientManagers.rotationController.getLastTickRotation();
-                              }
-                           }
-
-                           double d78 = computeAngleBetweenRotations(rotation16, rotation14, rotation15);
-                           if (d78 == 0.0 || !(d78 < d4)) {
-                              double d79 = EntityBoundsUtil.getShortestSignedAngleDelta(
-                                 (double)MathHelper.wrapAngleTo180_float(rotation16.yaw), (double)MathHelper.wrapAngleTo180_float(f19)
-                              );
-                              double d80 = (double)(rotation16.pitch - f20);
-                              if ((!str6.equals("Separate") || !(Math.abs(d79) < d5))
-                                 && !(Math.abs(d80) < d6)
-                                 && (!str6.equals("Combined") || !(Math.sqrt(d79 * d79 + d80 * d80) < d7))) {
-                                 if (ClientManagers.moduleManager.debug.isToggled() && ClientManagers.moduleManager.debug.devToggleI != null) {
-                                 }
-
-                                 f31 = rotation16.yaw;
-                                 f32 = rotation16.pitch;
-                                 if (this.bezierRotationEngine != null) {
-                                    this.bezierRotationEngine.syncCurrentRotation(f31, f32, false);
-                                    double d81 = (double)f32;
-                                    this.bezierRotationEngine.overrideTargetPitch(d81);
-                                 }
-                                 break;
-                              }
-                           }
-                        }
-                     }
+                  } else {
+                     n7 = 0;
                   }
                }
+            } else {
+               d62 = 9.0;
+               double d63 = Math.sin(this.circleRandomPhase) * d62;
+               double d64 = Math.cos(this.circleRandomPhase) * d62;
+               f31 = (float)((double)f31 + d63);
+               f32 = (float)((double)f32 + d64);
             }
-         }
+            break;
+         case "Advanced":
+            Rotation rotation11 = this.computeAdvancedRotation(
+               true,
+               entity,
+               f31,
+               f32,
+               f,
+               f2,
+               str4,
+               f17,
+               f18,
+               d2,
+               flag7,
+               flag8,
+               randomizedRangeSettings5,
+               randomizedRangeSettings6,
+               d,
+               flag6,
+               f4,
+               f5,
+               f6,
+               f7,
+               f8,
+               f9,
+               f10,
+               f11,
+               f12,
+               f13,
+               f14
+            );
+            if (this.aimDeltaX != 0.0 || this.aimDeltaZ != 0.0) {
+               f31 = rotation11.yaw;
+            }
 
-         this.lastTarget = entity;
-         return new Rotation(f31, f32);
+            if (this.aimDeltaX != 0.0 || this.aimDeltaZ != 0.0 || this.aimDeltaY != 0.0) {
+               f32 = rotation11.pitch;
+            }
+            break;
+         case "PolarTest":
+            Rotation rotation12 = this.computePolarTestRotation(entity, f, f2, f31, f32, f17, f18, d);
+            f31 = rotation12.yaw;
+            f32 = rotation12.pitch;
       }
+
+      if (flag4) {
+         boolean flag14 = false;
+         if (flag5) {
+            MovingObjectPosition hit5 = RayTraceUtil.rayTraceEntity(1.0F, updateAngle(f, f17, 180.0F), updateAngle(f2, f18, 180.0F), 6.0, 0.0);
+            flag14 = hit5 != null && hit5.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && hit5.entityHit instanceof EntityLivingBase;
+         }
+
+         if (!flag14) {
+            f32 += (float)(Math.sin(0.06981317007977318 * (double)(updateAngle(f, f17, 180.0F) - f31)) * 8.0);
+         }
+      }
+
+      if (flag3 && n5 > 9) {
+         f31 = f + DefaultRandomGenerator.instance.nextFloat(-0.5, 0.5);
+         f32 = f2 + DefaultRandomGenerator.instance.nextFloat(-0.5, 0.5);
+      }
+
+      Rotation rotation13 = applyGcdFix(f31, f32, f, f2);
+      f31 = rotation13.yaw;
+      f32 = rotation13.pitch;
+      if (timerRangeV2.hasPredictedTargetBox() && this.bezierRotationEngine != null && ClientManagers.moduleManager.killAura.timerRangeV2Fix.getValue()) {
+         this.bezierRotationEngine.syncCurrentRotation(f31, f32, false);
+         double d69 = f32;
+         this.bezierRotationEngine.overrideTargetPitch(d69);
+      }
+
+      Vec3 vec12 = new Vec3(this.aimDeltaX, this.aimDeltaY, this.aimDeltaZ);
+      if ((!str5.equals("None")
+         && (str5.equals("Always") || entity.hurtTime <= 2 || CombatOptimizationUtil.shouldReduceSprintKnockback(entity, f))
+         && Math.random() <= (double)n6 / 100.0) && (vec12.length() <= d || (double)mc.thePlayer.getDistanceToEntityBox(entity) <= d)) {
+         MovingObjectPosition hit6 = RayTraceUtil.rayTraceEntity(1.0F, f31, f32, d, 0.0);
+         if (hit6 != null && !(hit6.entityHit instanceof EntityLivingBase)) {
+            hit6 = RayTraceUtil.rayTraceEntity(1.0F, f31, f32, 6.0, 0.0);
+            MovingObjectPosition hit7 = RayTraceUtil.rayTraceEntity(1.0F, f19, f20, 6.0, 0.0);
+            if (hit6 != null && hit7 != null && hit6.entityHit instanceof EntityLivingBase && hit7.entityHit == hit6.entityHit) {
+               Vec3 positionEyes = mc.thePlayer.getPositionEyes(1.0F);
+               AxisAlignedBB box = EntityBoundsUtil.createPlayerBoundingBox(entity.getInterpolatedPos(1.0F), true);
+               double[] yawRange = HitboxAngleUtil.getYawRange(positionEyes, box);
+               double[] pitchRange = HitboxAngleUtil.getPitchRange(positionEyes, box);
+               double length = hit6.hitVec.subtract(positionEyes).length();
+               double normalizedYawInBox = HitboxAngleUtil.getNormalizedYawInBox(box, positionEyes, MathHelper.wrapAngleTo180_double((double)f19));
+               double normalizedPitchInBox = HitboxAngleUtil.getNormalizedPitchInBox(box, positionEyes, (double)f20);
+               double normalizedYawInBox2 = HitboxAngleUtil.getNormalizedYawInBox(box, positionEyes, MathHelper.wrapAngleTo180_double((double)f));
+               double normalizedPitchInBox2 = HitboxAngleUtil.getNormalizedPitchInBox(box, positionEyes, (double)f2);
+               Rotation rotation14 = null;
+               Rotation rotation15 = null;
+
+               for (int k = 0; k <= 50; k += 1) {
+                  double d74 = MathStatisticsUtil.lerp(normalizedYawInBox2, normalizedYawInBox, (double)k / 50.0);
+                  double d75 = MathStatisticsUtil.lerp(normalizedPitchInBox2, normalizedPitchInBox, (double)k / 50.0);
+                  double d76 = MathHelper.wrapAngleTo180_double(HitboxAngleUtil.lerpRange(yawRange, d74));
+                  double d77 = HitboxAngleUtil.lerpRange(pitchRange, d75);
+                  Rotation rotation16 = applyGcdFix(updateAngle(f, (float)d76, 180.0F), (float)d77, f, f2);
+                  hit6 = RayCastUtil.rayCast(1.0F, rotation16.yaw, rotation16.pitch);
+                  if (hit6 != null && hit6.entityHit instanceof EntityLivingBase) {
+                     AxisAlignedBB entityBoundingBox = hit6.entityHit.getEntityBoundingBox();
+                     Vec3 hitVec = hit6.hitVec;
+                     this.intaveHitOffsetX = hitVec.xCoord - entityBoundingBox.minX;
+                     this.intaveHitOffsetY = hitVec.yCoord - entityBoundingBox.minY;
+                     this.intaveHitOffsetZ = hitVec.zCoord - entityBoundingBox.minZ;
+                     this.timeHelper.reset();
+                     if (!(hit6.hitVec.subtract(positionEyes).length() > d3)) {
+                        if (rotation14 == null) {
+                           for (int m = ClientManagers.rotationController.getRotationHistory().getEntries().size() - 1; m >= 0 && rotation15 == null; m -= 1) {
+                              Rotation rotation17 = (Rotation)ClientManagers.rotationController.getRotationHistory().get(m);
+                              if (rotation14 == null && !rotation16.equalsRotation(rotation17)) {
+                                 rotation14 = rotation17;
+                              } else if (rotation14 != null && !rotation14.equalsRotation(rotation17)) {
+                                 rotation15 = rotation17;
+                              }
+                           }
+
+                           if (rotation14 == null) {
+                              rotation14 = ClientManagers.rotationController.getPreviousRotation();
+                           }
+
+                           if (rotation15 == null) {
+                              rotation15 = ClientManagers.rotationController.getLastTickRotation();
+                           }
+                        }
+
+                        double d78 = computeAngleBetweenRotations(rotation16, rotation14, rotation15);
+                        if (d78 == 0.0 || !(d78 < d4)) {
+                           double d79 = EntityBoundsUtil.getShortestSignedAngleDelta(
+                              (double)MathHelper.wrapAngleTo180_float(rotation16.yaw), (double)MathHelper.wrapAngleTo180_float(f19)
+                           );
+                           double d80 = (double)(rotation16.pitch - f20);
+                           if ((!str6.equals("Separate") || !(Math.abs(d79) < d5))
+                              && !(Math.abs(d80) < d6)
+                              && (!str6.equals("Combined") || !(Math.sqrt(d79 * d79 + d80 * d80) < d7))) {
+                              f31 = rotation16.yaw;
+                              f32 = rotation16.pitch;
+                              if (this.bezierRotationEngine != null) {
+                                 this.bezierRotationEngine.syncCurrentRotation(f31, f32, false);
+                                 double d81 = f32;
+                                 this.bezierRotationEngine.overrideTargetPitch(d81);
+                              }
+                              break;
+                           }
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      }
+
+      this.lastTarget = entity;
+      return new Rotation(f31, f32);
    }
 
    private boolean rollPercentageChance(int n) {
@@ -1990,7 +1942,7 @@ public class RotationUtil implements MC {
       f4 = Math.abs(f4);
       float f5 = (float)randomizedRangeSettings.nextValue();
       double d2 = randomizedRangeSettings.getMinValue() + (randomizedRangeSettings.getMaxValue() - randomizedRangeSettings.getMinValue()) / 2.0;
-      double d3 = (double)Math.abs((updateAngle(f2, f3, 180.0F) - f2) / Math.max(f4, 1.0F));
+      double d3 = Math.abs((updateAngle(f2, f3, 180.0F) - f2) / Math.max(f4, 1.0F));
       double d4 = Math.abs((double)f4 / d2);
       float f9 = updateAngle(f2, f3, MathHelper.clamp_float(Math.abs(f4) + (d3 > d4 ? f5 : -f5), 0.0F, f));
       return f9 == f2 ? f2 : applyYawGcd(f9, f2);
@@ -2079,7 +2031,7 @@ public class RotationUtil implements MC {
 
    public RotationKinematicState captureCurrentKinematicState() {
       double d = MathHelper.wrapAngleTo180_double((double)mc.thePlayer.lastReportedYaw);
-      double lastReportedPitch = (double)mc.thePlayer.lastReportedPitch;
+      double lastReportedPitch = mc.thePlayer.lastReportedPitch;
       return new RotationKinematicState(
          new Vec2d(
             EntityBoundsUtil.getShortestSignedAngleDelta(MathHelper.wrapAngleTo180_double((double)mc.thePlayer.prevReportedYaw), d) / 0.15 / 3.0,
@@ -2091,7 +2043,7 @@ public class RotationUtil implements MC {
    }
 
    public RotationUtil() {
-       super();
+      super();
       this.lastTargetMinYaw = 0.0;
       this.mouseVelocity = new Vec2d(0.0, 0.0);
       this.substepsPerTick = 3;
@@ -2140,7 +2092,7 @@ public class RotationUtil implements MC {
       this.aiRotationPredictor = null;
       this.predictiveAimSolver = new PredictiveAimSolver();
       this.patternAimOffset = new Vec3(0.0, 0.0, 0.0);
-      this.deltaCandidates = new ArrayList();
+      this.deltaCandidates = new ArrayList<>();
       this.previousAdvancedRotation = null;
       this.lastAdvancedRotation = null;
       this.lastCandidateDelta = new double[]{0.0, 0.0};
@@ -2177,8 +2129,7 @@ public class RotationUtil implements MC {
       EntityLivingBase entity, float f, float f2, float f3, float f4, float f5, float f6, double d
    ) {
       Rotation rotation = applyGcdFix(updateAngle(f, f5, 180.0F), updateAngle(f2, f6, 180.0F), f, f2);
-      double d2 = 0.0;
-      MovingObjectPosition hit = RayTraceUtil.rayTraceEntity(1.0F, rotation, d, d2);
+      MovingObjectPosition hit = RayTraceUtil.rayTraceEntity(1.0F, rotation, d, 0.0);
       boolean flag = hit != null && hit.entityHit instanceof EntityLivingBase;
       if (flag && entity.hurtTime > 3) {
          if (CombatOptimizationUtil.shouldReduceSprintKnockback(entity, applyYawGcd(updateAngle(f, f5, 180.0F), f))) {
@@ -2192,9 +2143,9 @@ public class RotationUtil implements MC {
          flag = false;
       }
 
-      ArrayList list = new ArrayList();
+      ArrayList<RotationDeltaCandidate> list = new ArrayList<>();
       if (flag) {
-         for (RotationDeltaCandidate rotationDeltaCandidate : (Iterable<RotationDeltaCandidate>)(this.deltaCandidates)) {
+         for (RotationDeltaCandidate rotationDeltaCandidate : this.deltaCandidates) {
             MovingObjectPosition hit2 = RayCastUtil.rayCast(1.0F, applyGcdFix(f3 + rotationDeltaCandidate.getYawDelta(), f4 + rotationDeltaCandidate.getPitchDelta(), f, f2));
             if (hit2 != null && hit2.entityHit instanceof EntityLivingBase) {
                list.add(rotationDeltaCandidate);
@@ -2209,7 +2160,7 @@ public class RotationUtil implements MC {
       HashMap map = new HashMap();
       float f10 = Math.abs(getAngleDiffToEntityNearestPoint(entity, f, f2)[0]);
 
-      for (RotationDeltaCandidate rotationDeltaCandidate2 : (Iterable<RotationDeltaCandidate>)(list)) {
+      for (RotationDeltaCandidate rotationDeltaCandidate2 : list) {
          double d3 = 0.0;
          Rotation previousRotation = ClientManagers.rotationController.getPreviousRotation();
          Rotation rotation2 = new Rotation(f3 + rotationDeltaCandidate2.getYawDelta(), f4 + rotationDeltaCandidate2.getPitchDelta());
@@ -2217,12 +2168,10 @@ public class RotationUtil implements MC {
          map.put(rotationDeltaCandidate2, d3);
       }
 
-      List list2 = (List)map.keySet().stream().sorted(Comparator.comparingDouble(obj -> ((Number)map.get(obj)).doubleValue())).collect(Collectors.toList());
-      RotationDeltaCandidate rotationDeltaCandidate3 = (RotationDeltaCandidate)list2.get(list2.size() - 1);
+      List<RotationDeltaCandidate> list2 = (List)map.keySet().stream().sorted(Comparator.comparingDouble(obj -> ((Number)map.get(obj)).doubleValue())).collect(Collectors.toList());
+      RotationDeltaCandidate rotationDeltaCandidate3 = list2.get(list2.size() - 1);
       this.lastPolarTargetYaw = f5;
       this.lastPolarTargetPitch = f6;
       return new Rotation(f3 + rotationDeltaCandidate3.getYawDelta(), f4 + rotationDeltaCandidate3.getPitchDelta());
    }
-
-
 }

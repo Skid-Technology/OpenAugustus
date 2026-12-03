@@ -91,8 +91,7 @@ public class Polar2FlyMode extends FlyMode {
 
       if (this.waterBucketSlot >= 0) {
          Fly fly2 = this.fly;
-         float f = 90.0F;
-         ClientManagers.rotationController.requestPitch(f, (byte)-90, fly2);
+         ClientManagers.rotationController.requestPitch(90.0F, (byte)-90, fly2);
       }
    }
 
@@ -114,7 +113,6 @@ public class Polar2FlyMode extends FlyMode {
       }
 
       if (packet instanceof S22PacketMultiBlockChange) {
-
          for (S22PacketMultiBlockChange.BlockUpdateData blockUpdateData : ((S22PacketMultiBlockChange)packet).getChangedBlocks()) {
             this.onBlockStateChange(blockUpdateData.getPos(), blockUpdateData.getBlockState());
          }
@@ -123,21 +121,21 @@ public class Polar2FlyMode extends FlyMode {
 
    public void onMoveInput(EventMoveInput event) {
       if (this.flyingActive) {
-if (this.postLandTimer.reached(325L)) {
-event.setMoveForward(1.0F);
-               if (this.postLandTimer.reached(425L)) {
-                  event.setJump(true);
-               } else {
-                  event.setJump(false);
-               }
-} else {
-event.setMoveForward(0.0F);
+         if (this.postLandTimer.reached(325L)) {
+            event.setMoveForward(1.0F);
+            if (this.postLandTimer.reached(425L)) {
+               event.setJump(true);
+            } else {
+               event.setJump(false);
+            }
+         } else {
+            event.setMoveForward(0.0F);
+            event.setJump(false);
+         }
+      } else {
+         event.setMoveForward(0.0F);
          event.setJump(false);
-}
-} else {
-event.setMoveForward(0.0F);
-         event.setJump(false);
-}
+      }
 
       if (this.shouldJumpAfterPickup) {
          this.shouldJumpAfterPickup = false;
@@ -192,8 +190,7 @@ event.setMoveForward(0.0F);
             this.waterBucketSlot = optionalInt.getAsInt() - 36;
             this.initDelayTimer.reset();
          } else {
-            String str = "§cYou need a water bucket in your hotbar. Fly disabled.";
-            this.fly.sendChatMessage(str);
+            this.fly.sendChatMessage("§cYou need a water bucket in your hotbar. Fly disabled.");
             this.waterBucketSlot = -2;
             this.fly.setToggled(false);
          }
@@ -228,5 +225,4 @@ event.setMoveForward(0.0F);
          this.shouldJumpAfterPickup = true;
       }
    }
-
 }

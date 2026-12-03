@@ -81,12 +81,12 @@ public class PulseBlink extends Module implements PacketDelayListener, RenderLis
    private final DoubleValue lineWidthMe;
    private final BooleanValue onlyInThirdPerson;
    public final BlurShadowSettings player;
-   private final ArrayList renderedTargets;
+   private final ArrayList<EntityLivingBase> renderedTargets;
    private int movePacketCounter;
    private boolean delayingPackets;
 
    public PulseBlink() {
-       super("PulseBlink", "Vodafone", Color.black, Categorys.LATENCY);
+      super("PulseBlink", "Vodafone", Color.black, Categorys.LATENCY);
       this.packetDirection = new StringValue(this, "PacketDirection", "OnlyOutgoing", new String[]{"OnlyIncoming", "OnlyOutgoing", "Both"});
       this.lagBreakTicks = ((RandomizedRangeSettings)new RandomizedRangeSettings(this, "LagBreakTicks", 0.0, 0.0, 0.0, 20.0, 0).withDisplayNamePrefix("TickDelayBetweenLags")).withoutNotInARow();
       this.lagTicks = (new RandomizedRangeSettings(this, "LagTicks", 5.0, 6.0, 1.0, 50.0, 0)).withoutNotInARow();
@@ -125,7 +125,7 @@ public class PulseBlink extends Module implements PacketDelayListener, RenderLis
          return !this.playerESP.getSelectedValue().equals("None");
       };
       this.player = ((BlurShadowSettings)blurShadowSettings2.withVisibility(condition9)).disableBlurByDefault();
-      this.renderedTargets = new ArrayList();
+      this.renderedTargets = new ArrayList<>();
       this.movePacketCounter = 0;
       this.delayingPackets = true;
    }
@@ -497,8 +497,7 @@ public class PulseBlink extends Module implements PacketDelayListener, RenderLis
    }
 
    private void renderClassicTargetBoxes(ShaderRenderPass shaderRenderPass) {
-
-      for (EntityLivingBase entity : (Iterable<EntityLivingBase>)(this.renderedTargets)) {
+      for (EntityLivingBase entity : this.renderedTargets) {
          if (!(entity instanceof EntityPlayerSP)) {
             RenderUtil.drawEntityEspBox(entity, this.classicColor, (float)this.lineWidthTarget.getValue(), (short)255, this.smoothRendering.getValue());
             BlurShadowManager.enableOneShotPass(this.target.isBlurActive(), this.target.isShadowActive());
@@ -507,8 +506,8 @@ public class PulseBlink extends Module implements PacketDelayListener, RenderLis
    }
 
    private void checkNearbySplashPotion(Entity entity) {
-      double distanceToEntity = (double)mc.thePlayer.getDistanceToEntity(entity);
-      double distance2DToEntity = (double)mc.thePlayer.getDistance2DToEntity(entity);
+      double distanceToEntity = mc.thePlayer.getDistanceToEntity(entity);
+      double distance2DToEntity = mc.thePlayer.getDistance2DToEntity(entity);
       if (distanceToEntity < 2.0 && distance2DToEntity < 1.0) {
          this.flushAndResetPulse();
       }
@@ -537,6 +536,4 @@ public class PulseBlink extends Module implements PacketDelayListener, RenderLis
    private boolean isCombatModesVisible() {
       return this.packetDirection.getSelectedValue().equals("OnlyOutgoing");
    }
-
-
 }

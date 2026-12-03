@@ -7,7 +7,6 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 
 public final class KnockbackTrajectoryUtil implements MC {
-
    private KnockbackTrajectoryUtil() {
    }
 
@@ -17,16 +16,16 @@ public final class KnockbackTrajectoryUtil implements MC {
       double d3 = Math.sqrt(d * d + d2 * d2);
       if (d3 < 1.0E-4) {
          return 0.0F;
-      } else {
-         double d4 = Math.atan2(-d, d2);
-         double d5 = (double)f * Math.PI / 180.0;
-         double d6 = d / d3 * 0.4 - Math.sin(d4) * 0.5;
-         double d7 = d2 / d3 * 0.4 + Math.cos(d4) * 0.5;
-         double d8 = d / d3 * 0.4 - Math.sin(d5) * 0.5;
-         double d9 = d2 / d3 * 0.4 + Math.cos(d5) * 0.5;
-         float f2 = (float)Math.toDegrees(Math.atan2(d6, d7));
-         return Math.abs(MathHelper.wrapAngleTo180_float(((float)Math.toDegrees(Math.atan2(d8, d9))) - f2));
       }
+
+      double d4 = Math.atan2(-d, d2);
+      double d5 = (double)f * Math.PI / 180.0;
+      double d6 = d / d3 * 0.4 - Math.sin(d4) * 0.5;
+      double d7 = d2 / d3 * 0.4 + Math.cos(d4) * 0.5;
+      double d8 = d / d3 * 0.4 - Math.sin(d5) * 0.5;
+      double d9 = d2 / d3 * 0.4 + Math.cos(d5) * 0.5;
+      float f2 = (float)Math.toDegrees(Math.atan2(d6, d7));
+      return Math.abs(MathHelper.wrapAngleTo180_float(((float)Math.toDegrees(Math.atan2(d8, d9))) - f2));
    }
 
    public static KnockbackSimulationResult simulateKnockback(EntityLivingBase entity, Vec3 vec, float f, int n) {
@@ -84,7 +83,6 @@ public final class KnockbackTrajectoryUtil implements MC {
    }
 
    private static int measureDropDepth(double d, double d2, double d3, double d4, int n) {
-
       for (int i = 0; i < n; i++) {
          if (hasGroundSupport(d, d2 - (double)i, d3, d4)) {
             return i;

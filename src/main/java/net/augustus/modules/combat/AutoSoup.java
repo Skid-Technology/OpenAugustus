@@ -67,7 +67,7 @@ public class AutoSoup extends Module implements ClickListener, InventoryCloseLis
    private final RandomizedRangeSettings craftCPS;
    private final BooleanValue autoClose;
    private final RandomizedRangeSettings autoCloseDelay;
-   private final ArrayList soupHotbarSlots;
+   private final ArrayList<Integer> soupHotbarSlots;
    private boolean soupConsumed;
    private boolean bowlDropped;
    private boolean readyToSoup;
@@ -93,24 +93,15 @@ public class AutoSoup extends Module implements ClickListener, InventoryCloseLis
    private boolean pendingAutoCloseDelay;
 
    public AutoSoup() {
-       super("AutoSoup", "AutoSuppe", new Color(19, 178, 110), Categorys.COMBAT);
+      super("AutoSoup", "AutoSuppe", new Color(19, 178, 110), Categorys.COMBAT);
       this.health = new RangeSetting(this, "Health", 11.0, 14.0, 1.0, 20.0, 0);
       this.tickDelayAfterClosingGui = (new RandomizedRangeSettings(this, "TickDelayAfterClosingGui", 2.0, 3.0, 1.0, 20.0, 0)).withoutNotInARow();
       this.tickDelayBeforeSwitch = new RangeSetting(this, "TickDelayBeforeSwitch", 1.0, 2.0, 0.0, 7.0, 0);
       this.tickDelayBeforeClick = new RangeSetting(this, "TickDelayBeforeClick", 1.0, 2.0, 0.0, 7.0, 0);
       this.drop = new BooleanValue(this, "Drop", true);
-      BooleanValue booleanValue = new BooleanValue(this, "InventoryDrop", false);
-      BooleanValue drop2 = this.drop;
-      BooleanValue booleanValue2 = drop2;
-      this.inventoryDrop = (BooleanValue)booleanValue.withVisibility(() -> booleanValue2.getValue());
-      DoubleValue dropBowlsIfYouHaveMoreThan2 = new DoubleValue(this, "DropBowlsIfYouHaveMoreThan", 0.0, 0.0, 64.0, 0);
-      drop2 = this.drop;
-      BooleanValue booleanValue3 = drop2;
-      this.dropBowlsIfYouHaveMoreThan = dropBowlsIfYouHaveMoreThan2.visibleWhen(() -> booleanValue3.getValue());
-      RangeSetting rangeSetting = new RangeSetting(this, "TickDelayDrop", 1.0, 2.0, 0.0, 7.0, 0);
-      drop2 = this.drop;
-      BooleanValue booleanValue4 = drop2;
-      this.tickDelayDrop = rangeSetting.visibleWhen(() -> booleanValue4.getValue());
+      this.inventoryDrop = (BooleanValue)new BooleanValue(this, "InventoryDrop", false).withVisibility(this.drop::getValue);
+      this.dropBowlsIfYouHaveMoreThan = new DoubleValue(this, "DropBowlsIfYouHaveMoreThan", 0.0, 0.0, 64.0, 0).visibleWhen(this.drop::getValue);
+      this.tickDelayDrop = new RangeSetting(this, "TickDelayDrop", 1.0, 2.0, 0.0, 7.0, 0).visibleWhen(this.drop::getValue);
       this.tickDelayAfter = new RangeSetting(this, "TickDelayAfter", 1.0, 2.0, 0.0, 7.0, 0);
       this.silent = new BooleanValue(this, "Silent", true);
       this.random = new BooleanValue(this, "Random", true);
@@ -118,32 +109,17 @@ public class AutoSoup extends Module implements ClickListener, InventoryCloseLis
       this.deprecated = new SettingGroup(this, "Deprecated");
       this.openInv = new BooleanValue(this, "OpenInv", true, this.deprecated);
       this.autoOpen = new BooleanValue(this, "AutoOpen", false, this.deprecated);
-      RandomizedRangeSettings randomizedRangeSettings = (new RandomizedRangeSettings(this, "AutoOpenDelay", 150.0, 250.0, 0.0, 1000.0, 0, this.deprecated)).withoutNotInARow();
-      BooleanValue autoOpen2 = this.autoOpen;
-      BooleanValue booleanValue5 = autoOpen2;
-      this.autoOpenDelay = (RandomizedRangeSettings)randomizedRangeSettings.withVisibility(() -> booleanValue5.getValue());
+      this.autoOpenDelay = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "AutoOpenDelay", 150.0, 250.0, 0.0, 1000.0, 0, this.deprecated)).withoutNotInARow().withVisibility(this.autoOpen::getValue);
       this.startDelay = (new RandomizedRangeSettings(this, "StartDelay", 150.0, 200.0, 0.0, 1000.0, 0, this.deprecated)).withoutNotInARow();
       this.fill = new BooleanValue(this, "Fill", true, this.deprecated);
-      RandomizedRangeSettings randomizedRangeSettings2 = (new RandomizedRangeSettings(this, "FillDelay", 50.0, 100.0, 0.0, 500.0, 0, this.deprecated)).withoutNotInARow();
-      autoOpen2 = this.fill;
-      BooleanValue booleanValue6 = autoOpen2;
-      this.fillDelay = (RandomizedRangeSettings)randomizedRangeSettings2.withVisibility(() -> booleanValue6.getValue());
+      this.fillDelay = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "FillDelay", 50.0, 100.0, 0.0, 500.0, 0, this.deprecated)).withoutNotInARow().withVisibility(this.fill::getValue);
       this.craft = new BooleanValue(this, "Craft", true, this.deprecated);
-      DoubleValue reCraftIfSoupsLowerThan2 = new DoubleValue(this, "ReCraftIfSoupsLowerThan", 4.0, 0.0, 20.0, 0, this.deprecated);
-      drop2 = this.craft;
-      BooleanValue booleanValue7 = drop2;
-      this.reCraftIfSoupsLowerThan = reCraftIfSoupsLowerThan2.visibleWhen(() -> booleanValue7.getValue());
-      BooleanValue booleanValue8 = new BooleanValue(this, "CraftInstant", false, this.deprecated);
-      drop2 = this.craft;
-      BooleanValue booleanValue9 = drop2;
-      this.craftInstant = (BooleanValue)booleanValue8.withVisibility(() -> booleanValue9.getValue());
+      this.reCraftIfSoupsLowerThan = new DoubleValue(this, "ReCraftIfSoupsLowerThan", 4.0, 0.0, 20.0, 0, this.deprecated).visibleWhen(this.craft::getValue);
+      this.craftInstant = (BooleanValue)new BooleanValue(this, "CraftInstant", false, this.deprecated).withVisibility(this.craft::getValue);
       this.craftCPS = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "CraftCPS", 13.0, 16.0, 0.0, 20.0, 0, this.deprecated)).withoutNotInARow().withVisibility(() -> this.isCraftCpsVisible());
-      BooleanValue booleanValue10 = new BooleanValue(this, "AutoClose", true, this.deprecated);
-      drop2 = this.fill;
-      BooleanValue booleanValue11 = drop2;
-      this.autoClose = (BooleanValue)booleanValue10.withVisibility(() -> booleanValue11.getValue());
+      this.autoClose = (BooleanValue)new BooleanValue(this, "AutoClose", true, this.deprecated).withVisibility(this.fill::getValue);
       this.autoCloseDelay = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "AutoCloseDelay", 150.0, 250.0, 0.0, 1000.0, 0, this.deprecated)).withoutNotInARow().withVisibility(() -> this.isAutoCloseDelayVisible());
-      this.soupHotbarSlots = new ArrayList();
+      this.soupHotbarSlots = new ArrayList<>();
       this.soupConsumed = false;
       this.bowlDropped = false;
       this.readyToSoup = true;
@@ -194,9 +170,6 @@ public class AutoSoup extends Module implements ClickListener, InventoryCloseLis
    @Override
    public void onPostSilentSlot() {
       if (!mc.playerController.isInCreativeMode()) {
-         if (this.inventoryDirty && mc.thePlayer != null && mc.isNotInGui() && mc.thePlayer.ticksExisted > 50 && mc.thePlayer.getCurrentHealth() > 0.0F) {
-         }
-
          if (this.autoOpen.getValue() && mc.isNotInGui()) {
             boolean flag = false;
 
@@ -303,14 +276,14 @@ public class AutoSoup extends Module implements ClickListener, InventoryCloseLis
                   }
 
                   if (this.soupCycleTicks > this.delayBeforeClick + n + this.delayAfterClick && this.soupConsumed) {
-if (!this.bowlDropped) {
-if (!this.shouldDropBowl()) {
-this.resetSoupCycle();
-}
-} else {
-this.resetSoupCycle();
-}
-}
+                     if (!this.bowlDropped) {
+                        if (!this.shouldDropBowl()) {
+                           this.resetSoupCycle();
+                        }
+                     } else {
+                        this.resetSoupCycle();
+                     }
+                  }
 
                   this.soupCycleTicks++;
                }
@@ -383,232 +356,232 @@ this.resetSoupCycle();
             int n2 = ints[0];
             if (n <= 0) {
                return true;
-            } else {
-               int n3 = n > n2 ? 1 : 0;
-               Item[] items = new Item[]{Items.bowl, Item.getItemById(40), Item.getItemById(39)};
-               boolean[] flags = new boolean[]{false, false, false};
-               boolean flag = false;
+            }
 
-               for (int i = 1; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
-                  if (i == 1) {
-                     flags = new boolean[]{false, false, false};
-                     n2 = this.countSoupIngredients(mc.thePlayer.inventoryContainer)[0];
+            int n3 = n > n2 ? 1 : 0;
+            Item[] items = new Item[]{Items.bowl, Item.getItemById(40), Item.getItemById(39)};
+            boolean[] flags = new boolean[]{false, false, false};
+            boolean flag = false;
+
+            for (int i = 1; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
+               if (i == 1) {
+                  flags = new boolean[]{false, false, false};
+                  n2 = this.countSoupIngredients(mc.thePlayer.inventoryContainer)[0];
+               }
+
+               ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
+               if (stack != null) {
+                  Item item = stack.getItem();
+                  if (i < 5) {
+                     for (int j = 0; j < items.length; j++) {
+                        if (items[j].equals(item)) {
+                           flags[j] = true;
+                        }
+                     }
                   }
 
-                  ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
-                  if (stack != null) {
-                     Item item = stack.getItem();
-                     if (i < 5) {
-                        for (int j = 0; j < items.length; j++) {
-                           if (items[j].equals(item)) {
-                              flags[j] = true;
+                  if (n2 > 0 && (double)ints[4] <= this.reCraftIfSoupsLowerThan.getValue()) {
+                     if (mc.thePlayer.inventory.getItemStack() == null) {
+                        if (i > 8 && (item.equals(items[0]) && !flags[0] || item.equals(items[1]) && !flags[1] || item.equals(items[2]) && !flags[2])) {
+                           if (this.isCraftRateLimited()) {
+                              return false;
+                           }
+
+                           this.clickInventorySlot(mc.thePlayer.inventoryContainer, i, n3);
+                           flag = true;
+                           i = 0;
+                        }
+
+                        if (flags[0] && flags[1] && flags[2]) {
+                           if (this.isCraftRateLimited()) {
+                              return false;
+                           }
+
+                           this.shiftClickSlot((byte)0);
+                           flag = true;
+                           i = 0;
+                        }
+                     } else {
+                        Item item2 = mc.thePlayer.inventory.getItemStack().getItem();
+
+                        for (int k = 0; k < 3; k++) {
+                           if (item2.equals(items[k]) && !flags[k]) {
+                              if (this.isCraftRateLimited()) {
+                                 return false;
+                              }
+
+                              int n4 = k + 1;
+                              this.clickInventorySlot(mc.thePlayer.inventoryContainer, n4, (byte)0);
+                              flag = true;
+                              i = 0;
                            }
                         }
                      }
-
-                     if (n2 > 0 && (double)ints[4] <= this.reCraftIfSoupsLowerThan.getValue()) {
-                        if (mc.thePlayer.inventory.getItemStack() == null) {
-                           if (i > 8 && (item.equals(items[0]) && !flags[0] || item.equals(items[1]) && !flags[1] || item.equals(items[2]) && !flags[2])
-                              )
-                            {
-                              if (this.isCraftRateLimited()) {
-                                 return false;
-                              }
-
-                              this.clickInventorySlot(mc.thePlayer.inventoryContainer, i, n3);
-                              flag = true;
-                              i = 0;
+                  } else if (i > 5) {
+                     for (int m = 0; m < items.length; m++) {
+                        if (flags[m]) {
+                           if (this.isCraftRateLimited()) {
+                              return false;
                            }
 
-                           if (flags[0] && flags[1] && flags[2]) {
-                              if (this.isCraftRateLimited()) {
-                                 return false;
+                           ItemStack stack2 = null;
+                           int n6 = 0;
+
+                           for (int idx = 0; idx < 5; idx++) {
+                              ItemStack stack3 = mc.thePlayer.inventoryContainer.getSlot(idx).getStack();
+                              if (stack3 != null && stack3.getItem().equals(items[m])) {
+                                 stack2 = stack3;
+                                 n6 = idx;
+                                 break;
                               }
-
-                              this.shiftClickSlot((byte)0);
-                              flag = true;
-                              i = 0;
                            }
-                        } else {
-                           Item item2 = mc.thePlayer.inventory.getItemStack().getItem();
 
-                           for (int k = 0; k < 3; k++) {
-                              if (item2.equals(items[k]) && !flags[k]) {
-                                 if (this.isCraftRateLimited()) {
-                                    return false;
-                                 }
-
-                                 int n4 = k + 1;
-                                 this.clickInventorySlot(mc.thePlayer.inventoryContainer, n4, (byte)0);
+                           for (int index = 9; index < mc.thePlayer.inventoryContainer.inventorySlots.size(); index++) {
+                              ItemStack stack4 = mc.thePlayer.inventoryContainer.getSlot(index).getStack();
+                              if (stack2 != null && (stack4 == null || stack4.getItem().equals(stack2.getItem()) && stack4.stackSize < stack2.getMaxStackSize())) {
+                                 this.shiftClickSlot(n6);
                                  flag = true;
                                  i = 0;
-                              }
-                           }
-                        }
-                     } else if (i > 5) {
-                        for (int m = 0; m < items.length; m++) {
-                           if (flags[m]) {
-                              if (this.isCraftRateLimited()) {
-                                 return false;
-                              }
-
-                              ItemStack stack2 = null;
-                              int n6 = 0;
-
-                              for (int idx = 0; idx < 5; idx++) {
-                                 ItemStack stack3 = mc.thePlayer.inventoryContainer.getSlot(idx).getStack();
-                                 if (stack3 != null && stack3.getItem().equals(items[m])) {
-                                    stack2 = stack3;
-                                    n6 = idx;
-                                    break;
-                                 }
-                              }
-
-                              for (int index = 9; index < mc.thePlayer.inventoryContainer.inventorySlots.size(); index++) {
-                                 ItemStack stack4 = mc.thePlayer.inventoryContainer.getSlot(index).getStack();
-                                 if (stack2 != null && (stack4 == null || stack4.getItem().equals(stack2.getItem()) && stack4.stackSize < stack2.getMaxStackSize())) {
-                                    this.shiftClickSlot(n6);
-                                    flag = true;
-                                    i = 0;
-                                    break;
-                                 }
+                                 break;
                               }
                            }
                         }
                      }
                   }
                }
-
-               return !flag;
             }
-         } else {
-            return true;
+
+            return !flag;
          }
-      } else {
+
          return true;
       }
+
+      return true;
    }
 
    private boolean isCraftRateLimited() {
       if (this.craftInstant.getValue()) {
          return false;
-      } else {
-         boolean shouldTrigger = this.actionRateAccumulator.shouldTrigger(this.craftCPS.getLastIntValue());
-         if (shouldTrigger) {
-            this.craftCPS.nextValue();
-         }
-
-         return !shouldTrigger;
       }
+
+      boolean shouldTrigger = this.actionRateAccumulator.shouldTrigger(this.craftCPS.getLastIntValue());
+      if (shouldTrigger) {
+         this.craftCPS.nextValue();
+      }
+
+      return !shouldTrigger;
    }
 
    private boolean refillHotbarSoups() {
       if (!this.fill.getValue()) {
          return true;
-      } else if (!this.fillActionTimer.reached((long)this.fillDelay.getLastIntValue())) {
-            return false;
-         } else {
-            boolean flag = false;
+      }
 
-            for (int i = 9; i < 36; i++) {
-               ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
-               if (stack == null) {
-                  flag = true;
-                  break;
-               }
+      if (!this.fillActionTimer.reached((long)this.fillDelay.getLastIntValue())) {
+         return false;
+      }
 
-               if (stack.getItem().equals(Items.bowl) && stack.stackSize < stack.getMaxStackSize()) {
-                  flag = true;
-                  break;
-               }
-            }
+      boolean flag = false;
 
-            if (flag) {
-               for (int j = 36; j < mc.thePlayer.inventoryContainer.inventorySlots.size(); j++) {
-                  ItemStack stack2 = mc.thePlayer.inventoryContainer.getSlot(j).getStack();
-                  if (stack2 != null && stack2.getItem().equals(Items.bowl)) {
-                     this.shiftClickSlot(j);
-                     if (this.fillDelay.getMinValue() != 0.0) {
-                        return false;
-                     }
-
-                     if (this.fillDelay.getMaxValue() != 0.0) {
-                        return false;
-                     }
-                     break;
-                  }
-               }
-            }
-
-            int n = 0;
-
-            for (int k = 36; k < mc.thePlayer.inventoryContainer.inventorySlots.size(); k++) {
-               if (mc.thePlayer.inventoryContainer.getSlot(k).getStack() == null) {
-                  n++;
-               }
-            }
-
-            for (int m = 0; m < 36 && n > 0; m++) {
-               ItemStack stack4 = mc.thePlayer.inventoryContainer.getSlot(m).getStack();
-               if (stack4 != null && stack4.getItem().equals(Items.mushroom_stew)) {
-                  this.shiftClickSlot(m);
-                  n--;
-                  if (this.fillDelay.getMinValue() != 0.0) {
-                     return false;
-                  }
-
-                  if (this.fillDelay.getMaxValue() != 0.0) {
-                     return false;
-                  }
-               }
-            }
-
-            return true;
+      for (int i = 9; i < 36; i++) {
+         ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
+         if (stack == null) {
+            flag = true;
+            break;
          }
+
+         if (stack.getItem().equals(Items.bowl) && stack.stackSize < stack.getMaxStackSize()) {
+            flag = true;
+            break;
+         }
+      }
+
+      if (flag) {
+         for (int j = 36; j < mc.thePlayer.inventoryContainer.inventorySlots.size(); j++) {
+            ItemStack stack2 = mc.thePlayer.inventoryContainer.getSlot(j).getStack();
+            if (stack2 != null && stack2.getItem().equals(Items.bowl)) {
+               this.shiftClickSlot(j);
+               if (this.fillDelay.getMinValue() != 0.0) {
+                  return false;
+               }
+
+               if (this.fillDelay.getMaxValue() != 0.0) {
+                  return false;
+               }
+               break;
+            }
+         }
+      }
+
+      int n = 0;
+
+      for (int k = 36; k < mc.thePlayer.inventoryContainer.inventorySlots.size(); k++) {
+         if (mc.thePlayer.inventoryContainer.getSlot(k).getStack() == null) {
+            n++;
+         }
+      }
+
+      for (int m = 0; m < 36 && n > 0; m++) {
+         ItemStack stack4 = mc.thePlayer.inventoryContainer.getSlot(m).getStack();
+         if (stack4 != null && stack4.getItem().equals(Items.mushroom_stew)) {
+            this.shiftClickSlot(m);
+            n--;
+            if (this.fillDelay.getMinValue() != 0.0) {
+               return false;
+            }
+
+            if (this.fillDelay.getMaxValue() != 0.0) {
+               return false;
+            }
+         }
+      }
+
+      return true;
    }
 
    @Override
    public boolean onPreInventoryClose() {
       if (mc.playerController.isInCreativeMode()) {
          return false;
-      } else {
-         if (mc.isNotInGui()) {
-            this.inventoryStartTimer.reset();
-            this.performedInventoryAction = false;
-            this.pendingAutoCloseDelay = true;
+      }
+
+      if (mc.isNotInGui()) {
+         this.inventoryStartTimer.reset();
+         this.performedInventoryAction = false;
+         this.pendingAutoCloseDelay = true;
+      }
+
+      if (mc.currentScreen != null && mc.previousScreen == null) {
+         this.tickDelayAfterClosingGui.nextValue();
+      }
+
+      if (!ContainerUtil.isInventoryOpen() && this.openInv.getValue()) {
+         return false;
+      }
+
+      if ((mc.currentScreen instanceof GuiInventory || !this.openInv.getValue() && mc.isNotInGui() && this.fill.getValue())
+         && (this.fill.getValue() || this.craft.getValue())) {
+         if (!this.inventoryStartTimer.reached((long)this.startDelay.getLastIntValue())) {
+            return true;
          }
 
-         if (mc.currentScreen != null && mc.previousScreen == null) {
-            this.tickDelayAfterClosingGui.nextValue();
+         this.startDelay.nextValue();
+         if (!this.craftSoupsInInventory()) {
+            return true;
          }
 
-         if (!ContainerUtil.isInventoryOpen() && this.openInv.getValue()) {
-            return false;
-         } else {
-            if ((mc.currentScreen instanceof GuiInventory || !this.openInv.getValue() && mc.isNotInGui() && this.fill.getValue())
-               && (this.fill.getValue() || this.craft.getValue())) {
-               if (!this.inventoryStartTimer.reached((long)this.startDelay.getLastIntValue())) {
-                  return true;
-               }
+         if (!this.refillHotbarSoups()) {
+            return true;
+         }
 
-               this.startDelay.nextValue();
-               if (!this.craftSoupsInInventory()) {
-                  return true;
-               }
-
-               if (!this.refillHotbarSoups()) {
-                  return true;
-               }
-
-               if (this.fill.getValue() && this.autoClose.getValue() && mc.currentScreen != null && this.performedInventoryAction && this.pendingAutoCloseDelay) {
-                  this.pendingAutoCloseDelay = false;
-                  this.autoCloseDelay.nextValue();
-               }
-            }
-
-            return false;
+         if (this.fill.getValue() && this.autoClose.getValue() && mc.currentScreen != null && this.performedInventoryAction && this.pendingAutoCloseDelay) {
+            this.pendingAutoCloseDelay = false;
+            this.autoCloseDelay.nextValue();
          }
       }
+
+      return false;
    }
 
    @Override
@@ -662,7 +635,7 @@ this.resetSoupCycle();
          }
       }
 
-      return this.soupHotbarSlots.isEmpty() ? -1 : (Integer)this.soupHotbarSlots.get(0);
+      return this.soupHotbarSlots.isEmpty() ? -1 : this.soupHotbarSlots.get(0);
    }
 
    private void resetSoupCycle() {
@@ -764,14 +737,14 @@ this.resetSoupCycle();
       }
 
       if (this.soupCycleTicks > this.delayBeforeClick + n + this.delayAfterClick && this.soupConsumed) {
-if (!this.bowlDropped) {
-if (!this.shouldDropBowl()) {
-this.resetSoupCycle();
-}
-} else {
-this.resetSoupCycle();
-}
-}
+         if (!this.bowlDropped) {
+            if (!this.shouldDropBowl()) {
+               this.resetSoupCycle();
+            }
+         } else {
+            this.resetSoupCycle();
+         }
+      }
 
       this.soupCycleTicks++;
    }
@@ -783,6 +756,4 @@ this.resetSoupCycle();
    private boolean isCraftCpsVisible() {
       return this.craft.getValue() && !this.craftInstant.getValue();
    }
-
-
 }

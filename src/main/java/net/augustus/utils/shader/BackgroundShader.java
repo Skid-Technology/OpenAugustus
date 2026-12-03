@@ -31,27 +31,22 @@ public class BackgroundShader implements MC {
       if (this.shaderProgram != null) {
          this.shaderProgram.bind();
          float f2 = (float)(System.currentTimeMillis() - this.startTimeMs) / f;
-         String str = "time";
-         this.shaderProgram.setUniform1f(str, f2);
-         String str2 = "timeDelta";
-         this.shaderProgram.setUniform1f(str2, f2);
+         this.shaderProgram.setUniform1f("time", f2);
+         this.shaderProgram.setUniform1f("timeDelta", f2);
          if (Augustus.getInstance().getModuleManager().clientSettings.mouseInputsOnBackgrounds.getValue()) {
             ShaderProgram shaderProgram2 = this.shaderProgram;
             float f3 = (float)(-Mouse.getY());
-            float x = (float)Mouse.getX();
+            float x = Mouse.getX();
             shaderProgram2.setUniform2f("mouse", x, f3);
          }
 
-         float displayWidth = (float)mc.displayWidth;
-         float displayHeight = (float)mc.displayHeight;
-         String str4 = "resolution";
-         this.shaderProgram.setUniform2f(str4, displayWidth, displayHeight);
+         float displayWidth = mc.displayWidth;
+         float displayHeight = mc.displayHeight;
+         this.shaderProgram.setUniform2f("resolution", displayWidth, displayHeight);
          this.glStateSaver.setAlpha(false);
-         float displayWidth2 = (float)mc.displayWidth;
-         float displayHeight2 = (float)mc.displayHeight;
-         float f6 = 0.0F;
-         float f7 = 0.0F;
-         this.shaderProgram.drawQuad(f7, f6, displayWidth2, displayHeight2);
+         float displayWidth2 = mc.displayWidth;
+         float displayHeight2 = mc.displayHeight;
+         this.shaderProgram.drawQuad(0.0F, 0.0F, displayWidth2, displayHeight2);
          this.glStateSaver.restoreAlpha();
          this.shaderProgram.unbind();
       }
@@ -87,7 +82,6 @@ public class BackgroundShader implements MC {
    }
 
    public String readFileSource(String str) {
-
       try {
          StringBuilder sb = new StringBuilder();
          BufferedReader reader = new BufferedReader(new FileReader(str));
@@ -115,6 +109,4 @@ public class BackgroundShader implements MC {
    public BackgroundShader() {
       this.vertexShaderSource = this.loadResourceSource("/assets/augustus/shaders/shader.vert");
    }
-
-
 }

@@ -6,7 +6,6 @@ import org.lwjgl.opengl.EXTFramebufferObject;
 import org.lwjgl.opengl.GL11;
 
 public final class StencilUtil implements MC {
-
    public static void readStencilBuffer(int n) {
       GL11.glColorMask(true, true, true, true);
       GL11.glStencilFunc(514, n, 1);
@@ -49,7 +48,4 @@ public final class StencilUtil implements MC {
    public static void uninitStencilBuffer() {
       GL11.glDisable(2960);
    }
-
-
-
 }

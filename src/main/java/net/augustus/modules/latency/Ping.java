@@ -97,7 +97,7 @@ public class Ping extends Module implements PacketDelayListener, LoadWorldListen
    public final BlurShadowSettings player;
    private final BooleanValue onlyInThirdPerson;
    private final TimeHelper flushMarkerTimer;
-   private final List renderedTargets;
+   private final List<EntityLivingBase> renderedTargets;
    private final AtomicBoolean combatPaused;
    private final TimeHelper combatStartTimer;
    private final AtomicBoolean outgoingDelayedSinceAttack;
@@ -110,7 +110,7 @@ public class Ping extends Module implements PacketDelayListener, LoadWorldListen
    private volatile boolean incomingProjectileDetected;
 
    public Ping() {
-       super("Ping", "Verzögerung", new Color(235, 64, 52), Categorys.LATENCY);
+      super("Ping", "Verzögerung", new Color(235, 64, 52), Categorys.LATENCY);
       this.incomingGroup = new SettingGroup(this, "IncomingGroup");
       this.incomingController = new PingDelayController(this, "Incoming", this.incomingGroup);
       this.outgoingGroup = new SettingGroup(this, "OutgoingGroup");
@@ -118,23 +118,19 @@ public class Ping extends Module implements PacketDelayListener, LoadWorldListen
       this.combatMode = new BooleanValue(this, "CombatMode", false, this.outgoingGroup);
       RandomizedRangeSettings randomizedRangeSettings = (new RandomizedRangeSettings(this, "PingStartDelay", 100.0, 150.0, 0.0, 1000.0, 0, this.outgoingGroup)).withoutNotInARow();
       BooleanValue combatMode2 = this.combatMode;
-      BooleanValue booleanValue = combatMode2;
-      this.pingStartDelay = (RandomizedRangeSettings)randomizedRangeSettings.withVisibility(() -> booleanValue.getValue());
+      this.pingStartDelay = (RandomizedRangeSettings)randomizedRangeSettings.withVisibility(this.combatMode::getValue);
       DoubleValue resetPingAtDistanceToTarget2 = new DoubleValue(this, "ResetPingAtDistanceToTarget", 3.05, 3.0, 4.0, 2, this.outgoingGroup);
       combatMode2 = this.combatMode;
-      BooleanValue booleanValue2 = combatMode2;
-      this.resetPingAtDistanceToTarget = resetPingAtDistanceToTarget2.visibleWhen(() -> booleanValue2.getValue());
+      this.resetPingAtDistanceToTarget = resetPingAtDistanceToTarget2.visibleWhen(this.combatMode::getValue);
       BooleanValue booleanValue3 = new BooleanValue(this, "FailRate", false, this.outgoingGroup);
       combatMode2 = this.combatMode;
-      BooleanValue booleanValue4 = combatMode2;
-      this.failRate = (BooleanValue)booleanValue3.withVisibility(() -> booleanValue4.getValue());
+      this.failRate = (BooleanValue)booleanValue3.withVisibility(this.combatMode::getValue);
       this.failInterval = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "FailInterval", 3.0, 4.0, 0.0, 10.0, 0, this.outgoingGroup)).withoutNotInARow().withVisibility(() -> this.isFailIntervalVisible());
       this.limitDistanceToTarget = new BooleanValue(this, "LimitDistanceToTarget", false, this.outgoingGroup);
       this.maxDistanceToTarget = new DoubleValue(this, "MaxDistanceToTarget", 6.0, 3.0, 15.0, 1, this.outgoingGroup);
       TargetSelectionSettings targetSelectionSettings = new TargetSelectionSettings(this, TargetFilterPresets.createCombatFilter(), this.outgoingGroup);
       combatMode2 = this.combatMode;
-      BooleanValue booleanValue5 = combatMode2;
-      this.combatTargetSelection = targetSelectionSettings.withVisibility(() -> booleanValue5.getValue());
+      this.combatTargetSelection = targetSelectionSettings.withVisibility(this.combatMode::getValue);
       this.flushConditionsGroup = (SettingGroup)new SettingGroup(this, "FlushConditionsGroup").withDisplayName("FlushConditions");
       this.flushConditions = new MultiOptionSetting(this, "FlushConditions", PingFlushConditionOption.values(), this.flushConditionsGroup);
       this.targetESPs = new SettingGroup(this, "TargetESPs");
@@ -164,7 +160,7 @@ public class Ping extends Module implements PacketDelayListener, LoadWorldListen
       this.player = ((BlurShadowSettings)new BlurShadowSettings(this, "Player", this.playerESPs).withVisibility(() -> this.isPlayerBlurShadowVisible())).disableBlurByDefault();
       this.onlyInThirdPerson = new BooleanValue(this, "OnlyInThirdPerson", true, this.playerESPs);
       this.flushMarkerTimer = new TimeHelper();
-      this.renderedTargets = new ArrayList();
+      this.renderedTargets = new ArrayList<>();
       this.combatPaused = new AtomicBoolean(false);
       this.combatStartTimer = new TimeHelper();
       this.outgoingDelayedSinceAttack = new AtomicBoolean(false);
@@ -270,8 +266,8 @@ public class Ping extends Module implements PacketDelayListener, LoadWorldListen
 
          if (PingFlushConditionOption.isOptionSelected(PingFlushConditionOption.SPLASH_POTION)) {
             mc.theWorld.loadedEntityList.stream().filter(obj -> obj instanceof EntityPotion).forEach(obj2 -> {
-               double distanceToEntity = (double)mc.thePlayer.getDistanceToEntity((Entity)obj2);
-               double distance2DToEntity = (double)mc.thePlayer.getDistance2DToEntity((Entity)obj2);
+               double distanceToEntity = mc.thePlayer.getDistanceToEntity((Entity)obj2);
+               double distance2DToEntity = mc.thePlayer.getDistance2DToEntity((Entity)obj2);
                if (distanceToEntity < 2.0 && distance2DToEntity < 1.0) {
                   PingFlushConditionOption.getFlushTimer(PingFlushConditionOption.SPLASH_POTION).reset();
                }
@@ -348,7 +344,7 @@ public class Ping extends Module implements PacketDelayListener, LoadWorldListen
          if (this.isCombatTarget(entity)) {
             EntityLivingBase entity2 = (EntityLivingBase)entity;
             if (this.outgoingController.getConfiguredMaxDelay() > 0.0 && this.combatMode.getValue()) {
-               double distanceToEntityBox = (double)mc.thePlayer.getDistanceToEntityBox(entity2);
+               double distanceToEntityBox = mc.thePlayer.getDistanceToEntityBox(entity2);
                if (distanceToEntityBox < this.resetPingAtDistanceToTarget.getValue()) {
                   if (!this.combatPaused.get()) {
                      this.pingStartDelay.nextInt();
@@ -412,7 +408,7 @@ public class Ping extends Module implements PacketDelayListener, LoadWorldListen
 
    private boolean isProjectileHeadingTowardsPlayer() {
       if (this.outgoingController.getCurrentDelayMs() > 0) {
-         ArrayList list = new ArrayList();
+         ArrayList<ArrayList> list = new ArrayList<>();
          EntityPlayerSP thePlayer = mc.thePlayer;
          Vec3 serverPos = thePlayer.getServerPos();
          if (serverPos == null) {
@@ -425,10 +421,10 @@ public class Ping extends Module implements PacketDelayListener, LoadWorldListen
             AxisAlignedBB box2 = thePlayer.getEntityBoundingBox().expand((double)collisionBorderSize, (double)collisionBorderSize, (double)collisionBorderSize).union(EntityBoundsUtil.createPlayerBoundingBox(serverPos, true));
 
             for (int i = 0; i < list.size(); i++) {
-               ArrayList list2 = (ArrayList)list.get(i);
+               ArrayList<Vec3> list2 = list.get(i);
 
                for (int j = 0; j < list2.size(); j++) {
-                  if (box2.isVecInside((Vec3)list2.get(j))) {
+                  if (box2.isVecInside(list2.get(j))) {
                      return true;
                   }
                }
@@ -547,7 +543,6 @@ public class Ping extends Module implements PacketDelayListener, LoadWorldListen
    }
 
    private boolean isAnyFlushConditionActive() {
-
       for (PingFlushConditionOption pingFlushConditionOption : PingFlushConditionOption.values()) {
          if (!PingFlushConditionOption.getFlushTimer(pingFlushConditionOption).reached(PingFlushConditionOption.getFlushDurationSetting(pingFlushConditionOption).getValue())) {
             return true;
@@ -615,8 +610,7 @@ public class Ping extends Module implements PacketDelayListener, LoadWorldListen
    }
 
    private void renderClassicTargetBoxes(ShaderRenderPass shaderRenderPass) {
-
-      for (EntityLivingBase entity : (Iterable<EntityLivingBase>)(this.renderedTargets)) {
+      for (EntityLivingBase entity : this.renderedTargets) {
          if (!(entity instanceof EntityPlayerSP)) {
             RenderUtil.drawEntityEspBox(entity, this.classicColor, (float)this.lineWidthTarget.getValue(), (short)255, this.smoothRendering.getValue());
             BlurShadowManager.enableOneShotPass(this.target.isBlurActive(), this.target.isShadowActive());
@@ -655,5 +649,4 @@ public class Ping extends Module implements PacketDelayListener, LoadWorldListen
    private boolean isFailIntervalVisible() {
       return this.failRate.getValue() && this.failRate.isVisible();
    }
-
 }

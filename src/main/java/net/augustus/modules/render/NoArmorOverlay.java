@@ -13,7 +13,7 @@ public class NoArmorOverlay extends Module {
    private final MultiOptionSetting armorTypesMyself;
 
    public NoArmorOverlay() {
-       super("NoArmorOverlay", "KeineArmor", new Color(157, 224, 190), Categorys.RENDER);
+      super("NoArmorOverlay", "KeineArmor", new Color(157, 224, 190), Categorys.RENDER);
       this.armorTypes = new MultiOptionSetting(this, "ArmorTypes", NoArmorOverlayTargetArmorOption.values());
       this.armorTypesMyself = new MultiOptionSetting(this, "ArmorTypesMyself", NoArmorOverlaySelfArmorOption.values());
    }

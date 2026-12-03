@@ -60,13 +60,9 @@ public abstract class EntityRotationModule extends Module implements MoveListene
    private final RotationUtil rotationUtil;
 
    public EntityRotationModule(String str, String str2, Color color2, Categorys categorys2) {
-       super(str, str2, color2, categorys2);
-      RangeSetting rangeSetting = new RangeSetting(this, "YawSpeedInRotationModule", 30.0, 50.0, 0.0, 180.0, 0);
-      String str3 = "MaxYawSpeed";
-      this.yawSpeedInRotationModule = rangeSetting.withBoundNames("MinYawSpeed", str3);
-      RangeSetting rangeSetting2 = new RangeSetting(this, "PitchSpeedInRotationModule", 30.0, 50.0, 0.0, 180.0, 0);
-      String str5 = "MaxPitchSpeed";
-      this.pitchSpeedInRotationModule = rangeSetting2.withBoundNames("MinPitchSpeed", str5);
+      super(str, str2, color2, categorys2);
+      this.yawSpeedInRotationModule = new RangeSetting(this, "YawSpeedInRotationModule", 30.0, 50.0, 0.0, 180.0, 0).withBoundNames("MinYawSpeed", "MaxYawSpeed");
+      this.pitchSpeedInRotationModule = new RangeSetting(this, "PitchSpeedInRotationModule", 30.0, 50.0, 0.0, 180.0, 0).withBoundNames("MinPitchSpeed", "MaxPitchSpeed");
       this.rotationModeInEntityRotationModule = (StringValue)new StringValue(
          this, "RotationModeInEntityRotationModule", "BestHitVec", new String[]{"Head", "BestHitVec", "NearestHitVec"}
       ).withDisplayName("RotationMode");
@@ -88,9 +84,7 @@ public abstract class EntityRotationModule extends Module implements MoveListene
       this.pitchOutliersRotationModule = (BooleanValue)((BooleanValue)new BooleanValue(this, "PitchOutliersRotationModule", false).withDisplayName("PitchOutliers")).withVisibility(() -> this.isPitchOutliersVisible());
       this.pitchOutliersAddRotationModule = (RandomizedRangeSettings)((RandomizedRangeSettings)new RandomizedRangeSettings(this, "PitchOutliersAddRotationModule", 4.0, 10.0, 0.0, 20.0, 2).withDisplayNamePrefix("PitchOutliersAdd")).withVisibility(() -> this.isPitchOutliersAddVisible());
       this.pitchOutliersDelayRotationModule = (RandomizedRangeSettings)((RandomizedRangeSettings)(new RandomizedRangeSettings(this, "PitchOutliersDelayRotationModule", 15.0, 20.0, 1.0, 40.0, 0)).withoutNotInARow().withDisplayNamePrefix("PitchOutliersDelay")).withVisibility(() -> this.isPitchOutliersDelayVisible());
-      RangeSetting rangeSetting3 = new RangeSetting(this, "InnerRadiusInRotationModule", "RadiusInRotationModule", 4.0, 9.0, 0.0, 15.0, 2);
-      String str22 = "Radius";
-      RangeSetting rangeSetting4 = rangeSetting3.withBoundNames("InnerRadius", str22);
+      RangeSetting rangeSetting4 = new RangeSetting(this, "InnerRadiusInRotationModule", "RadiusInRotationModule", 4.0, 9.0, 0.0, 15.0, 2).withBoundNames("InnerRadius", "Radius");
       SettingVisibilityCondition condition7 = () -> {
          return this.randomizeInRotationModule.getSelectedValue().equals("Advanced");
       };
@@ -100,12 +94,8 @@ public abstract class EntityRotationModule extends Module implements MoveListene
       this.minAbsDistInRotationModule = new DoubleValue(this, "MinAbsDistInRotationModule", 0.5, 0.0, 10.0, 2).named("MinAbsDist").visibleWhen(() -> this.isMinAbsDistVisible());
       this.maxXAbsDistInRotationModule = new DoubleValue(this, "MaxXAbsDistInRotationModule", 5.0, 0.0, 20.0, 2).named("MaxXAbsDist").visibleWhen(() -> this.isMaxXAbsDistVisible());
       this.maxYAbsDistInRotationModule = new DoubleValue(this, "MaxYAbsDistInRotationModule", 20.0, 0.0, 20.0, 2).named("MaxYAbsDist").visibleWhen(() -> this.isMaxYAbsDistVisible());
-      RangeSetting rangeSetting5 = new RangeSetting(this, "XRelDistInRotationModule", 0.5, 10.0, 0.0, 20.0, 2);
-      String str29 = "MaxXRelDist";
-      this.xRelDistInRotationModule = rangeSetting5.withBoundNames("MinXRelDist", str29).visibleWhen(() -> this.isXRelDistVisible());
-      RangeSetting rangeSetting7 = new RangeSetting(this, "YRelDistInRotationModule", 0.5, 10.0, 0.0, 20.0, 2);
-      String str31 = "MaxYRelDist";
-      RangeSetting rangeSetting8 = rangeSetting7.withBoundNames("MinYRelDist", str31);
+      this.xRelDistInRotationModule = new RangeSetting(this, "XRelDistInRotationModule", 0.5, 10.0, 0.0, 20.0, 2).withBoundNames("MinXRelDist", "MaxXRelDist").visibleWhen(() -> this.isXRelDistVisible());
+      RangeSetting rangeSetting8 = new RangeSetting(this, "YRelDistInRotationModule", 0.5, 10.0, 0.0, 20.0, 2).withBoundNames("MinYRelDist", "MaxYRelDist");
       SettingVisibilityCondition condition14 = () -> {
          return this.randomizeInRotationModule.getSelectedValue().equals("Advanced");
       };
@@ -136,13 +126,9 @@ public abstract class EntityRotationModule extends Module implements MoveListene
    }
 
    public EntityRotationModule(String str, String str2, boolean flag, Color color2, Categorys categorys2) {
-       super(str, str2, flag, color2, categorys2);
-      RangeSetting rangeSetting = new RangeSetting(this, "YawSpeedInRotationModule", 30.0, 50.0, 0.0, 180.0, 0);
-      String str3 = "MaxYawSpeed";
-      this.yawSpeedInRotationModule = rangeSetting.withBoundNames("MinYawSpeed", str3);
-      RangeSetting rangeSetting2 = new RangeSetting(this, "PitchSpeedInRotationModule", 30.0, 50.0, 0.0, 180.0, 0);
-      String str5 = "MaxPitchSpeed";
-      this.pitchSpeedInRotationModule = rangeSetting2.withBoundNames("MinPitchSpeed", str5);
+      super(str, str2, flag, color2, categorys2);
+      this.yawSpeedInRotationModule = new RangeSetting(this, "YawSpeedInRotationModule", 30.0, 50.0, 0.0, 180.0, 0).withBoundNames("MinYawSpeed", "MaxYawSpeed");
+      this.pitchSpeedInRotationModule = new RangeSetting(this, "PitchSpeedInRotationModule", 30.0, 50.0, 0.0, 180.0, 0).withBoundNames("MinPitchSpeed", "MaxPitchSpeed");
       this.rotationModeInEntityRotationModule = (StringValue)new StringValue(
          this, "RotationModeInEntityRotationModule", "BestHitVec", new String[]{"Head", "BestHitVec", "NearestHitVec"}
       ).withDisplayName("RotationMode");
@@ -170,9 +156,7 @@ public abstract class EntityRotationModule extends Module implements MoveListene
       this.pitchOutliersRotationModule = (BooleanValue)((BooleanValue)new BooleanValue(this, "PitchOutliersRotationModule", false).withDisplayName("PitchOutliers")).withVisibility(() -> this.isPitchOutliersVisible());
       this.pitchOutliersAddRotationModule = (RandomizedRangeSettings)((RandomizedRangeSettings)new RandomizedRangeSettings(this, "PitchOutliersAddRotationModule", 4.0, 10.0, 0.0, 20.0, 2).withDisplayNamePrefix("PitchOutliersAdd")).withVisibility(() -> this.isPitchOutliersAddVisible());
       this.pitchOutliersDelayRotationModule = (RandomizedRangeSettings)((RandomizedRangeSettings)(new RandomizedRangeSettings(this, "PitchOutliersDelayRotationModule", 15.0, 20.0, 1.0, 40.0, 0)).withoutNotInARow().withDisplayNamePrefix("PitchOutliersDelay")).withVisibility(() -> this.isPitchOutliersDelayVisible());
-      RangeSetting rangeSetting3 = new RangeSetting(this, "InnerRadiusInRotationModule", "RadiusInRotationModule", 4.0, 9.0, 0.0, 15.0, 2);
-      String str22 = "Radius";
-      RangeSetting rangeSetting4 = rangeSetting3.withBoundNames("InnerRadius", str22);
+      RangeSetting rangeSetting4 = new RangeSetting(this, "InnerRadiusInRotationModule", "RadiusInRotationModule", 4.0, 9.0, 0.0, 15.0, 2).withBoundNames("InnerRadius", "Radius");
       SettingVisibilityCondition condition7 = () -> {
          return this.randomizeInRotationModule.getSelectedValue().equals("Advanced");
       };
@@ -182,12 +166,8 @@ public abstract class EntityRotationModule extends Module implements MoveListene
       this.minAbsDistInRotationModule = new DoubleValue(this, "MinAbsDistInRotationModule", 0.5, 0.0, 10.0, 2).named("MinAbsDist").visibleWhen(() -> this.isMinAbsDistVisible());
       this.maxXAbsDistInRotationModule = new DoubleValue(this, "MaxXAbsDistInRotationModule", 5.0, 0.0, 20.0, 2).named("MaxXAbsDist").visibleWhen(() -> this.isMaxXAbsDistVisible());
       this.maxYAbsDistInRotationModule = new DoubleValue(this, "MaxYAbsDistInRotationModule", 20.0, 0.0, 20.0, 2).named("MaxYAbsDist").visibleWhen(() -> this.isMaxYAbsDistVisible());
-      RangeSetting rangeSetting5 = new RangeSetting(this, "XRelDistInRotationModule", 0.5, 10.0, 0.0, 20.0, 2);
-      String str29 = "MaxXRelDist";
-      this.xRelDistInRotationModule = rangeSetting5.withBoundNames("MinXRelDist", str29).visibleWhen(() -> this.isXRelDistVisible());
-      RangeSetting rangeSetting7 = new RangeSetting(this, "YRelDistInRotationModule", 0.5, 10.0, 0.0, 20.0, 2);
-      String str31 = "MaxYRelDist";
-      RangeSetting rangeSetting8 = rangeSetting7.withBoundNames("MinYRelDist", str31);
+      this.xRelDistInRotationModule = new RangeSetting(this, "XRelDistInRotationModule", 0.5, 10.0, 0.0, 20.0, 2).withBoundNames("MinXRelDist", "MaxXRelDist").visibleWhen(() -> this.isXRelDistVisible());
+      RangeSetting rangeSetting8 = new RangeSetting(this, "YRelDistInRotationModule", 0.5, 10.0, 0.0, 20.0, 2).withBoundNames("MinYRelDist", "MaxYRelDist");
       SettingVisibilityCondition condition14 = () -> {
          return this.randomizeInRotationModule.getSelectedValue().equals("Advanced");
       };
@@ -208,9 +188,9 @@ public abstract class EntityRotationModule extends Module implements MoveListene
          double zCoord = targetHitVec.zCoord;
          double yCoord = targetHitVec.yCoord;
          return this.calculateRotationToPos(targetHitVec.xCoord, yCoord, zCoord);
-      } else {
-         return null;
       }
+
+      return null;
    }
 
    public Rotation calculateInterpolatedRotationToEntity(Entity entity, float f) {
@@ -219,9 +199,9 @@ public abstract class EntityRotationModule extends Module implements MoveListene
          double zCoord = vec.zCoord;
          double yCoord = vec.yCoord;
          return this.calculateInterpolatedRotationToPos(vec.xCoord, yCoord, zCoord, f);
-      } else {
-         return null;
       }
+
+      return null;
    }
 
    public Rotation calculateSmoothRotationToEntity(Entity entity, Rotation rotation, float f, float f2, float f3) {
@@ -230,9 +210,9 @@ public abstract class EntityRotationModule extends Module implements MoveListene
          double zCoord = vec.zCoord;
          double yCoord = vec.yCoord;
          return this.calculateSmoothRotationToEntityPos(entity, vec.xCoord, yCoord, zCoord, rotation, f2, f3, f);
-      } else {
-         return null;
       }
+
+      return null;
    }
 
    private Vec3 getTargetHitVec(Entity entity) {
@@ -344,8 +324,8 @@ public abstract class EntityRotationModule extends Module implements MoveListene
             f6 += this.computeRandomOffset(f5);
             break;
          case "OnlyRotation":
-            double d = (double)MathHelper.wrapAngleTo180_float(f - rotation.yaw);
-            double d2 = (double)MathHelper.wrapAngleTo180_float(f2 - rotation.pitch);
+            double d = MathHelper.wrapAngleTo180_float(f - rotation.yaw);
+            double d2 = MathHelper.wrapAngleTo180_float(f2 - rotation.pitch);
             if (!((double)(-f3) <= d) || !(d <= (double)f3) || !((double)(-f4) <= d2) || !(d2 <= (double)f4)) {
                f5 += this.computeRandomOffset(f6);
                f6 += this.computeRandomOffset(f5);
@@ -361,20 +341,20 @@ public abstract class EntityRotationModule extends Module implements MoveListene
             float f13 = this.computeRandomOffset(f5);
             float f14 = this.computeRandomOffset(f5);
             RandomNumberGenerator instance = DefaultRandomGenerator.instance;
-            double d3 = (double)Math.max(f7, f8);
-            double d4 = (double)Math.min(f7, f8);
+            double d3 = Math.max(f7, f8);
+            double d4 = Math.min(f7, f8);
             f5 += instance.nextSecureFloat(d4, d3);
             instance = DefaultRandomGenerator.instance;
-            double d5 = (double)Math.max(f9, f10);
-            double d6 = (double)Math.min(f9, f10);
+            double d5 = Math.max(f9, f10);
+            double d6 = Math.min(f9, f10);
             f5 += instance.nextSecureFloat(d6, d5);
             instance = DefaultRandomGenerator.instance;
-            double d7 = (double)Math.max(f11, f12);
-            double d8 = (double)Math.min(f11, f12);
+            double d7 = Math.max(f11, f12);
+            double d8 = Math.min(f11, f12);
             f6 += instance.nextSecureFloat(d8, d7);
             instance = DefaultRandomGenerator.instance;
-            double d9 = (double)Math.max(f13, f14);
-            double d10 = (double)Math.min(f13, f14);
+            double d9 = Math.max(f13, f14);
+            double d10 = Math.min(f13, f14);
             f6 += instance.nextSecureFloat(d10, d9);
             break;
          case "Advanced":
@@ -450,9 +430,7 @@ public abstract class EntityRotationModule extends Module implements MoveListene
             double d2 = -value;
             return DefaultRandomGenerator.instance.nextSecureFloat(d2, value);
          case "Intave":
-            double d3 = 2.0;
-            double d4 = 1.0;
-            return (float)((double)((float)((double)DefaultRandomGenerator.instance.nextSecureFloat(d4, d3) * value)) * Math.sin((double)f * Math.PI));
+            return (float)((double)((float)((double)DefaultRandomGenerator.instance.nextSecureFloat(1.0, 2.0) * value)) * Math.sin((double)f * Math.PI));
          default:
             return 1.0F;
       }
@@ -579,6 +557,4 @@ public abstract class EntityRotationModule extends Module implements MoveListene
    private boolean isReducedRotateVisible() {
       return this.randomizeInRotationModule.getSelectedValue().equals("Advanced");
    }
-
-
 }

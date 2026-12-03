@@ -18,9 +18,7 @@ public class BoundingBoxVelocityMode extends VelocityMode implements BlockBoundi
 
    public BoundingBoxVelocityMode(Velocity velocity, SettingGroup doubleValue) {
       super(velocity, doubleValue, "BoundingBox");
-      RangeSetting rangeSetting = new RangeSetting(this.parentModule, "EndBoundingBoxHurtTime", "StartBoundingBoxHurtTime", 0.0, 10.0, 0.0, 10.0, 0, this.modeSetting);
-      String str = "StartHurtTime";
-      this.endBoundingBoxHurtTime = rangeSetting.withBoundNames("EndHurtTime", str).withMaxFirst().visibleWhen(() -> this.isSelected());
+      this.endBoundingBoxHurtTime = new RangeSetting(this.parentModule, "EndBoundingBoxHurtTime", "StartBoundingBoxHurtTime", 0.0, 10.0, 0.0, 10.0, 0, this.modeSetting).withBoundNames("EndHurtTime", "StartHurtTime").withMaxFirst().visibleWhen(() -> this.isSelected());
       this.boundingBoxHeight = new DoubleValue(this.parentModule, "BoundingBoxHeight", 1.0, 0.0, 1.0, 2, this.modeSetting).visibleWhen(() -> this.isSelected());
    }
 
@@ -63,5 +61,4 @@ public class BoundingBoxVelocityMode extends VelocityMode implements BlockBoundi
          }
       }
    }
-
 }

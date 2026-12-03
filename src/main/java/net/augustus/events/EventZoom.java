@@ -15,8 +15,6 @@ public class EventZoom extends AbstractEvent<ZoomListener> {
       this.fovMultiplier = f;
    }
 
-
-
    @Override
    public void call(ZoomListener listener) {
       listener.onZoom(this);

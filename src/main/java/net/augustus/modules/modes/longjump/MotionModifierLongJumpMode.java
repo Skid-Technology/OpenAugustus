@@ -21,7 +21,7 @@ public class MotionModifierLongJumpMode extends AbstractLongJumpMode implements 
    private final MotionModifierEngine motionModifierEngine;
 
    public MotionModifierLongJumpMode(LongJump longJump, SettingGroup doubleValue, String str) {
-       super(longJump, doubleValue, str);
+      super(longJump, doubleValue, str);
       this.dummy = new Dummy();
       this.motionModifierEngine = new MotionModifierEngine(this.dummy);
       this.motionModifierEngine.initRuleSettings();

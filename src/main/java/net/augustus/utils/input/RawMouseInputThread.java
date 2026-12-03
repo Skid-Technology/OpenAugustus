@@ -16,7 +16,6 @@ public class RawMouseInputThread {
    public static int deltaX = 0;
 
    private void pollLoop() {
-
       while (true) {
          if (RawMouseInput.isActive()) {
             if (this.mouseDevice != null) {
@@ -48,8 +47,7 @@ public class RawMouseInputThread {
 
    public static ControllerEnvironment createDefaultControllerEnvironment() {
       try {
-         Class<?> cls = Class.forName("net.java.games.input.DefaultControllerEnvironment");
-         Constructor<?> ctor = cls.getDeclaredConstructor();
+         Constructor<?> ctor = Class.forName("net.java.games.input.DefaultControllerEnvironment").getDeclaredConstructor();
          ctor.setAccessible(true);
          return (ControllerEnvironment)ctor.newInstance();
       } catch (Throwable e) {
@@ -66,5 +64,4 @@ public class RawMouseInputThread {
       thread.setName("inputThread");
       thread.start();
    }
-
 }

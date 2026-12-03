@@ -10,7 +10,6 @@ import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S12PacketEntityVelocity;
 
 public class SpoofVelocityMode extends VelocityMode implements PacketListener {
-
    public SpoofVelocityMode(Velocity velocity, SettingGroup doubleValue) {
       super(velocity, doubleValue, "Spoof");
    }
@@ -51,5 +50,4 @@ public class SpoofVelocityMode extends VelocityMode implements PacketListener {
          }
       }
    }
-
 }

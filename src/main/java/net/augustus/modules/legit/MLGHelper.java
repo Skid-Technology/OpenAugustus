@@ -32,7 +32,7 @@ public class MLGHelper extends Module implements RenderListener {
    private final ArrayList bothFallHeights;
 
    public MLGHelper() {
-       super("MLGHelper", "MLGHelfer", new Color(50, 168, 141), Categorys.LEGIT);
+      super("MLGHelper", "MLGHelfer", new Color(50, 168, 141), Categorys.LEGIT);
       this.minDistance = new RangeSetting(this, "MinDistance", 10.0, 100.0, 10.0, 100.0, 0);
       this.textColor = new ColorSetting(this, "Color", new Color(255, 255, 255, 255));
       this.posX = new DoubleValue(this, "PosX", 50.0, 0.0, 100.0, 2);
@@ -190,9 +190,9 @@ public class MLGHelper extends Module implements RenderListener {
       MovingObjectPosition hit = this.rayTraceLandingBlock();
       if (hit != null && this.isWithinHorizontalRange(hit) && this.isAirAboveTargetBlock(hit)) {
          return this.classifyFallHeight(this.getFallHeight(hit) - 1);
-      } else {
-         return MlgJumpOutcome.NOTHING;
       }
+
+      return MlgJumpOutcome.NOTHING;
    }
 
    private MovingObjectPosition rayTraceLandingBlock() {
@@ -204,7 +204,7 @@ public class MLGHelper extends Module implements RenderListener {
       BlockPos blockPos = hit.getBlockPos();
       int n = Math.abs(blockPos.getX() - position.getX());
       int n2 = Math.abs(blockPos.getZ() - position.getZ());
-      double d = (double)n;
+      double d = n;
       if (d <= this.minDistance.getMaxValue()) {
          d = (double)n2;
          if (d <= this.minDistance.getMaxValue()) {
@@ -228,13 +228,16 @@ public class MLGHelper extends Module implements RenderListener {
    private MlgJumpOutcome classifyFallHeight(int n) {
       if ((double)n <= this.minDistance.getMinValue()) {
          return MlgJumpOutcome.NOTHING;
-      } else if (this.walkFallHeights.contains(n)) {
-         return MlgJumpOutcome.WALK;
-      } else if (this.jumpFallHeights.contains(n)) {
-         return MlgJumpOutcome.JUMP;
-      } else {
-         return this.bothFallHeights.contains(n) ? MlgJumpOutcome.BOTH : MlgJumpOutcome.IMPOSSIBLE;
       }
-   }
 
+      if (this.walkFallHeights.contains(n)) {
+         return MlgJumpOutcome.WALK;
+      }
+
+      if (this.jumpFallHeights.contains(n)) {
+         return MlgJumpOutcome.JUMP;
+      }
+
+      return this.bothFallHeights.contains(n) ? MlgJumpOutcome.BOTH : MlgJumpOutcome.IMPOSSIBLE;
+   }
 }

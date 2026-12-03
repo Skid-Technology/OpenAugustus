@@ -7,7 +7,6 @@ import java.awt.Color;
 import net.minecraft.util.MathHelper;
 
 public class ColorHueSliderComponent extends SliderComponent {
-
    public double drawHueSlider(
       int n,
       int n2,

@@ -4,7 +4,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class DeveloperCreditsSection extends CreditsSection {
-
    @Override
    public List getMemberLines() {
       return Arrays.asList("§eE-sound, DasNeueUpdate, EnZaXD", "Creator of Augustus.");

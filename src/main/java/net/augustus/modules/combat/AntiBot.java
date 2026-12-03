@@ -40,7 +40,7 @@ public class AntiBot extends Module implements PacketListener, TickListener {
    private final BooleanValue debug;
 
    public AntiBot() {
-       super("AntiBot", "GegenFakespieler", Color.BLUE, Categorys.COMBAT);
+      super("AntiBot", "GegenFakespieler", Color.BLUE, Categorys.COMBAT);
       this.bots = new HashSet();
       this.temporaryBots = new HashSet();
       this.groundedPlayers = new ArrayList();
@@ -135,9 +135,13 @@ public class AntiBot extends Module implements PacketListener, TickListener {
 
       if (AntiBotCheckOption.NULL_TEAM.isSelected() && player.getTeam() == null) {
          return true;
-      } else if (AntiBotCheckOption.NEGATIVE_HEALTH.isSelected() && player.getCurrentHealth() < 0.0F) {
+      }
+
+      if (AntiBotCheckOption.NEGATIVE_HEALTH.isSelected() && player.getCurrentHealth() < 0.0F) {
          return true;
-      } else if (!AntiBotCheckOption.INVALID_ENTITY_ID.isSelected() || player.getEntityId() >= 0 && player.getEntityId() <= 999999999) {
+      }
+
+      if (!AntiBotCheckOption.INVALID_ENTITY_ID.isSelected() || player.getEntityId() >= 0 && player.getEntityId() <= 999999999) {
          if (AntiBotCheckOption.INTAVE.isSelected() && playerInfo != null) {
             ScorePlayerTeam playerTeam = playerInfo.getPlayerTeam();
             if (playerTeam != null && playerTeam.getTeamName().equals("")) {
@@ -147,71 +151,79 @@ public class AntiBot extends Module implements PacketListener, TickListener {
 
          if (AntiBotCheckOption.HYPIXEL.isSelected() && playerInfo != null && playerInfo.getResponseTime() != 1) {
             return true;
-         } else if (AntiBotCheckOption.ZERO_PING.isSelected() && player.ticksExisted > 5 && playerInfo != null && playerInfo.getResponseTime() == 0) {
+         }
+
+         if (AntiBotCheckOption.ZERO_PING.isSelected() && player.ticksExisted > 5 && playerInfo != null && playerInfo.getResponseTime() == 0) {
             return true;
-         } else if (AntiBotCheckOption.TAB_LIST.isSelected() && playerInfo == null && player.ticksExisted > 20) {
+         }
+
+         if (AntiBotCheckOption.TAB_LIST.isSelected() && playerInfo == null && player.ticksExisted > 20) {
             this.markTemporaryBot(player);
             return true;
-         } else if (AntiBotCheckOption.INVALID_NAME.isSelected()) {
+         }
+
+         if (AntiBotCheckOption.INVALID_NAME.isSelected()) {
             return !TextFormatUtil.isValidMinecraftUsername(player.getName());
-         } else {
-            if (AntiBotCheckOption.SWING.isSelected()) {
-               if (player.isSwingInProgress && !this.swungPlayers.contains(player)) {
-                  this.swungPlayers.add(player);
-               }
+         }
 
-               if (!this.swungPlayers.contains(player) && this.isWithinCheckDistance(player)) {
-                  this.markTemporaryBot(player);
-                  return true;
-               }
+         if (AntiBotCheckOption.SWING.isSelected()) {
+            if (player.isSwingInProgress && !this.swungPlayers.contains(player)) {
+               this.swungPlayers.add(player);
             }
 
-            if (AntiBotCheckOption.NEVER_ON_GROUND.isSelected()) {
-               if (this.isPlayerOnGround(player) && !this.groundedPlayers.contains(player)) {
-                  this.groundedPlayers.add(player);
-               }
-
-               if (!this.groundedPlayers.contains(player) && this.isWithinCheckDistance(player)) {
-                  this.markTemporaryBot(player);
-                  return true;
-               }
-            }
-
-            if (AntiBotCheckOption.ITEM.isSelected()) {
-               if (player.getHeldItem() != null && !this.heldItemPlayers.contains(player)) {
-                  this.heldItemPlayers.add(player);
-               }
-
-               if (!this.heldItemPlayers.contains(player) && this.isWithinCheckDistance(player)) {
-                  this.markTemporaryBot(player);
-                  return true;
-               }
-            }
-
-            if (AntiBotCheckOption.ARMOR.isSelected()) {
-               if (this.hasArmorEquipped(player) && !this.armoredPlayers.contains(player)) {
-                  this.armoredPlayers.add(player);
-               }
-
-               if (!this.armoredPlayers.contains(player) && this.isWithinCheckDistance(player)) {
-                  this.markTemporaryBot(player);
-                  return true;
-               }
-            }
-
-            if (AntiBotCheckOption.SOUND.isSelected() && !this.soundPlayers.contains(player) && this.isWithinCheckDistance(player)) {
+            if (!this.swungPlayers.contains(player) && this.isWithinCheckDistance(player)) {
                this.markTemporaryBot(player);
                return true;
-            } else if (AntiBotCheckOption.TICKS_EXISTED.isSelected() && (double)player.ticksExisted < this.ticksExisted.getValue()) {
-               this.markTemporaryBot(player);
-               return true;
-            } else {
-               return false;
             }
          }
-      } else {
-         return true;
+
+         if (AntiBotCheckOption.NEVER_ON_GROUND.isSelected()) {
+            if (this.isPlayerOnGround(player) && !this.groundedPlayers.contains(player)) {
+               this.groundedPlayers.add(player);
+            }
+
+            if (!this.groundedPlayers.contains(player) && this.isWithinCheckDistance(player)) {
+               this.markTemporaryBot(player);
+               return true;
+            }
+         }
+
+         if (AntiBotCheckOption.ITEM.isSelected()) {
+            if (player.getHeldItem() != null && !this.heldItemPlayers.contains(player)) {
+               this.heldItemPlayers.add(player);
+            }
+
+            if (!this.heldItemPlayers.contains(player) && this.isWithinCheckDistance(player)) {
+               this.markTemporaryBot(player);
+               return true;
+            }
+         }
+
+         if (AntiBotCheckOption.ARMOR.isSelected()) {
+            if (this.hasArmorEquipped(player) && !this.armoredPlayers.contains(player)) {
+               this.armoredPlayers.add(player);
+            }
+
+            if (!this.armoredPlayers.contains(player) && this.isWithinCheckDistance(player)) {
+               this.markTemporaryBot(player);
+               return true;
+            }
+         }
+
+         if (AntiBotCheckOption.SOUND.isSelected() && !this.soundPlayers.contains(player) && this.isWithinCheckDistance(player)) {
+            this.markTemporaryBot(player);
+            return true;
+         }
+
+         if (AntiBotCheckOption.TICKS_EXISTED.isSelected() && (double)player.ticksExisted < this.ticksExisted.getValue()) {
+            this.markTemporaryBot(player);
+            return true;
+         }
+
+         return false;
       }
+
+      return true;
    }
 
    private boolean isWithinCheckDistance(EntityPlayer player) {
@@ -262,6 +274,4 @@ public class AntiBot extends Module implements PacketListener, TickListener {
          }
       }
    }
-
-
 }

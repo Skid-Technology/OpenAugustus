@@ -1,10 +1,7 @@
 package net.augustus.commands.impl;
 
-
-
 import net.augustus.commands.Command;
 public class VClipCommand extends Command {
-
    public void helpMessage() {
       this.sendChat("§c" + this.getCommand() + "§7 (clip up and down through walls)");
    }
@@ -27,5 +24,4 @@ public class VClipCommand extends Command {
          this.sendChat("§7" + this.getCommand() + " [§2Distance§7]");
       }
    }
-
 }

@@ -44,7 +44,6 @@ public enum CosmeticEffectType {
    }
 
    static {
-
       VALUES = values();
    }
 
@@ -55,6 +54,4 @@ public enum CosmeticEffectType {
    public String getDisplayName() {
       return this.displayName;
    }
-
-
 }

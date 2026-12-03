@@ -26,12 +26,12 @@ public class StringArraySetting extends AbstractArraySetting {
    }
 
    public StringArraySetting(Module module, String str) {
-       super(module, str);
+      super(module, str);
       this.a = new StringArrayProperty(this, "A", new String[0]);
    }
 
    public StringArraySetting(Module module, String str, String[] strings) {
-       super(module, str);
+      super(module, str);
       this.a = new StringArrayProperty(this, "A", new String[0]);
       this.setStringValues(strings);
       this.a.setDefaultValue(strings);

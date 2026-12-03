@@ -45,7 +45,7 @@ public class SkinDerp extends Module implements TickListener {
    private CompletableFuture uploadDialogFuture;
 
    public SkinDerp() {
-       super("SkinDerp", "Skin Derp", new Color(255, 182, 193), Categorys.FUN);
+      super("SkinDerp", "Skin Derp", new Color(255, 182, 193), Categorys.FUN);
       this.skinDirectoryPath = ClientPaths.CLIENT_DIR + File.separator + "skinderp";
       BiFunction[] biFunctions = new BiFunction[]{
          NormalSkinDerpMode.factory(),
@@ -150,7 +150,6 @@ public class SkinDerp extends Module implements TickListener {
    }
 
    private void runSkinUploadDialog() {
-
       try {
          JFileChooser jFileChooser = new JFileChooser();
          jFileChooser.setDialogTitle("Select Skin File");
@@ -189,5 +188,4 @@ public class SkinDerp extends Module implements TickListener {
          this.sendChatMessage("§cError opening file dialog: " + e.getMessage());
       }
    }
-
 }

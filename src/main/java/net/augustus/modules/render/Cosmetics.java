@@ -35,7 +35,7 @@ public class Cosmetics extends Module implements TickListener {
    public final BooleanValue hintMessageThatRenderingOfCosmeticsCanBeDisabled;
 
    public Cosmetics() {
-       super("Cosmetics", "Kosmetische Gegenstände", new Color(0, 244, 231, 255), Categorys.RENDER);
+      super("Cosmetics", "Kosmetische Gegenstände", new Color(0, 244, 231, 255), Categorys.RENDER);
       this.remotePlayerCosmetics = new HashMap();
       this.localCosmeticEntries = new java.util.ArrayList();
       this.timeHelper = new TimeHelper();
@@ -133,7 +133,6 @@ public class Cosmetics extends Module implements TickListener {
    }
 
    public void initLocalPlayerModelData() {
-
       for (CosmeticSettingEntry cosmeticSettingEntry : (Iterable<CosmeticSettingEntry>)(this.localCosmeticEntries)) {
          CosmeticModel model = cosmeticSettingEntry.getModel();
          ModelData orCreateModelData = MoreCosmeticsCore.getInstance().getCosmeticDataManager().getOrCreateModelData(cosmeticSettingEntry.getModel(), true);
@@ -238,6 +237,4 @@ public class Cosmetics extends Module implements TickListener {
 
       this.localCosmeticEntries.add(new CosmeticSettingEntry(cosmeticModel, booleanValue, doubleSetting2, doubleSetting3, colorSettings, null));
    }
-
-
 }

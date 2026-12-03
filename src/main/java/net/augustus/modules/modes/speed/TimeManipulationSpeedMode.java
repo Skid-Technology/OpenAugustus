@@ -15,8 +15,7 @@ public class TimeManipulationSpeedMode extends SpeedMode {
    @Override
    public void onEnable() {
       if (!ClientManagers.moduleManager.timeManipulation.isToggled()) {
-         String str = "Please activate module Timemanipulation";
-         this.speed.sendChatMessage(str);
+         this.speed.sendChatMessage("Please activate module Timemanipulation");
       }
    }
 
@@ -49,5 +48,4 @@ public class TimeManipulationSpeedMode extends SpeedMode {
       event.setTimerSpeed(Math.max(0.1F, (float)ClientManagers.moduleManager.speed.timeManipulationTimer.getValue()));
       event.setExtraTicks((int)ClientManagers.moduleManager.speed.timeManipulationTPTicks.getValue());
    }
-
 }

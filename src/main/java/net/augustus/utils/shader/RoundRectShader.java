@@ -17,24 +17,13 @@ public class RoundRectShader {
    public void drawRoundedRect(float f, float f2, float f3, float f4, float f5, int n) {
       this.pushGlState();
       this.shaderProgram.bind();
-      String str = "size";
-      this.shaderProgram.setUniform2f(str, f3, f4);
-      String str2 = "radius";
-      this.shaderProgram.setUniform1f(str2, f5);
-      float f6 = 0.0F;
-      float f7 = 0.0F;
-      float f8 = 0.0F;
-      float f9 = 0.0F;
-      String str3 = "cornerRadius";
-      this.shaderProgram.setUniform4f(str3, f9, f8, f7, f6);
+      this.shaderProgram.setUniform2f("size", f3, f4);
+      this.shaderProgram.setUniform1f("radius", f5);
+      this.shaderProgram.setUniform4f("cornerRadius", 0.0F, 0.0F, 0.0F, 0.0F);
       this.setColorUniform(n);
-      String str4 = "position";
-      this.shaderProgram.setUniform2f(str4, f, f2);
-      String str5 = "outline";
-      this.shaderProgram.setUniform1i(str5, (byte)0);
-      float f10 = 0.0F;
-      String str6 = "lineWidth";
-      this.shaderProgram.setUniform1f(str6, f10);
+      this.shaderProgram.setUniform2f("position", f, f2);
+      this.shaderProgram.setUniform1i("outline", (byte)0);
+      this.shaderProgram.setUniform1f("lineWidth", 0.0F);
       this.drawQuad(f, f2, f3, f4);
       this.shaderProgram.unbind();
       this.popGlState();
@@ -62,20 +51,13 @@ public class RoundRectShader {
    ) {
       this.pushGlState();
       this.shaderProgram.bind();
-      String str = "size";
-      this.shaderProgram.setUniform2f(str, f3, f4);
-      float f10 = 0.0F;
-      String str2 = "radius";
-      this.shaderProgram.setUniform1f(str2, f10);
-      String str3 = "cornerRadius";
-      this.shaderProgram.setUniform4f(str3, f6, f7, f8, f9);
+      this.shaderProgram.setUniform2f("size", f3, f4);
+      this.shaderProgram.setUniform1f("radius", 0.0F);
+      this.shaderProgram.setUniform4f("cornerRadius", f6, f7, f8, f9);
       this.setColorUniform(n);
-      String str4 = "position";
-      this.shaderProgram.setUniform2f(str4, f, f2);
-      String str5 = "outline";
-      this.shaderProgram.setUniform1i(str5, (byte)1);
-      String str6 = "lineWidth";
-      this.shaderProgram.setUniform1f(str6, f5);
+      this.shaderProgram.setUniform2f("position", f, f2);
+      this.shaderProgram.setUniform1i("outline", (byte)1);
+      this.shaderProgram.setUniform1f("lineWidth", f5);
       this.drawQuad(f, f2, f3, f4);
       this.shaderProgram.unbind();
       this.popGlState();
@@ -86,24 +68,17 @@ public class RoundRectShader {
    ) {
       this.pushGlState();
       this.shaderProgram.bind();
-      String str = "size";
-      this.shaderProgram.setUniform2f(str, f3, f4);
-      float f7 = 0.0F;
-      String str2 = "radius";
-      this.shaderProgram.setUniform1f(str2, f7);
+      this.shaderProgram.setUniform2f("size", f3, f4);
+      this.shaderProgram.setUniform1f("radius", 0.0F);
       float f8 = flag ? f5 : 0.0F;
       float f9 = flag2 ? f5 : 0.0F;
       float f10 = flag3 ? f5 : 0.0F;
       float f11 = flag4 ? f5 : 0.0F;
-      String str3 = "cornerRadius";
-      this.shaderProgram.setUniform4f(str3, f8, f9, f10, f11);
+      this.shaderProgram.setUniform4f("cornerRadius", f8, f9, f10, f11);
       this.setColorUniform(n);
-      String str4 = "position";
-      this.shaderProgram.setUniform2f(str4, f, f2);
-      String str5 = "outline";
-      this.shaderProgram.setUniform1i(str5, (byte)1);
-      String str6 = "lineWidth";
-      this.shaderProgram.setUniform1f(str6, f6);
+      this.shaderProgram.setUniform2f("position", f, f2);
+      this.shaderProgram.setUniform1i("outline", (byte)1);
+      this.shaderProgram.setUniform1f("lineWidth", f6);
       this.drawQuad(f, f2, f3, f4);
       this.shaderProgram.unbind();
       this.popGlState();
@@ -112,21 +87,13 @@ public class RoundRectShader {
    public void drawRoundedRect(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, int n) {
       this.pushGlState();
       this.shaderProgram.bind();
-      String str = "size";
-      this.shaderProgram.setUniform2f(str, f3, f4);
-      float f9 = 0.0F;
-      String str2 = "radius";
-      this.shaderProgram.setUniform1f(str2, f9);
-      String str3 = "cornerRadius";
-      this.shaderProgram.setUniform4f(str3, f5, f6, f7, f8);
+      this.shaderProgram.setUniform2f("size", f3, f4);
+      this.shaderProgram.setUniform1f("radius", 0.0F);
+      this.shaderProgram.setUniform4f("cornerRadius", f5, f6, f7, f8);
       this.setColorUniform(n);
-      String str4 = "position";
-      this.shaderProgram.setUniform2f(str4, f, f2);
-      String str5 = "outline";
-      this.shaderProgram.setUniform1i(str5, (byte)0);
-      float f10 = 0.0F;
-      String str6 = "lineWidth";
-      this.shaderProgram.setUniform1f(str6, f10);
+      this.shaderProgram.setUniform2f("position", f, f2);
+      this.shaderProgram.setUniform1i("outline", (byte)0);
+      this.shaderProgram.setUniform1f("lineWidth", 0.0F);
       this.drawQuad(f, f2, f3, f4);
       this.shaderProgram.unbind();
       this.popGlState();
@@ -137,7 +104,7 @@ public class RoundRectShader {
    }
 
    private RoundRectShader() {
-       super();
+      super();
 
       try {
          this.shaderProgram = new ShaderProgram(RenderSystemAssetLoader.loadAssetString("roundrect.vert"), RenderSystemAssetLoader.loadAssetString("roundrect.frag"));
@@ -188,10 +155,8 @@ public class RoundRectShader {
          f = 1.0F;
       }
 
-      String str = "color_rg";
-      this.shaderProgram.setUniform2f(str, f2, f3);
-      String str2 = "color_ba";
-      this.shaderProgram.setUniform2f(str2, f4, f);
+      this.shaderProgram.setUniform2f("color_rg", f2, f3);
+      this.shaderProgram.setUniform2f("color_ba", f4, f);
    }
 
    private void drawQuad(float f, float f2, float f3, float f4) {
@@ -208,23 +173,13 @@ public class RoundRectShader {
    public void drawRoundedOutline(float f, float f2, float f3, float f4, float f5, float f6, int n) {
       this.pushGlState();
       this.shaderProgram.bind();
-      String str = "size";
-      this.shaderProgram.setUniform2f(str, f3, f4);
-      String str2 = "radius";
-      this.shaderProgram.setUniform1f(str2, f5);
-      float f7 = 0.0F;
-      float f8 = 0.0F;
-      float f9 = 0.0F;
-      float f10 = 0.0F;
-      String str3 = "cornerRadius";
-      this.shaderProgram.setUniform4f(str3, f10, f9, f8, f7);
+      this.shaderProgram.setUniform2f("size", f3, f4);
+      this.shaderProgram.setUniform1f("radius", f5);
+      this.shaderProgram.setUniform4f("cornerRadius", 0.0F, 0.0F, 0.0F, 0.0F);
       this.setColorUniform(n);
-      String str4 = "position";
-      this.shaderProgram.setUniform2f(str4, f, f2);
-      String str5 = "outline";
-      this.shaderProgram.setUniform1i(str5, (byte)1);
-      String str6 = "lineWidth";
-      this.shaderProgram.setUniform1f(str6, f6);
+      this.shaderProgram.setUniform2f("position", f, f2);
+      this.shaderProgram.setUniform1i("outline", (byte)1);
+      this.shaderProgram.setUniform1f("lineWidth", f6);
       this.drawQuad(f, f2, f3, f4);
       this.shaderProgram.unbind();
       this.popGlState();
@@ -245,30 +200,19 @@ public class RoundRectShader {
    public void drawRoundedRect(float f, float f2, float f3, float f4, float f5, boolean flag, boolean flag2, boolean flag3, boolean flag4, int n) {
       this.pushGlState();
       this.shaderProgram.bind();
-      String str = "size";
-      this.shaderProgram.setUniform2f(str, f3, f4);
-      float f6 = 0.0F;
-      String str2 = "radius";
-      this.shaderProgram.setUniform1f(str2, f6);
+      this.shaderProgram.setUniform2f("size", f3, f4);
+      this.shaderProgram.setUniform1f("radius", 0.0F);
       float f7 = flag ? f5 : 0.0F;
       float f8 = flag2 ? f5 : 0.0F;
       float f9 = flag3 ? f5 : 0.0F;
       float f10 = flag4 ? f5 : 0.0F;
-      String str3 = "cornerRadius";
-      this.shaderProgram.setUniform4f(str3, f7, f8, f9, f10);
+      this.shaderProgram.setUniform4f("cornerRadius", f7, f8, f9, f10);
       this.setColorUniform(n);
-      String str4 = "position";
-      this.shaderProgram.setUniform2f(str4, f, f2);
-      String str5 = "outline";
-      this.shaderProgram.setUniform1i(str5, (byte)0);
-      float f14 = 0.0F;
-      String str6 = "lineWidth";
-      this.shaderProgram.setUniform1f(str6, f14);
+      this.shaderProgram.setUniform2f("position", f, f2);
+      this.shaderProgram.setUniform1i("outline", (byte)0);
+      this.shaderProgram.setUniform1f("lineWidth", 0.0F);
       this.drawQuad(f, f2, f3, f4);
       this.shaderProgram.unbind();
       this.popGlState();
    }
-
-
-
 }

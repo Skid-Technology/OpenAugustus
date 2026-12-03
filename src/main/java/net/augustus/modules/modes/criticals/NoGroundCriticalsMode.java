@@ -14,7 +14,7 @@ public class NoGroundCriticalsMode extends PacketCriticalsModeBase implements Pa
    private final DoubleValue floating;
 
    public NoGroundCriticalsMode(Criticals criticals, SettingGroup doubleValue) {
-       super(criticals, doubleValue, "NoGround");
+      super(criticals, doubleValue, "NoGround");
       this.floating = new DoubleValue(this.parentModule, "Floating", 0.0, 0.0, 1.0, 7, this.modeSetting).visibleWhen(() -> this.isSelected());
    }
 
@@ -45,5 +45,4 @@ public class NoGroundCriticalsMode extends PacketCriticalsModeBase implements Pa
          this.clearPendingAttack();
       }
    }
-
 }

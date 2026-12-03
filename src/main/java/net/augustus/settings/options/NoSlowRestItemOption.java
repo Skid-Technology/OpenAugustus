@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum NoSlowRestItemOption implements SelectableOption {
    SLOWDOWN("Slowdown"),
@@ -20,9 +19,9 @@ public enum NoSlowRestItemOption implements SelectableOption {
    SNEAK("Sneak"),
    INVALID_PACKET("InvalidPacket");
 
-private final String name;
+   private final String name;
    private boolean selected;
-private NoSlowRestItemOption(String str) {
+   private NoSlowRestItemOption(String str) {
       this.name = str;
    }
 

@@ -28,7 +28,7 @@ public class DragClickPatternMode extends AbstractClickPatternMode {
    private final TickCounter maxCpsRecalcCounter;
 
    public DragClickPatternMode(Module module, SettingGroup doubleValue) {
-       super(module, doubleValue, "DragClick");
+      super(module, doubleValue, "DragClick");
       this.recentClickCounts = new ArrayList();
       this.actionRateAccumulator = new ActionRateAccumulator(20, 0.0);
       this.airCpsRecalcCounter = new TickCounter();
@@ -112,5 +112,4 @@ public class DragClickPatternMode extends AbstractClickPatternMode {
    public void onDisable() {
       this.recentClickCounts.clear();
    }
-
 }

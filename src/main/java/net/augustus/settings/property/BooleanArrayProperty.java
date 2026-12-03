@@ -6,17 +6,16 @@ import com.google.gson.JsonObject;
 import net.augustus.modules.FeatureBase;
 
 public class BooleanArrayProperty extends AbstractConfigProperty {
-
    public void deserialize(ConfigSerializerProvider configSerializerProvider, JsonObject json, boolean flag, UnaryFunction unaryFunction) {
       this.applyValue(configSerializerProvider.getBooleanArrayCodec().readArray(this.getName(), flag ? (Boolean[])this.getDefaultValue() : (Boolean[])this.getValue(), json));
    }
 
    public BooleanArrayProperty(FeatureBase featureBase2, String str, Boolean[] bools) {
-       super(featureBase2, str, bools);
+      super(featureBase2, str, bools);
    }
 
    public BooleanArrayProperty(FeatureBase featureBase2, String str, Boolean[] bools, Boolean[] bools2) {
-       super(featureBase2, str, bools, bools2);
+      super(featureBase2, str, bools, bools2);
    }
 
    @Override

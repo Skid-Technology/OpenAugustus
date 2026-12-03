@@ -1,6 +1,5 @@
 package net.augustus.cosmetics;
 
-
 import net.augustus.cosmetics.ui.CosmeticsColors;
 public class CosmeticsConfig {
    public boolean hideWithArmor;

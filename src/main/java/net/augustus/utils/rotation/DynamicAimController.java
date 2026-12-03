@@ -107,8 +107,8 @@ public class DynamicAimController implements MC {
          this.currentState = new DynamicAimState(player.getPositionEyes(1.0F), entity.getInterpolatedPos(1.0F), Vec2d.ZERO, Vec2d.ZERO, (double)f, (double)f2);
          this.yawTrackingResidual = 0.0;
       } else {
-         double d5 = (double)f;
-         double d6 = (double)f2;
+         double d5 = f;
+         double d6 = f2;
          this.currentState.setAngles(d5, d6);
       }
 
@@ -145,19 +145,19 @@ public class DynamicAimController implements MC {
    }
 
    private void computeOverlapPitchRange(EntityPlayerSP player, EntityLivingBase entity, double d) {
-      ArrayList list = PlayerUtil.predictPlayerTrajectory(5, player, player.posX, player.posY, player.posZ, new EventMoveInput(
+      ArrayList<Vec3> list = PlayerUtil.predictPlayerTrajectory(5, player, player.posX, player.posY, player.posZ, new EventMoveInput(
          player.movementInput.moveStrafe, player.movementInput.moveForward, player.movementInput.jump, player.movementInput.sneak, MoveInputStage.PRE
       ));
-      ArrayList list2 = EntityMovementPredictor.predictTrajectoryFromServerPos(entity, list.size());
+      ArrayList<Vec3> list2 = EntityMovementPredictor.predictTrajectoryFromServerPos(entity, list.size());
       list.add(player.getInterpolatedPos(1.0F));
       list2.add(entity.getInterpolatedPos(1.0F));
       int n = Math.min(list.size(), list2.size());
       double[][] doublesArr = new double[n][];
-      ArrayList list3 = new ArrayList();
+      ArrayList<Double> list3 = new ArrayList<>();
 
       for (int i = 0; i < n; i++) {
-         AxisAlignedBB entityBoundingBoxAt = EntityBoundsUtil.getEntityBoundingBoxAt(entity, (Vec3)list2.get(i), false);
-         double[] pitchRange = HitboxAngleUtil.getPitchRange(((Vec3)list.get(i)).addVector(0.0, (double)player.getEyeHeight(), 0.0), entityBoundingBoxAt);
+         AxisAlignedBB entityBoundingBoxAt = EntityBoundsUtil.getEntityBoundingBoxAt(entity, list2.get(i), false);
+         double[] pitchRange = HitboxAngleUtil.getPitchRange(list.get(i).addVector(0.0, (double)player.getEyeHeight(), 0.0), entityBoundingBoxAt);
          doublesArr[i] = pitchRange;
          list3.add(pitchRange[0]);
          list3.add(pitchRange[1]);
@@ -170,7 +170,7 @@ public class DynamicAimController implements MC {
       int n3 = 0;
 
       for (int j = 0; j < list3.size(); j++) {
-         double d8 = (Double)list3.get(j);
+         double d8 = list3.get(j);
          int n4 = 0;
 
          for (double[] doubles : doublesArr) {
@@ -192,7 +192,7 @@ public class DynamicAimController implements MC {
 
       for (int k = 0; k < list3.size(); k++) {
          if (k != n3) {
-            double d9 = (Double)list3.get(k);
+            double d9 = list3.get(k);
             if (d9 != d5) {
                int n5 = 0;
 
@@ -302,11 +302,9 @@ public class DynamicAimController implements MC {
          double length = vec2d.length();
          double d19 = 1.0;
          double d20 = 1.0;
-         boolean flag = false;
          if (Math.random() < 0.9 && angularVelocity.length() < 13.333333333333334) {
             if (angularVelocity.angleDegrees(vec2d) < 70.0) {
                this.aimSpeed = Math.min(this.aimSpeed, length) / 5.0;
-               flag = true;
             }
          }
 
@@ -471,41 +469,41 @@ public class DynamicAimController implements MC {
       if (entity == mc.thePlayer) {
          if (n == 0) {
             return entity.getInterpolatedPos(1.0F);
-         } else {
-            int n4 = entity.tickSnapshotHistory.size() - n - 1;
-            if (n4 < entity.tickSnapshotHistory.size() && n4 >= 0) {
-               ArrayList list = new ArrayList();
-
-               for (int i = n4; i < entity.tickSnapshotHistory.size(); i++) {
-                  list.add(entity.tickSnapshotHistory.get(i));
-               }
-
-               double[] doubles = PlayerUtil.simulatePlayerSnapshotsFinal((EntityPlayerSP)entity, list, n3 - ((PlayerTickSnapshot)list.get(0)).ticksExisted, false);
-               return new Vec3(doubles[0], doubles[1], doubles[2]);
-            } else {
-               return entity.getInterpolatedPos(1.0F);
-            }
          }
-      } else {
-         BoundedHistoryList motionSnapshotHistory = entity.motionSnapshotHistory;
-         if (motionSnapshotHistory.getEntries().isEmpty()) {
-            return entity.getInterpolatedPos(1.0F);
-         } else {
-            n = mc.thePlayer.ticksExisted - n2;
-            if (n == 0) {
-               return entity.getInterpolatedPos(1.0F);
-            } else {
-               EntityMotionSnapshot entityMotionSnapshot;
-               if (!motionSnapshotHistory.isFull()) {
-                  entityMotionSnapshot = (EntityMotionSnapshot)motionSnapshotHistory.getEntries().get(motionSnapshotHistory.getEntries().size() - 1);
-               } else {
-                  entityMotionSnapshot = (EntityMotionSnapshot)motionSnapshotHistory.get(13 - n - 1);
-               }
 
-               return EntityMovementPredictor.predictPositionFromSnapshot(entity, entityMotionSnapshot, n3 - n2);
+         int n4 = entity.tickSnapshotHistory.size() - n - 1;
+         if (n4 < entity.tickSnapshotHistory.size() && n4 >= 0) {
+            ArrayList<PlayerTickSnapshot> list = new ArrayList<>();
+
+            for (int i = n4; i < entity.tickSnapshotHistory.size(); i++) {
+               list.add((PlayerTickSnapshot)entity.tickSnapshotHistory.get(i));
             }
+
+            double[] doubles = PlayerUtil.simulatePlayerSnapshotsFinal((EntityPlayerSP)entity, list, n3 - list.get(0).ticksExisted, false);
+            return new Vec3(doubles[0], doubles[1], doubles[2]);
          }
+
+         return entity.getInterpolatedPos(1.0F);
       }
+
+      BoundedHistoryList motionSnapshotHistory = entity.motionSnapshotHistory;
+      if (motionSnapshotHistory.getEntries().isEmpty()) {
+         return entity.getInterpolatedPos(1.0F);
+      }
+
+      n = mc.thePlayer.ticksExisted - n2;
+      if (n == 0) {
+         return entity.getInterpolatedPos(1.0F);
+      }
+
+      EntityMotionSnapshot entityMotionSnapshot;
+      if (!motionSnapshotHistory.isFull()) {
+         entityMotionSnapshot = (EntityMotionSnapshot)motionSnapshotHistory.getEntries().get(motionSnapshotHistory.getEntries().size() - 1);
+      } else {
+         entityMotionSnapshot = (EntityMotionSnapshot)motionSnapshotHistory.get(13 - n - 1);
+      }
+
+      return EntityMovementPredictor.predictPositionFromSnapshot(entity, entityMotionSnapshot, n3 - n2);
    }
 
    public DynamicAimController() {
@@ -628,15 +626,11 @@ public class DynamicAimController implements MC {
          || Math.signum(d2) == d7
          || !(normalizedYawInBox < 0.0) && !(normalizedYawInBox > 1.0)) {
          return false;
-      } else {
-         this.reactionTick = mc.thePlayer.ticksExisted;
-         this.baseReactionTick = mc.thePlayer.ticksExisted;
-         this.updatePredictedYawBounds(player, entity, false, false);
-         return true;
       }
+
+      this.reactionTick = mc.thePlayer.ticksExisted;
+      this.baseReactionTick = mc.thePlayer.ticksExisted;
+      this.updatePredictedYawBounds(player, entity, false, false);
+      return true;
    }
-
-
-
-
 }

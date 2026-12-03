@@ -9,13 +9,13 @@ import java.util.StringJoiner;
 
 public class MolangMultiStatement extends MolangExpression {
    public Map locals;
-   public List expressions = new ArrayList();
+   public List<MolangExpression> expressions = new ArrayList<>();
 
    @Override
    public String toString() {
       StringJoiner stringJoiner = new StringJoiner("; ");
 
-      for (MolangExpression molangExpression : (Iterable<MolangExpression>)(this.expressions)) {
+      for (MolangExpression molangExpression : this.expressions) {
          stringJoiner.add(molangExpression.toString());
          if (molangExpression instanceof MolangValueExpression && ((MolangValueExpression)molangExpression).returns) {
             break;
@@ -28,7 +28,7 @@ public class MolangMultiStatement extends MolangExpression {
    public double get() {
       double d = 0.0;
 
-      for (MolangExpression molangExpression : (Iterable<MolangExpression>)(this.expressions)) {
+      for (MolangExpression molangExpression : this.expressions) {
          d = molangExpression.get();
       }
 
@@ -39,5 +39,4 @@ public class MolangMultiStatement extends MolangExpression {
       super(molangParser);
       this.locals = new HashMap();
    }
-
 }

@@ -19,11 +19,9 @@ public class ConfigNameValidator {
          ALLOWED_CHARACTERS.add(k);
       }
 
-
       for (char ch : new char[]{'ä', 'ö', 'ü', 'Ä', 'Ö', 'Ü'}) {
          ALLOWED_CHARACTERS.add(ch);
       }
-
 
       for (char ch2 : new char[]{'-', '_', ' '}) {
          ALLOWED_CHARACTERS.add(ch2);
@@ -31,8 +29,6 @@ public class ConfigNameValidator {
    }
 
    public static boolean isValidConfigName(String str) {
-      boolean flag = false;
-
       for (int i = 0; i < str.length(); i++) {
          char ch = str.charAt(i);
          if (!ALLOWED_CHARACTERS.contains(ch)) {

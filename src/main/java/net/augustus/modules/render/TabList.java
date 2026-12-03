@@ -41,7 +41,7 @@ public class TabList extends Module implements RenderListener {
    private final BlurShadowSettings blurShadowSettings;
 
    public TabList() {
-       super("TabList", "TabulaturListe", new Color(162, 250, 115), Categorys.RENDER);
+      super("TabList", "TabulaturListe", new Color(162, 250, 115), Categorys.RENDER);
       this.remove = new BooleanValue(this, "Remove", false);
       this.scale = new DoubleValue(this, "Scale", 2.0, 1.0, 4.0, 2).visibleWhen(() -> this.isScaleVisible());
       this.pingNumber = (BooleanValue)new BooleanValue(this, "PingNumber", false).withVisibility(() -> this.isPingNumberVisible());
@@ -86,11 +86,11 @@ public class TabList extends Module implements RenderListener {
          net.minecraft.scoreboard.Scoreboard scoreboard = mc.theWorld.getScoreboard();
          ScoreObjective objectiveInDisplaySlot = scoreboard.getObjectiveInDisplaySlot(0);
          NetHandlerPlayClient sendQueue = mc.thePlayer.sendQueue;
-         List list = GuiPlayerTabOverlay.ENTRY_ORDERING.sortedCopy(sendQueue.getPlayerInfoMap());
+         List<NetworkPlayerInfo> list = GuiPlayerTabOverlay.ENTRY_ORDERING.sortedCopy(sendQueue.getPlayerInfoMap());
          int n = 0;
          int n2 = 0;
 
-         for (NetworkPlayerInfo networkPlayerInfo : (Iterable<NetworkPlayerInfo>)(list)) {
+         for (NetworkPlayerInfo networkPlayerInfo : list) {
             int stringWidth = mc.fontRendererObj.getStringWidth(GuiPlayerTabOverlay.getPlayerName(networkPlayerInfo) + " " + networkPlayerInfo.getResponseTime());
             n = Math.max(n, stringWidth);
             if (objectiveInDisplaySlot != null && objectiveInDisplaySlot.getRenderType() != IScoreObjectiveCriteria.EnumRenderType.HEARTS) {
@@ -125,14 +125,14 @@ public class TabList extends Module implements RenderListener {
          int n7 = scaledWidth / 2 - (n6 * n4 + (n4 - 1) * 5) / 2;
          int n8 = 10;
          int n9 = n6 * n4 + (n4 - 1) * 5;
-         List list2 = null;
-         List list3 = null;
+         List<String> list2 = null;
+         List<String> list3 = null;
          IChatComponent header = mc.ingameGUI.getTabList().getHeader();
          IChatComponent footer = mc.ingameGUI.getTabList().getFooter();
          if (header != null) {
             list2 = mc.fontRendererObj.listFormattedStringToWidth(header.getFormattedText(), scaledWidth - 50);
 
-            for (String str : (Iterable<String>)(list2)) {
+            for (String str : list2) {
                n9 = Math.max(n9, mc.fontRendererObj.getStringWidth(str));
             }
          }
@@ -140,7 +140,7 @@ public class TabList extends Module implements RenderListener {
          if (footer != null) {
             list3 = mc.fontRendererObj.listFormattedStringToWidth(footer.getFormattedText(), scaledWidth - 50);
 
-            for (String str2 : (Iterable<String>)(list3)) {
+            for (String str2 : list3) {
                n9 = Math.max(n9, mc.fontRendererObj.getStringWidth(str2));
             }
          }
@@ -164,7 +164,7 @@ public class TabList extends Module implements RenderListener {
                Integer.MIN_VALUE
             );
 
-            for (String str3 : (Iterable<String>)(list2)) {
+            for (String str3 : list2) {
                int stringWidth2 = mc.fontRendererObj.getStringWidth(str3);
                mc.fontRendererObj.drawString(str3, (float)(scaledWidth / 2 - stringWidth2 / 2), (float)n8, -1, this.fontShadow.getValue());
                n8 += mc.fontRendererObj.FONT_HEIGHT;
@@ -186,7 +186,7 @@ public class TabList extends Module implements RenderListener {
             GlStateManager.enableBlend();
             GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
             if (i < list.size()) {
-               NetworkPlayerInfo networkPlayerInfo2 = (NetworkPlayerInfo)list.get(i);
+               NetworkPlayerInfo networkPlayerInfo2 = list.get(i);
                Object playerName = GuiPlayerTabOverlay.getPlayerName(networkPlayerInfo2);
                GameProfile gameProfile = networkPlayerInfo2.getGameProfile();
                if (flag) {
@@ -232,7 +232,7 @@ public class TabList extends Module implements RenderListener {
             n10 = scaledWidth / 2 - n9 / 2 - 1;
             RenderUtil.drawRect(n10, n8 - 1, scaledWidth / 2 + n9 / 2 + 1, n8 + list3.size() * mc.fontRendererObj.FONT_HEIGHT, Integer.MIN_VALUE);
 
-            for (String str4 : (Iterable<String>)(list3)) {
+            for (String str4 : list3) {
                int stringWidth3 = mc.fontRendererObj.getStringWidth(str4);
                mc.fontRendererObj.drawString(str4, (float)(scaledWidth / 2 - stringWidth3 / 2), (float)n8, -1, this.fontShadow.getValue());
                n8 += mc.fontRendererObj.FONT_HEIGHT;
@@ -337,5 +337,4 @@ public class TabList extends Module implements RenderListener {
    private boolean isScaleVisible() {
       return !this.remove.getValue();
    }
-
 }

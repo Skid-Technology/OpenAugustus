@@ -6,7 +6,6 @@ import com.google.gson.JsonObject;
 import net.augustus.modules.FeatureBase;
 
 public class StringProperty extends AbstractConfigProperty {
-
    @Override
    public JsonObject serialize(ConfigSerializerProvider configSerializerProvider, JsonObject json, UnaryFunction unaryFunction) {
       super.serialize(configSerializerProvider, json, unaryFunction);
@@ -15,11 +14,11 @@ public class StringProperty extends AbstractConfigProperty {
    }
 
    public StringProperty(FeatureBase featureBase2, String str, String str2, String str3) {
-       super(featureBase2, str, str2, str3);
+      super(featureBase2, str, str2, str3);
    }
 
    public StringProperty(FeatureBase featureBase2, String str, String str2) {
-       super(featureBase2, str, str2);
+      super(featureBase2, str, str2);
    }
 
    public void deserialize(ConfigSerializerProvider configSerializerProvider, JsonObject json, boolean flag, UnaryFunction unaryFunction) {

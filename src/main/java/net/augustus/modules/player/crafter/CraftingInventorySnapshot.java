@@ -51,7 +51,4 @@ public class CraftingInventorySnapshot {
 
       return snapshot;
    }
-
-
-
 }

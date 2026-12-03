@@ -38,7 +38,7 @@ public class RecordedClickPatternMode extends AbstractClickPatternMode implement
    private int tickDurationMs;
 
    public RecordedClickPatternMode(Module module, SettingGroup doubleValue) {
-       super(module, doubleValue, "Recorded");
+      super(module, doubleValue, "Recorded");
       this.nextClickTimeMs = 0L;
       this.releaseTimeMs = 0L;
       this.virtualTickTimeMs = 0L;
@@ -85,48 +85,48 @@ public class RecordedClickPatternMode extends AbstractClickPatternMode implement
    public int computeClicks(EventClick event) {
       if (this.activePattern == null) {
          return 0;
-      } else {
-         int n = 0;
-         if (!this.recordedMode.getSelectedValue().equals("Ticks")) {
-            long currentTimeMs = System.currentTimeMillis();
-
-            while (currentTimeMs >= this.nextClickTimeMs) {
-               n++;
-               TuplePair tuplePair = this.nextTotalAndPressedDelay();
-               int first = (Integer)tuplePair.getFirst();
-               this.releaseTimeMs = this.nextClickTimeMs;
-               this.releaseTimeMs = this.releaseTimeMs + (long)((Integer)tuplePair.getSecond()).intValue();
-               this.nextClickTimeMs += (long)first;
-            }
-
-            ((ClickModuleContext)this.parentModule).setHoldingAttack(this.releaseTimeMs > currentTimeMs);
-         } else {
-            while (this.virtualTickTimeMs >= this.nextClickTimeMs) {
-               n++;
-               TuplePair tuplePair2 = this.nextTotalAndPressedDelay();
-               int first2 = (Integer)tuplePair2.getFirst();
-               this.releaseTimeMs = this.nextClickTimeMs;
-               this.releaseTimeMs = this.releaseTimeMs + (long)((Integer)tuplePair2.getSecond()).intValue();
-               this.nextClickTimeMs += (long)first2;
-            }
-
-            ((ClickModuleContext)this.parentModule).setHoldingAttack(this.releaseTimeMs > this.virtualTickTimeMs);
-            this.virtualTickTimeMs += 50L;
-         }
-
-         this.activePattern.advanceRotationIndex();
-         float[] currentRotation = this.activePattern.getCurrentRotation();
-         this.targetMouseDelta = RotationUtil.computeMouseDeltas(currentRotation[0], currentRotation[1], this.lastPatternRotation[0], this.lastPatternRotation[1]);
-         this.lastPatternRotation[0] = currentRotation[0];
-         this.lastPatternRotation[1] = currentRotation[1];
-         n = ((ClickModuleContext)this.parentModule).applyHitReduction(n);
-         if (ClientManagers.moduleManager.smartClicking.isSuppressingClicks() || n != n) {
-            n = 0;
-            ((ClickModuleContext)this.parentModule).setHoldingAttack(false);
-         }
-
-         return n;
       }
+
+      int n = 0;
+      if (!this.recordedMode.getSelectedValue().equals("Ticks")) {
+         long currentTimeMs = System.currentTimeMillis();
+
+         while (currentTimeMs >= this.nextClickTimeMs) {
+            n++;
+            TuplePair tuplePair = this.nextTotalAndPressedDelay();
+            int first = (Integer)tuplePair.getFirst();
+            this.releaseTimeMs = this.nextClickTimeMs;
+            this.releaseTimeMs = this.releaseTimeMs + (long)((Integer)tuplePair.getSecond()).intValue();
+            this.nextClickTimeMs += (long)first;
+         }
+
+         ((ClickModuleContext)this.parentModule).setHoldingAttack(this.releaseTimeMs > currentTimeMs);
+      } else {
+         while (this.virtualTickTimeMs >= this.nextClickTimeMs) {
+            n++;
+            TuplePair tuplePair2 = this.nextTotalAndPressedDelay();
+            int first2 = (Integer)tuplePair2.getFirst();
+            this.releaseTimeMs = this.nextClickTimeMs;
+            this.releaseTimeMs = this.releaseTimeMs + (long)((Integer)tuplePair2.getSecond()).intValue();
+            this.nextClickTimeMs += (long)first2;
+         }
+
+         ((ClickModuleContext)this.parentModule).setHoldingAttack(this.releaseTimeMs > this.virtualTickTimeMs);
+         this.virtualTickTimeMs += 50L;
+      }
+
+      this.activePattern.advanceRotationIndex();
+      float[] currentRotation = this.activePattern.getCurrentRotation();
+      this.targetMouseDelta = RotationUtil.computeMouseDeltas(currentRotation[0], currentRotation[1], this.lastPatternRotation[0], this.lastPatternRotation[1]);
+      this.lastPatternRotation[0] = currentRotation[0];
+      this.lastPatternRotation[1] = currentRotation[1];
+      n = ((ClickModuleContext)this.parentModule).applyHitReduction(n);
+      if (ClientManagers.moduleManager.smartClicking.isSuppressingClicks() || n != n) {
+         n = 0;
+         ((ClickModuleContext)this.parentModule).setHoldingAttack(false);
+      }
+
+      return n;
    }
 
    @Override
@@ -193,5 +193,4 @@ public class RecordedClickPatternMode extends AbstractClickPatternMode implement
    private void updateActivePattern() {
       this.activePattern = this.clickPatternManager.getPattern(this.recordedClickPattern.getSelectedValue());
    }
-
 }

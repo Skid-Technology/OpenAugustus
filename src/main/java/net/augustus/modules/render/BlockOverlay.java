@@ -37,7 +37,7 @@ public class BlockOverlay extends Module implements BlockOverlayListener {
    public final BlurShadowSettings blurShadowSettings;
 
    public BlockOverlay() {
-       super("BlockOverlay", "Blocküberlag", new Color(26, 124, 173), Categorys.RENDER);
+      super("BlockOverlay", "Blocküberlag", new Color(26, 124, 173), Categorys.RENDER);
       this.color2 = new ColorSetting(this, "Color", new Color(21, 121, 230, 65));
       this.blackLine = new BooleanValue(this, "BlackLine", false);
       this.blockFill = new BooleanValue(this, "BlockFill", true);
@@ -151,5 +151,4 @@ public class BlockOverlay extends Module implements BlockOverlayListener {
    private void renderOverlayPass(AxisAlignedBB box, int n, ShaderRenderPass shaderRenderPass) {
       this.renderBoundingBoxOverlay(box, this.blurShadowSettings.resolvePassColor(shaderRenderPass, ColorUtil.resolvePassColor(shaderRenderPass, n)));
    }
-
 }

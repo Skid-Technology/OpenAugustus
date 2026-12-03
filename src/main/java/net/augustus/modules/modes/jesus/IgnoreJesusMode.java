@@ -24,7 +24,7 @@ public class IgnoreJesusMode extends AbstractJesusMode implements LiquidPhysicsL
    private boolean temporarilyDisabled;
 
    public IgnoreJesusMode(Jesus jesus, SettingGroup doubleValue) {
-       super(jesus, doubleValue, "Ignore");
+      super(jesus, doubleValue, "Ignore");
       this.ignoreWater = (BooleanValue)new BooleanValue(this.parentModule, "Ignore water", true, this.modeSetting).withVisibility(() -> this.isSelected());
       BooleanValue booleanValue2 = new BooleanValue(this.parentModule, "Jump in water", true, this.modeSetting);
       this.jumpInWater = (BooleanValue)booleanValue2.withVisibility(() -> this.isSelected());
@@ -106,5 +106,4 @@ public class IgnoreJesusMode extends AbstractJesusMode implements LiquidPhysicsL
    private boolean isDisableMotionYVisible() {
       return this.isSelected() && this.disableIfYouFallingDown.getValue();
    }
-
 }

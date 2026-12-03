@@ -43,7 +43,7 @@ public class FastUse extends Module implements UpdateListener, TimerListener, Pa
    private int sentPacketCount;
 
    public FastUse() {
-       super("FastUse", "SchnellBenutzen", new Color(173, 121, 81), Categorys.PLAYER);
+      super("FastUse", "SchnellBenutzen", new Color(173, 121, 81), Categorys.PLAYER);
       this.mode = new StringValue(this, "Mode", "Packet", new String[]{"Packet", "TimeManipulation", "NewPacket", "Grim-1.17"});
       this.packetMode = (StringValue)new StringValue(this, "PacketMode", "Default", new String[]{"Default", "Legit"}).withVisibility(() -> this.isPacketModeVisible());
       this.onlyWhileMoving = new BooleanValue(this, "OnlyWhileMoving", false);
@@ -230,5 +230,4 @@ public class FastUse extends Module implements UpdateListener, TimerListener, Pa
    private boolean isPacketModeVisible() {
       return this.mode.getSelectedValue().equals("Packet") || this.mode.getSelectedValue().equals("NewPacket");
    }
-
 }

@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum AntiBotCheckOption implements SelectableOption {
    ADVANCED("Advanced"),
@@ -20,9 +19,9 @@ public enum AntiBotCheckOption implements SelectableOption {
    ARMOR("Armor"),
    SOUND("Sound");
 
-private String name;
+   private String name;
    private boolean selected;
-private AntiBotCheckOption(String str) {
+   private AntiBotCheckOption(String str) {
       this.name = str;
    }
 

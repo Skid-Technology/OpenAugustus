@@ -5,9 +5,8 @@ import net.augustus.modules.Categorys;
 import net.augustus.modules.Module;
 
 public class AntiAchievement extends Module {
-
    public AntiAchievement() {
-       super("AntiAchievement", "GegenErrungenschaft", new Color(50, 168, 82), Categorys.MISC);
+      super("AntiAchievement", "GegenErrungenschaft", new Color(50, 168, 82), Categorys.MISC);
    }
 
    @Override

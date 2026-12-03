@@ -1,6 +1,5 @@
 package net.augustus.events.listeners;
 
-
 import net.augustus.events.BlockPlaceStage;
 import net.augustus.events.EventBlockPlace;
 import net.augustus.events.EventManager;

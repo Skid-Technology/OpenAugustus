@@ -18,5 +18,4 @@ public enum ProxyProtocolType {
    public String getDisplayName() {
       return this.displayName;
    }
-
 }

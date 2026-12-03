@@ -13,9 +13,9 @@ public class GuiTabContainer {
    private int selectedTabIndex;
    private final boolean drawBackground;
    private final int y;
-   private final List tabButtons;
+   private final List<GuiButton> tabButtons;
    private final int width;
-   private final List tabPages;
+   private final List<GuiTabPage> tabPages;
    private final TabLayoutMode layoutMode;
 
    public GuiTabContainer(int x, int y, int width, int buttonHeight, String[] tabLabels) {
@@ -41,7 +41,7 @@ public class GuiTabContainer {
    public void selectTabButton(GuiButton button) {
       this.selectedTabIndex = button.id;
       for (int i = 0; i < this.tabButtons.size(); i++) {
-         ((GuiButton)this.tabButtons.get(i)).enabled = i != this.selectedTabIndex;
+         this.tabButtons.get(i).enabled = i != this.selectedTabIndex;
       }
    }
 
@@ -62,7 +62,7 @@ public class GuiTabContainer {
          this.x = overrideX;
       }
 
-      GuiTabPage activePage = (GuiTabPage)this.tabPages.get(this.selectedTabIndex);
+      GuiTabPage activePage = this.tabPages.get(this.selectedTabIndex);
       int index = 0;
       for (Object obj : this.tabButtons) {
          GuiButton button = (GuiButton)obj;
@@ -137,5 +137,4 @@ public class GuiTabContainer {
    public int getY() {
       return this.y;
    }
-
 }

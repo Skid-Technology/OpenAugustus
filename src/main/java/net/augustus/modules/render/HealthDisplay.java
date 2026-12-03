@@ -36,7 +36,7 @@ public class HealthDisplay extends Module implements RenderListener {
    private final ColorSetting absorptionHeartColor;
 
    public HealthDisplay() {
-       super("HealthDisplay", "Lebensanzeige", new Color(85, 235, 52), Categorys.RENDER);
+      super("HealthDisplay", "Lebensanzeige", new Color(85, 235, 52), Categorys.RENDER);
       this.scale = new DoubleValue(this, "Scale", 2.0, 0.5, 4.0, 2);
       this.posX = new DoubleValue(this, "PosX", 0.0, 0.0, 100.0, 2);
       this.posY = new DoubleValue(this, "PosY", 0.0, 0.0, 100.0, 2);
@@ -44,9 +44,7 @@ public class HealthDisplay extends Module implements RenderListener {
       this.spacing = new DoubleValue(this, "Spacing", 4.0, 0.0, 10.0, 0);
       this.fontShadow = new BooleanValue(this, "FontShadow", true);
       this.background = new BooleanValue(this, "Background", true);
-      ColorSetting colorSetting = new ColorSetting(this, "BackgroundColor", new Color(0, 0, 0, 150));
-      BooleanValue background2 = this.background;
-      this.backgroundColor = (ColorSetting)colorSetting.withVisibility(() -> background2.getValue());
+      this.backgroundColor = (ColorSetting)new ColorSetting(this, "BackgroundColor", new Color(0, 0, 0, 150)).withVisibility(this.background::getValue);
       this.blurShadowSettings = new BlurShadowSettings(this);
       this.textColor = new ColorSetting(this, "TextColor", Color.green);
       this.heartColor = new ColorSetting(this, "HeartColor", Color.red);
@@ -146,5 +144,4 @@ public class HealthDisplay extends Module implements RenderListener {
    private boolean isAbsorptionTextColorVisible() {
       return this.absorptionMode.getSelectedValue().equals("Separate");
    }
-
 }

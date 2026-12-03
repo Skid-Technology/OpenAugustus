@@ -23,7 +23,7 @@ public class Criticals extends Module implements TickListener {
    public final BooleanValue criticalsOnGround;
 
    public Criticals() {
-       super("Criticals", "KritischeTreffer", Color.RED, Categorys.COMBAT);
+      super("Criticals", "KritischeTreffer", Color.RED, Categorys.COMBAT);
       BiFunction[] biFunctions = new BiFunction[]{
          NoGroundCriticalsMode.factory(),
          PacketCriticalsMode.factory(),
@@ -72,6 +72,4 @@ public class Criticals extends Module implements TickListener {
    private boolean isKillAuraTargetSettingVisible() {
       return !this.mode.getSelectedValue().equals("Lag");
    }
-
-
 }

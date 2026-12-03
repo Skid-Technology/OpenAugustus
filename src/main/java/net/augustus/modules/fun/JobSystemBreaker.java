@@ -23,7 +23,7 @@ public class JobSystemBreaker extends Module implements RenderBlockListener, Tic
    private final DoubleValue range;
 
    public JobSystemBreaker() {
-       super("JobSystemBreaker", "JobTerminierere", new Color(66, 135, 245), Categorys.FUN);
+      super("JobSystemBreaker", "JobTerminierere", new Color(66, 135, 245), Categorys.FUN);
       this.range = new DoubleValue(this, "Range", 6.0, 4.5, 6.0, 2);
    }
 
@@ -74,10 +74,9 @@ public class JobSystemBreaker extends Module implements RenderBlockListener, Tic
             int n2 = EnumFacing.getValues().length - 1;
             netHandler.addToSendQueue(new C07PacketPlayerDigging(startdestroyblock, (BlockPos)obj, values[instance.nextInt((byte)0, n2)]));
             return true;
-         } else {
-            return false;
          }
+
+         return false;
       });
    }
-
 }

@@ -14,7 +14,6 @@ public class EventMoveEntity extends CancellableEvent<MoveEntityListener> {
       event.reset(d, d2, d3, moveEntityPhase);
    }
 
-
    public double getY() {
       return this.y;
    }

@@ -3,9 +3,8 @@ package net.augustus.utils;
 import org.lwjgl.input.Mouse;
 
 public class ScaledMouseWheelTracker extends MouseWheelTracker {
-
    public ScaledMouseWheelTracker() {
-       super();
+      super();
    }
 
    @Override

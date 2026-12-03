@@ -7,7 +7,6 @@ import java.util.logging.Logger;
 import org.slf4j.LoggerFactory;
 
 public final class ViaAugustusPlatform extends UserConnectionViaVersionPlatform {
-
    public ViaAugustusPlatform() {
       super(new File("ViaVersion"));
    }
@@ -27,7 +26,4 @@ public final class ViaAugustusPlatform extends UserConnectionViaVersionPlatform 
    public String getPlatformName() {
       return "Augustus";
    }
-
-
-
 }

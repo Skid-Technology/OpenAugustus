@@ -1,6 +1,5 @@
 package net.augustus.cosmetics.model;
 
-
 import net.augustus.cosmetics.CosmeticTickListener;
 public class GeoAnimationTickListener implements CosmeticTickListener {
    private final GeoAnimationData animationData;

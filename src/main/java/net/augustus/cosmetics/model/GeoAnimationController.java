@@ -28,12 +28,12 @@ public class GeoAnimationController {
    private SoundKeyframeListener soundListener;
    public boolean needsAnimationReload;
    public GeoAnimationState animationState = GeoAnimationState.Stopped;
-   public static List modelFetchers = new ArrayList();
+   public static List<GeoModelFetcher> modelFetchers = new ArrayList<>();
    public double animationSpeed;
    private final HashMap boneSnapshots;
    public double transitionLengthTicks;
    private boolean justStopped;
-   public Queue animationQueue;
+   public Queue<GeoAnimation> animationQueue;
    private GeoParticleKeyframeListener particleListener;
    public GeoAnimation currentAnimation;
    private final String name;
@@ -47,7 +47,7 @@ public class GeoAnimationController {
 
    public GeoAnimationController(GeoAnimatable geoAnimatable, String str, float f, UnaryFunction unaryFunction, GeoAnimationPredicate geoAnimationPredicate, long l) {
       this.boneAnimationQueues = new HashMap();
-      this.animationQueue = new LinkedList();
+      this.animationQueue = new LinkedList<>();
       this.currentAnimationBuilder = new GeoAnimationBuilder();
       this.needsAnimationReload = false;
       this.boneSnapshots = new HashMap();
@@ -67,7 +67,7 @@ public class GeoAnimationController {
    }
 
    private IGeoAnimatableModel getModel(GeoAnimatable geoAnimatable) {
-      for (GeoModelFetcher geoModelFetcher : (Iterable<GeoModelFetcher>)(modelFetchers)) {
+      for (GeoModelFetcher geoModelFetcher : modelFetchers) {
          IGeoAnimatableModel geoAnimatableModel = (IGeoAnimatableModel)geoModelFetcher.apply(geoAnimatable);
          if (geoAnimatableModel != null) {
             return geoAnimatableModel;
@@ -86,9 +86,7 @@ public class GeoAnimationController {
       this.executedKeyFrames.clear();
    }
 
-
    private void saveSnapshotsForAnimation(GeoAnimation geoAnimation, HashMap map) {
-
       for (Pair pair : (Iterable<Pair>)(map.values())) {
          if (geoAnimation != null && geoAnimation.boneAnimations != null) {
             if (geoAnimation.boneAnimations.stream().anyMatch(obj -> ((GeoBoneAnimation)obj).boneName.equals(((IGeoBone)pair.getLeft()).getName()))) {
@@ -100,7 +98,7 @@ public class GeoAnimationController {
 
    public GeoAnimationController(GeoAnimatable geoAnimatable, String str, float f, GeoEasingType geoEasingType, long l, GeoAnimationPredicate geoAnimationPredicate) {
       this.boneAnimationQueues = new HashMap();
-      this.animationQueue = new LinkedList();
+      this.animationQueue = new LinkedList<>();
       this.currentAnimationBuilder = new GeoAnimationBuilder();
       this.needsAnimationReload = false;
       this.boneSnapshots = new HashMap();
@@ -156,9 +154,9 @@ public class GeoAnimationController {
 
          this.needsAnimationReload = false;
          return 0.0;
-      } else {
-         return this.animationSpeed * Math.max(d - this.tickOffset, 0.0);
       }
+
+      return this.animationSpeed * Math.max(d - this.tickOffset, 0.0);
    }
 
    public void setCustomInstructionListener(GeoCustomInstructionListener listener) {
@@ -211,7 +209,7 @@ public class GeoAnimationController {
 
    public GeoAnimationController(GeoAnimatable geoAnimatable, String str, float f, GeoAnimationPredicate geoAnimationPredicate) {
       this.boneAnimationQueues = new HashMap();
-      this.animationQueue = new LinkedList();
+      this.animationQueue = new LinkedList<>();
       this.currentAnimationBuilder = new GeoAnimationBuilder();
       this.needsAnimationReload = false;
       this.boneSnapshots = new HashMap();
@@ -275,103 +273,103 @@ public class GeoAnimationController {
    private void processCurrentAnimation(double d, double d2, MolangParser molangParser, boolean flag) {
       if (!assertionsDisabled && this.currentAnimation == null) {
          throw new AssertionError();
-      } else {
-         if (d >= this.currentAnimation.animationLength) {
-            this.resetEventKeyFrames();
-            if (!this.currentAnimation.loop) {
-               if (((GeoAnimation)this.animationQueue.peek()) == null) {
-                  this.animationState = GeoAnimationState.Stopped;
-                  return;
-               }
+      }
 
-               this.animationState = GeoAnimationState.Transitioning;
-               this.needsAnimationReload = true;
-               this.currentAnimation = (GeoAnimation)this.animationQueue.peek();
-            } else {
-               this.needsAnimationReload = true;
-               d = this.adjustTick(d2);
+      if (d >= this.currentAnimation.animationLength) {
+         this.resetEventKeyFrames();
+         if (!this.currentAnimation.loop) {
+            if ((this.animationQueue.peek()) == null) {
+               this.animationState = GeoAnimationState.Stopped;
+               return;
+            }
+
+            this.animationState = GeoAnimationState.Transitioning;
+            this.needsAnimationReload = true;
+            this.currentAnimation = this.animationQueue.peek();
+         } else {
+            this.needsAnimationReload = true;
+            d = this.adjustTick(d2);
+         }
+      }
+
+      this.setAnimTime(molangParser, d);
+
+      for (GeoBoneAnimation geoBoneAnimation : (Iterable<GeoBoneAnimation>)(this.currentAnimation.boneAnimations)) {
+         GeoBoneAnimationQueue geoBoneAnimationQueue = (GeoBoneAnimationQueue)this.boneAnimationQueues.get(geoBoneAnimation.boneName);
+         if (geoBoneAnimationQueue == null) {
+            if (flag) {
+               throw new RuntimeException("Could not find bone: " + geoBoneAnimation.boneName);
+            }
+         } else {
+            GeoVectorKeyFrameList rotationKeyFrames = geoBoneAnimation.rotationKeyFrames;
+            GeoVectorKeyFrameList positionKeyFrames = geoBoneAnimation.positionKeyFrames;
+            GeoVectorKeyFrameList scaleKeyFrames = geoBoneAnimation.scaleKeyFrames;
+            if (!rotationKeyFrames.xKeyFrames.isEmpty()) {
+               GeoAnimationAxis geoAnimationAxis = GeoAnimationAxis.X;
+               List xKeyFrames = rotationKeyFrames.xKeyFrames;
+               geoBoneAnimationQueue.rotationXQueue.add(this.getAnimationPointAtTick(xKeyFrames, d, true, geoAnimationAxis));
+               GeoAnimationAxis geoAnimationAxis2 = GeoAnimationAxis.Y;
+               List yKeyFrames = rotationKeyFrames.yKeyFrames;
+               geoBoneAnimationQueue.rotationYQueue.add(this.getAnimationPointAtTick(yKeyFrames, d, true, geoAnimationAxis2));
+               GeoAnimationAxis geoAnimationAxis3 = GeoAnimationAxis.Z;
+               List zKeyFrames = rotationKeyFrames.zKeyFrames;
+               geoBoneAnimationQueue.rotationZQueue.add(this.getAnimationPointAtTick(zKeyFrames, d, true, geoAnimationAxis3));
+            }
+
+            if (!positionKeyFrames.xKeyFrames.isEmpty()) {
+               GeoAnimationAxis geoAnimationAxis4 = GeoAnimationAxis.X;
+               List xKeyFrames2 = positionKeyFrames.xKeyFrames;
+               geoBoneAnimationQueue.positionXQueue.add(this.getAnimationPointAtTick(xKeyFrames2, d, false, geoAnimationAxis4));
+               GeoAnimationAxis geoAnimationAxis5 = GeoAnimationAxis.Y;
+               List yKeyFrames2 = positionKeyFrames.yKeyFrames;
+               geoBoneAnimationQueue.positionYQueue.add(this.getAnimationPointAtTick(yKeyFrames2, d, false, geoAnimationAxis5));
+               GeoAnimationAxis geoAnimationAxis6 = GeoAnimationAxis.Z;
+               List zKeyFrames2 = positionKeyFrames.zKeyFrames;
+               geoBoneAnimationQueue.positionZQueue.add(this.getAnimationPointAtTick(zKeyFrames2, d, false, geoAnimationAxis6));
+            }
+
+            if (!scaleKeyFrames.xKeyFrames.isEmpty()) {
+               GeoAnimationAxis geoAnimationAxis7 = GeoAnimationAxis.X;
+               List xKeyFrames3 = scaleKeyFrames.xKeyFrames;
+               geoBoneAnimationQueue.scaleXQueue.add(this.getAnimationPointAtTick(xKeyFrames3, d, false, geoAnimationAxis7));
+               GeoAnimationAxis geoAnimationAxis8 = GeoAnimationAxis.Y;
+               List yKeyFrames3 = scaleKeyFrames.yKeyFrames;
+               geoBoneAnimationQueue.scaleYQueue.add(this.getAnimationPointAtTick(yKeyFrames3, d, false, geoAnimationAxis8));
+               GeoAnimationAxis geoAnimationAxis9 = GeoAnimationAxis.Z;
+               List zKeyFrames3 = scaleKeyFrames.zKeyFrames;
+               geoBoneAnimationQueue.scaleZQueue.add(this.getAnimationPointAtTick(zKeyFrames3, d, false, geoAnimationAxis9));
+            }
+         }
+      }
+
+      if (this.soundListener != null || this.particleListener != null || this.customInstructionListener != null) {
+         for (GeoEventKeyFrame geoEventKeyFrame : (Iterable<GeoEventKeyFrame>)(this.currentAnimation.soundKeyFrames)) {
+            if (!this.executedKeyFrames.contains(geoEventKeyFrame) && d >= geoEventKeyFrame.getStartTick()) {
+               SoundKeyframeEvent soundKeyframeEvent = new SoundKeyframeEvent(this.animatable, d, (String)geoEventKeyFrame.getEventData(), this);
+               this.soundListener.playSound(soundKeyframeEvent);
+               this.executedKeyFrames.add(geoEventKeyFrame);
             }
          }
 
-         this.setAnimTime(molangParser, d);
-
-         for (GeoBoneAnimation geoBoneAnimation : (Iterable<GeoBoneAnimation>)(this.currentAnimation.boneAnimations)) {
-            GeoBoneAnimationQueue geoBoneAnimationQueue = (GeoBoneAnimationQueue)this.boneAnimationQueues.get(geoBoneAnimation.boneName);
-            if (geoBoneAnimationQueue == null) {
-               if (flag) {
-                  throw new RuntimeException("Could not find bone: " + geoBoneAnimation.boneName);
-               }
-            } else {
-               GeoVectorKeyFrameList rotationKeyFrames = geoBoneAnimation.rotationKeyFrames;
-               GeoVectorKeyFrameList positionKeyFrames = geoBoneAnimation.positionKeyFrames;
-               GeoVectorKeyFrameList scaleKeyFrames = geoBoneAnimation.scaleKeyFrames;
-               if (!rotationKeyFrames.xKeyFrames.isEmpty()) {
-                  GeoAnimationAxis geoAnimationAxis = GeoAnimationAxis.X;
-                  List xKeyFrames = rotationKeyFrames.xKeyFrames;
-                  geoBoneAnimationQueue.rotationXQueue.add(this.getAnimationPointAtTick(xKeyFrames, d, true, geoAnimationAxis));
-                  GeoAnimationAxis geoAnimationAxis2 = GeoAnimationAxis.Y;
-                  List yKeyFrames = rotationKeyFrames.yKeyFrames;
-                  geoBoneAnimationQueue.rotationYQueue.add(this.getAnimationPointAtTick(yKeyFrames, d, true, geoAnimationAxis2));
-                  GeoAnimationAxis geoAnimationAxis3 = GeoAnimationAxis.Z;
-                  List zKeyFrames = rotationKeyFrames.zKeyFrames;
-                  geoBoneAnimationQueue.rotationZQueue.add(this.getAnimationPointAtTick(zKeyFrames, d, true, geoAnimationAxis3));
-               }
-
-               if (!positionKeyFrames.xKeyFrames.isEmpty()) {
-                  GeoAnimationAxis geoAnimationAxis4 = GeoAnimationAxis.X;
-                  List xKeyFrames2 = positionKeyFrames.xKeyFrames;
-                  geoBoneAnimationQueue.positionXQueue.add(this.getAnimationPointAtTick(xKeyFrames2, d, false, geoAnimationAxis4));
-                  GeoAnimationAxis geoAnimationAxis5 = GeoAnimationAxis.Y;
-                  List yKeyFrames2 = positionKeyFrames.yKeyFrames;
-                  geoBoneAnimationQueue.positionYQueue.add(this.getAnimationPointAtTick(yKeyFrames2, d, false, geoAnimationAxis5));
-                  GeoAnimationAxis geoAnimationAxis6 = GeoAnimationAxis.Z;
-                  List zKeyFrames2 = positionKeyFrames.zKeyFrames;
-                  geoBoneAnimationQueue.positionZQueue.add(this.getAnimationPointAtTick(zKeyFrames2, d, false, geoAnimationAxis6));
-               }
-
-               if (!scaleKeyFrames.xKeyFrames.isEmpty()) {
-                  GeoAnimationAxis geoAnimationAxis7 = GeoAnimationAxis.X;
-                  List xKeyFrames3 = scaleKeyFrames.xKeyFrames;
-                  geoBoneAnimationQueue.scaleXQueue.add(this.getAnimationPointAtTick(xKeyFrames3, d, false, geoAnimationAxis7));
-                  GeoAnimationAxis geoAnimationAxis8 = GeoAnimationAxis.Y;
-                  List yKeyFrames3 = scaleKeyFrames.yKeyFrames;
-                  geoBoneAnimationQueue.scaleYQueue.add(this.getAnimationPointAtTick(yKeyFrames3, d, false, geoAnimationAxis8));
-                  GeoAnimationAxis geoAnimationAxis9 = GeoAnimationAxis.Z;
-                  List zKeyFrames3 = scaleKeyFrames.zKeyFrames;
-                  geoBoneAnimationQueue.scaleZQueue.add(this.getAnimationPointAtTick(zKeyFrames3, d, false, geoAnimationAxis9));
-               }
+         for (GeoParticleEventKeyFrame geoParticleEventKeyFrame : (Iterable<GeoParticleEventKeyFrame>)(this.currentAnimation.particleKeyFrames)) {
+            if (!this.executedKeyFrames.contains(geoParticleEventKeyFrame) && d >= geoParticleEventKeyFrame.getStartTick()) {
+               ParticleKeyframeEvent particleKeyframeEvent = new ParticleKeyframeEvent(this.animatable, d, geoParticleEventKeyFrame.effect, geoParticleEventKeyFrame.locator, geoParticleEventKeyFrame.script, this);
+               this.particleListener.summonParticle(particleKeyframeEvent);
+               this.executedKeyFrames.add(geoParticleEventKeyFrame);
             }
          }
 
-         if (this.soundListener != null || this.particleListener != null || this.customInstructionListener != null) {
-            for (GeoEventKeyFrame geoEventKeyFrame : (Iterable<GeoEventKeyFrame>)(this.currentAnimation.soundKeyFrames)) {
-               if (!this.executedKeyFrames.contains(geoEventKeyFrame) && d >= geoEventKeyFrame.getStartTick()) {
-                  SoundKeyframeEvent soundKeyframeEvent = new SoundKeyframeEvent(this.animatable, d, (String)geoEventKeyFrame.getEventData(), this);
-                  this.soundListener.playSound(soundKeyframeEvent);
-                  this.executedKeyFrames.add(geoEventKeyFrame);
-               }
-            }
-
-            for (GeoParticleEventKeyFrame geoParticleEventKeyFrame : (Iterable<GeoParticleEventKeyFrame>)(this.currentAnimation.particleKeyFrames)) {
-               if (!this.executedKeyFrames.contains(geoParticleEventKeyFrame) && d >= geoParticleEventKeyFrame.getStartTick()) {
-                  ParticleKeyframeEvent particleKeyframeEvent = new ParticleKeyframeEvent(this.animatable, d, geoParticleEventKeyFrame.effect, geoParticleEventKeyFrame.locator, geoParticleEventKeyFrame.script, this);
-                  this.particleListener.summonParticle(particleKeyframeEvent);
-                  this.executedKeyFrames.add(geoParticleEventKeyFrame);
-               }
-            }
-
-            for (GeoEventKeyFrame geoEventKeyFrame2 : (Iterable<GeoEventKeyFrame>)(this.currentAnimation.customInstructionKeyframes)) {
-               if (!this.executedKeyFrames.contains(geoEventKeyFrame2) && d >= geoEventKeyFrame2.getStartTick()) {
-                  CustomInstructionKeyframeEvent event = new CustomInstructionKeyframeEvent(this.animatable, d, (String)geoEventKeyFrame2.getEventData(), this);
-                  this.customInstructionListener.executeInstruction(event);
-                  this.executedKeyFrames.add(geoEventKeyFrame2);
-               }
+         for (GeoEventKeyFrame geoEventKeyFrame2 : (Iterable<GeoEventKeyFrame>)(this.currentAnimation.customInstructionKeyframes)) {
+            if (!this.executedKeyFrames.contains(geoEventKeyFrame2) && d >= geoEventKeyFrame2.getStartTick()) {
+               CustomInstructionKeyframeEvent event = new CustomInstructionKeyframeEvent(this.animatable, d, (String)geoEventKeyFrame2.getEventData(), this);
+               this.customInstructionListener.executeInstruction(event);
+               this.executedKeyFrames.add(geoEventKeyFrame2);
             }
          }
+      }
 
-         if (this.transitionLengthTicks == 0.0 && this.needsAnimationReload && this.animationState == GeoAnimationState.Transitioning) {
-            this.currentAnimation = (GeoAnimation)this.animationQueue.poll();
-         }
+      if (this.transitionLengthTicks == 0.0 && this.needsAnimationReload && this.animationState == GeoAnimationState.Transitioning) {
+         this.currentAnimation = this.animationQueue.poll();
       }
    }
 
@@ -405,105 +403,96 @@ public class GeoAnimationController {
 
       if (!assertionsDisabled && !(d >= 0.0)) {
          throw new AssertionError("GeckoLib: Tick was less than zero");
-      } else {
-         if (this.testAnimationPredicate(geoAnimationEvent) != GeoPlayState.STOP && (this.currentAnimation != null || this.animationQueue.size() != 0)) {
-            if (!this.justStartedTransition || !this.needsAnimationReload && !this.justStopped) {
-               if (this.currentAnimation == null && this.animationQueue.size() != 0) {
-                  this.needsAnimationReload = true;
-                  this.animationState = GeoAnimationState.Transitioning;
-                  this.justStartedTransition = true;
-                  this.shouldResetTick = false;
-                  d = this.adjustTick(d);
-               } else if (this.animationState != GeoAnimationState.Transitioning) {
-                  this.animationState = GeoAnimationState.Running;
-               }
-            } else {
-               this.justStopped = false;
+      }
+
+      if (this.testAnimationPredicate(geoAnimationEvent) != GeoPlayState.STOP && (this.currentAnimation != null || this.animationQueue.size() != 0)) {
+         if (!this.justStartedTransition || !this.needsAnimationReload && !this.justStopped) {
+            if (this.currentAnimation == null && this.animationQueue.size() != 0) {
+               this.needsAnimationReload = true;
+               this.animationState = GeoAnimationState.Transitioning;
+               this.justStartedTransition = true;
+               this.shouldResetTick = false;
                d = this.adjustTick(d);
+            } else if (this.animationState != GeoAnimationState.Transitioning) {
+               this.animationState = GeoAnimationState.Running;
+            }
+         } else {
+            this.justStopped = false;
+            d = this.adjustTick(d);
+         }
+
+         if (this.animationState == GeoAnimationState.Transitioning) {
+            if (d == 0.0 || this.isJustStarting) {
+               this.justStartedTransition = false;
+               this.currentAnimation = this.animationQueue.poll();
+               this.resetEventKeyFrames();
+               this.saveSnapshotsForAnimation(this.currentAnimation, map);
             }
 
-            if (this.animationState == GeoAnimationState.Transitioning) {
-               if (d == 0.0 || this.isJustStarting) {
-                  this.justStartedTransition = false;
-                  this.currentAnimation = (GeoAnimation)this.animationQueue.poll();
-                  this.resetEventKeyFrames();
-                  this.saveSnapshotsForAnimation(this.currentAnimation, map);
-               }
+            if (this.currentAnimation != null) {
+               this.setAnimTime(molangParser, 0.0);
 
-               if (this.currentAnimation != null) {
-                  this.setAnimTime(molangParser, 0.0);
+               for (GeoBoneAnimation geoBoneAnimation : (Iterable<GeoBoneAnimation>)(this.currentAnimation.boneAnimations)) {
+                  GeoBoneAnimationQueue geoBoneAnimationQueue = (GeoBoneAnimationQueue)this.boneAnimationQueues.get(geoBoneAnimation.boneName);
+                  GeoBoneSnapshot geoBoneSnapshot = (GeoBoneSnapshot)this.boneSnapshots.get(geoBoneAnimation.boneName);
+                  Optional optional = list.stream().filter(obj -> ((IGeoBone)obj).getName().equals(geoBoneAnimation.boneName)).findFirst();
+                  if (!optional.isPresent()) {
+                     if (flag) {
+                        throw new RuntimeException("Could not find bone: " + geoBoneAnimation.boneName);
+                     }
+                  } else {
+                     GeoBoneSnapshot initialSnapshot = ((IGeoBone)optional.get()).getInitialSnapshot();
+                     if (!assertionsDisabled && geoBoneSnapshot == null) {
+                        throw new AssertionError("Bone snapshot was null");
+                     }
 
-                  for (GeoBoneAnimation geoBoneAnimation : (Iterable<GeoBoneAnimation>)(this.currentAnimation.boneAnimations)) {
-                     GeoBoneAnimationQueue geoBoneAnimationQueue = (GeoBoneAnimationQueue)this.boneAnimationQueues.get(geoBoneAnimation.boneName);
-                     GeoBoneSnapshot geoBoneSnapshot = (GeoBoneSnapshot)this.boneSnapshots.get(geoBoneAnimation.boneName);
-                     Optional optional = list.stream().filter(obj -> ((IGeoBone)obj).getName().equals(geoBoneAnimation.boneName)).findFirst();
-                     if (!optional.isPresent()) {
-                        if (flag) {
-                           throw new RuntimeException("Could not find bone: " + geoBoneAnimation.boneName);
-                        }
-                     } else {
-                        GeoBoneSnapshot initialSnapshot = ((IGeoBone)optional.get()).getInitialSnapshot();
-                        if (!assertionsDisabled && geoBoneSnapshot == null) {
-                           throw new AssertionError("Bone snapshot was null");
-                        }
+                     GeoVectorKeyFrameList rotationKeyFrames = geoBoneAnimation.rotationKeyFrames;
+                     GeoVectorKeyFrameList positionKeyFrames = geoBoneAnimation.positionKeyFrames;
+                     GeoVectorKeyFrameList scaleKeyFrames = geoBoneAnimation.scaleKeyFrames;
+                     if (!rotationKeyFrames.xKeyFrames.isEmpty()) {
+                        GeoAnimationAxis geoAnimationAxis = GeoAnimationAxis.X;
+                        GeoAnimationPoint animationPointAtTick = this.getAnimationPointAtTick(rotationKeyFrames.xKeyFrames, 0.0, true, geoAnimationAxis);
+                        GeoAnimationAxis geoAnimationAxis2 = GeoAnimationAxis.Y;
+                        GeoAnimationPoint animationPointAtTick2 = this.getAnimationPointAtTick(rotationKeyFrames.yKeyFrames, 0.0, true, geoAnimationAxis2);
+                        GeoAnimationAxis geoAnimationAxis3 = GeoAnimationAxis.Z;
+                        GeoAnimationPoint animationPointAtTick3 = this.getAnimationPointAtTick(rotationKeyFrames.zKeyFrames, 0.0, true, geoAnimationAxis3);
+                        geoBoneAnimationQueue.rotationXQueue.add(new GeoAnimationPoint((AnimationKeyframe)null, d, this.transitionLengthTicks, geoBoneSnapshot.rotationValueX - initialSnapshot.rotationValueX, animationPointAtTick.animationStartValue.doubleValue()));
+                        geoBoneAnimationQueue.rotationYQueue.add(new GeoAnimationPoint((AnimationKeyframe)null, d, this.transitionLengthTicks, geoBoneSnapshot.rotationValueY - initialSnapshot.rotationValueY, animationPointAtTick2.animationStartValue.doubleValue()));
+                        geoBoneAnimationQueue.rotationZQueue.add(new GeoAnimationPoint((AnimationKeyframe)null, d, this.transitionLengthTicks, geoBoneSnapshot.rotationValueZ - initialSnapshot.rotationValueZ, animationPointAtTick3.animationStartValue.doubleValue()));
+                     }
 
-                        GeoVectorKeyFrameList rotationKeyFrames = geoBoneAnimation.rotationKeyFrames;
-                        GeoVectorKeyFrameList positionKeyFrames = geoBoneAnimation.positionKeyFrames;
-                        GeoVectorKeyFrameList scaleKeyFrames = geoBoneAnimation.scaleKeyFrames;
-                        if (!rotationKeyFrames.xKeyFrames.isEmpty()) {
-                           GeoAnimationAxis geoAnimationAxis = GeoAnimationAxis.X;
-                           double d4 = 0.0;
-                           GeoAnimationPoint animationPointAtTick = this.getAnimationPointAtTick(rotationKeyFrames.xKeyFrames, d4, true, geoAnimationAxis);
-                           GeoAnimationAxis geoAnimationAxis2 = GeoAnimationAxis.Y;
-                           double d5 = 0.0;
-                           GeoAnimationPoint animationPointAtTick2 = this.getAnimationPointAtTick(rotationKeyFrames.yKeyFrames, d5, true, geoAnimationAxis2);
-                           GeoAnimationAxis geoAnimationAxis3 = GeoAnimationAxis.Z;
-                           double d6 = 0.0;
-                           GeoAnimationPoint animationPointAtTick3 = this.getAnimationPointAtTick(rotationKeyFrames.zKeyFrames, d6, true, geoAnimationAxis3);
-                           geoBoneAnimationQueue.rotationXQueue.add(new GeoAnimationPoint((AnimationKeyframe)null, d, this.transitionLengthTicks, geoBoneSnapshot.rotationValueX - initialSnapshot.rotationValueX, animationPointAtTick.animationStartValue.doubleValue()));
-                           geoBoneAnimationQueue.rotationYQueue.add(new GeoAnimationPoint((AnimationKeyframe)null, d, this.transitionLengthTicks, geoBoneSnapshot.rotationValueY - initialSnapshot.rotationValueY, animationPointAtTick2.animationStartValue.doubleValue()));
-                           geoBoneAnimationQueue.rotationZQueue.add(new GeoAnimationPoint((AnimationKeyframe)null, d, this.transitionLengthTicks, geoBoneSnapshot.rotationValueZ - initialSnapshot.rotationValueZ, animationPointAtTick3.animationStartValue.doubleValue()));
-                        }
+                     if (!positionKeyFrames.xKeyFrames.isEmpty()) {
+                        GeoAnimationAxis geoAnimationAxis4 = GeoAnimationAxis.X;
+                        GeoAnimationPoint animationPointAtTick4 = this.getAnimationPointAtTick(positionKeyFrames.xKeyFrames, 0.0, false, geoAnimationAxis4);
+                        GeoAnimationAxis geoAnimationAxis5 = GeoAnimationAxis.Y;
+                        GeoAnimationPoint animationPointAtTick5 = this.getAnimationPointAtTick(positionKeyFrames.yKeyFrames, 0.0, false, geoAnimationAxis5);
+                        GeoAnimationAxis geoAnimationAxis6 = GeoAnimationAxis.Z;
+                        GeoAnimationPoint animationPointAtTick6 = this.getAnimationPointAtTick(positionKeyFrames.zKeyFrames, 0.0, false, geoAnimationAxis6);
+                        geoBoneAnimationQueue.positionXQueue.add(new GeoAnimationPoint((AnimationKeyframe)null, d, this.transitionLengthTicks, geoBoneSnapshot.positionOffsetX, animationPointAtTick4.animationStartValue.doubleValue()));
+                        geoBoneAnimationQueue.positionYQueue.add(new GeoAnimationPoint((AnimationKeyframe)null, d, this.transitionLengthTicks, geoBoneSnapshot.positionOffsetY, animationPointAtTick5.animationStartValue.doubleValue()));
+                        geoBoneAnimationQueue.positionZQueue.add(new GeoAnimationPoint((AnimationKeyframe)null, d, this.transitionLengthTicks, geoBoneSnapshot.positionOffsetZ, animationPointAtTick6.animationStartValue.doubleValue()));
+                     }
 
-                        if (!positionKeyFrames.xKeyFrames.isEmpty()) {
-                           GeoAnimationAxis geoAnimationAxis4 = GeoAnimationAxis.X;
-                           double d7 = 0.0;
-                           GeoAnimationPoint animationPointAtTick4 = this.getAnimationPointAtTick(positionKeyFrames.xKeyFrames, d7, false, geoAnimationAxis4);
-                           GeoAnimationAxis geoAnimationAxis5 = GeoAnimationAxis.Y;
-                           double d8 = 0.0;
-                           GeoAnimationPoint animationPointAtTick5 = this.getAnimationPointAtTick(positionKeyFrames.yKeyFrames, d8, false, geoAnimationAxis5);
-                           GeoAnimationAxis geoAnimationAxis6 = GeoAnimationAxis.Z;
-                           double d9 = 0.0;
-                           GeoAnimationPoint animationPointAtTick6 = this.getAnimationPointAtTick(positionKeyFrames.zKeyFrames, d9, false, geoAnimationAxis6);
-                           geoBoneAnimationQueue.positionXQueue.add(new GeoAnimationPoint((AnimationKeyframe)null, d, this.transitionLengthTicks, geoBoneSnapshot.positionOffsetX, animationPointAtTick4.animationStartValue.doubleValue()));
-                           geoBoneAnimationQueue.positionYQueue.add(new GeoAnimationPoint((AnimationKeyframe)null, d, this.transitionLengthTicks, geoBoneSnapshot.positionOffsetY, animationPointAtTick5.animationStartValue.doubleValue()));
-                           geoBoneAnimationQueue.positionZQueue.add(new GeoAnimationPoint((AnimationKeyframe)null, d, this.transitionLengthTicks, geoBoneSnapshot.positionOffsetZ, animationPointAtTick6.animationStartValue.doubleValue()));
-                        }
-
-                        if (!scaleKeyFrames.xKeyFrames.isEmpty()) {
-                           GeoAnimationAxis geoAnimationAxis7 = GeoAnimationAxis.X;
-                           double d10 = 0.0;
-                           GeoAnimationPoint animationPointAtTick7 = this.getAnimationPointAtTick(scaleKeyFrames.xKeyFrames, d10, false, geoAnimationAxis7);
-                           GeoAnimationAxis geoAnimationAxis8 = GeoAnimationAxis.Y;
-                           double d11 = 0.0;
-                           GeoAnimationPoint animationPointAtTick8 = this.getAnimationPointAtTick(scaleKeyFrames.yKeyFrames, d11, false, geoAnimationAxis8);
-                           GeoAnimationAxis geoAnimationAxis9 = GeoAnimationAxis.Z;
-                           double d12 = 0.0;
-                           GeoAnimationPoint animationPointAtTick9 = this.getAnimationPointAtTick(scaleKeyFrames.zKeyFrames, d12, false, geoAnimationAxis9);
-                           geoBoneAnimationQueue.scaleXQueue.add(new GeoAnimationPoint((AnimationKeyframe)null, d, this.transitionLengthTicks, geoBoneSnapshot.scaleValueX, animationPointAtTick7.animationStartValue.doubleValue()));
-                           geoBoneAnimationQueue.scaleYQueue.add(new GeoAnimationPoint((AnimationKeyframe)null, d, this.transitionLengthTicks, geoBoneSnapshot.scaleValueY, animationPointAtTick8.animationStartValue.doubleValue()));
-                           geoBoneAnimationQueue.scaleZQueue.add(new GeoAnimationPoint((AnimationKeyframe)null, d, this.transitionLengthTicks, geoBoneSnapshot.scaleValueZ, animationPointAtTick9.animationStartValue.doubleValue()));
-                        }
+                     if (!scaleKeyFrames.xKeyFrames.isEmpty()) {
+                        GeoAnimationAxis geoAnimationAxis7 = GeoAnimationAxis.X;
+                        GeoAnimationPoint animationPointAtTick7 = this.getAnimationPointAtTick(scaleKeyFrames.xKeyFrames, 0.0, false, geoAnimationAxis7);
+                        GeoAnimationAxis geoAnimationAxis8 = GeoAnimationAxis.Y;
+                        GeoAnimationPoint animationPointAtTick8 = this.getAnimationPointAtTick(scaleKeyFrames.yKeyFrames, 0.0, false, geoAnimationAxis8);
+                        GeoAnimationAxis geoAnimationAxis9 = GeoAnimationAxis.Z;
+                        GeoAnimationPoint animationPointAtTick9 = this.getAnimationPointAtTick(scaleKeyFrames.zKeyFrames, 0.0, false, geoAnimationAxis9);
+                        geoBoneAnimationQueue.scaleXQueue.add(new GeoAnimationPoint((AnimationKeyframe)null, d, this.transitionLengthTicks, geoBoneSnapshot.scaleValueX, animationPointAtTick7.animationStartValue.doubleValue()));
+                        geoBoneAnimationQueue.scaleYQueue.add(new GeoAnimationPoint((AnimationKeyframe)null, d, this.transitionLengthTicks, geoBoneSnapshot.scaleValueY, animationPointAtTick8.animationStartValue.doubleValue()));
+                        geoBoneAnimationQueue.scaleZQueue.add(new GeoAnimationPoint((AnimationKeyframe)null, d, this.transitionLengthTicks, geoBoneSnapshot.scaleValueZ, animationPointAtTick9.animationStartValue.doubleValue()));
                      }
                   }
                }
-            } else if (this.getAnimationState() == GeoAnimationState.Running) {
-               this.processCurrentAnimation(d, d, molangParser, flag);
             }
-         } else {
-            this.animationState = GeoAnimationState.Stopped;
-            this.justStopped = true;
+         } else if (this.getAnimationState() == GeoAnimationState.Running) {
+            this.processCurrentAnimation(d, d, molangParser, flag);
          }
+      } else {
+         this.animationState = GeoAnimationState.Stopped;
+         this.justStopped = true;
       }
    }
 
@@ -528,7 +517,4 @@ public class GeoAnimationController {
          this.boneAnimationQueues.put(geoBone.getName(), new GeoBoneAnimationQueue(geoBone));
       }
    }
-
-
-
 }

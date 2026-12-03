@@ -37,7 +37,7 @@ public class InventoryClicker extends Module implements TickListener, InventoryC
    private boolean wasHotbarFullForHoveredItem;
 
    public InventoryClicker() {
-       super("InventoryClicker", "AutomatischesInventarKlicken", new Color(119, 234, 247), Categorys.LEGIT);
+      super("InventoryClicker", "AutomatischesInventarKlicken", new Color(119, 234, 247), Categorys.LEGIT);
       this.cps = new RandomizedRangeSettings(this, " CPS", 16.0, 17.0, 0.0, 40.0, 0);
       this.cpsRecalculateDelay = (new RandomizedRangeSettings(this, " CPS recalculate delay", 3.0, 8.0, 0.0, 30.0, 0)).withoutNotInARow();
       this.dcps = new RandomizedRangeSettings(this, " DCPS", 3.0, 5.0, 0.0, 20.0, 0);
@@ -49,9 +49,7 @@ public class InventoryClicker extends Module implements TickListener, InventoryC
       this.rightClick = new BooleanValue(this, "RightClick", false);
       this.forceClickOnItem = new BooleanValue(this, "ForceClickOnItem", false);
       this.onlyOnShiftClick = new BooleanValue(this, "OnlyOnShiftClick", true);
-      BooleanValue booleanValue = new BooleanValue(this, "OnlyOnLeftClick", true);
-      BooleanValue onlyOnShiftClick2 = this.onlyOnShiftClick;
-      this.onlyOnLeftClick = (BooleanValue)booleanValue.withVisibility(() -> onlyOnShiftClick2.getValue());
+      this.onlyOnLeftClick = (BooleanValue)new BooleanValue(this, "OnlyOnLeftClick", true).withVisibility(this.onlyOnShiftClick::getValue);
       this.wasHotbarFullForHoveredItem = false;
    }
 
@@ -153,29 +151,28 @@ public class InventoryClicker extends Module implements TickListener, InventoryC
          ItemStack stack = slot.getStack();
          if (stack == null) {
             return false;
-         } else {
-            for (int i = 36; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
-               if (slot.equals(mc.thePlayer.inventoryContainer.getSlot(i))) {
-                  return false;
-               }
-            }
-
-            for (int j = 36; j < mc.thePlayer.inventoryContainer.inventorySlots.size(); j++) {
-               ItemStack stack2 = mc.thePlayer.inventoryContainer.getSlot(j).getStack();
-               if (stack2 == null) {
-                  return false;
-               }
-
-               if (stack2.getItem().getClass().equals(stack.getItem().getClass()) && stack.isStackable() && stack2.stackSize < stack2.getMaxStackSize()) {
-                  return false;
-               }
-            }
-
-            return true;
          }
-      } else {
-         return false;
-      }
-   }
 
+         for (int i = 36; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
+            if (slot.equals(mc.thePlayer.inventoryContainer.getSlot(i))) {
+               return false;
+            }
+         }
+
+         for (int j = 36; j < mc.thePlayer.inventoryContainer.inventorySlots.size(); j++) {
+            ItemStack stack2 = mc.thePlayer.inventoryContainer.getSlot(j).getStack();
+            if (stack2 == null) {
+               return false;
+            }
+
+            if (stack2.getItem().getClass().equals(stack.getItem().getClass()) && stack.isStackable() && stack2.stackSize < stack2.getMaxStackSize()) {
+               return false;
+            }
+         }
+
+         return true;
+      }
+
+      return false;
+   }
 }

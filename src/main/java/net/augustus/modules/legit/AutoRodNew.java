@@ -100,7 +100,7 @@ public class AutoRodNew extends Module implements LoadWorldListener, MoveListene
    private AxisAlignedBB predictedTargetBox;
 
    public AutoRodNew() {
-       super("AutoRodNew", "AutomatischeAngel", new Color(203, 232, 162), Categorys.LEGIT);
+      super("AutoRodNew", "AutomatischeAngel", new Color(203, 232, 162), Categorys.LEGIT);
       this.rotations = new SettingGroup(this, "Rotations", true);
       this.maxTargetLookFovDiff = new DoubleValue(this, "MaxTargetLookFovDiff", 180.0, 20.0, 180.0, 0);
       this.fovYaw = (DoubleValue)(new DoubleValue(this, "FovYaw", 90.0, 0.0, 180.0, 0)).markVisualOnly();
@@ -120,9 +120,7 @@ public class AutoRodNew extends Module implements LoadWorldListener, MoveListene
       this.weaponWhitelist = new WeaponFilterSettings(this, "WeaponWhitelist");
       this.lookDownDisableSettings = new LookDownDisableSettings(this);
       this.esp = new BooleanValue(this, "ESP", true);
-      ColorSetting colorSetting = new ColorSetting(this, "ESPColor", Color.GREEN);
-      BooleanValue esp2 = this.esp;
-      this.espColor = (ColorSetting)colorSetting.withVisibility(() -> esp2.getValue());
+      this.espColor = (ColorSetting)new ColorSetting(this, "ESPColor", Color.GREEN).withVisibility(this.esp::getValue);
       this.blurShadowSettings = (new BlurShadowSettings(this)).disableBlurByDefault().withCustomShadowColor(Color.black);
       this.timeHelper = new TimeHelper();
       this.ticksSinceCast = 0;
@@ -212,8 +210,8 @@ public class AutoRodNew extends Module implements LoadWorldListener, MoveListene
             double d4 = clampedPosition.yCoord + (double)this.target.height / 1.7 - (vec.yCoord + (double)mc.thePlayer.getEyeHeight());
             double d5 = clampedPosition.zCoord - vec.zCoord;
             float f = (float)Math.toDegrees(Math.atan2(d5, d3)) - 90.0F;
-            double d6 = (double)MathHelper.sqrt_double(d3 * d3 + d5 * d5);
-            double distanceToEntity = (double)mc.thePlayer.getDistanceToEntity(this.target);
+            double d6 = MathHelper.sqrt_double(d3 * d3 + d5 * d5);
+            double distanceToEntity = mc.thePlayer.getDistanceToEntity(this.target);
             float f2 = (float)((double)((float)(-(Math.atan2(d4, d6) * 180.0 / Math.PI))) - 0.55F * Math.max(0.0, distanceToEntity - 3.0));
             Rotation rotation = this.rotationEngine.rotateTowards(f, f2, ClientManagers.rotationController.getPreviousRotation());
             ClientManagers.rotationController.requestRotation(rotation, (byte)0, this);
@@ -229,16 +227,16 @@ public class AutoRodNew extends Module implements LoadWorldListener, MoveListene
          EntityFishHook entityFishHook;
          entityFishHook = this.findOwnFishHook();
          if (entityFishHook == null && !this.rodCast && this.target.hurtTime < this.predictedFlightTicks && this.predictedTargetBox != null) {
-if (!(this.combat.getValue() && this.onlyRodIfNotInReach.getValue() && !this.isTargetOutOfReachDuringFlight())) {
-if (this.luckyThrow.getValue() || this.willCurrentRotationHitTarget()) {
-               event.addRightClicks((byte)1);
-               this.ticksSinceCast = 0;
-               this.rodCast = true;
-               this.needsFallbackSlotUpdate = true;
-               this.hookHitTarget = false;
+            if (!(this.combat.getValue() && this.onlyRodIfNotInReach.getValue() && !this.isTargetOutOfReachDuringFlight())) {
+               if (this.luckyThrow.getValue() || this.willCurrentRotationHitTarget()) {
+                  event.addRightClicks((byte)1);
+                  this.ticksSinceCast = 0;
+                  this.rodCast = true;
+                  this.needsFallbackSlotUpdate = true;
+                  this.hookHitTarget = false;
+               }
             }
-}
-}
+         }
 
          if (entityFishHook != null && this.rightClickIfRodOnTarget.getValue() && !this.rodCast && this.ticksSinceCast > 3 && this.pendingRightClickReel) {
             event.addRightClicks((byte)1);
@@ -257,7 +255,7 @@ if (this.luckyThrow.getValue() || this.willCurrentRotationHitTarget()) {
       EntityLivingBase target2 = this.target;
       ArrayList list2 = TrajectoryPredictionUtil.predictTargetPositions(mc.thePlayer, target2, ticksExisted3, n2);
       int n3 = Math.max(list.size(), list2.size());
-      double eyeHeight = (double)mc.thePlayer.getEyeHeight();
+      double eyeHeight = mc.thePlayer.getEyeHeight();
 
       for (int i = 0; i < n3; i++) {
          Vec3 vec = TrajectoryPredictionUtil.getClampedPosition(list, i).addVector(0.0, eyeHeight, 0.0);
@@ -288,8 +286,8 @@ if (this.luckyThrow.getValue() || this.willCurrentRotationHitTarget()) {
          if (entityFishHook != null) {
             BlockPos pos = new BlockPos(entityFishHook.posX, entityFishHook.posY + 0.5, entityFishHook.posZ);
             Vec3 positionEyes = mc.thePlayer.getPositionEyes(1.0F);
-            double distanceToEntityBox = (double)mc.thePlayer.getDistanceToEntityBox(this.target);
-            double distanceToEntityBox2 = (double)mc.thePlayer.getDistanceToEntityBox(entityFishHook);
+            double distanceToEntityBox = mc.thePlayer.getDistanceToEntityBox(this.target);
+            double distanceToEntityBox2 = mc.thePlayer.getDistanceToEntityBox(entityFishHook);
             Vec3 vec = new Vec3((double)((float)entityFishHook.serverPosX / 32.0F), (double)((float)entityFishHook.serverPosY / 32.0F), (double)((float)entityFishHook.serverPosZ / 32.0F));
             if (distanceToEntityBox2 > distanceToEntityBox
                || positionEyes.distanceTo(vec) > this.maxRodRange.getValue()
@@ -325,26 +323,26 @@ if (this.luckyThrow.getValue() || this.willCurrentRotationHitTarget()) {
       }
 
       if (this.selectedHotbarSlot == this.findRodHotbarSlot()) {
-if (mc.playerController.currentPlayerItem != this.findRodHotbarSlot()) {
-this.rodCast = false;
-}
-} else {
-this.rodCast = false;
-}
+         if (mc.playerController.currentPlayerItem != this.findRodHotbarSlot()) {
+            this.rodCast = false;
+         }
+      } else {
+         this.rodCast = false;
+      }
 
       if (mc.thePlayer.inventory.currentItem == this.findRodHotbarSlot() || this.combat.getValue()) {
-if (this.combat.getValue()) {
-if (this.selectedHotbarSlot != this.findRodHotbarSlot()) {
-if (this.hasActiveFishHook()) {
-            this.selectedHotbarSlot = this.getFallbackHotbarSlot();
-            this.rodCast = false;
+         if (this.combat.getValue()) {
+            if (this.selectedHotbarSlot != this.findRodHotbarSlot()) {
+               if (this.hasActiveFishHook()) {
+                  this.selectedHotbarSlot = this.getFallbackHotbarSlot();
+                  this.rodCast = false;
+               }
+            }
          }
-}
-}
-} else if (this.hasActiveFishHook()) {
-            this.selectedHotbarSlot = this.getFallbackHotbarSlot();
-            this.rodCast = false;
-         }
+      } else if (this.hasActiveFishHook()) {
+         this.selectedHotbarSlot = this.getFallbackHotbarSlot();
+         this.rodCast = false;
+      }
 
       this.ticksSinceCast++;
       if (this.target != null && !mc.thePlayer.isUsingItem()) {
@@ -495,20 +493,22 @@ if (this.hasActiveFishHook()) {
    private EntityFishHook findOwnFishHook() {
       if (mc.thePlayer != null && mc.thePlayer.fishEntity != null) {
          return mc.thePlayer.fishEntity;
-      } else if (mc.theWorld == null) {
-         return null;
-      } else {
-         for (Entity entity : (Iterable<Entity>)(mc.theWorld.loadedEntityList)) {
-            if (entity instanceof EntityFishHook) {
-               EntityFishHook entityFishHook = (EntityFishHook)entity;
-               if (entityFishHook.angler.getName().equals(mc.session.getUsername())) {
-                  return entityFishHook;
-               }
-            }
-         }
+      }
 
+      if (mc.theWorld == null) {
          return null;
       }
+
+      for (Entity entity : (Iterable<Entity>)(mc.theWorld.loadedEntityList)) {
+         if (entity instanceof EntityFishHook) {
+            EntityFishHook entityFishHook = (EntityFishHook)entity;
+            if (entityFishHook.angler.getName().equals(mc.session.getUsername())) {
+               return entityFishHook;
+            }
+         }
+      }
+
+      return null;
    }
 
    public int findRodHotbarSlot() {
@@ -521,38 +521,38 @@ if (this.hasActiveFishHook()) {
    private int getFallbackHotbarSlot() {
       if (!this.needsFallbackSlotUpdate) {
          return this.fallbackHotbarSlot;
-      } else {
-         this.needsFallbackSlotUpdate = false;
-         this.fallbackHotbarSlot = -1;
-         int n = this.findRodHotbarSlot();
-         if (SilentSlotManager.realHotbarSlot != n) {
-            this.fallbackHotbarSlot = SilentSlotManager.realHotbarSlot;
-         } else {
-            ContainerSlotQuery containerSlotQuery = ContainerSlotQuery.of(mc.thePlayer.inventoryContainer);
-            OptionalInt optionalInt = containerSlotQuery.fromSlot((byte)36).emptyOnly().findFirstSlotIndex();
-            if (optionalInt.isPresent()) {
-               this.fallbackHotbarSlot = optionalInt.getAsInt() - 36;
-            } else {
-               containerSlotQuery = ContainerSlotQuery.of(mc.thePlayer.inventoryContainer);
-               containerSlotQuery = containerSlotQuery.fromSlot((byte)36);
-               Predicate predicate = obj -> {
-                  return !(obj instanceof ItemFood) && !(obj instanceof ItemSkull);
-               };
-               OptionalInt optionalInt2 = containerSlotQuery.filterItem(predicate).findFirstSlotIndex();
-               if (optionalInt2.isPresent()) {
-                  this.fallbackHotbarSlot = optionalInt2.getAsInt() - 36;
-               } else {
-                  int n2 = 0;
+      }
 
-                  do {
-                     this.fallbackHotbarSlot = DefaultRandomGenerator.instance.nextInt((byte)0, (byte)8);
-                  } while (this.fallbackHotbarSlot == n && ++n2 < 10);
-               }
+      this.needsFallbackSlotUpdate = false;
+      this.fallbackHotbarSlot = -1;
+      int n = this.findRodHotbarSlot();
+      if (SilentSlotManager.realHotbarSlot != n) {
+         this.fallbackHotbarSlot = SilentSlotManager.realHotbarSlot;
+      } else {
+         ContainerSlotQuery containerSlotQuery = ContainerSlotQuery.of(mc.thePlayer.inventoryContainer);
+         OptionalInt optionalInt = containerSlotQuery.fromSlot((byte)36).emptyOnly().findFirstSlotIndex();
+         if (optionalInt.isPresent()) {
+            this.fallbackHotbarSlot = optionalInt.getAsInt() - 36;
+         } else {
+            containerSlotQuery = ContainerSlotQuery.of(mc.thePlayer.inventoryContainer);
+            containerSlotQuery = containerSlotQuery.fromSlot((byte)36);
+            Predicate predicate = obj -> {
+               return !(obj instanceof ItemFood) && !(obj instanceof ItemSkull);
+            };
+            OptionalInt optionalInt2 = containerSlotQuery.filterItem(predicate).findFirstSlotIndex();
+            if (optionalInt2.isPresent()) {
+               this.fallbackHotbarSlot = optionalInt2.getAsInt() - 36;
+            } else {
+               int n2 = 0;
+
+               do {
+                  this.fallbackHotbarSlot = DefaultRandomGenerator.instance.nextInt((byte)0, (byte)8);
+               } while (this.fallbackHotbarSlot == n && ++n2 < 10);
             }
          }
-
-         return this.fallbackHotbarSlot;
       }
+
+      return this.fallbackHotbarSlot;
    }
 
    public EntityLivingBase getTarget() {
@@ -578,5 +578,4 @@ if (this.hasActiveFishHook()) {
    private boolean isValidTargetState(Entity entity) {
       return !entity.isEating() || !this.ignoreEatingTargets.getValue();
    }
-
 }

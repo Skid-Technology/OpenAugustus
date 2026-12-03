@@ -10,17 +10,17 @@ public class DefaultRandomGenerator implements RandomNumberGenerator {
    public float nextSecureFloat(double min, double max) {
       if (min == max) {
          return (float)min;
-      } else {
-         if (min > max) {
-            double d3 = min;
-            min = max;
-            max = d3;
-         }
-
-         SecureRandom rand = new SecureRandom();
-         float f = (float)(max - min);
-         return (float)(min + (double)(rand.nextFloat() * f));
       }
+
+      if (min > max) {
+         double d3 = min;
+         min = max;
+         max = d3;
+      }
+
+      SecureRandom rand = new SecureRandom();
+      float f = (float)(max - min);
+      return (float)(min + (double)(rand.nextFloat() * f));
    }
 
    @Override
@@ -31,8 +31,7 @@ public class DefaultRandomGenerator implements RandomNumberGenerator {
    @Override
    public double nextRandomSin() {
       double d = Math.PI * 2;
-      double d2 = 0.0;
-      return Math.sin(instance.nextDouble(d2, d));
+      return Math.sin(instance.nextDouble(0.0, d));
    }
 
    @Override
@@ -47,15 +46,15 @@ public class DefaultRandomGenerator implements RandomNumberGenerator {
 
       if (min == max) {
          return min;
-      } else {
-         if (min > max) {
-            int n3 = min;
-            min = max;
-            max = n3;
-         }
-
-         return ThreadLocalRandom.current().nextInt(min, max + 1);
       }
+
+      if (min > max) {
+         int n3 = min;
+         min = max;
+         max = n3;
+      }
+
+      return ThreadLocalRandom.current().nextInt(min, max + 1);
    }
 
    @Override
@@ -64,7 +63,6 @@ public class DefaultRandomGenerator implements RandomNumberGenerator {
       l = (long)min;
       return this.nextLong(l, (long)max);
    }
-
 
    @Override
    public int nextInt(double min, double max) {
@@ -75,45 +73,45 @@ public class DefaultRandomGenerator implements RandomNumberGenerator {
    public long nextLong(long min, long max) {
       if (min == max) {
          return min;
-      } else {
-         if (min > max) {
-            long l3 = min;
-            min = max;
-            max = l3;
-         }
-
-         return ThreadLocalRandom.current().nextLong(min, max + 1L);
       }
+
+      if (min > max) {
+         long l3 = min;
+         min = max;
+         max = l3;
+      }
+
+      return ThreadLocalRandom.current().nextLong(min, max + 1L);
    }
 
    @Override
    public double nextDouble(double min, double max) {
       if (min == max) {
          return min;
-      } else {
-         if (min > max) {
-            double d3 = min;
-            min = max;
-            max = d3;
-         }
-
-         return ThreadLocalRandom.current().nextDouble(min, max);
       }
+
+      if (min > max) {
+         double d3 = min;
+         min = max;
+         max = d3;
+      }
+
+      return ThreadLocalRandom.current().nextDouble(min, max);
    }
 
    @Override
    public float nextFloat(float min, float max) {
       if (min == max) {
          return min;
-      } else {
-         if (min > max) {
-            float f3 = min;
-            min = max;
-            max = f3;
-         }
-
-         return (float)ThreadLocalRandom.current().nextDouble((double)min, (double)max);
       }
+
+      if (min > max) {
+         float f3 = min;
+         min = max;
+         max = f3;
+      }
+
+      return (float)ThreadLocalRandom.current().nextDouble((double)min, (double)max);
    }
 
    @Override
@@ -125,33 +123,31 @@ public class DefaultRandomGenerator implements RandomNumberGenerator {
    public int nextSecureInt(int min, int max) {
       if (min == max) {
          return min;
-      } else {
-         if (min > max) {
-            int n3 = min;
-            min = max;
-            max = n3;
-         }
-
-         return min + new SecureRandom().nextInt((max - min) + 1);
       }
+
+      if (min > max) {
+         int n3 = min;
+         min = max;
+         max = n3;
+      }
+
+      return min + new SecureRandom().nextInt((max - min) + 1);
    }
 
    @Override
    public double nextSecureDouble(double min, double max) {
       if (min == max) {
          return min;
-      } else {
-         if (min > max) {
-            double d3 = min;
-            min = max;
-            max = d3;
-         }
-
-         SecureRandom rand = new SecureRandom();
-         double d4 = max - min;
-         return min + rand.nextDouble() * d4;
       }
+
+      if (min > max) {
+         double d3 = min;
+         min = max;
+         max = d3;
+      }
+
+      SecureRandom rand = new SecureRandom();
+      double d4 = max - min;
+      return min + rand.nextDouble() * d4;
    }
-
-
 }

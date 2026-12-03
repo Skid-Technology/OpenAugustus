@@ -75,12 +75,9 @@ public class CosmeticBufferedTexture extends SimpleTexture {
    }
 
    public CosmeticBufferedTexture(ResourceLocation location, BufferedImage image) {
-       super(location, true);
+      super(location, true);
       if (image != null) {
          this.setBufferedImage(image);
       }
    }
-
-
-
 }

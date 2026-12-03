@@ -12,7 +12,7 @@ public class EntityMotionSnapshot {
    public boolean onGround;
 
    public EntityMotionSnapshot(EntityLivingBase entity) {
-       super();
+      super();
       this.currentPos = (Vec3)entity.positionHistory.getFromEnd((byte)0);
       this.prevPos = (Vec3)entity.positionHistory.getFromEnd((byte)1);
       this.prevPrevPos = (Vec3)entity.positionHistory.getFromEnd((byte)2);

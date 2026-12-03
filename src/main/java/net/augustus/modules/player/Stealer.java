@@ -112,7 +112,7 @@ public class Stealer extends Module implements TickListener, RenderListener {
    private final DoubleSampleWindow clickIntervalWindow;
    private long lastClickNanoTime;
    private boolean wasEmptyLastTick;
-   private List targetSlots;
+   private List<Slot> targetSlots;
    private int initialSlotCount;
    private int stolenSlotCount;
    private boolean hadItemsOnOpen;
@@ -123,17 +123,15 @@ public class Stealer extends Module implements TickListener, RenderListener {
    private boolean chestInitialized;
 
    public Stealer() {
-       super("Stealer", "Dieb", Color.black, Categorys.PLAYER);
+      super("Stealer", "Dieb", Color.black, Categorys.PLAYER);
       this.startDelay = (new RandomizedRangeSettings(this, "StartDelay", 2.0, 4.0, 0.0, 20.0, 0)).withoutNotInARow();
       this.autoClose = new BooleanValue(this, "AutoClose", true);
       RandomizedRangeSettings randomizedRangeSettings = (new RandomizedRangeSettings(this, "CloseDelay", 1.0, 2.0, 0.0, 20.0, 0)).withoutNotInARow();
       BooleanValue autoClose2 = this.autoClose;
-      BooleanValue booleanValue = autoClose2;
-      this.closeDelay = (RandomizedRangeSettings)randomizedRangeSettings.withVisibility(() -> booleanValue.getValue());
+      this.closeDelay = (RandomizedRangeSettings)randomizedRangeSettings.withVisibility(this.autoClose::getValue);
       RandomizedRangeSettings randomizedRangeSettings2 = (new RandomizedRangeSettings(this, "ChestOpenTime", 3.0, 4.0, 0.0, 20.0, 0)).withoutNotInARow();
       autoClose2 = this.autoClose;
-      BooleanValue booleanValue2 = autoClose2;
-      this.chestOpenTime = (RandomizedRangeSettings)randomizedRangeSettings2.withVisibility(() -> booleanValue2.getValue());
+      this.chestOpenTime = (RandomizedRangeSettings)randomizedRangeSettings2.withVisibility(this.autoClose::getValue);
       BiFunction[] biFunctions = new BiFunction[]{
          (obj, obj2) -> new StealerNoneMouseMode((Stealer)obj, (SettingGroup)obj2),
          (obj3, obj4) -> new StealerLinearMouseMode((Stealer)obj3, (SettingGroup)obj4),
@@ -155,8 +153,7 @@ public class Stealer extends Module implements TickListener, RenderListener {
       this.row = (BooleanValue)new BooleanValue(this, "Row", true, this.clickSettings).withVisibility(() -> this.isDefaultClickMode());
       SettingGroup rowSettingsGroup = new SettingGroup(this, "RowSettings", true, this.clickSettings);
       autoClose2 = this.row;
-      BooleanValue booleanValue5 = autoClose2;
-      this.rowSettings = rowSettingsGroup.visibleWhen(() -> booleanValue5.getValue()).visibleWhen(() -> this.isRowSettingsVisible());
+      this.rowSettings = rowSettingsGroup.visibleWhen(this.row::getValue).visibleWhen(() -> this.isRowSettingsVisible());
       this.rowCPS = (RandomizedRangeSettings)new RandomizedRangeSettings(this, "RowCPS", 8.0, 12.0, 1.0, 20.0, 0, this.rowSettings).withVisibility(() -> this.isDefaultClickMode());
       this.rowDelayBeforeClick = (RandomizedRangeSettings)new RandomizedRangeSettings(this, "RowDelayBeforeClick", 0.0, 2.0, 0.0, 4.0, 0, this.rowSettings).withVisibility(() -> this.isDefaultClickMode());
       this.rowDelayAfterClick = (RandomizedRangeSettings)new RandomizedRangeSettings(this, "RowDelayAfterClick", 0.0, 2.0, 0.0, 4.0, 0, this.rowSettings).withVisibility(() -> this.isDefaultClickMode());
@@ -164,13 +161,8 @@ public class Stealer extends Module implements TickListener, RenderListener {
       this.stealAbilityCheck = new BooleanValue(this, "StealAbilityCheck", true);
       this.intelligent = new BooleanValue(this, "Intelligent", true);
       autoClose2 = new BooleanValue(this, "IgnoreBadPotions", false);
-      BooleanValue intelligent2 = this.intelligent;
-      BooleanValue booleanValue6 = intelligent2;
-      this.ignoreBadPotions = (BooleanValue)autoClose2.withVisibility(() -> booleanValue6.getValue());
-      SettingGroup itemBlackListGroup = new SettingGroup(this, "ItemBlackList");
-      intelligent2 = this.intelligent;
-      BooleanValue booleanValue7 = intelligent2;
-      this.itemBlackList = itemBlackListGroup.visibleWhen(() -> booleanValue7.getValue());
+      this.ignoreBadPotions = (BooleanValue)autoClose2.withVisibility(this.intelligent::getValue);
+      this.itemBlackList = new SettingGroup(this, "ItemBlackList").visibleWhen(this.intelligent::getValue);
       autoClose2 = new BooleanValue(this, "AutoSort", true);
       this.autoSort = (BooleanValue)autoClose2.withVisibility(() -> this.isAutoSortVisible());
       this.whereToSteal = new StringValue(this, "WhereToSteal", "ChestsOnly", new String[]{"Always", "ChestsOnly", "CustomChest"});
@@ -184,9 +176,7 @@ public class Stealer extends Module implements TickListener, RenderListener {
       autoClose2 = new BooleanValue(this, "Visualize", true);
       this.visualize = (BooleanValue)((BooleanValue)autoClose2.withVisibility(() -> this.isVisualizeVisible())).markVisualOnly();
       autoClose2 = new BooleanValue(this, "StealIndicator", true);
-      intelligent2 = this.silent;
-      BooleanValue booleanValue8 = intelligent2;
-      this.stealIndicator = (BooleanValue)((BooleanValue)autoClose2.withVisibility(() -> booleanValue8.getValue())).markVisualOnly();
+      this.stealIndicator = (BooleanValue)((BooleanValue)autoClose2.withVisibility(this.silent::getValue)).markVisualOnly();
       this.color2 = (ColorSetting)((ColorSetting)new ColorSetting(this, "Color", Color.WHITE).withVisibility(() -> this.isIndicatorColorVisible())).markVisualOnly();
       autoClose2 = new BooleanValue(this, "BackGround", true);
       this.backGround = (BooleanValue)((BooleanValue)autoClose2.withVisibility(() -> this.isBackgroundVisible())).markVisualOnly();
@@ -198,8 +188,7 @@ public class Stealer extends Module implements TickListener, RenderListener {
       this.blurShadowSettings = (BlurShadowSettings)((BlurShadowSettings)blurShadowSettings3.withVisibility(condition28)).markAllVisualOnly();
       this.chestStorage = (StringListSetting)new StringListSetting(this, "ChestStorage", new ArrayList()).withVisibility(() -> false);
       SettingGroup itemBlackList2 = this.itemBlackList;
-      BooleanValue intelligent3 = this.intelligent;
-      SettingVisibilityCondition condition30 = () -> intelligent3.getValue();
+      SettingVisibilityCondition condition30 = this.intelligent::getValue;
       this.items = new ItemFilterSetting(this, "Items", itemBlackList2, condition30, obj9 -> {
          return !this.isGearItem((Item)obj9) && !(obj9 instanceof ItemPotion) && InventoryUtil.isCleanableItem((Item)obj9);
       });
@@ -216,7 +205,7 @@ public class Stealer extends Module implements TickListener, RenderListener {
       this.clickIntervalWindow = new DoubleSampleWindow(30);
       this.lastClickNanoTime = System.currentTimeMillis();
       this.wasEmptyLastTick = false;
-      this.targetSlots = new ArrayList();
+      this.targetSlots = new ArrayList<>();
       this.initialSlotCount = 0;
       this.stolenSlotCount = 0;
       this.hadItemsOnOpen = false;
@@ -338,7 +327,7 @@ public class Stealer extends Module implements TickListener, RenderListener {
                   return;
                }
 
-               Slot slot = (Slot)this.targetSlots.get(0);
+               Slot slot = this.targetSlots.get(0);
                Vec2d vec2d = ((AbstractStealerMouseMode)this.mouseMode.getAbstractSubMode()).computeNextCursorPos(inventorySlots, this.targetSlots);
                int n = (int)Math.round(vec2d.x);
                int n2 = (int)Math.round(vec2d.y);
@@ -369,16 +358,16 @@ public class Stealer extends Module implements TickListener, RenderListener {
    private boolean stealInstantly(Container container) {
       if (!this.clickCalculationMode.getSelectedValue().equals("Instant")) {
          return false;
-      } else {
-         this.refreshTargetSlots(container);
-
-         for (Slot slot : (Iterable<Slot>)(this.targetSlots)) {
-            this.stealSlot(container, slot, this.targetSlots);
-            this.refreshTargetSlots(container);
-         }
-
-         return true;
       }
+
+      this.refreshTargetSlots(container);
+
+      for (Slot slot : this.targetSlots) {
+         this.stealSlot(container, slot, this.targetSlots);
+         this.refreshTargetSlots(container);
+      }
+
+      return true;
    }
 
    private boolean executeClickInstant(List list, Runnable runnable) {
@@ -586,9 +575,9 @@ public class Stealer extends Module implements TickListener, RenderListener {
          }
 
          return true;
-      } else {
-         return false;
       }
+
+      return false;
    }
 
    private void refreshTargetSlots(Container container) {
@@ -600,10 +589,10 @@ public class Stealer extends Module implements TickListener, RenderListener {
    private boolean stealSlot(Container container, Slot slot, List list) {
       if (this.intelligent.getValue() && this.autoSort.getValue()) {
          String itemCategoryName = InventoryUtil.getItemCategoryName(slot.getStack());
-         ArrayList hotbarSlotsForCategory = ClientManagers.moduleManager.invManager.getHotbarSlotsForCategory(itemCategoryName);
+         ArrayList<Integer> hotbarSlotsForCategory = ClientManagers.moduleManager.invManager.getHotbarSlotsForCategory(itemCategoryName);
          if (!hotbarSlotsForCategory.isEmpty()) {
             if (ContainerSlotQuery.of(mc.thePlayer.inventoryContainer).fromSlot((byte)9).hasAnyEmptySlot()) {
-               int n = (Integer)hotbarSlotsForCategory.get(0);
+               int n = hotbarSlotsForCategory.get(0);
                if (!itemCategoryName.equals("Sword") && !itemCategoryName.equals("Bow") && !itemCategoryName.equals("Rod")) {
                   if (InventoryUtil.getItemCategoryName(mc.thePlayer.inventoryContainer.getSlot(n + 36).getStack()).equals(itemCategoryName)) {
                      return this.executeClickAction(list, () -> this.clickOverflowSortSlot(container, slot));
@@ -622,10 +611,10 @@ public class Stealer extends Module implements TickListener, RenderListener {
    }
 
    private List collectOrderedTargetSlots(Container container) {
-      List list = this.collectOrderedTargetSlotIndices(container);
+      List<Integer> list = this.collectOrderedTargetSlotIndices(container);
       ArrayList list2 = new ArrayList();
 
-      for (Integer num : (Iterable<Integer>)(list)) {
+      for (Integer num : list) {
          list2.add(container.getSlot(num));
       }
 
@@ -639,10 +628,10 @@ public class Stealer extends Module implements TickListener, RenderListener {
    private List collectStealableSlotIndices(Container container) {
       ContainerSlotQuery containerSlotQuery = ContainerSlotQuery.of(container);
       containerSlotQuery = containerSlotQuery.toSlot(container.inventorySlots.size() - 36);
-      List list = containerSlotQuery.nonEmptyOrNonNull(this.stealZeroStackSizeItems.getValue()).toSlotIndexList();
+      List<Integer> list = containerSlotQuery.nonEmptyOrNonNull(this.stealZeroStackSizeItems.getValue()).toSlotIndexList();
       if (this.stealAbilityCheck.getValue()) {
          for (int i = list.size() - 1; i >= 0; i--) {
-            if (!this.canFitInInventory(container.getSlot((Integer)list.get(i)))) {
+            if (!this.canFitInInventory(container.getSlot(list.get(i)))) {
                list.remove(i);
             }
          }
@@ -650,30 +639,30 @@ public class Stealer extends Module implements TickListener, RenderListener {
 
       if (!this.intelligent.getValue()) {
          return list;
+      }
+
+      List list2 = this.collectBestArmorStacks(container);
+      ArrayList list3 = new ArrayList();
+      ArrayList list4;
+      if (this.ignoreBadPotions.getValue()) {
+         list4 = InventoryUtil.getGoodPotionSlots(container, (byte)0);
       } else {
-         List list2 = this.collectBestArmorStacks(container);
-         ArrayList list3 = new ArrayList();
-         ArrayList list4;
-         if (this.ignoreBadPotions.getValue()) {
-            list4 = InventoryUtil.getGoodPotionSlots(container, (byte)0);
-         } else {
-            list4 = new ArrayList();
-         }
+         list4 = new ArrayList();
+      }
 
-         ArrayList list5 = list4;
+      ArrayList list5 = list4;
 
-         for (int n2 : (Iterable<Integer>)(list)) {
-            Slot slot3 = container.getSlot(n2);
-            ItemStack stack = slot3.getStack();
-            if (this.isBestItemInChest(stack, container, list2) && this.isUpgradeOverInventory(stack, list2)) {
-               if (!this.items.isItemAllowed(stack.getItem()) || list5.contains(slot3.slotNumber)) {
-                  list3.add(n2);
-               }
+      for (int n2 : list) {
+         Slot slot3 = container.getSlot(n2);
+         ItemStack stack = slot3.getStack();
+         if (this.isBestItemInChest(stack, container, list2) && this.isUpgradeOverInventory(stack, list2)) {
+            if (!this.items.isItemAllowed(stack.getItem()) || list5.contains(slot3.slotNumber)) {
+               list3.add(n2);
             }
          }
-
-         return list3;
       }
+
+      return list3;
    }
 
    private boolean canFitInInventory(Slot slot) {
@@ -700,104 +689,104 @@ public class Stealer extends Module implements TickListener, RenderListener {
    public boolean isBestItemInChest(ItemStack stack, Container container, List list) {
       if (!this.isGearItemStack(stack)) {
          return true;
-      } else {
-         for (int i = 0; i < container.inventorySlots.size() - 36; i++) {
-            ItemStack stack2 = container.getSlot(i).getStack();
-            if (stack2 != null) {
-               Item item = stack.getItem();
-               Item item2 = stack2.getItem();
-               if (item instanceof ItemSword && item2 instanceof ItemSword && InventoryUtil.getItemScore(stack) < InventoryUtil.getItemScore(stack2)) {
+      }
+
+      for (int i = 0; i < container.inventorySlots.size() - 36; i++) {
+         ItemStack stack2 = container.getSlot(i).getStack();
+         if (stack2 != null) {
+            Item item = stack.getItem();
+            Item item2 = stack2.getItem();
+            if (item instanceof ItemSword && item2 instanceof ItemSword && InventoryUtil.getItemScore(stack) < InventoryUtil.getItemScore(stack2)) {
+               return false;
+            }
+
+            if (item instanceof ItemBow && item2 instanceof ItemBow && InventoryUtil.getItemScore(stack) < InventoryUtil.getItemScore(stack2)) {
+               return false;
+            }
+
+            if (item instanceof ItemArmor && item2 instanceof ItemArmor && !list.contains(stack)) {
+               return false;
+            }
+
+            if (item instanceof ItemFishingRod && item2 instanceof ItemFishingRod && InventoryUtil.getItemScore(stack) < InventoryUtil.getItemScore(stack2)) {
+               return false;
+            }
+
+            if (item instanceof ItemAxe && item2 instanceof ItemAxe) {
+               if (InventoryUtil.getItemScore(stack, true) < InventoryUtil.getItemScore(stack2, true)) {
                   return false;
                }
+            }
 
-               if (item instanceof ItemBow && item2 instanceof ItemBow && InventoryUtil.getItemScore(stack) < InventoryUtil.getItemScore(stack2)) {
+            if (item instanceof ItemPickaxe && item2 instanceof ItemPickaxe) {
+               if (InventoryUtil.getItemScore(stack, true) < InventoryUtil.getItemScore(stack2, true)) {
                   return false;
                }
+            }
 
-               if (item instanceof ItemArmor && item2 instanceof ItemArmor && !list.contains(stack)) {
+            if (item instanceof ItemSpade && item2 instanceof ItemSpade) {
+               if (InventoryUtil.getItemScore(stack, true) < InventoryUtil.getItemScore(stack2, true)) {
                   return false;
-               }
-
-               if (item instanceof ItemFishingRod && item2 instanceof ItemFishingRod && InventoryUtil.getItemScore(stack) < InventoryUtil.getItemScore(stack2)) {
-                  return false;
-               }
-
-               if (item instanceof ItemAxe && item2 instanceof ItemAxe) {
-                  if (InventoryUtil.getItemScore(stack, true) < InventoryUtil.getItemScore(stack2, true)) {
-                     return false;
-                  }
-               }
-
-               if (item instanceof ItemPickaxe && item2 instanceof ItemPickaxe) {
-                  if (InventoryUtil.getItemScore(stack, true) < InventoryUtil.getItemScore(stack2, true)) {
-                     return false;
-                  }
-               }
-
-               if (item instanceof ItemSpade && item2 instanceof ItemSpade) {
-                  if (InventoryUtil.getItemScore(stack, true) < InventoryUtil.getItemScore(stack2, true)) {
-                     return false;
-                  }
                }
             }
          }
-
-         return true;
       }
+
+      return true;
    }
 
    public boolean isUpgradeOverInventory(ItemStack stack, List list) {
       if (!this.isGearItemStack(stack)) {
          return true;
-      } else {
-         for (int i = 0; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
-            ItemStack stack2 = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
-            if (stack2 != null) {
-               Item item = stack2.getItem();
-               Item item2 = stack.getItem();
-               if (item2 instanceof ItemSword && item instanceof ItemSword && InventoryUtil.getItemScore(stack) <= InventoryUtil.getItemScore(stack2)) {
+      }
+
+      for (int i = 0; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
+         ItemStack stack2 = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
+         if (stack2 != null) {
+            Item item = stack2.getItem();
+            Item item2 = stack.getItem();
+            if (item2 instanceof ItemSword && item instanceof ItemSword && InventoryUtil.getItemScore(stack) <= InventoryUtil.getItemScore(stack2)) {
+               return false;
+            }
+
+            if (item2 instanceof ItemBow && item instanceof ItemBow && InventoryUtil.getItemScore(stack) <= InventoryUtil.getItemScore(stack2)) {
+               return false;
+            }
+
+            if (item2 instanceof ItemArmor
+               && item instanceof ItemArmor
+               && (
+                  !list.contains(stack)
+                     || ((ItemArmor)item2).armorType == ((ItemArmor)item).armorType && InventoryUtil.getItemScore(stack2) == InventoryUtil.getItemScore(stack)
+               )) {
+               return false;
+            }
+
+            if (item2 instanceof ItemFishingRod && item instanceof ItemFishingRod && InventoryUtil.getItemScore(stack) <= InventoryUtil.getItemScore(stack2)) {
+               return false;
+            }
+
+            if (item2 instanceof ItemAxe && item instanceof ItemAxe) {
+               if (InventoryUtil.getItemScore(stack, true) < InventoryUtil.getItemScore(stack2, true)) {
                   return false;
                }
+            }
 
-               if (item2 instanceof ItemBow && item instanceof ItemBow && InventoryUtil.getItemScore(stack) <= InventoryUtil.getItemScore(stack2)) {
+            if (item2 instanceof ItemPickaxe && item instanceof ItemPickaxe) {
+               if (InventoryUtil.getItemScore(stack, true) < InventoryUtil.getItemScore(stack2, true)) {
                   return false;
                }
+            }
 
-               if (item2 instanceof ItemArmor
-                  && item instanceof ItemArmor
-                  && (
-                     !list.contains(stack)
-                        || ((ItemArmor)item2).armorType == ((ItemArmor)item).armorType && InventoryUtil.getItemScore(stack2) == InventoryUtil.getItemScore(stack)
-                  )) {
+            if (item2 instanceof ItemSpade && item instanceof ItemSpade) {
+               if (InventoryUtil.getItemScore(stack, true) < InventoryUtil.getItemScore(stack2, true)) {
                   return false;
-               }
-
-               if (item2 instanceof ItemFishingRod && item instanceof ItemFishingRod && InventoryUtil.getItemScore(stack) <= InventoryUtil.getItemScore(stack2)) {
-                  return false;
-               }
-
-               if (item2 instanceof ItemAxe && item instanceof ItemAxe) {
-                  if (InventoryUtil.getItemScore(stack, true) < InventoryUtil.getItemScore(stack2, true)) {
-                     return false;
-                  }
-               }
-
-               if (item2 instanceof ItemPickaxe && item instanceof ItemPickaxe) {
-                  if (InventoryUtil.getItemScore(stack, true) < InventoryUtil.getItemScore(stack2, true)) {
-                     return false;
-                  }
-               }
-
-               if (item2 instanceof ItemSpade && item instanceof ItemSpade) {
-                  if (InventoryUtil.getItemScore(stack, true) < InventoryUtil.getItemScore(stack2, true)) {
-                     return false;
-                  }
                }
             }
          }
-
-         return true;
       }
+
+      return true;
    }
 
    private boolean isGearItemStack(ItemStack stack) {
@@ -842,7 +831,7 @@ public class Stealer extends Module implements TickListener, RenderListener {
    }
 
    public Slot getNextTargetSlot() {
-      return this.hasTargetSlots() ? (Slot)this.targetSlots.get(0) : null;
+      return this.hasTargetSlots() ? this.targetSlots.get(0) : null;
    }
 
    private boolean isDefaultClickMode() {
@@ -918,5 +907,4 @@ public class Stealer extends Module implements TickListener, RenderListener {
    private boolean isClickSettingsVisible() {
       return this.isDefaultClickMode() || this.clickCalculationMode.getSelectedValue().equals("Intave");
    }
-
 }

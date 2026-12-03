@@ -33,7 +33,7 @@ public class Sneak extends Module implements OrientCameraListener, MoveInputList
    private boolean sneakKeyPressed;
 
    public Sneak() {
-       super("Sneak", "Schleichen", new Color(245, 114, 66), Categorys.MOVEMENT);
+      super("Sneak", "Schleichen", new Color(245, 114, 66), Categorys.MOVEMENT);
       this.sneakTiming = new StringValue(
          this, "SneakTiming", "OnlyWhileSneakKeyPressed", new String[]{"OnlyWhileSneakKeyPressed", "OnlyWhileStandingStill", "Always"}
       );
@@ -172,5 +172,4 @@ public class Sneak extends Module implements OrientCameraListener, MoveInputList
 
       return f;
    }
-
 }

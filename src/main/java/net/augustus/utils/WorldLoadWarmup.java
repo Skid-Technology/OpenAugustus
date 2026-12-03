@@ -41,7 +41,6 @@ import net.minecraft.util.Vec3;
 public class WorldLoadWarmup implements MC {
    private static boolean warmedUp = false;
 
-
    public static void warmup() {
       if (!warmedUp) {
          warmedUp = true;
@@ -126,7 +125,6 @@ public class WorldLoadWarmup implements MC {
          int n3 = value9;
          int n4 = value8;
          int n5 = value7;
-         double d8 = 3.0;
          String str4 = selectedValue3;
          String str5 = selectedValue2;
          boolean flag6 = value6;
@@ -160,7 +158,7 @@ public class WorldLoadWarmup implements MC {
             flag6,
             str5,
             str4,
-            d8,
+            3.0,
             n5,
             n4,
             n3,
@@ -274,7 +272,6 @@ public class WorldLoadWarmup implements MC {
          int n8 = value9;
          int n9 = value8;
          int n10 = value7;
-         double d15 = 3.0;
          String str10 = selectedValue3;
          String str11 = selectedValue2;
          boolean flag16 = value6;
@@ -308,7 +305,7 @@ public class WorldLoadWarmup implements MC {
             flag16,
             str11,
             str10,
-            d15,
+            3.0,
             n10,
             n9,
             n8,
@@ -358,13 +355,11 @@ public class WorldLoadWarmup implements MC {
          RotationUtil.applyYawGcd(10.0F, 10.0F);
          RotationUtil.applyPitchGcd(10.0F, 10.0F);
          ClientManagers.moduleManager.scaffold.findBlockPlacementData();
-         float f30 = 10.0F;
-         ClientManagers.moduleManager.scaffold.isPredictedOutsideNextBlock(f30);
+         ClientManagers.moduleManager.scaffold.isPredictedOutsideNextBlock(10.0F);
          ClientManagers.moduleManager.scaffold.computePitchRandomOffset(false);
          Rotation rotation5 = new Rotation(10.0F, 10.0F);
          Rotation rotation6 = new Rotation(10.0F, 10.0F);
-         double d16 = 10.0;
-         rotationUtil.createBezierCurve(rotation5, rotation6, (byte)1, 0.3, d16, false);
+         rotationUtil.createBezierCurve(rotation5, rotation6, (byte)1, 0.3, 10.0, false);
          PlayerUtil.predictPlayerPosition(0, mc.thePlayer);
          SilentSlotManager.requestSlot((Module)null, (byte)-1, (byte)-1);
 
@@ -382,20 +377,14 @@ public class WorldLoadWarmup implements MC {
          }
 
          TargetTrajectoryPredictor predictor = new TargetTrajectoryPredictor();
-         double d18 = 1.0;
-         double d19 = 1.0;
-         double d20 = 1.0;
          EntityPlayerSP thePlayer5 = mc.thePlayer;
-         predictor.predictYawBounds(mc.thePlayer, (EntityLivingBase)thePlayer5, (byte)1, (byte)1, (byte)1, d20, d19, d18);
+         predictor.predictYawBounds(mc.thePlayer, (EntityLivingBase)thePlayer5, (byte)1, (byte)1, (byte)1, 1.0, 1.0, 1.0);
          (new Dummy()).updateEventSubscriptions();
          RayTraceUtil.rayTraceDefaultReach(1.0F, 1.0F, 1.0F);
          BlockPos pos = new BlockPos(1, 1, 1);
-         double d21 = 1.0;
-         float f33 = 1.0F;
-         RayTraceUtil.rayTraceBlock(pos, 1.0F, f33, d21);
+         RayTraceUtil.rayTraceBlock(pos, 1.0F, 1.0F, 1.0);
          ClientManagers.moduleManager.killAura.dispatchAttackClick(new EventClick(ClickButtonType.LEFT), false);
-         String str13 = "d";
-         FontManager.rubikBold32.getStringWidth(str13);
+         FontManager.rubikBold32.getStringWidth("d");
          Augustus.getInstance().setEventWarmupDummyModule(new EventWarmupDummyModule());
          Augustus.getInstance().getEventWarmupDummyModule().setWarmupActive(true);
          Augustus.getInstance().getModuleManager().cosmetics.initLocalPlayerModelData();
@@ -414,13 +403,7 @@ public class WorldLoadWarmup implements MC {
                   if ((modelData = (ModelData)mc.thePlayer.getCosmetics().get(key)) != null) {
                      EntityPlayerSP thePlayer7 = mc.thePlayer;
                      ModelPlayer playerModel = renderPlayer.getPlayerModel();
-                     float f35 = 1.0F;
-                     float f36 = 1.0F;
-                     float f37 = 1.0F;
-                     float f38 = 1.0F;
-                     float f39 = 1.0F;
-                     float f40 = 1.0F;
-                     playerCosmeticRenderer.renderCosmeticModel((AbstractClientPlayer)thePlayer7, value29, modelData, f40, f39, f38, f37, f36, f35, playerModel, false);
+                     playerCosmeticRenderer.renderCosmeticModel((AbstractClientPlayer)thePlayer7, value29, modelData, 1.0F, 1.0F, 1.0F, 1.0F, 1.0F, 1.0F, playerModel, false);
                   }
                }
             }
@@ -431,7 +414,4 @@ public class WorldLoadWarmup implements MC {
          }
       }
    }
-
-
-
 }

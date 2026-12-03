@@ -7,7 +7,6 @@ import com.google.gson.JsonParseException;
 import java.util.Map.Entry;
 
 public class GeoAnimationLoader {
-
    public GeoAnimationFile loadAllAnimations(MolangParser molangParser, JsonObject json) {
       GeoAnimationFile geoAnimationFile = new GeoAnimationFile();
 
@@ -24,5 +23,4 @@ public class GeoAnimationLoader {
 
       return geoAnimationFile;
    }
-
 }

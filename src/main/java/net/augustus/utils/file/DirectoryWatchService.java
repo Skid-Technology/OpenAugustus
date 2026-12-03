@@ -46,7 +46,6 @@ public class DirectoryWatchService {
    }
 
    private static void watchLoop() {
-
       try {
          while (true) {
             pollEvents();
@@ -79,5 +78,4 @@ public class DirectoryWatchService {
    public static DirectoryWatcher watch(String str) {
       return new DirectoryWatcher(str);
    }
-
 }

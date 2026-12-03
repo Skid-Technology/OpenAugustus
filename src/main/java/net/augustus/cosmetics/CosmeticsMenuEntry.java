@@ -72,9 +72,6 @@ public abstract class CosmeticsMenuEntry extends CosmeticsMenuElement {
    }
 
    public CosmeticsMenuEntry(String str, boolean flag) {
-       super(str, flag);
+      super(str, flag);
    }
-
-
-
 }

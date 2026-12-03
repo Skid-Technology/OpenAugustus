@@ -20,8 +20,6 @@ public class EventAIMoveSpeed extends AbstractEvent<AIMoveSpeedListener> {
       event.setMoveSpeed(f);
    }
 
-
-
    public void setMoveSpeed(float f) {
       this.moveSpeed = f;
    }

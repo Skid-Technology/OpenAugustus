@@ -31,9 +31,7 @@ public class WaveyCapeRenderer {
    private void modifyPoseStackSimulation(CapePoseStack capePoseStack, AbstractClientPlayer clientPlayer, float f, int n, WaveyCapeConfig waveyCapeConfig) {
       StickSimulation orCreateSimulation = WaveyCapeSimulationManager.getWaveyCapeSimulationManager().getOrCreateSimulation(clientPlayer);
       capePoseStack.pushPose();
-      double d = 0.125;
-      double d2 = 0.0;
-      capePoseStack.translate(0.0, d2, d);
+      capePoseStack.translate(0.0, 0.0, 0.125);
       float f2 = ((StickPoint)orCreateSimulation.points.get(n)).getLerpX(f) - ((StickPoint)orCreateSimulation.points.get(0)).getLerpX(f);
       if (f2 > 0.0F) {
          f2 = 0.0F;
@@ -52,9 +50,7 @@ public class WaveyCapeRenderer {
       float f7 = 0.0F;
       if (clientPlayer.isSneaking()) {
          f7 += 25.0F;
-         double d4 = 0.0;
-         double d5 = 0.15000000596046448;
-         capePoseStack.translate(0.0, d5, d4);
+         capePoseStack.translate(0.0, 0.15000000596046448, 0.0);
       }
 
       float windOffset = this.getWindOffset(n, waveyCapeConfig);
@@ -68,9 +64,7 @@ public class WaveyCapeRenderer {
       double d8 = (double)(f2 / 16.0F);
       double d9 = d7;
       capePoseStack.translate(0.0, d9, d8);
-      double d11 = -0.03;
-      double d12 = 0.03;
-      capePoseStack.translate(0.0, d12, d11);
+      capePoseStack.translate(0.0, 0.03, -0.03);
       d7 = (double)((float)n * 1.0F / 16.0F);
       double d14 = (double)(n * 0 / 16);
       double d15 = d7;
@@ -81,9 +75,7 @@ public class WaveyCapeRenderer {
       double d17 = (double)(-n * 0 / 16);
       double d18 = d7;
       capePoseStack.translate(0.0, d18, d17);
-      double d20 = 0.03;
-      double d21 = -0.03;
-      capePoseStack.translate(0.0, d21, d20);
+      capePoseStack.translate(0.0, -0.03, 0.03);
    }
 
    private void modifyPoseVanillaGl(AbstractClientPlayer clientPlayer, float f, int n, WaveyCapeConfig waveyCapeConfig) {
@@ -321,12 +313,7 @@ public class WaveyCapeRenderer {
 
          if (i == 0) {
             CapeMatrix4f pose = capePoseStack.last().getPose();
-            float f2 = -0.06F;
-            float f3 = 0.0F;
-            float f4 = -0.3F;
-            float f5 = 0.0F;
-            float f6 = 0.0F;
-            addTopVertex(worldRenderer, pose, capeMatrix4f, 0.3F, f6, f5, f4, f3, f2, i);
+            addTopVertex(worldRenderer, pose, capeMatrix4f, 0.3F, 0.0F, 0.0F, -0.3F, 0.0F, -0.06F, i);
          }
 
          if (i == 15) {
@@ -334,45 +321,30 @@ public class WaveyCapeRenderer {
             CapeMatrix4f pose3 = capePoseStack.last().getPose();
             float f8 = (float)(i + 1) * 0.06F;
             float f9 = (float)(i + 1) * 0.06F;
-            float f10 = -0.06F;
-            float f12 = -0.3F;
-            float f13 = 0.0F;
-            addBottomVertex(worldRenderer, pose2, pose3, 0.3F, f8, f13, f12, f9, f10, i);
+            addBottomVertex(worldRenderer, pose2, pose3, 0.3F, f8, 0.0F, -0.3F, f9, -0.06F, i);
          }
 
          CapeMatrix4f pose4 = capePoseStack.last().getPose();
          float f16 = (float)(i + 1) * 0.06F;
          float f17 = (float)i * 0.06F;
-         float f18 = -0.06F;
          float f19 = f17;
-         float f20 = -0.3F;
-         float f21 = 0.0F;
          float f22 = f16;
-         addLeftVertex(worldRenderer, pose4, capeMatrix4f, -0.3F, f22, f21, f20, f19, f18, i);
+         addLeftVertex(worldRenderer, pose4, capeMatrix4f, -0.3F, f22, 0.0F, -0.3F, f19, -0.06F, i);
          CapeMatrix4f pose5 = capePoseStack.last().getPose();
          f16 = (float)(i + 1) * 0.06F;
          float f24 = (float)i * 0.06F;
-         float f25 = -0.06F;
-         float f27 = 0.3F;
-         float f28 = 0.0F;
          float f29 = f16;
-         addRightVertex(worldRenderer, pose5, capeMatrix4f, 0.3F, f29, f28, f27, f24, f25, i);
+         addRightVertex(worldRenderer, pose5, capeMatrix4f, 0.3F, f29, 0.0F, 0.3F, f24, -0.06F, i);
          CapeMatrix4f pose6 = capePoseStack.last().getPose();
          f16 = (float)(i + 1) * 0.06F;
          f17 = (float)i * 0.06F;
-         float f31 = -0.06F;
          float f32 = f17;
-         float f33 = -0.3F;
-         float f34 = -0.06F;
          float f35 = f16;
-         addBackVertex(worldRenderer, pose6, capeMatrix4f, 0.3F, f35, f34, f33, f32, f31, i);
+         addBackVertex(worldRenderer, pose6, capeMatrix4f, 0.3F, f35, -0.06F, -0.3F, f32, -0.06F, i);
          CapeMatrix4f pose7 = capePoseStack.last().getPose();
          float f37 = (float)(i + 1) * 0.06F;
          float f38 = (float)i * 0.06F;
-         float f39 = 0.0F;
-         float f41 = -0.3F;
-         float f42 = 0.0F;
-         addFrontVertex(worldRenderer, capeMatrix4f, pose7, 0.3F, f37, f42, f41, f38, f39, i);
+         addFrontVertex(worldRenderer, capeMatrix4f, pose7, 0.3F, f37, 0.0F, -0.3F, f38, 0.0F, i);
          capeMatrix4f = capePoseStack.last().getPose();
          capePoseStack.popPose();
       }
@@ -462,7 +434,7 @@ public class WaveyCapeRenderer {
    }
 
    public WaveyCapeRenderer(RenderPlayer renderPlayer, ModelBase modelBase) {
-       super();
+      super();
       this.capeSegments = new ModelRenderer[16];
       this.playerRenderer = renderPlayer;
       this.initCapeSegments(modelBase);
@@ -470,9 +442,7 @@ public class WaveyCapeRenderer {
 
    private void modifyPoseStackVanilla(CapePoseStack capePoseStack, AbstractClientPlayer clientPlayer, float f, int n, WaveyCapeConfig waveyCapeConfig) {
       capePoseStack.pushPose();
-      double d = 0.125;
-      double d2 = 0.0;
-      capePoseStack.translate(0.0, d2, d);
+      capePoseStack.translate(0.0, 0.0, 0.125);
       double d4 = lerp((double)f, clientPlayer.prevChasingPosX, clientPlayer.chasingPosX) - lerp((double)f, clientPlayer.prevPosX, clientPlayer.posX);
       double d5 = lerp((double)f, clientPlayer.prevChasingPosY, clientPlayer.chasingPosY) - lerp((double)f, clientPlayer.prevPosY, clientPlayer.posY);
       double d6 = lerp((double)f, clientPlayer.prevChasingPosZ, clientPlayer.chasingPosZ) - lerp((double)f, clientPlayer.prevPosZ, clientPlayer.posZ);
@@ -489,9 +459,7 @@ public class WaveyCapeRenderer {
       f3 = (float)((double)f3 + Math.sin(lerp((double)f, (double)clientPlayer.prevDistanceWalkedModified, (double)clientPlayer.distanceWalkedModified) * 6.0) * 32.0 * (double)f6);
       if (clientPlayer.isSneaking()) {
          f3 += 25.0F;
-         double d9 = 0.0;
-         double d10 = 0.15000000596046448;
-         capePoseStack.translate(0.0, d10, d9);
+         capePoseStack.translate(0.0, 0.15000000596046448, 0.0);
       }
 
       float windOffset = this.getWindOffset(n, waveyCapeConfig);
@@ -507,9 +475,9 @@ public class WaveyCapeRenderer {
       if (waveyCapeConfig.windMode == CapeWindMode.WAVES) {
          long l = System.currentTimeMillis() / 3L % 360L;
          return (float)(Math.sin(Math.toRadians((double)(((float)(n + 1) / 16.0F) * 360.0F - (float)l))) * 3.0);
-      } else {
-         return 0.0F;
       }
+
+      return 0.0F;
    }
 
    private void modifyPoseSimulationRotatedGl(AbstractClientPlayer clientPlayer, float f, int n, WaveyCapeConfig waveyCapeConfig) {
@@ -550,7 +518,6 @@ public class WaveyCapeRenderer {
    }
 
    private void renderBlockyCape(AbstractClientPlayer clientPlayer, float f, WaveyCapeConfig waveyCapeConfig) {
-
       for (int i = 0; i < 16; i++) {
          ModelRenderer modelRenderer = this.capeSegments[i];
          GlStateManager.pushMatrix();

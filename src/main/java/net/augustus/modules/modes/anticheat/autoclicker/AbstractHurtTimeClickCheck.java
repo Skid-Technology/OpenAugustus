@@ -96,8 +96,4 @@ public abstract class AbstractHurtTimeClickCheck extends ModuleMode {
       this.sampleWindowSize = n;
       this.visibleInGui = true;
    }
-
-
-
-
 }

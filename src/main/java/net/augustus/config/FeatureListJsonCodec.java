@@ -10,7 +10,7 @@ import java.util.List;
 import net.augustus.modules.FeatureBase;
 
 public class FeatureListJsonCodec implements FeatureConfigSerializer {
-   private List features;
+   private List<FeatureBase> features;
 
    @Override
    public boolean deserialize(JsonElement elem, boolean flag, UnaryFunction unaryFunction) {
@@ -34,11 +34,10 @@ public class FeatureListJsonCodec implements FeatureConfigSerializer {
    }
 
    public JsonObject serializeToObject(UnaryFunction unaryFunction) {
-
       try {
          JsonObject json;
          if (this.features.size() == 1) {
-            json = ((FeatureBase)this.features.get(0)).serialize(JsonCodecRegistryHolder.GSON_SERIALIZER_PROVIDER, (JsonObject)null, unaryFunction);
+            json = this.features.get(0).serialize(JsonCodecRegistryHolder.GSON_SERIALIZER_PROVIDER, (JsonObject)null, unaryFunction);
          } else {
             json = new JsonObject();
             this.features.forEach(obj2 -> serializeFeature(unaryFunction, json, (FeatureBase)obj2));
@@ -52,10 +51,9 @@ public class FeatureListJsonCodec implements FeatureConfigSerializer {
    }
 
    public boolean deserializeFromObject(JsonObject json, boolean flag, UnaryFunction unaryFunction) {
-
       try {
          if (this.features.size() == 1) {
-            ((FeatureBase)this.features.get(0)).deserialize(JsonCodecRegistryHolder.GSON_SERIALIZER_PROVIDER, json, false, unaryFunction);
+            this.features.get(0).deserialize(JsonCodecRegistryHolder.GSON_SERIALIZER_PROVIDER, json, false, unaryFunction);
          } else {
             this.features.forEach(obj -> deserializeFeature(json, flag, unaryFunction, (FeatureBase)obj));
          }
@@ -87,8 +85,4 @@ public class FeatureListJsonCodec implements FeatureConfigSerializer {
    public JsonElement serialize(UnaryFunction unaryFunction) {
       return this.serializeToObject(unaryFunction);
    }
-
-
-
-
 }

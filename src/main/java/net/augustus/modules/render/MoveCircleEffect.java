@@ -18,8 +18,8 @@ public class MoveCircleEffect {
    public final MoveCircles moveCircles;
 
    public MoveCircleEffect(MoveCircles moveCircles2, double d, double d2, double d3, float f, float f2, int n) {
-       super();
-       this.moveCircles = moveCircles2;
+      super();
+      this.moveCircles = moveCircles2;
       this.expandAnimation = new AnimationUtil(0.0F, 0.0F, 0.0F, 0.0F);
       this.fadeOutAnimation = new AnimationUtil(0.0F, 0.0F, 0.0F, 0.0F);
       this.expandDurationMs = (int)MoveCircles.getAnimationTimeSetting(this.moveCircles).getValue();

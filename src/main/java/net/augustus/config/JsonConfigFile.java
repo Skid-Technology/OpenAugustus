@@ -161,30 +161,30 @@ public abstract class JsonConfigFile implements NamedConfigComponent {
    private JsonElement loadLatestBackup() {
       if (!this.isBackupEnabled()) {
          return null;
-      } else {
-         File file = new File(this.getBackupDirectory());
-         File[] files = file.listFiles(file2 -> file2.getName().endsWith(".json"));
-         if (files != null) {
-            ArrayList list2 = Lists.newArrayList(files);
-            List list3 = this.parseBackupTimestamps(list2);
-            Collections.sort(list3);
-            Collections.reverse(list3);
+      }
 
-            for (long l : (Iterable<Long>)(list3)) {
-               File file3 = new File(file, l + ".json");
-               if (file3.exists()) {
-                  JsonFileStorageHandler storageHandler2 = this.storageHandler;
-                  Class jsonType = this.getJsonType();
-                  JsonElement elem = storageHandler2.read(file3, this.getPrettyGson(), jsonType);
-                  if (!this.storageHandler.isEmpty(elem) && elem != null) {
-                     return elem;
-                  }
+      File file = new File(this.getBackupDirectory());
+      File[] files = file.listFiles(file2 -> file2.getName().endsWith(".json"));
+      if (files != null) {
+         ArrayList list2 = Lists.newArrayList(files);
+         List<Long> list3 = this.parseBackupTimestamps(list2);
+         Collections.sort(list3);
+         Collections.reverse(list3);
+
+         for (long l : list3) {
+            File file3 = new File(file, l + ".json");
+            if (file3.exists()) {
+               JsonFileStorageHandler storageHandler2 = this.storageHandler;
+               Class jsonType = this.getJsonType();
+               JsonElement elem = storageHandler2.read(file3, this.getPrettyGson(), jsonType);
+               if (!this.storageHandler.isEmpty(elem) && elem != null) {
+                  return elem;
                }
             }
          }
-
-         return null;
       }
+
+      return null;
    }
 
    public void save(boolean flag) {
@@ -212,5 +212,4 @@ public abstract class JsonConfigFile implements NamedConfigComponent {
    }
 
    public abstract JsonElement serialize();
-
 }

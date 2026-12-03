@@ -43,7 +43,6 @@ public class HurtTimeHitCheck extends ModuleMode {
    }
 
    private void clearAllBuffers() {
-
       for (StatisticalSampleBuffer statisticalSampleBuffer : this.hurtTimeBuffers) {
          statisticalSampleBuffer.clear();
       }

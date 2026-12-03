@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import net.augustus.utils.TimeHelper;
 
 public class DoubleListStatistics {
-
    public static int findMinIndex(ArrayList list, int n, int n2) {
       double d = (Double)list.get(n);
       int n3 = n;
@@ -47,7 +46,6 @@ public class DoubleListStatistics {
    }
 
    public static void selectionSort(ArrayList list) {
-
       for (int i = 0; i < list.size(); i++) {
          swap(list, findMinIndex(list, i, list.size()), i);
       }

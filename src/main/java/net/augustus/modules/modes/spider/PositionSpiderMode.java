@@ -14,7 +14,7 @@ public class PositionSpiderMode extends AbstractSpiderMode implements MotionList
    public final DoubleValue tickDelayPosition;
 
    public PositionSpiderMode(Spider spider, SettingGroup doubleValue) {
-       super(spider, doubleValue, "Position");
+      super(spider, doubleValue, "Position");
       this.positionSpeed = new DoubleValue(this.parentModule, "PositionSpeed", 0.4, 0.2, 2.0, 3, this.modeSetting).named("Speed").visibleWhen(() -> this.isSelected());
       this.tickDelayPosition = new DoubleValue(this.parentModule, "TickDelayPosition", 0.0, 0.0, 20.0, 0, this.modeSetting).named("TickDelay").visibleWhen(() -> this.isSelected());
    }
@@ -56,5 +56,4 @@ public class PositionSpiderMode extends AbstractSpiderMode implements MotionList
          }
       }
    }
-
 }
