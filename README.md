@@ -1,3 +1,11 @@
+<h1 align="center">NEW LINKS - SKID SOLUTIONS GIT</h1>
+<h2 align="center">
+  All repositories: <a href="https://git.skidsolutions.xyz/Skid-Technology">https://git.skidsolutions.xyz/Skid-Technology</a><br>
+  This repository: <a href="https://git.skidsolutions.xyz/Skid-Technology/OpenAugustus">https://git.skidsolutions.xyz/Skid-Technology/OpenAugustus</a>
+</h2>
+
+<hr>
+
 <p align="center">
   <sub>Credits to <a href="https://github.com/yxzeroo/openaugustus">https://github.com/yxzeroo/openaugustus</a>, all features, issues and bugs fixed on this version with our b4.20.3 internal deobfuscated version. Just compare everything.</sub>
   <br>
