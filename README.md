@@ -1,3 +1,5 @@
+<h2 align="center">this isn't a reconstruction nor a remake.</h2>
+
 <h1 align="center">NEW LINKS - SKID SOLUTIONS GIT</h1>
 <h2 align="center">
   All repositories: <a href="https://git.skidsolutions.xyz/Skid-Technology">https://git.skidsolutions.xyz/Skid-Technology</a><br>
