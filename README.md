@@ -1,6 +1,6 @@
 <h2 align="center">this isn't a reconstruction nor a remake.</h2>
 
-https://skid.solutions/
+<p align="center">https://skid.solutions/</p>
 
 <p align="center">
   <sub>Credits to <a href="https://github.com/yxzeroo/openaugustus">https://github.com/yxzeroo/openaugustus</a>, all features, issues and bugs fixed on this version with our b4.20.3 internal deobfuscated version. Just compare everything.</sub>
