@@ -1,6 +1,5 @@
 package net.augustus.clickgui.graph;
 
-
 import net.augustus.clickgui.components.GraphEditorComponent;
 import net.augustus.settings.GraphSetting;
 import net.augustus.settings.graph.GraphViewport;

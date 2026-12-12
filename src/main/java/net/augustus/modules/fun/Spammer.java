@@ -37,7 +37,7 @@ public class Spammer extends Module implements TickListener {
    private Set usedPlayerNames;
 
    public Spammer() {
-       super("Spammer", "Vollmüller", new Color(77, 112, 107), Categorys.FUN);
+      super("Spammer", "Vollmüller", new Color(77, 112, 107), Categorys.FUN);
       this.tickDelay = (new RandomizedRangeSettings(this, "TickDelay", 20.0, 40.0, 0.0, 200.0, 0)).withoutNotInARow();
       BiFunction[] biFunctions = new BiFunction[]{RandomNumbersSpammerMode.factory(), RandomAlphanumericSpammerMode.factory()};
       this.randomMode = new ModeSetting(this, "RandomMode", "RandomAlphanumeric", biFunctions);
@@ -101,7 +101,7 @@ public class Spammer extends Module implements TickListener {
    }
 
    private String pickRandomPlayerName() {
-      Collection values = mc.getNetHandler().getPlayerInfoMap2().values();
+      Collection<NetworkPlayerInfo> values = mc.getNetHandler().getPlayerInfoMap2().values();
       Collection items = (Collection)values.stream().filter(obj -> {
          return obj != null && ((NetworkPlayerInfo)obj).getGameProfile() != null && !this.usedPlayerNames.contains(((NetworkPlayerInfo)obj).getGameProfile().getName());
       }).collect(Collectors.toList());
@@ -113,7 +113,7 @@ public class Spammer extends Module implements TickListener {
       int n3 = 0;
       String str = "";
 
-      for (NetworkPlayerInfo networkPlayerInfo : (Iterable<NetworkPlayerInfo>)(values)) {
+      for (NetworkPlayerInfo networkPlayerInfo : values) {
          if (n3 == n2) {
             str = networkPlayerInfo.getGameProfile().getName();
             break;
@@ -136,9 +136,4 @@ public class Spammer extends Module implements TickListener {
    private TextInputSetting createMessageSetting(int n) {
       return new TextInputSetting(this, "Message_" + n, "Augustus on top! #player #random");
    }
-
-
-
-
-
 }

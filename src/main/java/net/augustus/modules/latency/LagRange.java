@@ -84,17 +84,14 @@ public class LagRange extends Module implements GameLoopListener, PacketListener
    private long lastLagTimeMs;
 
    public LagRange() {
-       super("LagRange", "LagDistanz", new Color(23, 233, 123), Categorys.LATENCY);
+      super("LagRange", "LagDistanz", new Color(23, 233, 123), Categorys.LATENCY);
       this.predictTicks = new DoubleValue(this, "PredictTicks", 5.0, 1.0, 7.0, 0);
       this.ticks = new DoubleValue(this, "Ticks", 3.0, 1.0, 7.0, 0);
       this.correct = new BooleanValue(this, "Correct", false);
       this.onlyOnGround = new BooleanValue(this, "OnlyOnGround", false);
       this.notInLiquid = new BooleanValue(this, "NotInLiquid", false);
       this.stop = new BooleanValue(this, "Stop", false);
-      BooleanValue booleanValue = new BooleanValue(this, "STap", false);
-      BooleanValue stop2 = this.stop;
-      BooleanValue booleanValue2 = stop2;
-      this.sTap = (BooleanValue)booleanValue.withVisibility(() -> booleanValue2.getValue());
+      this.sTap = (BooleanValue)new BooleanValue(this, "STap", false).withVisibility(this.stop::getValue);
       this.delayAfterAttack = new DoubleValue(this, "Delay after attack", 0.0, 0.0, 10000.0, 0);
       this.delayBetweenLags = new DoubleValue(this, "Delay between lags", 0.0, 0.0, 10000.0, 0);
       this.stopEarly = new DoubleValue(this, "Stop early", 0.0, 0.0, 3.0, 0);
@@ -108,14 +105,8 @@ public class LagRange extends Module implements GameLoopListener, PacketListener
       this.preAimRange = new DoubleValue(this, "PreAimRange", 4.0, 0.0, 15.0, 1, this.targets).visibleWhen(() -> this.isPreAimRangeVisible());
       this.debug = new SettingGroup(this, "Debug");
       this.debugEnabled = new BooleanValue(this, "Debug", false, this.debug);
-      BooleanValue booleanValue3 = new BooleanValue(this, "OnlyInThirdPerson", true, this.debug);
-      stop2 = this.debugEnabled;
-      BooleanValue booleanValue4 = stop2;
-      this.onlyInThirdPerson = (BooleanValue)booleanValue3.withVisibility(() -> booleanValue4.getValue());
-      DoubleValue timeDebugGetsDisplayed2 = new DoubleValue(this, "Time debug gets displayed", 1.0, 0.1, 10.0, 1, this.debug);
-      stop2 = this.debugEnabled;
-      BooleanValue booleanValue5 = stop2;
-      this.timeDebugGetsDisplayed = timeDebugGetsDisplayed2.visibleWhen(() -> booleanValue5.getValue());
+      this.onlyInThirdPerson = (BooleanValue)new BooleanValue(this, "OnlyInThirdPerson", true, this.debug).withVisibility(this.debugEnabled::getValue);
+      this.timeDebugGetsDisplayed = new DoubleValue(this, "Time debug gets displayed", 1.0, 0.1, 10.0, 1, this.debug).visibleWhen(this.debugEnabled::getValue);
       this.debugDisplayStartMs = 0L;
       this.debugTotalTicks = 0;
       this.debugElapsedTicks = 0;
@@ -325,9 +316,9 @@ public class LagRange extends Module implements GameLoopListener, PacketListener
          ToDoubleFunction toDoubleFunction = this.targetSelection.createTargetComparatorKey(ClientManagers.rotationController.getPreviousRotation(), ClientManagers.moduleManager.range.isCombatRangeActive() ? ClientManagers.moduleManager.range.getCurrentRange() : 3.0);
          Optional optional = entityTargetSelector.sortBy(toDoubleFunction).findBest();
          return optional.isPresent() && optional.get() instanceof EntityLivingBase ? (EntityLivingBase)optional.get() : null;
-      } else {
-         return activeTarget;
       }
+
+      return activeTarget;
    }
 
    private boolean shouldReleaseEarly(int n, EntityLivingBase entity) {
@@ -374,9 +365,9 @@ public class LagRange extends Module implements GameLoopListener, PacketListener
          }
 
          return vec.distanceTo(vec2) <= 3.0;
-      } else {
-         return true;
       }
+
+      return true;
    }
 
    private boolean shouldStartCharge(int n, EntityLivingBase entity) {
@@ -393,47 +384,48 @@ public class LagRange extends Module implements GameLoopListener, PacketListener
          }
 
          return false;
-      } else {
-         return false;
       }
+
+      return false;
    }
 
    private boolean canHitTargetAfterTicks(EntityLivingBase entity, int n) {
       if ((double)(System.currentTimeMillis() - this.lastAttackTimeMs) < this.delayAfterAttack.getValue()) {
          return false;
-      } else if ((!this.onlyOnGround.getValue() || mc.thePlayer.onGround)
+      }
+
+      if ((!this.onlyOnGround.getValue() || mc.thePlayer.onGround)
          && (!this.notInLiquid.getValue() || !mc.thePlayer.isInWater() && !mc.thePlayer.isInLava())
          && (!ClientManagers.moduleManager.killAura.isToggled() || !ClientManagers.moduleManager.killAura.rangeMode.getSelectedValue().equals("Grim") || !ClientManagers.moduleManager.killAura.grimRangeActive)
          && entity.ticksExisted >= 20) {
          if (mc.thePlayer.getPositionEyes(1.0F).distanceTo(RotationUtil.getInterpolatedNearestPoint(entity, 1.0F)) <= 3.0) {
             return false;
-         } else {
-            int n2 = mc.thePlayer.ticksExisted + n;
-            int ticksExisted = mc.thePlayer.ticksExisted;
-            ArrayList list = TrajectoryPredictionUtil.predictTargetPositions(mc.thePlayer, entity, ticksExisted, n2, true);
-            AxisAlignedBB box = EntityBoundsUtil.createPlayerBoundingBox(mc.thePlayer.getInterpolatedPos(1.0F), true);
-
-            for (Vec3 vec2 : (Iterable<Vec3>)(list)) {
-               Vec3 vec3 = vec2.addVector(0.0, (double)entity.getEyeHeight(), 0.0);
-               if (RotationUtil.clampPointToBox(vec3, box).distanceTo(vec3) <= 3.0) {
-                  return false;
-               }
-            }
-
-            Vec3 clampedPosition = TrajectoryPredictionUtil.getClampedPosition(list, 999999);
-            int n5 = mc.thePlayer.ticksExisted + n;
-            int ticksExisted2 = mc.thePlayer.ticksExisted;
-            int ticksExisted3 = mc.thePlayer.ticksExisted;
-            Vec3 vec4 = TrajectoryPredictionUtil.getClampedPosition(TrajectoryPredictionUtil.predictPlayerPositions(mc.thePlayer, ticksExisted3, ticksExisted2, (byte)0, n5), (short)9999).addVector(0.0, (double)mc.thePlayer.getEyeHeight(), 0.0);
-            return vec4.distanceTo(RotationUtil.clampPointToBox(vec4, EntityBoundsUtil.createPlayerBoundingBox(clampedPosition, true))) <= 3.0;
          }
-      } else {
-         return false;
+
+         int n2 = mc.thePlayer.ticksExisted + n;
+         int ticksExisted = mc.thePlayer.ticksExisted;
+         ArrayList<Vec3> list = TrajectoryPredictionUtil.predictTargetPositions(mc.thePlayer, entity, ticksExisted, n2, true);
+         AxisAlignedBB box = EntityBoundsUtil.createPlayerBoundingBox(mc.thePlayer.getInterpolatedPos(1.0F), true);
+
+         for (Vec3 vec2 : list) {
+            Vec3 vec3 = vec2.addVector(0.0, (double)entity.getEyeHeight(), 0.0);
+            if (RotationUtil.clampPointToBox(vec3, box).distanceTo(vec3) <= 3.0) {
+               return false;
+            }
+         }
+
+         Vec3 clampedPosition = TrajectoryPredictionUtil.getClampedPosition(list, 999999);
+         int n5 = mc.thePlayer.ticksExisted + n;
+         int ticksExisted2 = mc.thePlayer.ticksExisted;
+         int ticksExisted3 = mc.thePlayer.ticksExisted;
+         Vec3 vec4 = TrajectoryPredictionUtil.getClampedPosition(TrajectoryPredictionUtil.predictPlayerPositions(mc.thePlayer, ticksExisted3, ticksExisted2, (byte)0, n5), (short)9999).addVector(0.0, (double)mc.thePlayer.getEyeHeight(), 0.0);
+         return vec4.distanceTo(RotationUtil.clampPointToBox(vec4, EntityBoundsUtil.createPlayerBoundingBox(clampedPosition, true))) <= 3.0;
       }
+
+      return false;
    }
 
    private boolean isPreAimRangeVisible() {
       return !this.onlyWhileKillAura.getValue();
    }
-
 }

@@ -22,8 +22,8 @@ public class TopKSelector {
          ArrayList list2 = new ArrayList(priorityQueue);
          list2.sort(Comparator.naturalOrder());
          return list2;
-      } else {
-         return new ArrayList(priorityQueue);
       }
+
+      return new ArrayList(priorityQueue);
    }
 }

@@ -1,6 +1,5 @@
 package net.augustus.modules.modes.killaura.unoise3;
 
-
 import net.augustus.utils.math.Vec2d;
 public class MouseSimulationDelta {
    public Vec2d baseDelta;

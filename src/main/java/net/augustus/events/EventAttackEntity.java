@@ -10,7 +10,6 @@ public class EventAttackEntity extends AbstractEvent<AttackEntityListener> {
    private StateTypes state;
    private Entity target;
 
-
    public Entity getTarget() {
       return this.target;
    }

@@ -15,7 +15,7 @@ public class WaterVelocityMode extends VelocityMode implements PacketListener {
    private int waterHitCount;
 
    public WaterVelocityMode(Velocity velocity, SettingGroup doubleValue) {
-       super(velocity, doubleValue, "Water");
+      super(velocity, doubleValue, "Water");
       this.waterInterval = new DoubleValue(this.parentModule, "WaterInterval", 1.0, 1.0, 3.0, 0, this.modeSetting).visibleWhen(() -> this.isSelected());
       this.waterHitCount = 0;
    }
@@ -60,5 +60,4 @@ public class WaterVelocityMode extends VelocityMode implements PacketListener {
          }
       }
    }
-
 }

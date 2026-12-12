@@ -32,7 +32,7 @@ public class ProxyManagerScreen extends ClientMenuTab {
    private CompletableFuture activePingTask;
    private static ProxyEntry pendingProxy = null;
    public static final ScrollBar scrollBar;
-   public static final CopyOnWriteArrayList proxies = new CopyOnWriteArrayList();
+   public static final CopyOnWriteArrayList<ProxyEntry> proxies = new CopyOnWriteArrayList<>();
    private boolean mcServerCheckEnabled;
    private GuiTextField usernameField;
    private GuiPasswordField passwordField;
@@ -112,7 +112,7 @@ public class ProxyManagerScreen extends ClientMenuTab {
    @Override
    public void mouseClickMove(int mouseX, int mouseY, int clickedMouseButton, long timeSinceLastClick) {
       super.mouseClickMove(mouseX, mouseY, clickedMouseButton, timeSinceLastClick);
-      double d = (double)mouseY;
+      double d = mouseY;
       scrollBar.handleMouseDrag(d);
    }
 
@@ -208,30 +208,24 @@ public class ProxyManagerScreen extends ClientMenuTab {
       int n3 = (int)Math.max(100.0F, Math.min((float)sr.getScaledWidth() / 2.0F - 100.0F - 20.0F, 150.0F));
       if (this.addressField.getText().isEmpty() && !this.addressField.isFocused()) {
          int rgb = Color.gray.getRGB();
-         float f2 = 60.0F;
-         float f3 = 109.0F;
-         this.drawString("IP-Adress:Port", f3, f2, rgb);
+         this.drawString("IP-Adress:Port", 109.0F, 60.0F, rgb);
       }
 
       if (this.usernameField.getText().isEmpty() && !this.usernameField.isFocused()) {
          int rgb2 = Color.gray.getRGB();
-         float f4 = 110.0F;
-         float f5 = 109.0F;
-         this.drawString("Username", f5, f4, rgb2);
+         this.drawString("Username", 109.0F, 110.0F, rgb2);
       }
 
       if (this.passwordField.getText().isEmpty() && !this.passwordField.isFocused() && this.selectedProtocolType != ProxyProtocolType.SOCKS4) {
          int rgb3 = Color.gray.getRGB();
-         float f6 = 135.0F;
-         float f7 = 109.0F;
-         this.drawString("Password", f7, f6, rgb3);
+         this.drawString("Password", 109.0F, 135.0F, rgb3);
       }
 
       int n5 = Math.min((sr.getScaledWidth() - 102) - n3 - 20, 300);
       int n6 = sr.getScaledWidth() - 10 - n5;
       int clampedScrollOffset = (int)scrollBar.getClampedScrollOffset();
 
-      for (ProxyEntry proxyEntry : (Iterable<ProxyEntry>)(proxies)) {
+      for (ProxyEntry proxyEntry : proxies) {
          ProxyListEntry proxyListEntry = (ProxyListEntry)proxyListEntries.get(proxyEntry);
          if (proxyListEntry != null && proxyListEntry.isFavorite()) {
             proxyListEntry.drawEntry(n, n2, n6, 57 + clampedScrollOffset, n5, (byte)30, proxyEntry == this.selectedProxy);
@@ -239,7 +233,7 @@ public class ProxyManagerScreen extends ClientMenuTab {
          }
       }
 
-      for (ProxyEntry proxyEntry2 : (Iterable<ProxyEntry>)(proxies)) {
+      for (ProxyEntry proxyEntry2 : proxies) {
          ProxyListEntry proxyListEntry2 = (ProxyListEntry)proxyListEntries.get(proxyEntry2);
          if (proxyListEntry2 != null && !proxyListEntry2.isFavorite()) {
             proxyListEntry2.drawEntry(n, n2, n6, 57 + clampedScrollOffset, n5, (byte)30, proxyEntry2 == this.selectedProxy);
@@ -306,18 +300,16 @@ public class ProxyManagerScreen extends ClientMenuTab {
          this.initGui();
       }
 
-      for (ProxyEntry proxyEntry : (Iterable<ProxyEntry>)(proxies)) {
+      for (ProxyEntry proxyEntry : proxies) {
          ProxyListEntry proxyListEntry = (ProxyListEntry)proxyListEntries.get(proxyEntry);
          proxyListEntry.mouseClicked(mouseX, mouseY, mouseButton, this);
-         if ((mouseButton == 1 || mouseButton == 0) && RenderUtil.isHovered((float)proxyListEntry.getRenderX(), (float)proxyListEntry.getRenderY(), (float)proxyListEntry.getRenderWidth(), (float)proxyListEntry.getRenderHeight(), mouseX, mouseY)
-            )
-          {
+         if ((mouseButton == 1 || mouseButton == 0) && RenderUtil.isHovered((float)proxyListEntry.getRenderX(), (float)proxyListEntry.getRenderY(), (float)proxyListEntry.getRenderWidth(), (float)proxyListEntry.getRenderHeight(), mouseX, mouseY)) {
             this.selectedProxy = proxyEntry;
          }
       }
 
-      double d = (double)mouseX;
-      double d3 = (double)mouseY;
+      double d = mouseX;
+      double d3 = mouseY;
       scrollBar.handleMouseClick(d, d3);
    }
 
@@ -438,10 +430,8 @@ public class ProxyManagerScreen extends ClientMenuTab {
 
    private void clearInputFields() {
       this.addressField.setText("");
-      String str = "";
-      this.passwordField.setText(str);
+      this.passwordField.setText("");
       this.usernameField.setText("");
       pendingProxy = null;
    }
-
 }

@@ -81,7 +81,7 @@ public class AutoWalk extends RotationModule implements TickListener, SprintList
    private final TimeHelper adStrafeTimer;
    private final HashSet pathNodeKeys;
    private final RotationUtil rotationUtil;
-   private ArrayList pathNodes;
+   private ArrayList<PathNode> pathNodes;
    private final TimeHelper respawnDelayTimer;
    private int pathStepIndex;
    private boolean strafeRight;
@@ -98,41 +98,17 @@ public class AutoWalk extends RotationModule implements TickListener, SprintList
    public long lastRotationApplyTime;
 
    public AutoWalk() {
-       super("AutoWalk", "AutoLaufen", Color.red, Categorys.MOVEMENT);
+      super("AutoWalk", "AutoLaufen", Color.red, Categorys.MOVEMENT);
       this.pathFinding = new BooleanValue(this, "PathFinding", false);
-      BooleanValue booleanValue = new BooleanValue(this, "DebugLine", true);
-      BooleanValue pathFinding2 = this.pathFinding;
-      BooleanValue booleanValue2 = pathFinding2;
-      this.debugLine = (BooleanValue)booleanValue.withVisibility(() -> booleanValue2.getValue());
-      DoubleValue distanceSetting = new DoubleValue(this, "Distance", 50.0, 3.0, 50.0, 1);
-      pathFinding2 = this.pathFinding;
-      BooleanValue booleanValue3 = pathFinding2;
-      this.distance = distanceSetting.visibleWhen(() -> booleanValue3.getValue());
-      DoubleValue maxSearchTimeSetting = new DoubleValue(this, "MaxSearchTime", 50.0, 10.0, 1000.0, 0);
-      pathFinding2 = this.pathFinding;
-      BooleanValue booleanValue4 = pathFinding2;
-      this.maxSearchTime = maxSearchTimeSetting.visibleWhen(() -> booleanValue4.getValue());
-      DoubleValue updateTicksSetting = new DoubleValue(this, "UpdateTicks", 1.0, 1.0, 10.0, 0);
-      pathFinding2 = this.pathFinding;
-      BooleanValue booleanValue5 = pathFinding2;
-      this.updateTicks = updateTicksSetting.visibleWhen(() -> booleanValue5.getValue());
-      BooleanValue booleanValue6 = new BooleanValue(this, "Smooth", true);
-      pathFinding2 = this.pathFinding;
-      BooleanValue booleanValue7 = pathFinding2;
-      this.smooth = (BooleanValue)booleanValue6.withVisibility(() -> booleanValue7.getValue());
-      BooleanValue booleanValue8 = new BooleanValue(this, "KeepRotation", true);
-      pathFinding2 = this.pathFinding;
-      BooleanValue booleanValue9 = pathFinding2;
-      this.keepRotation = (BooleanValue)booleanValue8.withVisibility(() -> booleanValue9.getValue());
-      StringValue setting = new StringValue(this, "Movementmode", "Rotation", new String[]{"Rotation", "Silent"});
-      pathFinding2 = this.pathFinding;
-      BooleanValue booleanValue10 = pathFinding2;
-      this.movementmode = (StringValue)setting.withVisibility(() -> booleanValue10.getValue());
+      this.debugLine = (BooleanValue)new BooleanValue(this, "DebugLine", true).withVisibility(this.pathFinding::getValue);
+      this.distance = new DoubleValue(this, "Distance", 50.0, 3.0, 50.0, 1).visibleWhen(this.pathFinding::getValue);
+      this.maxSearchTime = new DoubleValue(this, "MaxSearchTime", 50.0, 10.0, 1000.0, 0).visibleWhen(this.pathFinding::getValue);
+      this.updateTicks = new DoubleValue(this, "UpdateTicks", 1.0, 1.0, 10.0, 0).visibleWhen(this.pathFinding::getValue);
+      this.smooth = (BooleanValue)new BooleanValue(this, "Smooth", true).withVisibility(this.pathFinding::getValue);
+      this.keepRotation = (BooleanValue)new BooleanValue(this, "KeepRotation", true).withVisibility(this.pathFinding::getValue);
+      this.movementmode = (StringValue)new StringValue(this, "Movementmode", "Rotation", new String[]{"Rotation", "Silent"}).withVisibility(this.pathFinding::getValue);
       this.rotationUpdateTicks = new DoubleValue(this, "RotationUpdateTicks", 0.0, 0.0, 10.0, 0).visibleWhen(() -> this.isRotationUpdateTicksVisible());
-      MultiOptionSetting multiOptionSetting = new MultiOptionSetting(this, "Targets", AutoWalkTargetOption.values());
-      pathFinding2 = this.pathFinding;
-      BooleanValue booleanValue11 = pathFinding2;
-      this.targets = multiOptionSetting.visibleWhen(() -> booleanValue11.getValue());
+      this.targets = new MultiOptionSetting(this, "Targets", AutoWalkTargetOption.values()).visibleWhen(this.pathFinding::getValue);
       this.onlyWithKillAuraTarget = new BooleanValue(this, "OnlyWithKillAuraTarget", true);
       this.noWalkDistanceToTarget = new DoubleValue(this, "NoWalkDistanceToTarget", 1.0, 0.0, 6.0, 2);
       this.jump = new BooleanValue(this, "Jump", true);
@@ -141,20 +117,17 @@ public class AutoWalk extends RotationModule implements TickListener, SprintList
       this.stopWhileJumpBoost = new BooleanValue(this, "StopWhileJumpBoost", false);
       this.adStafeOnHit = (BooleanValue)new BooleanValue(this, "AdStafeOnHit", true).withDisplayName("AdStrafeOnHit");
       RandomizedRangeSettings randomizedRangeSettings2 = (RandomizedRangeSettings)new RandomizedRangeSettings(this, "AdStafeTime", 200.0, 200.0, 0.0, 1000.0, 0).withDisplayNamePrefix("AdStrafeTime");
-      pathFinding2 = this.adStafeOnHit;
-      BooleanValue booleanValue13 = pathFinding2;
-      this.adStafeTime = (RandomizedRangeSettings)randomizedRangeSettings2.withVisibility(() -> booleanValue13.getValue());
+      this.adStafeTime = (RandomizedRangeSettings)randomizedRangeSettings2.withVisibility(this.adStafeOnHit::getValue);
       this.delayAfterRespawn = new DoubleValue(this, "DelayAfterRespawn", 0.0, 2000.0, 10000.0, 0);
       this.adStrafeTimer = new TimeHelper();
       this.pathNodeKeys = new HashSet();
       this.rotationUtil = new RotationUtil();
-      this.pathNodes = new ArrayList();
+      this.pathNodes = new ArrayList<>();
       this.respawnDelayTimer = new TimeHelper();
       this.strafeRight = false;
       this.lastPlayerPosKey = "";
       this.rotating = true;
-      String str3 = "None";
-      this.silentMoveFix.setSelectedValue(str3);
+      this.silentMoveFix.setSelectedValue("None");
    }
 
    @Override
@@ -179,8 +152,7 @@ public class AutoWalk extends RotationModule implements TickListener, SprintList
    @Override
    public void onEarlyTick() {
       this.rotating = true;
-      String str = "None";
-      this.silentMoveFix.setSelectedValue(str);
+      this.silentMoveFix.setSelectedValue("None");
 
       try {
          if (Augustus.getInstance().getModuleManager().freeCam.isToggled() || !this.hasRespawnDelayElapsed()) {
@@ -231,15 +203,15 @@ public class AutoWalk extends RotationModule implements TickListener, SprintList
                      b2 = 2;
                   }
 
-                  PathNode pathNode = (PathNode)this.pathNodes.get(this.pathNodes.size() - this.pathStepIndex - b2 - 1);
+                  PathNode pathNode = this.pathNodes.get(this.pathNodes.size() - this.pathStepIndex - b2 - 1);
                   if (this.isSlowOrThinBlock(mc.theWorld.getBlockState2(pathNode.getPos().x, pathNode.getPos().y, pathNode.getPos().z).getBlock())) {
                      b2 = 2;
-                     pathNode = (PathNode)this.pathNodes.get(this.pathNodes.size() - this.pathStepIndex - b2 - 1);
+                     pathNode = this.pathNodes.get(this.pathNodes.size() - this.pathStepIndex - b2 - 1);
                   }
 
                   if ((double)pathNode.getPos().y > mc.thePlayer.posY) {
                      b2 = 3;
-                     pathNode = (PathNode)this.pathNodes.get(this.pathNodes.size() - this.pathStepIndex - b2 - 1);
+                     pathNode = this.pathNodes.get(this.pathNodes.size() - this.pathStepIndex - b2 - 1);
                   }
 
                   Vec3 vec2 = pathNode.getPos().toVec3();
@@ -254,7 +226,7 @@ public class AutoWalk extends RotationModule implements TickListener, SprintList
                         vec2 = new Vec3(pos2.add(directionVec));
                      } else if (this.smooth.getValue()) {
                         for (int i = this.pathNodes.size() - this.pathStepIndex - b2 - 1; i > 0; i--) {
-                           Vec3 vec3 = ((PathNode)this.pathNodes.get(i)).getPos().toVec3();
+                           Vec3 vec3 = this.pathNodes.get(i).getPos().toVec3();
                            Rotation rotation2 = this.calculateRotationToPos(vec3.xCoord + 0.5, vec3.yCoord + (double)mc.thePlayer.getEyeHeight(), vec3.zCoord + 0.5);
                            MovingObjectPosition hit = mc.thePlayer
                               .rayTraceCustom(mc.thePlayer.getDistance(vec3.xCoord + 0.5, interpolatedPos.yCoord, vec3.zCoord + 0.5) + 0.2, 1.0F, rotation2.yaw, rotation2.pitch);
@@ -275,7 +247,7 @@ public class AutoWalk extends RotationModule implements TickListener, SprintList
                      }
                   } else if (this.smooth.getValue()) {
                      for (int j = this.pathNodes.size() - this.pathStepIndex - b2 - 1; j > 0; j--) {
-                        Vec3 vec4 = ((PathNode)this.pathNodes.get(j)).getPos().toVec3();
+                        Vec3 vec4 = this.pathNodes.get(j).getPos().toVec3();
                         Rotation rotation3 = this.calculateRotationToPos(vec4.xCoord + 0.5, vec4.yCoord + (double)mc.thePlayer.getEyeHeight(), vec4.zCoord + 0.5);
                         MovingObjectPosition hit3 = mc.thePlayer
                            .rayTraceCustom(mc.thePlayer.getDistance(vec4.xCoord + 0.5, interpolatedPos.yCoord, vec4.zCoord + 0.5) + 0.2, 1.0F, rotation3.yaw, rotation3.pitch);
@@ -371,8 +343,8 @@ public class AutoWalk extends RotationModule implements TickListener, SprintList
          f4 = 1.0F / f4;
          f2 *= f4;
          f3 *= f4;
-         float f5 = MathHelper.sin(f * (float) Math.PI / 180.0F);
-         float f6 = MathHelper.cos(f * (float) Math.PI / 180.0F);
+         float f5 = MathHelper.sin(f * (float)Math.PI / 180.0F);
+         float f6 = MathHelper.cos(f * (float)Math.PI / 180.0F);
          return new double[]{(double)(f2 * f6 - f3 * f5), (double)(f3 * f6 + f2 * f5)};
       } else {
          return new double[]{0.0, 0.0};
@@ -387,7 +359,7 @@ public class AutoWalk extends RotationModule implements TickListener, SprintList
       this.pathNodes = aStarPathFinder.computePath(true, (long)this.maxSearchTime.getValue());
       this.pathNodeKeys.clear();
       if (this.pathNodes != null) {
-         for (PathNode pathNode : (Iterable<PathNode>)(this.pathNodes)) {
+         for (PathNode pathNode : this.pathNodes) {
             this.pathNodeKeys.add(pathNode.getPos().toKeyString());
          }
 
@@ -410,7 +382,7 @@ public class AutoWalk extends RotationModule implements TickListener, SprintList
       if (this.debugLine.getValue() && this.pathNodes != null && !this.pathNodes.isEmpty() && this.pathFinding.getValue()) {
          GL11.glBegin(3);
          if (this.pathNodes != null) {
-            for (PathNode pathNode : (Iterable<PathNode>)(this.pathNodes)) {
+            for (PathNode pathNode : this.pathNodes) {
                GL11.glVertex3d((double)pathNode.getPos().x + 0.5, (double)pathNode.getPos().y + 0.01, (double)pathNode.getPos().z + 0.5);
             }
          }
@@ -556,7 +528,7 @@ public class AutoWalk extends RotationModule implements TickListener, SprintList
 
       for (Entity entity2 : (Iterable<Entity>)(mc.theWorld.loadedEntityList)) {
          if (this.isValidTarget(entity2)) {
-            double distanceSqToEntityFloat = (double)mc.thePlayer.getDistanceSqToEntityFloat(entity2);
+            double distanceSqToEntityFloat = mc.thePlayer.getDistanceSqToEntityFloat(entity2);
             if (distanceSqToEntityFloat < d || entity == null) {
                entity = entity2;
                d = distanceSqToEntityFloat;
@@ -570,5 +542,4 @@ public class AutoWalk extends RotationModule implements TickListener, SprintList
    private boolean isRotationUpdateTicksVisible() {
       return this.movementmode.isVisible() && this.movementmode.getSelectedValue().equalsIgnoreCase("silent");
    }
-
 }

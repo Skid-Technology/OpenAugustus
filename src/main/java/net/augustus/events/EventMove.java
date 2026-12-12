@@ -49,7 +49,6 @@ public class EventMove extends CancellableEvent<MoveListener> {
       this.strafe = f;
    }
 
-
    public float getStrafe() {
       return this.strafe;
    }

@@ -5,5 +5,4 @@ public enum MoveFixMode {
 
    DEFAULT,
    NONE;
-
 }

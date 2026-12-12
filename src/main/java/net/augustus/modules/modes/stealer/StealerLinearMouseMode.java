@@ -20,7 +20,7 @@ public class StealerLinearMouseMode extends AbstractStealerMouseMode {
    private final BooleanValue linearIgnoreNeighbours;
 
    public StealerLinearMouseMode(Stealer stealer, SettingGroup doubleValue) {
-       super(stealer, doubleValue, "Linear");
+      super(stealer, doubleValue, "Linear");
       RandomizedRangeSettings randomizedRangeSettings = (new RandomizedRangeSettings(this.parentModule, "LinearSpeed", 4.0, 5.0, 1.0, 20.0, 0, this.modeSetting)).withoutNotInARow();
       randomizedRangeSettings = (RandomizedRangeSettings)randomizedRangeSettings.withDisplayNamePrefix("Speed");
       this.linearSpeed = (RandomizedRangeSettings)randomizedRangeSettings.withVisibility(() -> this.isSelected());
@@ -44,21 +44,21 @@ public class StealerLinearMouseMode extends AbstractStealerMouseMode {
       int n2 = slotCenterY - this.cursorY;
       if (n == 0 && n2 == 0) {
          return new Vec2d((double)this.cursorX, (double)this.cursorY);
-      } else {
-         this.linearSpeed.nextValue();
-         double d = Math.sqrt((double)(n * n + n2 * n2));
-         if (d <= 5.0) {
-            this.cursorX = slotCenterX;
-            this.cursorY = slotCenterY;
-         } else {
-            double d2 = (double)n / d;
-            double d3 = (double)n2 / d;
-            this.cursorX = this.cursorX + (int)Math.round(d2 * (double)this.linearSpeed.getLastIntValue());
-            this.cursorY = this.cursorY + (int)Math.round(d3 * (double)this.linearSpeed.getLastIntValue());
-         }
-
-         return new Vec2d((double)this.cursorX, (double)this.cursorY);
       }
+
+      this.linearSpeed.nextValue();
+      double d = Math.sqrt((double)(n * n + n2 * n2));
+      if (d <= 5.0) {
+         this.cursorX = slotCenterX;
+         this.cursorY = slotCenterY;
+      } else {
+         double d2 = (double)n / d;
+         double d3 = (double)n2 / d;
+         this.cursorX = this.cursorX + (int)Math.round(d2 * (double)this.linearSpeed.getLastIntValue());
+         this.cursorY = this.cursorY + (int)Math.round(d3 * (double)this.linearSpeed.getLastIntValue());
+      }
+
+      return new Vec2d((double)this.cursorX, (double)this.cursorY);
    }
 
    @Override
@@ -80,5 +80,4 @@ public class StealerLinearMouseMode extends AbstractStealerMouseMode {
    @Override
    public void onDisable() {
    }
-
 }

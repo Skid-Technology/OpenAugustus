@@ -56,23 +56,11 @@ public class MoonWalkAutoEagleMode extends AutoEagleMode implements MoveInputLis
    private int remainingSneakTicks;
 
    public MoonWalkAutoEagleMode(AutoEagle autoEagle, SettingGroup doubleValue) {
-       super(autoEagle, doubleValue, "MoonWalk");
+      super(autoEagle, doubleValue, "MoonWalk");
       this.moonWalkWideness = (RandomizedRangeSettings)(new RandomizedRangeSettings(this.parentModule, "MoonWalkWideness", 0.08, 0.15, 0.0, 0.3, 2, this.modeSetting)).withoutNotInARow().withVisibility(() -> this.isSelected());
       this.startDistToBlock = (RandomizedRangeSettings)((RandomizedRangeSettings)(new RandomizedRangeSettings(this.parentModule, "StartDistToBlock", 0.05, 0.2, -0.2, 0.5, 2, this.modeSetting)).withoutNotInARow().withDisplayNamePrefix("StartDistToBlock")).withVisibility(() -> this.isSelected());
-      RandomizedRangeSettings randomizedRangeSettings4 = (new RandomizedRangeSettings(this.parentModule, "PostPlacementStrafeTicks", 0.0, 1.0, 0.0, 8.0, 0, this.modeSetting)).withMaxInARow();
-      double d = 15.0;
-      double d2 = 0.0;
-      double d3 = 8.0;
-      double d4 = 0.0;
-      double d5 = 8.0;
-      this.postPlacementStrafeTicks = (RandomizedRangeSettings)randomizedRangeSettings4.withOutliers(5.0, d5, d4, d3, d2, d, false).withVisibility(() -> this.isSelected());
-      RandomizedRangeSettings randomizedRangeSettings6 = (new RandomizedRangeSettings(this.parentModule, "MinMoonwalkTicks", 3.0, 4.0, 0.0, 10.0, 0, this.modeSetting)).withMaxInARow();
-      double d7 = 15.0;
-      double d8 = 0.0;
-      double d9 = 10.0;
-      double d10 = 0.0;
-      double d11 = 12.0;
-      this.minMoonwalkTicks = (RandomizedRangeSettings)randomizedRangeSettings6.withOutliers(8.0, d11, d10, d9, d8, d7, false).withVisibility(() -> this.isSelected());
+      this.postPlacementStrafeTicks = (RandomizedRangeSettings)(new RandomizedRangeSettings(this.parentModule, "PostPlacementStrafeTicks", 0.0, 1.0, 0.0, 8.0, 0, this.modeSetting)).withMaxInARow().withOutliers(5.0, 8.0, 0.0, 8.0, 0.0, 15.0, false).withVisibility(() -> this.isSelected());
+      this.minMoonwalkTicks = (RandomizedRangeSettings)(new RandomizedRangeSettings(this.parentModule, "MinMoonwalkTicks", 3.0, 4.0, 0.0, 10.0, 0, this.modeSetting)).withMaxInARow().withOutliers(8.0, 12.0, 0.0, 10.0, 0.0, 15.0, false).withVisibility(() -> this.isSelected());
       this.directionChangeDelay = (RandomizedRangeSettings)(new RandomizedRangeSettings(this.parentModule, "DirectionChangeDelay", 0.0, 1.0, 0.0, 3.0, 0, this.modeSetting)).withMaxInARow().withVisibility(() -> this.isSelected());
       this.lockMouse = (BooleanValue)new BooleanValue(this.parentModule, "LockMouse", false, this.modeSetting).withVisibility(() -> this.isSelected());
       this.minimalMouseMovement = (BooleanValue)new BooleanValue(this.parentModule, "MinimalMouseMovement", false, this.modeSetting).withVisibility(() -> this.isSelected());
@@ -137,10 +125,8 @@ public class MoonWalkAutoEagleMode extends AutoEagleMode implements MoveInputLis
    public void onEarlyTick() {
       this.mouseDeltaInterpolator.clearTargetDelta();
       if (this.isInMoonWalkPitchRange() && MoveUtil.isMoving() && this.minimalMouseMovement.getValue()) {
-         long nextMicroMoveDelayMs2 = (long)this.nextMicroMoveDelayMs;
-         if (this.timeHelper.reached(nextMicroMoveDelayMs2) && mc.theWorld.getBlockState(mc.thePlayer.posX, mc.thePlayer.posY - 0.5, mc.thePlayer.posZ).getBlock().getMaterial() != Material.air
-            )
-          {
+         long nextMicroMoveDelayMs2 = this.nextMicroMoveDelayMs;
+         if (this.timeHelper.reached(nextMicroMoveDelayMs2) && mc.theWorld.getBlockState(mc.thePlayer.posX, mc.thePlayer.posY - 0.5, mc.thePlayer.posZ).getBlock().getMaterial() != Material.air) {
             this.tickCounter.increment();
             int microMoveDurationTicks2 = this.microMoveDurationTicks;
             if (this.tickCounter.hasReached(microMoveDurationTicks2)) {
@@ -150,12 +136,8 @@ public class MoonWalkAutoEagleMode extends AutoEagleMode implements MoveInputLis
                this.timeHelper.reset();
             }
 
-            double d = 0.2;
-            double d2 = -0.2;
-            float f = DefaultRandomGenerator.instance.nextFloat(d2, d);
-            double d3 = 0.2;
-            double d4 = -0.2;
-            float f2 = DefaultRandomGenerator.instance.nextFloat(d4, d3);
+            float f = DefaultRandomGenerator.instance.nextFloat(-0.2, 0.2);
+            float f2 = DefaultRandomGenerator.instance.nextFloat(-0.2, 0.2);
             float f3 = mc.thePlayer.rotationYaw + f;
             float f4 = mc.thePlayer.rotationPitch + f2;
             if ((double)f4 >= 80.4) {
@@ -386,5 +368,4 @@ public class MoonWalkAutoEagleMode extends AutoEagleMode implements MoveInputLis
    private boolean isSneakDurationVisible() {
       return this.sneakEveryXBlocks.getValue() && this.isSelected();
    }
-
 }

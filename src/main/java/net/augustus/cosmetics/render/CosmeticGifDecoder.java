@@ -18,9 +18,8 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 public class CosmeticGifDecoder {
-
    public static CosmeticGifFrame[] decodeGifFrames(InputStream in) throws IOException {
-      ArrayList list = new ArrayList(2);
+      ArrayList<CosmeticGifFrame> list = new ArrayList<>(2);
       ImageReader imageReader = ImageIO.getImageReadersByFormatName("gif").next();
       imageReader.setInput(ImageIO.createImageInputStream(in));
       int n = -1;
@@ -55,7 +54,7 @@ public class CosmeticGifDecoder {
             g2d.dispose();
             imageReader.dispose();
             in.close();
-            return (CosmeticGifFrame[])list.toArray(new CosmeticGifFrame[list.size()]);
+            return list.toArray(new CosmeticGifFrame[list.size()]);
          }
 
          if (n == -1 || n2 == -1) {
@@ -100,9 +99,9 @@ public class CosmeticGifDecoder {
             BufferedImage image4 = null;
 
             for (int j = n3 - 1; j >= 0; j--) {
-               CosmeticGifFrame cosmeticGifFrame = (CosmeticGifFrame)list.get(j);
+               CosmeticGifFrame cosmeticGifFrame = list.get(j);
                if (!cosmeticGifFrame.getDisposalMethod().equals("restoreToPrevious") || n3 == 0) {
-                  cosmeticGifFrame = (CosmeticGifFrame)list.get(j);
+                  cosmeticGifFrame = list.get(j);
                   image4 = cosmeticGifFrame.getImage();
                   break;
                }

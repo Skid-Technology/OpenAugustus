@@ -20,11 +20,13 @@ public class GeoEasingCacheKey {
    public boolean equals(Object obj) {
       if (this == obj) {
          return true;
-      } else if (obj != null && this.getClass() == obj.getClass()) {
+      }
+
+      if (obj != null && this.getClass() == obj.getClass()) {
          GeoEasingCacheKey geoEasingCacheKey = (GeoEasingCacheKey)obj;
          return this.easingType == geoEasingCacheKey.easingType && Objects.equals(this.customArgument, geoEasingCacheKey.customArgument);
-      } else {
-         return false;
       }
+
+      return false;
    }
 }

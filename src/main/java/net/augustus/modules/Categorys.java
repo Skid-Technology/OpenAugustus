@@ -15,7 +15,7 @@ public enum Categorys {
    WORLD,
    FUN;
 
-private final List modules = new ArrayList();
+   private final List modules = new ArrayList();
    private final List displayModules;
    public final boolean special;
    public final boolean hidden;
@@ -39,5 +39,4 @@ private final List modules = new ArrayList();
    public List getDisplayModules() {
       return this.displayModules;
    }
-
 }

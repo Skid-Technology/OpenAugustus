@@ -18,7 +18,7 @@ public class AutoJump extends Module implements MoveInputListener {
    private final MultiOptionSetting blocksToAutoJump;
 
    public AutoJump() {
-       super("AutoJump", "AutomatischerSprung", new Color(35, 52, 45), Categorys.MOVEMENT);
+      super("AutoJump", "AutomatischerSprung", new Color(35, 52, 45), Categorys.MOVEMENT);
       this.inInv = new BooleanValue(this, "InInv", false);
       this.blocksToAutoJump = new MultiOptionSetting(this, "BlocksToAutoJump", AutoJumpBlockOption.values());
 
@@ -51,5 +51,4 @@ public class AutoJump extends Module implements MoveInputListener {
          }
       }
    }
-
 }

@@ -31,7 +31,7 @@ public class IntavePolarFlagVelocityMode extends VelocityMode implements PacketL
    private int transactionCounter;
 
    public IntavePolarFlagVelocityMode(Velocity velocity, SettingGroup doubleValue) {
-       super(velocity, doubleValue, "Intave/PolarFlag");
+      super(velocity, doubleValue, "Intave/PolarFlag");
       this.polar = (BooleanValue)new BooleanValue(this.parentModule, "Polar", false).withVisibility(() -> this.isSelected());
       this.queuedPackets = new ConcurrentLinkedQueue();
    }
@@ -46,7 +46,6 @@ public class IntavePolarFlagVelocityMode extends VelocityMode implements PacketL
    public void onEnable() {
       if (mc.thePlayer != null) {
          this.queuedPackets.forEach(obj -> {
-
             try {
                if (!(obj instanceof PacketFlushMarker)) {
                   ((Packet)obj).processPacket(mc.getNetHandler().getNetworkManager().getNetHandler());
@@ -153,7 +152,6 @@ public class IntavePolarFlagVelocityMode extends VelocityMode implements PacketL
 
    private void flushQueuedPackets() {
       this.queuedPackets.forEach(obj -> {
-
          try {
             if (!(obj instanceof PacketFlushMarker)) {
                ((Packet)obj).processPacket(mc.getNetHandler().getNetworkManager().getNetHandler());
@@ -163,5 +161,4 @@ public class IntavePolarFlagVelocityMode extends VelocityMode implements PacketL
       });
       this.queuedPackets.clear();
    }
-
 }

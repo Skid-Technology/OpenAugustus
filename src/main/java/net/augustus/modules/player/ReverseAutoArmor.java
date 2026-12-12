@@ -31,7 +31,7 @@ public class ReverseAutoArmor extends Module implements TickListener {
    private boolean openedByBot;
 
    public ReverseAutoArmor() {
-       super("ReverseAutoArmor", "RüstungAusziehen", new Color(252, 186, 3), Categorys.PLAYER);
+      super("ReverseAutoArmor", "RüstungAusziehen", new Color(252, 186, 3), Categorys.PLAYER);
       this.startDelay = new DoubleValue(this, "StartDelay", 200.0, 0.0, 400.0, 0);
       this.delay = new RangeSetting(this, "Delay", 70.0, 120.0, 0.0, 400.0, 0);
       this.drop = new BooleanValue(this, "Drop", false);
@@ -117,5 +117,4 @@ public class ReverseAutoArmor extends Module implements TickListener {
          }
       }
    }
-
 }

@@ -58,7 +58,7 @@ public class AimBot extends EntityRotationModule implements LoadWorldListener, T
    private int[] targetMouseDelta;
 
    public AimBot() {
-       super("AimBot", "Ziehlhilfe", new Color(66, 135, 245), Categorys.LEGIT);
+      super("AimBot", "Ziehlhilfe", new Color(66, 135, 245), Categorys.LEGIT);
       this.preAimRange = new DoubleValue(this, "PreAimRange", 5.0, 0.0, 10.0, 1);
       this.ownYawMul = new DoubleValue(this, "OwnYawMul", 1.0, 0.0, 1.0, 2);
       this.ownPitchMul = new DoubleValue(this, "OwnPitchMul", 1.0, 0.0, 1.0, 2);
@@ -68,9 +68,7 @@ public class AimBot extends EntityRotationModule implements LoadWorldListener, T
       this.pitchFov = (DoubleValue)(new DoubleValue(this, "PitchFov", 26.0, 0.0, 180.0, 0)).markVisualOnly();
       this.click = (BooleanValue)(new BooleanValue(this, "Click", true)).markVisualOnly();
       this.diggingCheck = (BooleanValue)(new BooleanValue(this, "DiggingCheck", true)).markVisualOnly();
-      DoubleValue aimTickDelayAfterDigging2 = new DoubleValue(this, "Aim tick delay after digging", 0.0, 0.0, 20.0, 0);
-      BooleanValue diggingCheck2 = this.diggingCheck;
-      this.aimTickDelayAfterDigging = (DoubleValue)aimTickDelayAfterDigging2.visibleWhen(() -> diggingCheck2.getValue()).markVisualOnly();
+      this.aimTickDelayAfterDigging = (DoubleValue)new DoubleValue(this, "Aim tick delay after digging", 0.0, 0.0, 20.0, 0).visibleWhen(this.diggingCheck::getValue).markVisualOnly();
       this.targetSelectionSettings = (new TargetSelectionSettings(this, TargetFilterPresets.createCombatFilter())).withSorting();
       this.selectTargetThroughWalls = new BooleanValue(this, "SelectTargetThroughWalls", true);
       this.weaponFilterSettings = new WeaponFilterSettings(this);
@@ -91,8 +89,7 @@ public class AimBot extends EntityRotationModule implements LoadWorldListener, T
    public void onEnable() {
       this.moveFixInRotationModule.setValue(true);
       this.moveFixInRotationModule.withVisibility(() -> false);
-      String str = "None";
-      this.silentMoveFix.setSelectedValue(str);
+      this.silentMoveFix.setSelectedValue("None");
       this.rotating = true;
       super.onEnable();
       this.target = null;
@@ -138,8 +135,7 @@ public class AimBot extends EntityRotationModule implements LoadWorldListener, T
             float wrappedYaw = this.getWrappedYaw();
             Rotation rotation = new Rotation(wrappedYaw, this.getPitch());
             float partialTicks = event.getPartialTicks();
-            float f = 180.0F;
-            Rotation rotation3 = this.calculateSmoothRotationToEntity(target2, rotation, partialTicks, 180.0F, f);
+            Rotation rotation3 = this.calculateSmoothRotationToEntity(target2, rotation, partialTicks, 180.0F, 180.0F);
             if (rotation3 == null) {
                return;
             }
@@ -287,5 +283,4 @@ public class AimBot extends EntityRotationModule implements LoadWorldListener, T
       Optional optional = entityTargetSelector.sortBy(toDoubleFunction).findBest();
       return optional.isPresent() && optional.get() instanceof EntityLivingBase ? (EntityLivingBase)optional.get() : null;
    }
-
 }

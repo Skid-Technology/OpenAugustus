@@ -47,7 +47,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.BlockPos;
 
 public class BlockUtil implements MC {
-   private static final HashSet INVALID_SCAFFOLD_ITEMS = new HashSet();
+   private static final HashSet<Item> INVALID_SCAFFOLD_ITEMS = new HashSet<>();
    private static final HashSet INTERACTABLE_BLOCKS = new HashSet();
 
    public static boolean isScaffoldActiveAndValid() {
@@ -182,27 +182,26 @@ public class BlockUtil implements MC {
    public static boolean isValidScaffoldBlock(ItemStack stack, boolean flag) {
       if (stack == null) {
          return false;
-      } else {
-         Item item = stack.getItem();
-         if (item instanceof ItemBlock
-            && !(item instanceof ItemSlab)
-            && !(item instanceof ItemLeaves)
-            && !(item instanceof ItemSnow)
-            && !(item instanceof ItemBanner)
-            && !(item instanceof ItemFlintAndSteel)) {
-            for (Item item2 : (Iterable<Item>)(INVALID_SCAFFOLD_ITEMS)) {
-               if (item.equals(item2) && (!flag || !item.equals(Item.getItemById(145)))) {
-                  return false;
-               }
-            }
-
-            return true;
-         } else {
-            return false;
-         }
       }
-   }
 
+      Item item = stack.getItem();
+      if (item instanceof ItemBlock
+         && !(item instanceof ItemSlab)
+         && !(item instanceof ItemLeaves)
+         && !(item instanceof ItemSnow)
+         && !(item instanceof ItemBanner)
+         && !(item instanceof ItemFlintAndSteel)) {
+         for (Item item2 : INVALID_SCAFFOLD_ITEMS) {
+            if (item.equals(item2) && (!flag || !item.equals(Item.getItemById(145)))) {
+               return false;
+            }
+         }
+
+         return true;
+      }
+
+      return false;
+   }
 
    public static boolean isSolidBlock(BlockPos pos) {
       return isSolidBlock((double)pos.getX(), (double)pos.getY(), (double)pos.getZ());
@@ -215,5 +214,4 @@ public class BlockUtil implements MC {
    public static boolean isInteractableBlock(Block block) {
       return INTERACTABLE_BLOCKS.contains(block.getClass());
    }
-
 }

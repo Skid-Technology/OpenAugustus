@@ -60,5 +60,4 @@ public class RandomTablistNameSpammerMode extends SpammerRandomMode {
    public static BiFunction factory() {
       return (obj, obj2) -> new RandomTablistNameSpammerMode((Spammer)obj, (SettingGroup)obj2);
    }
-
 }

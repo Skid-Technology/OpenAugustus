@@ -20,7 +20,7 @@ public class Teams extends Module implements TickListener {
    private String localClanTag;
 
    public Teams() {
-       super("Teams", "Verbündete", Color.red, Categorys.COMBAT);
+      super("Teams", "Verbündete", Color.red, Categorys.COMBAT);
       this.modes = (StringValue)(new StringValue(this, "Modes", "Color", new String[]{"Name", "Color", "Clan"})).markVisualOnly();
       this.autoTeams = (BooleanValue)(new BooleanValue(this, "AutoTeams", false)).markVisualOnly();
       this.teammates = new ArrayList();
@@ -120,7 +120,4 @@ public class Teams extends Module implements TickListener {
    public ArrayList getTeammates() {
       return this.teammates;
    }
-
-
-
 }

@@ -16,7 +16,7 @@ import org.lwjgl.opengl.GL11;
 
 public class TabbedMenuScreen extends AugustusGuiScreen {
    public static final int TAB_BUTTON_HEIGHT = 20;
-   private final List tabs;
+   private final List<ClientMenuTab> tabs;
    public static final int HEADER_HEIGHT = 52;
    public static final int TAB_SPACING = 4;
    public static final int SIDEBAR_WIDTH = 102;
@@ -38,17 +38,17 @@ public class TabbedMenuScreen extends AugustusGuiScreen {
       }
    }
 
-   public List getTabs() {
+   public List<ClientMenuTab> getTabs() {
       return this.tabs;
    }
 
    public TabbedMenuScreen(List list, GuiScreen screen, int n) {
-       super(screen);
+      super(screen);
       this.selectedTabIndex = n;
       this.setParentScreen(screen);
       this.tabs = list;
 
-      for (ClientMenuTab clientMenuTab : (Iterable<ClientMenuTab>)(this.tabs)) {
+      for (ClientMenuTab clientMenuTab : this.tabs) {
          if (this.shouldHideTab(clientMenuTab)) {
             list.remove(clientMenuTab);
          }
@@ -83,7 +83,7 @@ public class TabbedMenuScreen extends AugustusGuiScreen {
       NO_TOGGLE_SCREENS.add(this);
       int n = 0;
 
-      for (ClientMenuTab clientMenuTab : (Iterable<ClientMenuTab>)(this.getTabs())) {
+      for (ClientMenuTab clientMenuTab : this.getTabs()) {
          this.addButton((byte)5, 52 + n * 24, (byte)90, (byte)20, clientMenuTab.getTabTitle(), button -> this.onTabSelected(clientMenuTab, button));
          n++;
       }
@@ -115,8 +115,7 @@ public class TabbedMenuScreen extends AugustusGuiScreen {
       GL11.glTranslatef(51.0F, 0.0F, 0.0F);
       String str = EnumChatFormatting.RED + this.getSelectedTab().getTabTitle();
       float f = (float)this.width / 4.0F;
-      float f2 = 2.0F;
-      this.drawCenteredScaledString(str, f, 8.0F, f2);
+      this.drawCenteredScaledString(str, f, 8.0F, 2.0F);
       GL11.glPopMatrix();
       ClientSettings.renderMainMenuAccountInfo();
       String statusText = ClientMenuTab.getStatusText(this.getSelectedTab());
@@ -128,7 +127,7 @@ public class TabbedMenuScreen extends AugustusGuiScreen {
    }
 
    public ClientMenuTab getSelectedTab() {
-      return (ClientMenuTab)this.getTabs().get(this.selectedTabIndex);
+      return this.getTabs().get(this.selectedTabIndex);
    }
 
    @Override

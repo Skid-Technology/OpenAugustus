@@ -26,7 +26,4 @@ public abstract class Command implements MC {
    }
 
    public abstract void commandAction(String[] strings, String str);
-
-
-
 }

@@ -66,7 +66,4 @@ public abstract class AbstractSubMode implements MC, NamedConfigComponent {
    public boolean isSelected() {
       return this.visibilitySupplier != null && (Boolean)this.visibilitySupplier.get();
    }
-
-
-
 }

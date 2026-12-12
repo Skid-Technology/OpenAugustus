@@ -15,7 +15,7 @@ public class Hotkeys extends Module implements KeyListener {
    private final DynamicSettingList hotkeys;
 
    public Hotkeys() {
-       super("Hotkeys", "HeißeSchlüssel", new Color(150, 255, 211), Categorys.FUN);
+      super("Hotkeys", "HeißeSchlüssel", new Color(150, 255, 211), Categorys.FUN);
       this.hotkeys = new DynamicSettingList(this, "Hotkeys", n -> this.createHotkeyEntry(n), 0, 50);
    }
 
@@ -34,12 +34,11 @@ public class Hotkeys extends Module implements KeyListener {
 
    @Override
    public void onToggleKey(EventKey event) {
-
       for (SettingGroup settingGroup : (Iterable<SettingGroup>)(this.hotkeys.getEntries())) {
          KeybindSetting keybindSetting = null;
          TextInputSetting textInputSetting = null;
 
-         for (Setting setting : (Iterable<Setting>)(settingGroup.getChildren())) {
+         for (Setting setting : settingGroup.getChildren()) {
             if (setting instanceof KeybindSetting) {
                keybindSetting = (KeybindSetting)setting;
             } else if (setting instanceof TextInputSetting) {
@@ -59,5 +58,4 @@ public class Hotkeys extends Module implements KeyListener {
       new TextInputSetting(this, "Text_" + n, "", settingGroup);
       return settingGroup;
    }
-
 }

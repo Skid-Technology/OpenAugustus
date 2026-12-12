@@ -146,20 +146,18 @@ public class ESP extends Module implements RenderListener, TickListener {
    private EspOverlayImage espOverlayImage;
 
    public ESP() {
-       super("ESP", "SpielerDurchWandSehen", new Color(47, 134, 124, 255), Categorys.RENDER);
+      super("ESP", "SpielerDurchWandSehen", new Color(47, 134, 124, 255), Categorys.RENDER);
       this.modes = new MultiOptionSetting(this, "Modes", EspRenderModeOption.values());
       this.markMurderer = new BooleanValue(this, "MarkMurderer", true);
       BooleanValue booleanValue = new BooleanValue(this, "Custom Murderer Alpha", false);
       BooleanValue markMurderer2 = this.markMurderer;
-      BooleanValue booleanValue2 = markMurderer2;
-      this.customMurdererAlpha = (BooleanValue)booleanValue.withVisibility(() -> booleanValue2.getValue());
+      this.customMurdererAlpha = (BooleanValue)booleanValue.withVisibility(this.markMurderer::getValue);
       this.murdererAlpha = new DoubleValue(this, "Murderer Alpha", 65.0, 0.0, 255.0, 0).visibleWhen(() -> this.isMurdererAlphaVisible());
       this.box = new SettingGroup(this, "Box", true).visibleWhen(() -> EspRenderModeOption.isOptionSelected(EspRenderModeOption.BOX));
       this.teamColorBox = (BooleanValue)new BooleanValue(this, "TeamColorBox", false, this.box).withDisplayName("TeamColor (players only)");
       DoubleValue teamColorAlphaBoxSetting = new DoubleValue(this, "TeamColorAlphaBox", 65.0, 0.0, 255.0, 0, this.box).named("TeamColorAlpha");
       markMurderer2 = this.teamColorBox;
-      BooleanValue booleanValue4 = markMurderer2;
-      this.teamColorAlphaBox = teamColorAlphaBoxSetting.visibleWhen(() -> booleanValue4.getValue());
+      this.teamColorAlphaBox = teamColorAlphaBoxSetting.visibleWhen(this.teamColorBox::getValue);
       Color color7 = new Color(21, 121, 230, 65);
       SettingGroup box3 = this.box;
       Color color8 = color7;
@@ -172,8 +170,7 @@ public class ESP extends Module implements RenderListener, TickListener {
       str3 = "BoxHitColor";
       ColorSetting colorSetting3 = (ColorSetting)new ColorSetting(this, str3, color8, box3).withDisplayName("HitColor");
       markMurderer2 = this.boxHitColorBool;
-      BooleanValue booleanValue5 = markMurderer2;
-      this.hitColor = (ColorSetting)colorSetting3.withVisibility(() -> booleanValue5.getValue());
+      this.hitColor = (ColorSetting)colorSetting3.withVisibility(this.boxHitColorBool::getValue);
       this.boxLineWidth = new DoubleValue(this, "BoxLineWidth", 6.0, 0.0, 15.0, 0, this.box).named("LineWidth");
       this.boxPriority = (DoubleValue)new DoubleValue(this, "BoxPriority", 0.0, 0.0, 3.0, 0, this.box).named("3DPriority").withChangeListener(() -> this.rebuild3DRenderQueue());
       this.box2 = (new BlurShadowSettings(this, "Box", this.box)).disableBothByDefault().withCustomShadowColor(Color.black);
@@ -181,8 +178,7 @@ public class ESP extends Module implements RenderListener, TickListener {
       this.hitBoxTeamColor = (BooleanValue)new BooleanValue(this, "HitBoxTeamColor", false, this.hitBox).withDisplayName("TeamColor (players only)");
       DoubleValue hitBoxTeamColorAlphaSetting = new DoubleValue(this, "HitBoxTeamColorAlpha", 65.0, 0.0, 255.0, 0, this.hitBox).named("TeamColorAlpha");
       markMurderer2 = this.hitBoxTeamColor;
-      BooleanValue booleanValue7 = markMurderer2;
-      this.hitBoxTeamColorAlpha = hitBoxTeamColorAlphaSetting.visibleWhen(() -> booleanValue7.getValue());
+      this.hitBoxTeamColorAlpha = hitBoxTeamColorAlphaSetting.visibleWhen(this.hitBoxTeamColor::getValue);
       color7 = new Color(21, 121, 230, 65);
       box3 = this.hitBox;
       color8 = color7;
@@ -195,8 +191,7 @@ public class ESP extends Module implements RenderListener, TickListener {
       str3 = "HitBoxHitColor";
       ColorSetting colorSetting6 = (ColorSetting)new ColorSetting(this, str3, color8, box3).withDisplayName("HitColor");
       markMurderer2 = this.hitBoxHitColorBool;
-      BooleanValue booleanValue8 = markMurderer2;
-      this.hitColor2 = (ColorSetting)colorSetting6.withVisibility(() -> booleanValue8.getValue());
+      this.hitColor2 = (ColorSetting)colorSetting6.withVisibility(this.hitBoxHitColorBool::getValue);
       this.hitBoxLineWidth = new DoubleValue(this, "HitBoxLineWidth", 6.0, 0.0, 15.0, 0, this.hitBox).named("LineWidth");
       this.hitBoxPriority = (DoubleValue)new DoubleValue(this, "HitBoxPriority", 1.0, 0.0, 3.0, 0, this.hitBox).named("3DPriority").withChangeListener(() -> this.rebuild3DRenderQueue());
       this.hitBox2 = (new BlurShadowSettings(this, "HitBox", this.hitBox)).disableBothByDefault().withCustomShadowColor(Color.black);
@@ -204,8 +199,7 @@ public class ESP extends Module implements RenderListener, TickListener {
       this.collisionBoxTeamColor = (BooleanValue)new BooleanValue(this, "CollisionBoxTeamColor", false, this.collisionBox).withDisplayName("TeamColor (players only)");
       DoubleValue collisionBoxTeamColorAlpha2 = new DoubleValue(this, "CollisionBoxTeamColorAlpha", 65.0, 0.0, 255.0, 0, this.collisionBox).named("TeamColorAlpha");
       markMurderer2 = this.collisionBoxTeamColor;
-      BooleanValue booleanValue10 = markMurderer2;
-      this.collisionBoxTeamColorAlpha = collisionBoxTeamColorAlpha2.visibleWhen(() -> booleanValue10.getValue());
+      this.collisionBoxTeamColorAlpha = collisionBoxTeamColorAlpha2.visibleWhen(this.collisionBoxTeamColor::getValue);
       color7 = new Color(21, 121, 230, 65);
       box3 = this.collisionBox;
       color8 = color7;
@@ -218,8 +212,7 @@ public class ESP extends Module implements RenderListener, TickListener {
       str3 = "CollisionBoxHitColor";
       ColorSetting colorSetting9 = (ColorSetting)new ColorSetting(this, str3, color8, box3).withDisplayName("HitColor");
       markMurderer2 = this.collisionBoxHitColorBool;
-      BooleanValue booleanValue11 = markMurderer2;
-      this.hitColor3 = (ColorSetting)colorSetting9.withVisibility(() -> booleanValue11.getValue());
+      this.hitColor3 = (ColorSetting)colorSetting9.withVisibility(this.collisionBoxHitColorBool::getValue);
       this.collisionBoxLineWidth = new DoubleValue(this, "CollisionBoxLineWidth", 6.0, 0.0, 15.0, 0, this.collisionBox).named("LineWidth");
       this.collisionBoxPriority = (DoubleValue)new DoubleValue(this, "CollisionBoxPriority", 2.0, 0.0, 3.0, 0, this.collisionBox).named("3DPriority").withChangeListener(() -> this.rebuild3DRenderQueue());
       this.collisionBox2 = (new BlurShadowSettings(this, "CollisionBox", this.collisionBox)).disableBothByDefault().withCustomShadowColor(Color.black);
@@ -237,16 +230,14 @@ public class ESP extends Module implements RenderListener, TickListener {
       str3 = "FakeCornerHitColor";
       ColorSetting colorSetting12 = (ColorSetting)new ColorSetting(this, str3, color8, box3).withDisplayName("HitColor");
       markMurderer2 = this.fakeCornerHitColorBool;
-      BooleanValue booleanValue13 = markMurderer2;
-      this.hitColor4 = (ColorSetting)colorSetting12.withVisibility(() -> booleanValue13.getValue());
+      this.hitColor4 = (ColorSetting)colorSetting12.withVisibility(this.fakeCornerHitColorBool::getValue);
       this.fakeCornerPriority = (DoubleValue)new DoubleValue(this, "FakeCornerPriority", 3.0, 0.0, 3.0, 0, this.n3DCorner).named("3DPriority").withChangeListener(() -> this.rebuild3DRenderQueue());
       this.fakeCorner = (new BlurShadowSettings(this, "FakeCorner", this.n3DCorner)).disableBothByDefault().withCustomShadowColor(Color.black);
       this.real2D = new SettingGroup(this, "Real2D", true).visibleWhen(() -> EspRenderModeOption.isOptionSelected(EspRenderModeOption.REAL_2D));
       this.real2DTeamColor = (BooleanValue)new BooleanValue(this, "Real2DTeamColor", false, this.real2D).withDisplayName("TeamColor (players only)");
       DoubleValue real2DTeamColorAlphaSetting = new DoubleValue(this, "Real2DTeamColorAlpha", 60.0, 0.0, 255.0, 0, this.real2D).named("TeamColorAlpha");
       markMurderer2 = this.real2DTeamColor;
-      BooleanValue booleanValue15 = markMurderer2;
-      this.real2DTeamColorAlpha = real2DTeamColorAlphaSetting.visibleWhen(() -> booleanValue15.getValue());
+      this.real2DTeamColorAlpha = real2DTeamColorAlphaSetting.visibleWhen(this.real2DTeamColor::getValue);
       color7 = new Color(21, 121, 230, 60);
       box3 = this.real2D;
       color8 = color7;
@@ -264,16 +255,14 @@ public class ESP extends Module implements RenderListener, TickListener {
       str3 = "Real2DHitColor1";
       ColorSetting colorSetting16 = (ColorSetting)new ColorSetting(this, str3, color8, box3).withDisplayName("FillColorHit");
       markMurderer2 = this.real2DHitColorBool;
-      BooleanValue booleanValue16 = markMurderer2;
-      this.fillColorHit = (ColorSetting)colorSetting16.withVisibility(() -> booleanValue16.getValue());
+      this.fillColorHit = (ColorSetting)colorSetting16.withVisibility(this.real2DHitColorBool::getValue);
       color7 = new Color(0, 0, 0);
       box3 = this.real2D;
       color8 = color7;
       str3 = "Real2DHitColor2";
       ColorSetting colorSetting18 = (ColorSetting)new ColorSetting(this, str3, color8, box3).withDisplayName("OutlineColorHit");
       markMurderer2 = this.real2DHitColorBool;
-      BooleanValue booleanValue17 = markMurderer2;
-      this.outlineColorHit = (ColorSetting)colorSetting18.withVisibility(() -> booleanValue17.getValue());
+      this.outlineColorHit = (ColorSetting)colorSetting18.withVisibility(this.real2DHitColorBool::getValue);
       this.real2DPriority = (DoubleValue)new DoubleValue(this, "Real2DPriority", 0.0, 0.0, 2.0, 0, this.real2D).named("2DPriority").withChangeListener(() -> this.rebuild2DRenderQueue());
       this.real2D2 = (new BlurShadowSettings(this, "Real2D", this.real2D)).disableBothByDefault().withCustomShadowColor(Color.black);
       this.corner = new SettingGroup(this, "Corner", true).visibleWhen(() -> EspRenderModeOption.isOptionSelected(EspRenderModeOption.CORNER));
@@ -290,9 +279,7 @@ public class ESP extends Module implements RenderListener, TickListener {
       box3 = this.corner;
       color8 = color9;
       str3 = "CornerHitColor";
-      ColorSetting colorSetting20 = new ColorSetting(this, str3, color8, box3);
-      BooleanValue cornerHitColorBool2 = this.cornerHitColorBool;
-      this.cornerHitColor = (ColorSetting)colorSetting20.withVisibility(() -> cornerHitColorBool2.getValue());
+      this.cornerHitColor = (ColorSetting)new ColorSetting(this, str3, color8, box3).withVisibility(this.cornerHitColorBool::getValue);
       this.lineWidthCorner = new DoubleValue(this, "LineWidthCorner", 2.0, 1.0, 5.0, 0, this.corner).named("LineWidth");
       this.horizontalPercentage = new DoubleValue(this, "HorizontalPercentage", 55.0, 1.0, 100.0, 0, this.corner);
       this.verticalPercentage = new DoubleValue(this, "VerticalPercentage", 45.0, 1.0, 100.0, 0, this.corner);
@@ -333,8 +320,7 @@ public class ESP extends Module implements RenderListener, TickListener {
       color8 = color9;
       str3 = "VanillaHitColor";
       ColorSetting colorSetting22 = (ColorSetting)new ColorSetting(this, str3, color8, box3).withDisplayName("HitColor");
-      BooleanValue vanillaHitColorBool2 = this.vanillaHitColorBool;
-      this.hitColor5 = (ColorSetting)colorSetting22.withVisibility(() -> vanillaHitColorBool2.getValue());
+      this.hitColor5 = (ColorSetting)colorSetting22.withVisibility(this.vanillaHitColorBool::getValue);
       this.entities = new TargetSelectionSettings(this, TargetFilterPresets.createRenderFilter()).withTargetsDisplayName("Entities");
       this.maximumRenderDistance = new DoubleValue(this, "MaximumRenderDistance", 500.0, 0.0, 500.0, 0);
       this.visibleEntities = new java.util.ArrayList();
@@ -563,14 +549,14 @@ public class ESP extends Module implements RenderListener, TickListener {
       File[] files = file.listFiles(file2 -> {
          return file2.isFile() && (file2.getName().endsWith(".png") || file2.getName().endsWith(".jpg") || file2.getName().endsWith(".jpeg"));
       });
-      HashSet set = new HashSet();
+      HashSet<String> set = new HashSet<>();
       if (files != null) {
          for (File file3 : files) {
             set.add(file3.getName());
          }
       }
 
-      for (String str : (Iterable<String>)(set)) {
+      for (String str : set) {
          EspOverlayImage espOverlayImage2 = (EspOverlayImage)this.loadedOverlayImages.get(str);
          if (espOverlayImage2 == null) {
             espOverlayImage2 = this.loadOverlayImage(str);
@@ -699,9 +685,7 @@ public class ESP extends Module implements RenderListener, TickListener {
          int n = this.resolveEntityColor(entity, i, this.color6, this.hitColor, this.boxHitColorBool.getValue(), this.teamColorBox.getValue(), (int)this.teamColorAlphaBox.getValue());
          entityEspBox.setColor(n, ColorUtil.getAlphaFloat(n));
          entityEspBox.updateBounds(renderPartialTicks);
-         float f = 0.0F;
-         float f2 = 0.12F;
-         entityEspBox.setExpansion(0.1F, f2, f);
+         entityEspBox.setExpansion(0.1F, 0.12F, 0.0F);
          EspRenderUtil.addRotatedFilledBox(entityEspBox);
       }
 
@@ -810,7 +794,6 @@ public class ESP extends Module implements RenderListener, TickListener {
    }
 
    private void renderReal2DBoxesPass(ShaderRenderPass shaderRenderPass) {
-
       for (int i = 0; i < this.visibleEntities.size(); i++) {
          EntityLivingBase entity = (EntityLivingBase)this.visibleEntities.get(i);
          ProjectedBounds2D projectedBounds2D = (ProjectedBounds2D)this.projectedEntityBounds.get(entity);
@@ -837,6 +820,4 @@ public class ESP extends Module implements RenderListener, TickListener {
    private boolean isMurdererAlphaVisible() {
       return this.markMurderer.getValue() && this.customMurdererAlpha.getValue();
    }
-
-
 }

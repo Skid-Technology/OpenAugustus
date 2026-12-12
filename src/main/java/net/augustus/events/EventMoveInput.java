@@ -150,5 +150,4 @@ public class EventMoveInput extends AbstractEvent<MoveInputListener> {
    public void setJump(boolean flag) {
       this.jump = flag;
    }
-
 }

@@ -22,7 +22,4 @@ public class DelayedPacketEntry {
    public boolean isExpired(long l) {
       return System.currentTimeMillis() > this.queuedTimestampMs + l;
    }
-
-
-
 }

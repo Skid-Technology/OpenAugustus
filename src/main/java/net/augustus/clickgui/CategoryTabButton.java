@@ -44,7 +44,7 @@ public class CategoryTabButton {
    }
 
    public CategoryTabButton(int n, int n2, int n3, int n4, Categorys categorys2, CustomFontUtil customFontUtil) {
-       super();
+      super();
       this.scrollOffset = 0;
       this.font = customFontUtil;
       this.x = n;

@@ -34,7 +34,7 @@ public class Notifications extends Module implements RenderListener {
    public final MultiOptionSetting notificationTypes;
 
    public Notifications() {
-       super("Notifications", "Benachrichtigungen", Color.WHITE, Categorys.RENDER);
+      super("Notifications", "Benachrichtigungen", Color.WHITE, Categorys.RENDER);
       this.blur = new BooleanValue(this, "Blur", true);
       this.avoidDuplications = new BooleanValue(this, "AvoidDuplications", true);
       this.position = new StringValue(this, "Position", "Bottom right", new String[]{"Top right", "Top left", "Bottom right", "Bottom left"});
@@ -93,5 +93,4 @@ public class Notifications extends Module implements RenderListener {
    static {
       BLUR_RENDERER = new BlurShaderRenderer();
    }
-
 }

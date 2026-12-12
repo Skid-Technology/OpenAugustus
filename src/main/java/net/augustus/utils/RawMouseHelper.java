@@ -5,7 +5,6 @@ import net.augustus.modules.misc.RawMouseInput;
 import net.minecraft.util.MouseHelper;
 
 public class RawMouseHelper extends MouseHelper {
-
    @Override
    public void grabMouseCursor() {
       super.grabMouseCursor();
@@ -33,8 +32,4 @@ public class RawMouseHelper extends MouseHelper {
       RawMouseInputThread.deltaX = 0;
       RawMouseInputThread.deltaY = 0;
    }
-
-
-
-
 }

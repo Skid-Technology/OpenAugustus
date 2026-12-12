@@ -1,6 +1,5 @@
 package net.augustus.settings.property.serializer;
 
-
 import net.augustus.settings.property.ConfigSerializerProvider;
 import net.augustus.settings.property.codec.BooleanJsonPropertyCodec;
 import net.augustus.settings.property.codec.BooleanSetJsonCodec;
@@ -72,7 +71,6 @@ public class GsonConfigSerializerProvider implements ConfigSerializerProvider {
    public JsonPropertyCodec getLongCodec() {
       return LONG_CODEC;
    }
-
 
    @Override
    public JsonPropertyCodec getStringCodec() {
@@ -153,7 +151,4 @@ public class GsonConfigSerializerProvider implements ConfigSerializerProvider {
    public JsonPropertyCodec getIntegerCodec() {
       return INTEGER_CODEC;
    }
-
-
-
 }

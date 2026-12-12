@@ -98,8 +98,7 @@ public class Polar3FlyMode extends FlyMode {
 
       if (this.waterBucketSlot >= 0 && !this.flyingActive) {
          Fly fly2 = this.fly;
-         float f = 90.0F;
-         ClientManagers.rotationController.requestPitch(f, (byte)-90, fly2);
+         ClientManagers.rotationController.requestPitch(90.0F, (byte)-90, fly2);
       }
    }
 
@@ -122,7 +121,6 @@ public class Polar3FlyMode extends FlyMode {
       }
 
       if (packet instanceof S22PacketMultiBlockChange) {
-
          for (S22PacketMultiBlockChange.BlockUpdateData blockUpdateData : ((S22PacketMultiBlockChange)packet).getChangedBlocks()) {
             IBlockState blockState2 = blockUpdateData.getBlockState();
             this.onBlockStateChange(blockUpdateData.getPos(), blockState2);
@@ -184,8 +182,7 @@ public class Polar3FlyMode extends FlyMode {
             this.waterBucketSlot = optionalInt.getAsInt() - 36;
             this.initDelayTimer.reset();
          } else {
-            String str = "§cYou need a water bucket in your hotbar. Fly disabled.";
-            this.fly.sendChatMessage(str);
+            this.fly.sendChatMessage("§cYou need a water bucket in your hotbar. Fly disabled.");
             this.waterBucketSlot = -2;
             this.fly.setToggled(false);
          }
@@ -212,5 +209,4 @@ public class Polar3FlyMode extends FlyMode {
    private void onBlockStateChange(BlockPos pos, IBlockState state) {
       Block block = state.getBlock();
    }
-
 }

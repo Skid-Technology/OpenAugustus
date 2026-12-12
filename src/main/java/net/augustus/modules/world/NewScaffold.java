@@ -39,7 +39,7 @@ public class NewScaffold extends Module implements TickListener, MoveInputListen
    private MovingObjectPosition lastRayTrace;
 
    public NewScaffold() {
-       super("NewScaffold", "NeuGerüst", new Color(182, 194, 207), Categorys.WORLD);
+      super("NewScaffold", "NeuGerüst", new Color(182, 194, 207), Categorys.WORLD);
       this.rotationUtil = new RotationUtil();
       this.timeHelper = new TimeHelper();
       this.savedMoveForward = 0.0F;
@@ -78,24 +78,17 @@ public class NewScaffold extends Module implements TickListener, MoveInputListen
       }
 
       RotationUtil rotationUtil2 = this.rotationUtil;
-      float f = 24.0F;
-      float f2 = 18.0F;
-      float f5 = rotationUtil2.stepYawWithGcd(DefaultRandomGenerator.instance.nextFloat(f2, f), ClientManagers.rotationController.getPreviousRotation().yaw, backwardYaw);
+      float f5 = rotationUtil2.stepYawWithGcd(DefaultRandomGenerator.instance.nextFloat(18.0F, 24.0F), ClientManagers.rotationController.getPreviousRotation().yaw, backwardYaw);
       float pitch = ClientManagers.rotationController.getPreviousRotation().pitch;
       if (!this.timeHelper.reached(200L)) {
          rotationUtil2 = this.rotationUtil;
-         float f6 = 24.0F;
-         float f7 = 18.0F;
-         float f8 = DefaultRandomGenerator.instance.nextFloat(f7, f6);
-         float f9 = 80.34F;
-         pitch = rotationUtil2.updatePitchWithIntaveSin(f8, ClientManagers.rotationController.getPreviousRotation().pitch, f9);
+         float f8 = DefaultRandomGenerator.instance.nextFloat(18.0F, 24.0F);
+         pitch = rotationUtil2.updatePitchWithIntaveSin(f8, ClientManagers.rotationController.getPreviousRotation().pitch, 80.34F);
       }
 
       boolean flag = !this.rotationLocked;
       if (flag) {
-         float f11 = 3.0F;
-         float f12 = 1.0F;
-         pitch += DefaultRandomGenerator.instance.nextFloat(f12, f11);
+         pitch += DefaultRandomGenerator.instance.nextFloat(1.0F, 3.0F);
          pitch = RotationUtil.applyPitchGcd(pitch, ClientManagers.rotationController.getPreviousRotation().pitch);
       }
 
@@ -105,7 +98,7 @@ public class NewScaffold extends Module implements TickListener, MoveInputListen
          System.out.println(doubles[0] + "   " + mc.thePlayer.posX + "    :   " + doubles[2] + "  " + mc.thePlayer.posZ);
          Vec3 vec = new Vec3(doubles[0], doubles[1], doubles[2]);
          System.out.println(this.predictTicks);
-         ArrayList list = new ArrayList();
+         ArrayList<ScaffoldRaycastResult> list = new ArrayList<>();
          float f13 = 0.0F;
 
          for (float i = 15.0F; i < 90.0F; i += 0.05F) {
@@ -128,7 +121,7 @@ public class NewScaffold extends Module implements TickListener, MoveInputListen
          if (!list.isEmpty()) {
             this.lockedMoveTicks = this.predictTicks;
             list.sort(Comparator.comparingDouble(obj -> this.scoreRaycastCandidate(f5, vec, (ScaffoldRaycastResult)obj)));
-            ScaffoldRaycastResult scaffoldRaycastResult = (ScaffoldRaycastResult)list.get(0);
+            ScaffoldRaycastResult scaffoldRaycastResult = list.get(0);
             float[] floats = new float[]{f5, scaffoldRaycastResult.pitch};
             ClientManagers.rotationController.requestRotation(floats, (byte)-1, this);
             this.rotationLocked = true;
@@ -173,9 +166,9 @@ public class NewScaffold extends Module implements TickListener, MoveInputListen
       if (hit != null && hit.getBlockPos() != null && hit.hitVec != null) {
          double d = hit.hitVec.yCoord % 1.0;
          return Math.abs(0.5 - d);
-      } else {
-         return 100.0;
       }
+
+      return 100.0;
    }
 
    private float getBackwardYaw() {
@@ -185,6 +178,4 @@ public class NewScaffold extends Module implements TickListener, MoveInputListen
    private double scoreRaycastCandidate(float f, Vec3 vec, ScaffoldRaycastResult scaffoldRaycastResult) {
       return this.getHitCenterOffset(scaffoldRaycastResult, f, vec);
    }
-
-
 }

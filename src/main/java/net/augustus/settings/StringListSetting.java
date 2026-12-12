@@ -19,7 +19,7 @@ public class StringListSetting extends AbstractListSetting {
    }
 
    public StringListSetting(Module module, String str, List list) {
-       super(module, str);
+      super(module, str);
       this.l = new StringListProperty(this, "L", Lists.newArrayList());
       this.setList(list);
       this.l.setDefaultValue(list);
@@ -31,7 +31,7 @@ public class StringListSetting extends AbstractListSetting {
    }
 
    public StringListSetting(Module module, String str) {
-       super(module, str);
+      super(module, str);
       this.l = new StringListProperty(this, "L", Lists.newArrayList());
    }
 }

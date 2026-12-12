@@ -23,6 +23,4 @@ public class EventLadder extends AbstractEvent<LadderListener> {
    public void setMotionY(double d) {
       this.motionY = d;
    }
-
-
 }

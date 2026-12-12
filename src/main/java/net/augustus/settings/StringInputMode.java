@@ -9,8 +9,8 @@ public enum StringInputMode {
    HIDDEN("", false, true);
 
    public final boolean numeric;
-public final boolean hidden;
-public final Set allowedChars = new HashSet();
+   public final boolean hidden;
+   public final Set allowedChars = new HashSet();
 
    private StringInputMode(String str, boolean flag, boolean flag2) {
       for (int i = 0; i < str.length(); i++) {
@@ -24,6 +24,4 @@ public final Set allowedChars = new HashSet();
    public boolean isCharAllowed(char ch) {
       return !this.allowedChars.isEmpty() ? this.allowedChars.contains(ch) : !Character.isISOControl(ch) && Character.isDefined(ch);
    }
-
-
 }

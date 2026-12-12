@@ -86,7 +86,7 @@ public class BugUp extends Module implements MoveEntityListener, UpdateListener,
    private final ArrayList queuedNcpPackets;
 
    public BugUp() {
-       super("BugUp", "Zurücksetzten", Color.DARK_GRAY, Categorys.MOVEMENT);
+      super("BugUp", "Zurücksetzten", Color.DARK_GRAY, Categorys.MOVEMENT);
       this.mode = new StringValue(
          this,
          "Mode",
@@ -375,34 +375,34 @@ public class BugUp extends Module implements MoveEntityListener, UpdateListener,
    private boolean isBlockBelow() {
       if (mc.thePlayer.posY < 0.0) {
          return false;
-      } else {
-         for (int i = 0; i < (int)mc.thePlayer.posY + 2; i += 2) {
-            AxisAlignedBB box = mc.thePlayer.getEntityBoundingBox().offset(0.0, (double)(-i), 0.0);
-            if (!mc.theWorld.getCollidingBoundingBoxesCapped(mc.thePlayer, box).isEmpty()) {
-               return true;
-            }
-         }
-
-         return false;
       }
+
+      for (int i = 0; i < (int)mc.thePlayer.posY + 2; i += 2) {
+         AxisAlignedBB box = mc.thePlayer.getEntityBoundingBox().offset(0.0, (double)(-i), 0.0);
+         if (!mc.theWorld.getCollidingBoundingBoxesCapped(mc.thePlayer, box).isEmpty()) {
+            return true;
+         }
+      }
+
+      return false;
    }
 
    private boolean shouldBugUp() {
       if (mc.thePlayer == null) {
          return false;
-      } else {
-         if (!ClientManagers.moduleManager.longJump.isToggled() && !ClientManagers.moduleManager.fly.isToggled()) {
-            if (!(mc.thePlayer.fallDistance < DefaultRandomGenerator.instance.nextFloat(this.backFlagDist.getMinValue(), this.backFlagDist.getMaxValue())) || this.buggingUp) {
-               if (this.buggingUp && this.mode.getSelectedValue().equals("Collision")) {
-                  return true;
-               }
-
-               return this.predictWillFallIntoVoid();
-            }
-         }
-
-         return false;
       }
+
+      if (!ClientManagers.moduleManager.longJump.isToggled() && !ClientManagers.moduleManager.fly.isToggled()) {
+         if (!(mc.thePlayer.fallDistance < DefaultRandomGenerator.instance.nextFloat(this.backFlagDist.getMinValue(), this.backFlagDist.getMaxValue())) || this.buggingUp) {
+            if (this.buggingUp && this.mode.getSelectedValue().equals("Collision")) {
+               return true;
+            }
+
+            return this.predictWillFallIntoVoid();
+         }
+      }
+
+      return false;
    }
 
    private boolean predictWillFallIntoVoid() {
@@ -457,7 +457,7 @@ public class BugUp extends Module implements MoveEntityListener, UpdateListener,
                }
 
                if (isSprinting) {
-                  float f = thePlayer.rotationYaw * (float) (Math.PI / 180.0);
+                  float f = thePlayer.rotationYaw * (float)(Math.PI / 180.0);
                   motionX -= (double)(MathHelper.sin(f) * 0.2F);
                   motionZ += (double)(MathHelper.cos(f) * 0.2F);
                }
@@ -498,8 +498,8 @@ public class BugUp extends Module implements MoveEntityListener, UpdateListener,
             f5 = f4 / f5;
             moveStrafe *= f5;
             moveForward *= f5;
-            float f6 = MathHelper.sin(event2.getYaw() * (float) Math.PI / 180.0F);
-            float f7 = MathHelper.cos(event2.getYaw() * (float) Math.PI / 180.0F);
+            float f6 = MathHelper.sin(event2.getYaw() * (float)Math.PI / 180.0F);
+            float f7 = MathHelper.cos(event2.getYaw() * (float)Math.PI / 180.0F);
             motionX += (double)(moveStrafe * f7 - moveForward * f6);
             motionZ += (double)(moveForward * f7 + moveStrafe * f6);
          }
@@ -561,23 +561,23 @@ public class BugUp extends Module implements MoveEntityListener, UpdateListener,
             }
          }
 
-         List list = mc.theWorld.getCollidingBoundingBoxesCapped(thePlayer, box.addCoord(d, motionY, d3));
+         List<AxisAlignedBB> list = mc.theWorld.getCollidingBoundingBoxesCapped(thePlayer, box.addCoord(d, motionY, d3));
          AxisAlignedBB box2 = box;
 
-         for (AxisAlignedBB box3 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box3 : list) {
             d2 = box3.calculateYOffset(box, d2);
          }
 
          box = box.offset(0.0, d2, 0.0);
          boolean flag2 = onGround || motionY != d2 && motionY < 0.0;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box4 : list) {
             d = box4.calculateXOffset(box, d);
          }
 
          box = box.offset(d, 0.0, 0.0);
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box5 : list) {
             d3 = box5.calculateZOffset(box, d3);
          }
 
@@ -589,25 +589,25 @@ public class BugUp extends Module implements MoveEntityListener, UpdateListener,
             double d9 = d3;
             AxisAlignedBB box6 = box;
             d2 = (double)event3.getStepHeight();
-            List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(thePlayer, box2.addCoord(d4, d2, d5));
+            List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(thePlayer, box2.addCoord(d4, d2, d5));
             AxisAlignedBB box7 = box2.addCoord(d4, 0.0, d5);
             double d10 = d2;
 
-            for (AxisAlignedBB box8 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box8 : list2) {
                d10 = box8.calculateYOffset(box7, d10);
             }
 
             AxisAlignedBB box9 = box2.offset(0.0, d10, 0.0);
             double d11 = d4;
 
-            for (AxisAlignedBB box10 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box10 : list2) {
                d11 = box10.calculateXOffset(box9, d11);
             }
 
             box9 = box9.offset(d11, 0.0, 0.0);
             double d12 = d5;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box11 : list2) {
                d12 = box11.calculateZOffset(box9, d12);
             }
 
@@ -615,21 +615,21 @@ public class BugUp extends Module implements MoveEntityListener, UpdateListener,
             AxisAlignedBB box12 = box2;
             double d13 = d2;
 
-            for (AxisAlignedBB box13 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box13 : list2) {
                d13 = box13.calculateYOffset(box12, d13);
             }
 
             box12 = box12.offset(0.0, d13, 0.0);
             double d14 = d4;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box14 : list2) {
                d14 = box14.calculateXOffset(box12, d14);
             }
 
             box12 = box12.offset(d14, 0.0, 0.0);
             double d15 = d5;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box15 : list2) {
                d15 = box15.calculateZOffset(box12, d15);
             }
 
@@ -646,7 +646,7 @@ public class BugUp extends Module implements MoveEntityListener, UpdateListener,
                box = box12;
             }
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box16 : list2) {
                d2 = box16.calculateYOffset(box, d2);
             }
 
@@ -741,5 +741,4 @@ public class BugUp extends Module implements MoveEntityListener, UpdateListener,
    private boolean isMaxDistanceSettingVisible() {
       return !this.mode.getSelectedValue().equals("NCP");
    }
-
 }

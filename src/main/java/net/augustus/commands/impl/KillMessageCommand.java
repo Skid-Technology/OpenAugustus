@@ -1,12 +1,9 @@
 package net.augustus.commands.impl;
 
-
-
 import net.augustus.ClientManagers;
 import net.augustus.commands.Command;
 import net.augustus.settings.TextInputSetting;
 public class KillMessageCommand extends Command {
-
    public void helpMessage() {
       this.sendChat("§c" + this.getCommand() + "§7 (Set killmessage for module KillMessage)");
    }
@@ -37,5 +34,4 @@ public class KillMessageCommand extends Command {
          this.sendChat("§7" + this.getCommand() + " [§2Message§7]");
       }
    }
-
 }

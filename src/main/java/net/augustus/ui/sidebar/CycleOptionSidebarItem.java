@@ -6,14 +6,14 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class CycleOptionSidebarItem implements ContextMenuItem {
-   private final List options;
+   private final List<String> options;
    private final Supplier indexGetter;
    private final Consumer indexSetter;
    private final String label;
 
    @Override
    public String getDisplayText() {
-      return this.label + ": §6" + (String)this.options.get((Integer)this.indexGetter.get());
+      return this.label + ": §6" + this.options.get((Integer)this.indexGetter.get());
    }
 
    public CycleOptionSidebarItem(String str, List list, Supplier supplier, Consumer consumer) {

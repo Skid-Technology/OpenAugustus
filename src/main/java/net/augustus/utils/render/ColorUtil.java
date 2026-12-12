@@ -8,7 +8,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.scoreboard.ScorePlayerTeam;
 
 public class ColorUtil {
-
    public static int getAlpha(int n) {
       return n >> 24 & 0xFF;
    }

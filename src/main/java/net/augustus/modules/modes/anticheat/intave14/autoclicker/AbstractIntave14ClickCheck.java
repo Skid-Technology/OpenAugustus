@@ -97,5 +97,4 @@ public abstract class AbstractIntave14ClickCheck extends ModuleMode {
    @Override
    public void onClientPacket(Packet packet) {
    }
-
 }

@@ -7,7 +7,6 @@ import java.util.List;
 import net.augustus.modules.FeatureBase;
 
 public class StringListProperty extends AbstractConfigProperty {
-
    @Override
    public JsonObject serialize(ConfigSerializerProvider configSerializerProvider, JsonObject json, UnaryFunction unaryFunction) {
       super.serialize(configSerializerProvider, json, unaryFunction);
@@ -16,7 +15,7 @@ public class StringListProperty extends AbstractConfigProperty {
    }
 
    public StringListProperty(FeatureBase featureBase2, String str, List list, List list2) {
-       super(featureBase2, str, list, list2);
+      super(featureBase2, str, list, list2);
    }
 
    public void deserialize(ConfigSerializerProvider configSerializerProvider, JsonObject json, boolean flag, UnaryFunction unaryFunction) {
@@ -24,6 +23,6 @@ public class StringListProperty extends AbstractConfigProperty {
    }
 
    public StringListProperty(FeatureBase featureBase2, String str, List list) {
-       super(featureBase2, str, list);
+      super(featureBase2, str, list);
    }
 }

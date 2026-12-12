@@ -5,5 +5,4 @@ public enum CubeFaceAxis {
    Y,
 
    X;
-
 }

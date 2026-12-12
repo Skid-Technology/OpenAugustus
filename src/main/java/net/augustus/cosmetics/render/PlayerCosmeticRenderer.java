@@ -61,18 +61,18 @@ public class PlayerCosmeticRenderer extends AbstractCosmeticRenderer {
 
          for (String str : (Iterable<String>)(map.keySet())) {
             RenderPlayer renderPlayer = (RenderPlayer)map.get(str);
-            List layerRenderers = renderPlayer.getLayerRenderers();
+            List<LayerRenderer> layerRenderers = renderPlayer.getLayerRenderers();
             layerRenderers.add(0, new CosmeticLayerRenderer(renderPlayer, this, str.equals("slim")));
             int n = -1;
 
             for (int i = 0; i < layerRenderers.size(); i++) {
-               if (((LayerRenderer)layerRenderers.get(i)) instanceof LayerCape) {
+               if ((layerRenderers.get(i)) instanceof LayerCape) {
                   n = i;
                }
             }
 
             if (n != -1) {
-               this.vanillaCapeLayer = (LayerRenderer)layerRenderers.remove(n);
+               this.vanillaCapeLayer = layerRenderers.remove(n);
             }
 
             this.playerRenderLayers.put(str, layerRenderers);
@@ -82,7 +82,7 @@ public class PlayerCosmeticRenderer extends AbstractCosmeticRenderer {
       }
    }
 
-public float renderCosmetics(AbstractClientPlayer clientPlayer, float f, float f2, float f3, ModelPlayer modelPlayer, boolean flag, float f4) {
+   public float renderCosmetics(AbstractClientPlayer clientPlayer, float f, float f2, float f3, ModelPlayer modelPlayer, boolean flag, float f4) {
       CosmeticRenderState.ageInTicks = f3;
       CosmeticRenderState.partialTicks = f4;
       if (!clientPlayer.isInvisible() && !clientPlayer.isInvisibleToPlayer(Minecraft.getMinecraft().thePlayer)) {
@@ -102,7 +102,7 @@ public float renderCosmetics(AbstractClientPlayer clientPlayer, float f, float f
                double d2 = clientPlayer.prevChasingPosY + (clientPlayer.chasingPosY - clientPlayer.prevChasingPosY) * (double)f4 - (clientPlayer.prevPosY + (clientPlayer.posY - clientPlayer.prevPosY) * (double)f4);
                double d3 = clientPlayer.prevChasingPosZ + (clientPlayer.chasingPosZ - clientPlayer.prevChasingPosZ) * (double)f4 - (clientPlayer.prevPosZ + (clientPlayer.posZ - clientPlayer.prevPosZ) * (double)f4);
                float f6 = clientPlayer.prevRenderYawOffset + (clientPlayer.renderYawOffset - clientPlayer.prevRenderYawOffset) * f4;
-               double d4 = (double)CosmeticMathHelper.sin(f6 * 3.1415927F / 180.0F);
+               double d4 = CosmeticMathHelper.sin(f6 * 3.1415927F / 180.0F);
                double d5 = (double)(-CosmeticMathHelper.cos(f6 * 3.1415927F / 180.0F));
                float f7 = (float)d2 * 10.0F;
                f7 = CosmeticMathHelper.clampFloat(f7, -6.0F, 32.0F);
@@ -111,10 +111,7 @@ public float renderCosmetics(AbstractClientPlayer clientPlayer, float f, float f
                float f10 = CosmeticMathHelper.clampFloat(f8, -180.0F, 0.0F);
                MATRIX_BRIDGE.push();
                if (clientPlayer.isSneaking()) {
-                  float f11 = 0.0F;
-                  float f12 = 0.2F;
-                  float f13 = 0.0F;
-                  MATRIX_BRIDGE.translate(f13, f12, f11);
+                  MATRIX_BRIDGE.translate(0.0F, 0.2F, 0.0F);
                }
 
                for (Integer num : (Iterable<Integer>)(clientPlayer.getCosmetics().keySet())) {
@@ -150,9 +147,9 @@ public float renderCosmetics(AbstractClientPlayer clientPlayer, float f, float f
          }
 
          return f5;
-      } else {
-         return 0.0F;
       }
+
+      return 0.0F;
    }
 
    public void renderTextureOverlays(List list, ModelData modelData, ModelPlayer modelPlayer, float f, float f2, float f3, float f4, String str, boolean flag) {
@@ -176,10 +173,7 @@ public float renderCosmetics(AbstractClientPlayer clientPlayer, float f, float f
                      MatrixTransformBridge matrixTransformBridge3 = MATRIX_BRIDGE;
                      this.applyEffects((AnimatedCosmeticPart)cosmeticTextureModel, f, f2, f3, f4, settingOverlay, matrixTransformBridge3);
                      Minecraft.getMinecraft().getTextureManager().bindTexture(orLoadTexture.getTextureLocation());
-                     float f6 = -0.5F;
-                     float f7 = -0.5F;
-                     float f8 = -0.5F;
-                     MATRIX_BRIDGE.scale(f8, f7, f6);
+                     MATRIX_BRIDGE.scale(-0.5F, -0.5F, -0.5F);
                      int n = settingOverlay.color == 0 ? cosmeticTextureModel.getColor() : settingOverlay.color;
                      CosmeticOverlayDrawer.drawScaledOverlay(-0.5F, -0.5F, 256.0F, 256.0F, orLoadTexture.getAspectRatio(), 1.0F, cosmeticTextureModel.getOpacity(), n);
                      MATRIX_BRIDGE.pop();
@@ -211,8 +205,7 @@ public float renderCosmetics(AbstractClientPlayer clientPlayer, float f, float f
       MATRIX_BRIDGE.push();
       MatrixTransformBridge matrixTransformBridge = MATRIX_BRIDGE;
       float f7 = this.applyBodyPartTransform((AbstractCosmeticPart)cosmeticModel, modelPlayer, false, matrixTransformBridge);
-      float f8 = 180.0F;
-      MATRIX_BRIDGE.rotateZ(f8);
+      MATRIX_BRIDGE.rotateZ(180.0F);
       if (modelPlayer != null) {
          MatrixTransformBridge matrixTransformBridge2 = MATRIX_BRIDGE;
          this.applyPartTransform((AbstractCosmeticPart)cosmeticModel, f7, (SettingOverlay)modelData, matrixTransformBridge2);
@@ -292,7 +285,7 @@ public float renderCosmetics(AbstractClientPlayer clientPlayer, float f, float f
    }
 
    public PlayerCosmeticRenderer() {
-       super();
+      super();
       this.cosmeticTextureManager = CosmeticTextureManager.getInstance();
       this.cloakTextureManager = new CosmeticTextureManager("mcloaks");
       this.cloakRenderer = new CloakRenderer();
@@ -316,7 +309,6 @@ public float renderCosmetics(AbstractClientPlayer clientPlayer, float f, float f
 
    public void applyEffects(AnimatedCosmeticPart animatedCosmeticPart, float f, float f2, float f3, float f4, SettingOverlay settingOverlay, MatrixTransformBridge matrixTransformBridge) {
       if (animatedCosmeticPart.hasEffects() && settingOverlay.animation) {
-
          for (CosmeticEffectType cosmeticEffectType : (Iterable<CosmeticEffectType>)(animatedCosmeticPart.getEffects().keySet())) {
             CosmeticEffect cosmeticEffect = (CosmeticEffect)animatedCosmeticPart.getEffects().get(cosmeticEffectType);
             CosmeticAxis axis = cosmeticEffect.getAxis();
@@ -387,7 +379,6 @@ public float renderCosmetics(AbstractClientPlayer clientPlayer, float f, float f
    }
 
    private void renderItemModels(AbstractClientPlayer clientPlayer, CosmeticModel cosmeticModel, ModelData modelData, ModelPlayer modelPlayer, float f, float f2, float f3, float f4) {
-
       for (int i = 0; i < cosmeticModel.getItemModels().size(); i++) {
          CosmeticItemModel cosmeticItemModel = (CosmeticItemModel)cosmeticModel.getItemModels().get(i);
          SettingOverlay settingOverlay = (modelData.item != null && modelData.item.length > i) ? modelData.item[i] : DEFAULT_OVERLAY;
@@ -406,10 +397,7 @@ public float renderCosmetics(AbstractClientPlayer clientPlayer, float f, float f
                this.applyPartTransform((AbstractCosmeticPart)cosmeticItemModel, f5, settingOverlay, matrixTransformBridge2);
                MatrixTransformBridge matrixTransformBridge3 = MATRIX_BRIDGE;
                this.applyEffects((AnimatedCosmeticPart)cosmeticItemModel, f, f2, f3, f4, settingOverlay, matrixTransformBridge3);
-               float f6 = 0.5F;
-               float f7 = 0.5F;
-               float f8 = 0.5F;
-               MATRIX_BRIDGE.scale(f8, f7, f6);
+               MATRIX_BRIDGE.scale(0.5F, 0.5F, 0.5F);
                Minecraft.getMinecraft().getItemRenderer().renderItem(clientPlayer, stack, ItemCameraTransforms.TransformType.FIXED);
                MATRIX_BRIDGE.pop();
             }
@@ -428,7 +416,6 @@ public float renderCosmetics(AbstractClientPlayer clientPlayer, float f, float f
    }
 
    private boolean setPlayerCapeTexture(UUID uuid, ResourceLocation location) {
-
       try {
          Minecraft.getMinecraft().getNetHandler().getPlayerInfo(uuid).setLocationCape(location);
          return true;
@@ -437,5 +424,4 @@ public float renderCosmetics(AbstractClientPlayer clientPlayer, float f, float f
          return false;
       }
    }
-
 }

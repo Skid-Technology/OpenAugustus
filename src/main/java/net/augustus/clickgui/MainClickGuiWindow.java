@@ -49,10 +49,10 @@ public class MainClickGuiWindow extends ClickGuiWindow {
    private int moduleScrollOffset;
    private Module contextMenuModule;
    public Module selectedModule;
-   private final ArrayList categoryTabs;
+   private final ArrayList<CategoryTabButton> categoryTabs;
    public int contextMenuY;
    public int contextMenuX;
-   private static final Queue PENDING_SETTING_LISTENERS = new ConcurrentLinkedQueue();
+   private static final Queue<SettingChangeListener> PENDING_SETTING_LISTENERS = new ConcurrentLinkedQueue<>();
    private int categoryScrollOffset;
    private SmoothScrollBar categoryScrollBar;
    private final StringProperty selectedCategoryProperty;
@@ -74,35 +74,34 @@ public class MainClickGuiWindow extends ClickGuiWindow {
                }
             } else if (RenderUtil.isHovered((float)this.contextMenuX, (float)(this.contextMenuY + 40), 130.0F, 19.0F, n, n2) && this.selectedCategory != null) {
                int n3 = 0;
-               List modulesByCategory = ClientManagers.moduleManager.getModulesByCategory(this.selectedCategory.getCategorys());
+               List<Module> modulesByCategory = ClientManagers.moduleManager.getModulesByCategory(this.selectedCategory.getCategorys());
 
-               for (Module module : (Iterable<Module>)(modulesByCategory)) {
+               for (Module module : modulesByCategory) {
                   n3 += module.isLoadFromConfig() ? 1 : 0;
                }
 
                boolean flag3 = (double)n3 / (double)modulesByCategory.size() < 0.5;
 
-               for (Module module2 : (Iterable<Module>)(modulesByCategory)) {
+               for (Module module2 : modulesByCategory) {
                   module2.setLoadFromConfig(flag3);
                }
             } else if (RenderUtil.isHovered((float)this.contextMenuX, (float)(this.contextMenuY + 59), 130.0F, 19.0F, n, n2) && this.selectedCategory != null) {
                int n4 = 0;
-               List modulesByCategory2 = ClientManagers.moduleManager.getModulesByCategory(this.selectedCategory.getCategorys());
+               List<Module> modulesByCategory2 = ClientManagers.moduleManager.getModulesByCategory(this.selectedCategory.getCategorys());
 
-               for (Module module3 : (Iterable<Module>)(modulesByCategory2)) {
+               for (Module module3 : modulesByCategory2) {
                   n4 += module3.isShownInArrayList() ? 1 : 0;
                }
 
                boolean flag4 = (double)n4 / (double)modulesByCategory2.size() < 0.5;
 
-               for (Module module4 : (Iterable<Module>)(modulesByCategory2)) {
+               for (Module module4 : modulesByCategory2) {
                   module4.setShowInArrayList(flag4);
                }
             }
 
             return;
          }
-
       }
    }
 
@@ -152,8 +151,8 @@ public class MainClickGuiWindow extends ClickGuiWindow {
          RenderUtil.drawLine(200, 90, this.getWidth(), 90, 3.0F, colorInt);
          RenderUtil.drawLine(200, 30, 200, this.getHeight(), 3.0F, colorInt);
          if (!this.isFullScreen() && ClientManagers.moduleManager.clickGui.outline.getValue()) {
-            float width2 = (float)this.getWidth();
-            float height2 = (float)this.getHeight();
+            float width2 = this.getWidth();
+            float height2 = this.getHeight();
             float f2 = this.isFullScreen() ? 0.0F : (float)this.cornerRadius;
             RenderUtil.drawRoundedRectOutline(0.0F, 0.0F, width2, height2, f2, 1, 1, ClientManagers.moduleManager.clickGui.outlineColor.getColorInt((byte)0));
          }
@@ -177,7 +176,7 @@ public class MainClickGuiWindow extends ClickGuiWindow {
          this.hoveringModuleContextMenu = this.contextMenuModule != null && RenderUtil.isHovered((float)this.contextMenuX, (float)this.contextMenuY, 130.0F, 59.0F, n, n2);
          this.hoveringCategoryContextMenu = this.contextMenuCategory != null && RenderUtil.isHovered((float)this.contextMenuX, (float)this.contextMenuY, 130.0F, 78.0F, n, n2);
 
-         for (CategoryTabButton categoryTabButton : (Iterable<CategoryTabButton>)(this.categoryTabs)) {
+         for (CategoryTabButton categoryTabButton : this.categoryTabs) {
             categoryTabButton.drawTab(n, n2, 220 + n3 + this.categoryScrollOffset, (byte)50, this.hoveringModuleContextMenu);
             n3 += categoryTabButton.getTextWidth() + 30;
          }
@@ -188,10 +187,10 @@ public class MainClickGuiWindow extends ClickGuiWindow {
          SmoothScrollBar categoryScrollBar2 = this.categoryScrollBar;
          int n6 = this.getWidth() - this.cornerRadius;
          int n7 = 220 - this.categoryScrollOffset;
-         int n8 = ((CategoryTabButton)this.categoryTabs.get(this.categoryTabs.size() - 1)).right - 220;
+         int n8 = this.categoryTabs.get(this.categoryTabs.size() - 1).right - 220;
          categoryScrollBar2.drawHorizontalBar((short)220, (byte)75, n6, (byte)85, n7, n8, colorInt);
          SmoothScrollBar categoryScrollBar3 = this.categoryScrollBar;
-         int n12 = ((CategoryTabButton)this.categoryTabs.get(this.categoryTabs.size() - 1)).right - 220;
+         int n12 = this.categoryTabs.get(this.categoryTabs.size() - 1).right - 220;
          int n13 = this.getWidth() - this.cornerRadius;
          n8 = this.categoryScrollOffset;
          int n14 = this.getWidth() - this.cornerRadius - 220;
@@ -328,9 +327,8 @@ public class MainClickGuiWindow extends ClickGuiWindow {
    }
 
    public void updatePanel() {
-
       while (!PENDING_SETTING_LISTENERS.isEmpty()) {
-         SettingChangeListener listener = (SettingChangeListener)PENDING_SETTING_LISTENERS.poll();
+         SettingChangeListener listener = PENDING_SETTING_LISTENERS.poll();
          if (listener != null) {
             listener.onChanged();
          }
@@ -358,13 +356,11 @@ public class MainClickGuiWindow extends ClickGuiWindow {
 
             return;
          }
-
       }
    }
 
    private void drawSettingContextMenu(int n, int n2) {
-      if (!Augustus.getInstance().isConfigEditingEnabled()) {
-      } else {
+      if (Augustus.getInstance().isConfigEditingEnabled()) {
          RenderUtil.drawRect(this.contextMenuX, this.contextMenuY, this.contextMenuX + 130, this.contextMenuY + 40, 40, 39, 3);
          RenderUtil.drawRectOutline((double)this.contextMenuX, (double)this.contextMenuY, (double)(this.contextMenuX + 130), (double)(this.contextMenuY + 40), 1.0F, Color.BLACK);
          int colorInt = ClientManagers.moduleManager.clickGui.textColor.getColorInt((byte)0);
@@ -421,9 +417,9 @@ public class MainClickGuiWindow extends ClickGuiWindow {
       GL11.glPopMatrix();
    }
 
-public MainClickGuiWindow(String str, int n, int n2, int n3, int n4) {
-       super(str, n, n2, n3, n4);
-      this.categoryTabs = new ArrayList();
+   public MainClickGuiWindow(String str, int n, int n2, int n3, int n4) {
+      super(str, n, n2, n3, n4);
+      this.categoryTabs = new ArrayList<>();
       this.moduleScrollBar = new SmoothScrollBar();
       this.categoryScrollBar = new SmoothScrollBar();
       this.settingsPanel = new ModuleSettingsPanel();
@@ -439,8 +435,7 @@ public MainClickGuiWindow(String str, int n, int n2, int n3, int n4) {
       this.selectedModuleProperty = (StringProperty)stringProperty2.withOnValueChanged(consumer);
       StringProperty stringProperty4 = (StringProperty)new StringProperty(this, "SelectedCategory", "").withValueSupplier(() -> this.getSelectedCategory().getCategorys().name());
       Consumer consumer2 = obj2 -> {
-
-         for (CategoryTabButton categoryTabButton : (Iterable<CategoryTabButton>)(this.getCategoryTabs())) {
+         for (CategoryTabButton categoryTabButton : this.getCategoryTabs()) {
             if (categoryTabButton.getCategorys().name().equals(obj2)) {
                this.setSelectedCategory(categoryTabButton);
                break;
@@ -461,7 +456,7 @@ public MainClickGuiWindow(String str, int n, int n2, int n3, int n4) {
          }
       }
 
-      this.selectedCategory = (CategoryTabButton)this.categoryTabs.get(0);
+      this.selectedCategory = this.categoryTabs.get(0);
       this.selectedModule = (Module)this.selectedCategory.getModules().get(0);
    }
 
@@ -497,8 +492,7 @@ public MainClickGuiWindow(String str, int n, int n2, int n3, int n4) {
    }
 
    private void drawModuleContextMenu(int n, int n2) {
-      if (!Augustus.getInstance().isConfigEditingEnabled()) {
-      } else {
+      if (Augustus.getInstance().isConfigEditingEnabled()) {
          RenderUtil.drawRect(this.contextMenuX, this.contextMenuY, this.contextMenuX + 130, this.contextMenuY + 40, 40, 39, 3);
          RenderUtil.drawRectOutline((double)this.contextMenuX, (double)this.contextMenuY, (double)(this.contextMenuX + 130), (double)(this.contextMenuY + 40), 1.0F, Color.BLACK);
          int colorInt = ClientManagers.moduleManager.clickGui.textColor.getColorInt((byte)0);
@@ -558,7 +552,7 @@ public MainClickGuiWindow(String str, int n, int n2, int n3, int n4) {
 
             n2 = this.getWidth() - this.cornerRadius - 210;
             if (this.isMouseOver((short)210, (byte)30, n2, (byte)60, mouseX, mouseY) && !this.hoveringModuleContextMenu) {
-               for (CategoryTabButton categoryTabButton : (Iterable<CategoryTabButton>)(this.categoryTabs)) {
+               for (CategoryTabButton categoryTabButton : this.categoryTabs) {
                   int height2 = categoryTabButton.height;
                   int width2 = categoryTabButton.width;
                   int top = categoryTabButton.top;
@@ -633,14 +627,14 @@ public MainClickGuiWindow(String str, int n, int n2, int n3, int n4) {
             if (this.isMouseOver((byte)0, (byte)0, n, this.getHeight() - 95 - this.cornerRadius - (this.settingsPanel.horizontalScrollVisible ? 15 : 0), mouseX, mouseY) && !this.hoveringModuleContextMenu) {
                boolean flag;
                if (this.contextMenuSetting != null) {
-if (this.contextMenuSetting.mouseClicked(mouseX, mouseY, mouseButton)) {
-flag = true;
-} else {
-flag = false;
-}
-} else {
-flag = false;
-}
+                  if (this.contextMenuSetting.mouseClicked(mouseX, mouseY, mouseButton)) {
+                     flag = true;
+                  } else {
+                     flag = false;
+                  }
+               } else {
+                  flag = false;
+               }
 
                if (!flag) {
                   this.settingsPanel.mouseClicked(mouseX, mouseY, mouseButton);
@@ -666,8 +660,7 @@ flag = false;
    }
 
    private void drawCategoryContextMenu(int n, int n2) {
-      if (!Augustus.getInstance().isConfigEditingEnabled()) {
-      } else {
+      if (Augustus.getInstance().isConfigEditingEnabled()) {
          RenderUtil.drawRect(this.contextMenuX, this.contextMenuY, this.contextMenuX + 130, this.contextMenuY + 78, 40, 39, 39);
          RenderUtil.drawRectOutline((double)this.contextMenuX, (double)this.contextMenuY, (double)(this.contextMenuX + 130), (double)(this.contextMenuY + 78), 1.0F, Color.BLACK);
          int colorInt = ClientManagers.moduleManager.clickGui.textColor.getColorInt((byte)0);
@@ -710,7 +703,7 @@ flag = false;
       return this.getSelectedModule().getName();
    }
 
-   public ArrayList getCategoryTabs() {
+   public ArrayList<CategoryTabButton> getCategoryTabs() {
       return this.categoryTabs;
    }
 
@@ -719,5 +712,4 @@ flag = false;
          this.selectedModule = module;
       }
    }
-
 }

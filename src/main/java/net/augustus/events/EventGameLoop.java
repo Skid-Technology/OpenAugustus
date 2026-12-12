@@ -17,7 +17,6 @@ public class EventGameLoop extends AbstractEvent<GameLoopListener> {
       this.skipRender = false;
    }
 
-
    @Override
    public void call(GameLoopListener listener) {
       listener.onGameLoop(this);

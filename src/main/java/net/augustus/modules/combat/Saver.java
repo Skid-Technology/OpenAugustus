@@ -14,7 +14,7 @@ public class Saver extends Module implements TickListener {
    private JsonArray recordedRotations;
 
    public Saver() {
-       super("Saver", "Saver", Color.YELLOW, Categorys.COMBAT);
+      super("Saver", "Saver", Color.YELLOW, Categorys.COMBAT);
       this.recordedRotations = new JsonArray();
    }
 
@@ -43,5 +43,4 @@ public class Saver extends Module implements TickListener {
       json.addProperty("Pitch", mc.thePlayer.rotationPitch);
       return json;
    }
-
 }

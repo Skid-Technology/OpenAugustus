@@ -7,7 +7,6 @@ import net.augustus.modules.combat.Criticals;
 import net.augustus.settings.SettingGroup;
 
 public class IntaveLowHopCriticalsMode extends CriticalsMode implements AttackEntityListener {
-
    public IntaveLowHopCriticalsMode(Criticals criticals, SettingGroup doubleValue) {
       super(criticals, doubleValue, "IntaveLowHop");
    }
@@ -35,5 +34,4 @@ public class IntaveLowHopCriticalsMode extends CriticalsMode implements AttackEn
          mc.thePlayer.motionY = 0.085;
       }
    }
-
 }

@@ -51,7 +51,7 @@ public class AutoEagle extends Module implements ClickListener, SilentSlotListen
    private final TimeHelper timeHelper;
 
    public AutoEagle() {
-       super("AutoEagle", "AutoAdler", new Color(194, 222, 146), Categorys.LEGIT);
+      super("AutoEagle", "AutoAdler", new Color(194, 222, 146), Categorys.LEGIT);
       BiFunction[] biFunctions = new BiFunction[]{
          (obj, obj2) -> new EagleAutoEagleMode((AutoEagle)obj, (SettingGroup)obj2),
          (obj3, obj4) -> new MoonWalkAutoEagleMode((AutoEagle)obj3, (SettingGroup)obj4),
@@ -60,31 +60,13 @@ public class AutoEagle extends Module implements ClickListener, SilentSlotListen
       this.mode = new ModeSetting(this, "Mode", "Eagle", biFunctions);
       this.minPitchToEagle = new DoubleValue(this, "MinPitchToEagle", 65.0, -90.0, 90.0, 0);
       this.fastPlace = new BooleanValue(this, "FastPlace", true);
-      RandomizedRangeSettings randomizedRangeSettings = (new RandomizedRangeSettings(this, "CPS", 10.0, 20.0, 0.0, 40.0, 0)).withoutNotInARow();
-      BooleanValue fastPlace2 = this.fastPlace;
-      BooleanValue booleanValue = fastPlace2;
-      this.cps = (RandomizedRangeSettings)randomizedRangeSettings.withVisibility(() -> booleanValue.getValue());
-      StringValue setting = new StringValue(this, "DCPSMode", "External", new String[]{"Internal", "External"});
-      fastPlace2 = this.fastPlace;
-      BooleanValue booleanValue2 = fastPlace2;
-      this.dcpsMode = (StringValue)setting.withVisibility(() -> booleanValue2.getValue());
+      this.cps = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "CPS", 10.0, 20.0, 0.0, 40.0, 0)).withoutNotInARow().withVisibility(this.fastPlace::getValue);
+      this.dcpsMode = (StringValue)new StringValue(this, "DCPSMode", "External", new String[]{"Internal", "External"}).withVisibility(this.fastPlace::getValue);
       this.dcps = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "DCPS", 2.0, 4.0, 0.0, 20.0, 0)).withoutNotInARow().withVisibility(() -> this.isExternalDcpsMode());
-      BooleanValue booleanValue3 = new BooleanValue(this, "AlwaysPlaceWhenPossible", true);
-      fastPlace2 = this.fastPlace;
-      BooleanValue booleanValue4 = fastPlace2;
-      this.alwaysPlaceWhenPossible = (BooleanValue)booleanValue3.withVisibility(() -> booleanValue4.getValue());
-      BooleanValue booleanValue5 = new BooleanValue(this, "DelayClick", false);
-      fastPlace2 = this.fastPlace;
-      BooleanValue booleanValue6 = fastPlace2;
-      this.delayClick = (BooleanValue)booleanValue5.withVisibility(() -> booleanValue6.getValue());
-      BooleanValue booleanValue7 = new BooleanValue(this, "ClickPause", false);
-      fastPlace2 = this.fastPlace;
-      BooleanValue booleanValue8 = fastPlace2;
-      this.clickPause = (BooleanValue)booleanValue7.withVisibility(() -> booleanValue8.getValue());
-      BooleanValue booleanValue9 = new BooleanValue(this, "OneClick", false);
-      fastPlace2 = this.fastPlace;
-      BooleanValue booleanValue10 = fastPlace2;
-      this.oneClick = (BooleanValue)booleanValue9.withVisibility(() -> booleanValue10.getValue());
+      this.alwaysPlaceWhenPossible = (BooleanValue)new BooleanValue(this, "AlwaysPlaceWhenPossible", true).withVisibility(this.fastPlace::getValue);
+      this.delayClick = (BooleanValue)new BooleanValue(this, "DelayClick", false).withVisibility(this.fastPlace::getValue);
+      this.clickPause = (BooleanValue)new BooleanValue(this, "ClickPause", false).withVisibility(this.fastPlace::getValue);
+      this.oneClick = (BooleanValue)new BooleanValue(this, "OneClick", false).withVisibility(this.fastPlace::getValue);
       this.onlyWhileSneak = new BooleanValue(this, "OnlyWhileSneak", true);
       this.autoSwap = (BooleanValue)(new BooleanValue(this, "AutoSwap", false)).markVisualOnly();
       this.bridgeClickController = new BridgeClickController(this.cps, this.dcpsMode, this.dcps, this.alwaysPlaceWhenPossible, this.oneClick, this.delayClick);
@@ -184,5 +166,4 @@ public class AutoEagle extends Module implements ClickListener, SilentSlotListen
    private boolean isExternalDcpsMode() {
       return this.dcpsMode.isVisible() && this.dcpsMode.getSelectedValue().equals("External");
    }
-
 }

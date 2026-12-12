@@ -38,45 +38,27 @@ public class MolangParser extends MathBuilder {
    }
 
    public MolangParser() {
-       super();
+      super();
       this.functions.put("cos", CosDegreesFunction.class);
       this.functions.put("sin", SinDegreesFunction.class);
-      String str = "math.abs";
-      this.remap("abs", str);
-      String str3 = "math.ceil";
-      this.remap("ceil", str3);
-      String str5 = "math.clamp";
-      this.remap("clamp", str5);
-      String str7 = "math.cos";
-      this.remap("cos", str7);
-      String str9 = "math.exp";
-      this.remap("exp", str9);
-      String str11 = "math.floor";
-      this.remap("floor", str11);
-      String str13 = "math.lerp";
-      this.remap("lerp", str13);
-      String str15 = "math.lerprotate";
-      this.remap("lerprotate", str15);
-      String str17 = "math.ln";
-      this.remap("ln", str17);
-      String str19 = "math.max";
-      this.remap("max", str19);
-      String str21 = "math.min";
-      this.remap("min", str21);
-      String str23 = "math.mod";
-      this.remap("mod", str23);
-      String str25 = "math.pow";
-      this.remap("pow", str25);
-      String str27 = "math.random";
-      this.remap("random", str27);
-      String str29 = "math.round";
-      this.remap("round", str29);
-      String str31 = "math.sin";
-      this.remap("sin", str31);
-      String str33 = "math.sqrt";
-      this.remap("sqrt", str33);
-      String str35 = "math.trunc";
-      this.remap("trunc", str35);
+      this.remap("abs", "math.abs");
+      this.remap("ceil", "math.ceil");
+      this.remap("clamp", "math.clamp");
+      this.remap("cos", "math.cos");
+      this.remap("exp", "math.exp");
+      this.remap("floor", "math.floor");
+      this.remap("lerp", "math.lerp");
+      this.remap("lerprotate", "math.lerprotate");
+      this.remap("ln", "math.ln");
+      this.remap("max", "math.max");
+      this.remap("min", "math.min");
+      this.remap("mod", "math.mod");
+      this.remap("pow", "math.pow");
+      this.remap("random", "math.random");
+      this.remap("round", "math.round");
+      this.remap("sin", "math.sin");
+      this.remap("sqrt", "math.sqrt");
+      this.remap("trunc", "math.trunc");
    }
 
    @Override
@@ -105,22 +87,22 @@ public class MolangParser extends MathBuilder {
 
       if (list.size() == 0) {
          throw new MolangException("Molang expression cannot be blank!");
-      } else {
-         MolangMultiStatement molangMultiStatement = new MolangMultiStatement(this);
-         this.currentStatement = molangMultiStatement;
-
-         try {
-            for (String str3 : (Iterable<String>)(list)) {
-               molangMultiStatement.expressions.add(this.parseOneLine(str3));
-            }
-         } catch (Exception e) {
-            this.currentStatement = null;
-            throw e;
-         }
-
-         this.currentStatement = null;
-         return molangMultiStatement;
       }
+
+      MolangMultiStatement molangMultiStatement = new MolangMultiStatement(this);
+      this.currentStatement = molangMultiStatement;
+
+      try {
+         for (String str3 : (Iterable<String>)(list)) {
+            molangMultiStatement.expressions.add(this.parseOneLine(str3));
+         }
+      } catch (Exception e) {
+         this.currentStatement = null;
+         throw e;
+      }
+
+      this.currentStatement = null;
+      return molangMultiStatement;
    }
 
    public MolangExpression parseOneLine(String str) throws MolangException {
@@ -134,10 +116,10 @@ public class MolangParser extends MathBuilder {
          }
       } else {
          try {
-            List list = this.breakdown(this.breakdownChars(str));
+            List<String> list = this.breakdown(this.breakdownChars(str));
             if (list.size() >= 3 && list.get(0) instanceof String) {
                if (this.isVariable(list.get(0)) && list.get(1).equals("=")) {
-                  String str3 = (String)list.get(0);
+                  String str3 = list.get(0);
                   list = list.subList(2, list.size());
                   Object obj2 = null;
                   if (!this.variables.containsKey(str3) && !this.currentStatement.locals.containsKey(str3)) {
@@ -159,7 +141,6 @@ public class MolangParser extends MathBuilder {
    }
 
    private MolangValue parseSymbolsMolang(List list) throws MolangException {
-
       try {
          return this.parseSymbols(list);
       } catch (Exception e) {
@@ -177,15 +158,10 @@ public class MolangParser extends MathBuilder {
       this.functions.put(str2, this.functions.remove(str));
    }
 
-
    public void setValue(String str, double d) {
       MolangVariable variable = this.getVariable(str);
       if (variable != null) {
          variable.setValue(d);
       }
    }
-
-
-
-
 }

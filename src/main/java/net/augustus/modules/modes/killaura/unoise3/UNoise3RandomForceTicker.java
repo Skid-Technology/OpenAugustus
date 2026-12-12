@@ -42,9 +42,4 @@ public class UNoise3RandomForceTicker implements MC {
       this.ticksUntilRegen--;
       this.elapsedTicks++;
    }
-
-
-
-
-
 }

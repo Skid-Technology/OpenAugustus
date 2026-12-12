@@ -84,7 +84,7 @@ public abstract class Setting extends AbstractFeature {
    }
 
    public Setting(Module module, SettingGroup doubleValue, String str, boolean flag) {
-       super(module, str);
+      super(module, str);
       this.description = "";
       this.visibilityCondition = null;
       this.changeListener = null;
@@ -154,7 +154,7 @@ public abstract class Setting extends AbstractFeature {
    }
 
    public Setting(Module module, SettingGroup doubleValue, String str) {
-       this(module, doubleValue, str, true);
+      this(module, doubleValue, str, true);
    }
 
    public Setting withUserChangeListener(SettingChangeListener listener) {
@@ -343,5 +343,4 @@ public abstract class Setting extends AbstractFeature {
          return (visibilityCondition2 == null || visibilityCondition2.isVisible()) && condition.isVisible();
       };
    }
-
 }

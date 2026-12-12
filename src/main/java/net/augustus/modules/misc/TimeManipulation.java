@@ -52,7 +52,7 @@ public class TimeManipulation extends Module implements RenderListener, LoadWorl
    public final BooleanValue forbiddenSneak;
 
    public TimeManipulation() {
-       super("TimeManipulation", "ZeitManipulation", new Color(50, 168, 82), Categorys.MISC);
+      super("TimeManipulation", "ZeitManipulation", new Color(50, 168, 82), Categorys.MISC);
       this.idleChargeTimer = new TimeHelper();
       this.timerRangeCooldown = new TimeHelper();
       this.minTicksAvailable = new DoubleValue(this, "MinTicksAvailable", 0.0, -10.0, 10.0, 0);
@@ -63,9 +63,7 @@ public class TimeManipulation extends Module implements RenderListener, LoadWorl
       this.updateEntityPositions = new BooleanValue(this, "UpdateEntityPositions", false);
       this.resetAtWorldChange = new BooleanValue(this, "ResetAtWorldChange", true);
       this.timerRangeBool = (BooleanValue)new BooleanValue(this, "TimerRangeBool", false).withDisplayName("TimerRange");
-      SettingGroup timerRangeGroup = new SettingGroup(this, "TimerRange");
-      BooleanValue timerRangeBool2 = this.timerRangeBool;
-      this.timerRange = timerRangeGroup.visibleWhen(() -> timerRangeBool2.getValue());
+      this.timerRange = new SettingGroup(this, "TimerRange").visibleWhen(this.timerRangeBool::getValue);
       this.delay = new DoubleValue(this, "Delay", 0.0, 0.0, 20000.0, 0, this.timerRange);
       this.timerTicksForward = new DoubleValue(this, "TimerTicksForward", 3.0, 1.0, 10.0, 0, this.timerRange);
       this.tolerance = new DoubleValue(this, "Tolerance", 0.0, -1.0, 1.0, 2, this.timerRange);
@@ -196,14 +194,14 @@ public class TimeManipulation extends Module implements RenderListener, LoadWorl
    public boolean shouldChargeTick(int n) {
       boolean flag;
       if (mc.thePlayer != null && this.isChargeConditionMet()) {
-if (((double)n) < this.maxChargingTicks.getValue(true)) {
-flag = true;
-} else {
-flag = false;
-}
-} else {
-flag = false;
-}
+         if (((double)n) < this.maxChargingTicks.getValue(true)) {
+            flag = true;
+         } else {
+            flag = false;
+         }
+      } else {
+         flag = false;
+      }
 
       boolean flag3 = flag;
       if (mc.thePlayer != null && ClientManagers.moduleManager.debug.isToggled() && ClientManagers.moduleManager.debug.timeManipulation.getValue()) {
@@ -271,5 +269,4 @@ flag = false;
    @Override
    public void onTimerSpeed(EventTimer event) {
    }
-
 }

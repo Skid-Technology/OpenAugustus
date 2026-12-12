@@ -62,106 +62,106 @@ public class BridgeClickController implements MC {
 
    public void handleBlockClick(MovingObjectPosition hit, EventClick event, ScaffoldPlaceCondition scaffoldPlaceCondition, boolean flag) {
       if (hit != null && hit.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK && !mc.thePlayer.isUsingItem()) {
-            boolean flag2 = false;
-            if (this.delayClick.getValue()) {
-               double[] doubles = PlayerUtil.predictPlayerPosition(0, mc.thePlayer);
-               MovingObjectPosition hit2 = RayCastUtil.rayCastFromPosition(
-                  1.0F, new Vec3(doubles[0], doubles[1], doubles[2]), new Rotation(mc.thePlayer.rotationYaw, mc.thePlayer.rotationPitch)
-               );
-               if (hit2 != null
-                  && hit2.getBlockPos() != null
-                  && !mc.thePlayer.isSneaking()
-                  && hit2.getBlockPos().equalsPos(hit.getBlockPos())
-                  && hit2.sideHit == hit.sideHit) {
-                  ItemStack currentEquippedItem = mc.thePlayer.getCurrentEquippedItem();
-                  BlockPos blockPos = hit2.getBlockPos();
-                  Vec3 hitVec = hit2.hitVec;
-                  flag2 = PlayerUtil.canPlaceBlockAt(currentEquippedItem, blockPos, hit2.sideHit, hitVec);
-               }
-            }
-
-            ItemStack currentEquippedItem2 = mc.thePlayer.getCurrentEquippedItem();
-            BlockPos blockPos2 = hit.getBlockPos();
-            Vec3 hitVec2 = hit.hitVec;
-            boolean canPlaceBlockAt = PlayerUtil.canPlaceBlockAt(currentEquippedItem2, blockPos2, hit.sideHit, hitVec2);
-            boolean flag4 = false;
-            if (flag2 && canPlaceBlockAt && !this.clickDelayed && this.delayClick.getValue()) {
-               flag4 = true;
-               this.clickDelayed = true;
-            } else {
-               this.clickDelayed = false;
-            }
-
-            if (!flag4) {
-               boolean flag5 = this.dcpsMode.getSelectedValue().equals("Internal");
-               if (!flag5) {
-                  this.pendingClicks = 0;
-               }
-
-               this.pendingClicks = this.pendingClicks + this.cpsAccumulator.accumulate(this.cpsSetting.getLastIntValue());
-               if (this.oneClick.getValue()) {
-                  this.pendingClicks = 0;
-               }
-
-               int n;
-               if (flag5) {
-                  n = DefaultRandomGenerator.instance.nextInt((byte)-1, (byte)0);
-               } else {
-                  n = 0;
-               }
-
-               int n2 = n;
-               boolean flag6 = false;
-               boolean flag7 = false;
-
-               for (int i = 0; i < 20 && this.pendingClicks + n2 > 0; i++) {
-                  scaffoldPlaceCondition.tryPlace();
-                  flag7 = true;
-                  flag6 = true;
-                  canPlaceBlockAt = false;
-                  this.pendingClicks--;
-               }
-
-               if (!this.oneClick.getValue()) {
-if (this.alwaysPlaceWhenPossible.getValue()) {
-if (canPlaceBlockAt) {
-                     event.setAllowMultiRightClick(scaffoldPlaceCondition.tryPlace());
-                     flag6 = true;
-                  }
-}
-} else if (canPlaceBlockAt) {
-                     event.setAllowMultiRightClick(scaffoldPlaceCondition.tryPlace());
-                     flag6 = true;
-                  }
-
-               if (flag6 && !flag5) {
-                  int n3 = this.dcpsAccumulator.accumulate(this.dcpsSetting.getLastIntValue());
-
-                  for (int j = 0; j < 20 && n3 > 0; j++) {
-                     scaffoldPlaceCondition.tryPlace();
-                     n3--;
-                  }
-               }
-
-               if (!flag6 && flag) {
-                  currentEquippedItem2 = mc.thePlayer.getCurrentEquippedItem();
-                  blockPos2 = hit.getBlockPos();
-                  Vec3 hitVec3 = hit.hitVec;
-                  if (PlayerUtil.canPlaceBlockAt(currentEquippedItem2, blockPos2, hit.sideHit, hitVec3)) {
-                     scaffoldPlaceCondition.tryPlace();
-                  }
-               }
-
-               if (flag7) {
-                  this.cpsSetting.nextValue();
-                  this.dcpsSetting.nextValue();
-               }
+         boolean flag2 = false;
+         if (this.delayClick.getValue()) {
+            double[] doubles = PlayerUtil.predictPlayerPosition(0, mc.thePlayer);
+            MovingObjectPosition hit2 = RayCastUtil.rayCastFromPosition(
+               1.0F, new Vec3(doubles[0], doubles[1], doubles[2]), new Rotation(mc.thePlayer.rotationYaw, mc.thePlayer.rotationPitch)
+            );
+            if (hit2 != null
+               && hit2.getBlockPos() != null
+               && !mc.thePlayer.isSneaking()
+               && hit2.getBlockPos().equalsPos(hit.getBlockPos())
+               && hit2.sideHit == hit.sideHit) {
+               ItemStack currentEquippedItem = mc.thePlayer.getCurrentEquippedItem();
+               BlockPos blockPos = hit2.getBlockPos();
+               Vec3 hitVec = hit2.hitVec;
+               flag2 = PlayerUtil.canPlaceBlockAt(currentEquippedItem, blockPos, hit2.sideHit, hitVec);
             }
          }
+
+         ItemStack currentEquippedItem2 = mc.thePlayer.getCurrentEquippedItem();
+         BlockPos blockPos2 = hit.getBlockPos();
+         Vec3 hitVec2 = hit.hitVec;
+         boolean canPlaceBlockAt = PlayerUtil.canPlaceBlockAt(currentEquippedItem2, blockPos2, hit.sideHit, hitVec2);
+         boolean flag4 = false;
+         if (flag2 && canPlaceBlockAt && !this.clickDelayed && this.delayClick.getValue()) {
+            flag4 = true;
+            this.clickDelayed = true;
+         } else {
+            this.clickDelayed = false;
+         }
+
+         if (!flag4) {
+            boolean flag5 = this.dcpsMode.getSelectedValue().equals("Internal");
+            if (!flag5) {
+               this.pendingClicks = 0;
+            }
+
+            this.pendingClicks = this.pendingClicks + this.cpsAccumulator.accumulate(this.cpsSetting.getLastIntValue());
+            if (this.oneClick.getValue()) {
+               this.pendingClicks = 0;
+            }
+
+            int n;
+            if (flag5) {
+               n = DefaultRandomGenerator.instance.nextInt((byte)-1, (byte)0);
+            } else {
+               n = 0;
+            }
+
+            int n2 = n;
+            boolean flag6 = false;
+            boolean flag7 = false;
+
+            for (int i = 0; i < 20 && this.pendingClicks + n2 > 0; i++) {
+               scaffoldPlaceCondition.tryPlace();
+               flag7 = true;
+               flag6 = true;
+               canPlaceBlockAt = false;
+               this.pendingClicks--;
+            }
+
+            if (!this.oneClick.getValue()) {
+               if (this.alwaysPlaceWhenPossible.getValue()) {
+                  if (canPlaceBlockAt) {
+                     event.setAllowMultiRightClick(scaffoldPlaceCondition.tryPlace());
+                     flag6 = true;
+                  }
+               }
+            } else if (canPlaceBlockAt) {
+               event.setAllowMultiRightClick(scaffoldPlaceCondition.tryPlace());
+               flag6 = true;
+            }
+
+            if (flag6 && !flag5) {
+               int n3 = this.dcpsAccumulator.accumulate(this.dcpsSetting.getLastIntValue());
+
+               for (int j = 0; j < 20 && n3 > 0; j++) {
+                  scaffoldPlaceCondition.tryPlace();
+                  n3--;
+               }
+            }
+
+            if (!flag6 && flag) {
+               currentEquippedItem2 = mc.thePlayer.getCurrentEquippedItem();
+               blockPos2 = hit.getBlockPos();
+               Vec3 hitVec3 = hit.hitVec;
+               if (PlayerUtil.canPlaceBlockAt(currentEquippedItem2, blockPos2, hit.sideHit, hitVec3)) {
+                  scaffoldPlaceCondition.tryPlace();
+               }
+            }
+
+            if (flag7) {
+               this.cpsSetting.nextValue();
+               this.dcpsSetting.nextValue();
+            }
+         }
+      }
    }
 
    public BridgeClickController(RandomizedRangeSettings randomizedRangeSettings, StringValue booleansSetting, RandomizedRangeSettings randomizedRangeSettings2, BooleanValue booleanValue, BooleanValue booleanValue2, BooleanValue booleanValue3) {
-       super();
+      super();
       this.maxClicksPerTick = 20;
       this.cpsAccumulator = new ActionRateAccumulator(20, 0.0);
       this.dcpsAccumulator = new ActionRateAccumulator(20, 0.0);
@@ -191,5 +191,4 @@ if (canPlaceBlockAt) {
       };
       this.handleBlockClick(hit, event, scaffoldPlaceCondition, flag);
    }
-
 }

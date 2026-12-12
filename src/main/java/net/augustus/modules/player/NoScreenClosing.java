@@ -18,7 +18,7 @@ public class NoScreenClosing extends Module implements PacketListener {
    private final MultiOptionSetting screensToNoClose;
 
    public NoScreenClosing() {
-       super("NoScreenClosing", "KeinBildschirmSchließen", new Color(255, 153, 64), Categorys.PLAYER);
+      super("NoScreenClosing", "KeinBildschirmSchließen", new Color(255, 153, 64), Categorys.PLAYER);
       this.screensToNoClose = new MultiOptionSetting(this, "ScreensToNoClose", NoScreenClosingScreenOption.values());
    }
 

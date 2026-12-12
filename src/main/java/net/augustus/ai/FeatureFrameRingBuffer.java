@@ -1,6 +1,5 @@
 package net.augustus.ai;
 
-
 public final class FeatureFrameRingBuffer {
    private final int capacity;
    private int writeIndex;
@@ -9,7 +8,7 @@ public final class FeatureFrameRingBuffer {
    private final int numFeatures;
 
    public FeatureFrameRingBuffer(int n, int n2) {
-       super();
+      super();
       if (n > 0 && n2 > 0) {
          this.capacity = n;
          this.numFeatures = n2;
@@ -28,12 +27,12 @@ public final class FeatureFrameRingBuffer {
    public void push(float[] floats) {
       if (floats.length != this.numFeatures) {
          throw new IllegalArgumentException("frame length mismatch: got " + floats.length + ", expected " + this.numFeatures);
-      } else {
-         System.arraycopy(floats, 0, this.frames[this.writeIndex], 0, this.numFeatures);
-         this.writeIndex = (this.writeIndex + 1) % this.capacity;
-         if (this.size < this.capacity) {
-            this.size++;
-         }
+      }
+
+      System.arraycopy(floats, 0, this.frames[this.writeIndex], 0, this.numFeatures);
+      this.writeIndex = (this.writeIndex + 1) % this.capacity;
+      if (this.size < this.capacity) {
+         this.size++;
       }
    }
 

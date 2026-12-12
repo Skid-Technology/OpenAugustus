@@ -26,7 +26,7 @@ public class AutoReport extends Module implements PacketListener, TickListener {
    private final HashSet pendingPlayers;
 
    public AutoReport() {
-       super("AutoReport", "AutomatischeMeldung", new Color(167, 245, 66), Categorys.FUN);
+      super("AutoReport", "AutomatischeMeldung", new Color(167, 245, 66), Categorys.FUN);
       this.delay = (new RandomizedRangeSettings(this, "Delay", 11000.0, 13000.0, 0.0, 15000.0, 0)).withoutNotInARow();
       this.hideMessages = new BooleanValue(this, "HideMessages", true);
       this.reportedCount = 0;
@@ -59,10 +59,10 @@ public class AutoReport extends Module implements PacketListener, TickListener {
 
          if (this.timeHelper.reached((long)this.delay.getLastIntValue())) {
             this.delay.nextValue();
-            Iterator it = this.pendingPlayers.iterator();
+            Iterator<String> it = this.pendingPlayers.iterator();
 
             while (it.hasNext()) {
-               String str2 = (String)it.next();
+               String str2 = it.next();
                if (str2.equals(mc.session.getUsername()) || this.reportedPlayers.contains(str2) || ClientManagers.moduleManager.midClick.isFriend(str2)) {
                   return;
                }
@@ -109,5 +109,4 @@ public class AutoReport extends Module implements PacketListener, TickListener {
          }
       }
    }
-
 }

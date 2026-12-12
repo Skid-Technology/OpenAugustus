@@ -11,7 +11,6 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 
 public class PlayerInputPredictor implements MC {
-
    public static boolean isLikelyOnGround(EntityLivingBase entity) {
       double d = entity.realPosY - entity.predictedPosY;
       double d2 = entity.realPosX - entity.predictedPosX;
@@ -40,33 +39,33 @@ public class PlayerInputPredictor implements MC {
    public static Vec3 estimateMovementInput(AbstractClientPlayer clientPlayer) {
       if (EntityMovementPredictor.hasInvalidPositionHistory(clientPlayer)) {
          return null;
-      } else {
-         HashMap map = computeCandidateVelocities(clientPlayer, 0.2F);
-         Vec3 vec = new Vec3(
-            MathHelper.clamp_double(clientPlayer.realPosX - clientPlayer.predictedPosX, -20.0, 20.0),
-            MathHelper.clamp_double(clientPlayer.posY - clientPlayer.lastTickPosY, -20.0, 20.0),
-            MathHelper.clamp_double(clientPlayer.realPosY - clientPlayer.predictedPosY, -20.0, 20.0)
-         );
-         double d = 1.7976931348623157E308;
-         Vec3 vec2 = null;
-         Object obj = null;
+      }
 
-         for (Entry entry : (Iterable<Entry>)(map.entrySet())) {
-            double d2 = ((Vec3)entry.getKey()).distanceToXZ(vec);
-            if (d2 < d) {
-               d = d2;
-               vec2 = (Vec3)entry.getValue();
-               obj = (Vec3)entry.getKey();
-            }
-         }
+      HashMap map = computeCandidateVelocities(clientPlayer, 0.2F);
+      Vec3 vec = new Vec3(
+         MathHelper.clamp_double(clientPlayer.realPosX - clientPlayer.predictedPosX, -20.0, 20.0),
+         MathHelper.clamp_double(clientPlayer.posY - clientPlayer.lastTickPosY, -20.0, 20.0),
+         MathHelper.clamp_double(clientPlayer.realPosY - clientPlayer.predictedPosY, -20.0, 20.0)
+      );
+      double d = 1.7976931348623157E308;
+      Vec3 vec2 = null;
+      Object obj = null;
 
-         if (vec2 == null) {
-            System.err.println("Sth went really wrong in prediction...");
-            return null;
-         } else {
-            return vec2;
+      for (Entry entry : (Iterable<Entry>)(map.entrySet())) {
+         double d2 = ((Vec3)entry.getKey()).distanceToXZ(vec);
+         if (d2 < d) {
+            d = d2;
+            vec2 = (Vec3)entry.getValue();
+            obj = entry.getKey();
          }
       }
+
+      if (vec2 == null) {
+         System.err.println("Sth went really wrong in prediction...");
+         return null;
+      }
+
+      return vec2;
    }
 
    public static Vec3 normalizeMoveInput(AbstractClientPlayer clientPlayer, Vec3 vec) {
@@ -116,5 +115,4 @@ public class PlayerInputPredictor implements MC {
 
       return map;
    }
-
 }

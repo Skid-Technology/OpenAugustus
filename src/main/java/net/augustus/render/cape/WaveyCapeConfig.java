@@ -12,7 +12,4 @@ public class WaveyCapeConfig {
       this.capeMovement = CapeMovementMode.BASIC_SIMULATION;
       this.windMode = CapeWindMode.NONE;
    }
-
-
-
 }

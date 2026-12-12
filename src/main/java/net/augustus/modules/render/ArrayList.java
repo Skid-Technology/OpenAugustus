@@ -74,7 +74,7 @@ public class ArrayList extends Module implements GuiScaleListener, RenderListene
    private int lastFontSize;
 
    public ArrayList() {
-       super("ArrayList", "Modulliste", Color.CYAN, Categorys.RENDER);
+      super("ArrayList", "Modulliste", Color.CYAN, Categorys.RENDER);
       this.visibleModules = new java.util.ArrayList();
       this.needsAnimationReset = false;
       this.xPos = new DoubleValue(this, "X-Pos", 100.0, 0.0, 100.0, 2);
@@ -96,23 +96,11 @@ public class ArrayList extends Module implements GuiScaleListener, RenderListene
       this.randomColor = new BooleanValue(this, "RandomColor", false);
       this.customColor = ((ColorSetting)new ColorSetting(this, "CustomColor", Augustus.getInstance().getClientColor()).withVisibility(() -> this.isCustomColorVisible())).withFadeDefault(true).withDefaultFadeColor(new Color(1, 254, 177)).withDefaultFadeDistance((byte)50).withDefaultFadeSpeed((byte)43);
       this.backgound = (BooleanValue)new BooleanValue(this, "Backgound", true).withDisplayName("BackGround");
-      ColorSetting colorSetting7 = new ColorSetting(this, "BackGroundColor", new Color(0, 0, 0, 119));
-      BooleanValue backgound2 = this.backgound;
-      BooleanValue booleanValue3 = backgound2;
-      this.backgroundColor = (ColorSetting)colorSetting7.withVisibility(() -> booleanValue3.getValue());
+      this.backgroundColor = (ColorSetting)new ColorSetting(this, "BackGroundColor", new Color(0, 0, 0, 119)).withVisibility(this.backgound::getValue);
       this.line = new BooleanValue(this, "Line", false);
-      DoubleValue lineWidthSetting = new DoubleValue(this, "LineWidth", 3.0, 0.0, 10.0, 0);
-      backgound2 = this.line;
-      BooleanValue booleanValue4 = backgound2;
-      this.lineWidth = lineWidthSetting.visibleWhen(() -> booleanValue4.getValue());
-      DoubleValue lineGapSetting = new DoubleValue(this, "LineGap", 0.0, 0.0, 10.0, 0);
-      backgound2 = this.line;
-      BooleanValue booleanValue5 = backgound2;
-      this.lineGap = lineGapSetting.visibleWhen(() -> booleanValue5.getValue());
-      BooleanValue booleanValue6 = new BooleanValue(this, "CustomLineColor", false);
-      backgound2 = this.line;
-      BooleanValue booleanValue7 = backgound2;
-      this.customLineColor = (BooleanValue)booleanValue6.withVisibility(() -> booleanValue7.getValue());
+      this.lineWidth = new DoubleValue(this, "LineWidth", 3.0, 0.0, 10.0, 0).visibleWhen(this.line::getValue);
+      this.lineGap = new DoubleValue(this, "LineGap", 0.0, 0.0, 10.0, 0).visibleWhen(this.line::getValue);
+      this.customLineColor = (BooleanValue)new BooleanValue(this, "CustomLineColor", false).withVisibility(this.line::getValue);
       this.lineColor = (ColorSetting)new ColorSetting(this, "LineColor", Color.BLUE).withVisibility(() -> this.isLineColorVisible());
       this.blurShadowSettings = new BlurShadowSettings(this).withCustomShadowColor(Augustus.getInstance().getClientColor());
       StringValue setting3 = new StringValue(
@@ -372,7 +360,7 @@ public class ArrayList extends Module implements GuiScaleListener, RenderListene
                      } else if (flag3) {
                         DynamicFontUtil customFont3 = this.customFont;
                         String displayName2 = module3.getDisplayName();
-                        double d = (double)n7;
+                        double d = n7;
                         double d2 = (double)((int)f2);
                         int n10 = this.blurShadowSettings.resolvePassColor(shaderRenderPass, colorInt2, n3);
                         customFont3.drawString(displayName2, d, d2, n10, this.fontShadow.getValue());
@@ -407,7 +395,6 @@ public class ArrayList extends Module implements GuiScaleListener, RenderListene
    }
 
    public void recalculateModuleDimensions() {
-
       for (Module module : (Iterable<Module>)(ClientManagers.moduleManager.getSortedModules())) {
          module.updateDisplayName();
       }
@@ -518,6 +505,4 @@ public class ArrayList extends Module implements GuiScaleListener, RenderListene
    private boolean isCustomSuffixVisible() {
       return this.suffix.getSelectedValue().equals("Custom");
    }
-
-
 }

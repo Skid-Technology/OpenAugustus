@@ -12,7 +12,7 @@ public class InvisMode extends Module {
    private BooleanValue disableCustomMainMenu;
 
    public InvisMode() {
-       super("InvisMode", "UnsichtbarModus", new Color(3, 252, 227), Categorys.RENDER);
+      super("InvisMode", "UnsichtbarModus", new Color(3, 252, 227), Categorys.RENDER);
       this.disableCustomEscapeMenu = new BooleanValue(this, "Disable custom escape menu", true);
       this.disableCustomMainMenu = new BooleanValue(this, "Disable custom main menu", false);
    }
@@ -40,5 +40,4 @@ public class InvisMode extends Module {
    public boolean shouldDisableCustomMainMenu() {
       return this.disableCustomMainMenu.getValue();
    }
-
 }

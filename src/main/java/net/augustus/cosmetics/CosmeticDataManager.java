@@ -118,10 +118,6 @@ public class CosmeticDataManager implements CosmeticTickListener {
    }
 
    static {
-
       lastHintTimestamp = 0L;
    }
-
-
-
 }

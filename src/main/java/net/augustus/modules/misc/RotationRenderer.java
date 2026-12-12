@@ -38,8 +38,8 @@ import org.lwjgl.opengl.GL11;
 public class RotationRenderer extends Module implements RenderListener, TickListener {
    private final BooleanValue recordedPredictions;
    private final BooleanValue recordedAura;
-   private ArrayList playerPositions;
-   private ArrayList targetPositions;
+   private ArrayList<Vec3> playerPositions;
+   private ArrayList<Vec3> targetPositions;
    public ArrayList recordedRotations;
    public double playbackIndex;
    private Vec3 originOffset;
@@ -47,11 +47,11 @@ public class RotationRenderer extends Module implements RenderListener, TickList
    private int lastFlooredTickIndex;
 
    public RotationRenderer() {
-       super("RotationRenderer", "RotationsAnzeiger", Color.BLACK, Categorys.MISC);
+      super("RotationRenderer", "RotationsAnzeiger", Color.BLACK, Categorys.MISC);
       this.recordedPredictions = new BooleanValue(this, "Recorded Predictions", false);
       this.recordedAura = new BooleanValue(this, "Recorded Aura", false);
-      this.playerPositions = new ArrayList();
-      this.targetPositions = new ArrayList();
+      this.playerPositions = new ArrayList<>();
+      this.targetPositions = new ArrayList<>();
       this.recordedRotations = new ArrayList();
       this.playbackIndex = 0.0;
       this.lastFlooredTickIndex = 0;
@@ -76,19 +76,19 @@ public class RotationRenderer extends Module implements RenderListener, TickList
             this.targetPositions.clear();
             JsonArray array = this.loadRecordingJson(file);
             Gson gson = new Gson();
-            ArrayList list = new ArrayList();
+            ArrayList<RecordedTickFrame> list = new ArrayList<>();
 
             for (int i = 0; i < array.size(); i++) {
                list.add(gson.fromJson(array.get(i).getAsJsonObject(), RecordedTickFrame.class));
             }
 
-            for (RecordedTickFrame recordedTickFrame : (Iterable<RecordedTickFrame>)(list)) {
+            for (RecordedTickFrame recordedTickFrame : list) {
                this.recordedRotations.add(new double[]{(double)recordedTickFrame.yaw, (double)recordedTickFrame.pitch});
                this.playerPositions.add(new Vec3(recordedTickFrame.playerX, recordedTickFrame.playerY, recordedTickFrame.playerZ));
                this.targetPositions.add(new Vec3(recordedTickFrame.targetX, recordedTickFrame.targetY, recordedTickFrame.targetZ));
             }
 
-            this.originOffset = ((Vec3)this.targetPositions.get(0)).addVector(0.0, -100.0, 0.0);
+            this.originOffset = this.targetPositions.get(0).addVector(0.0, -100.0, 0.0);
             this.playbackIndex = 0.0;
             this.sendChatMessage("Loaded " + this.recordedRotations.size() + " ticks!");
          } catch (Throwable e) {
@@ -207,8 +207,8 @@ public class RotationRenderer extends Module implements RenderListener, TickList
       for (int i = Math.max((int)this.playbackIndex - 10, 0); (double)i < Math.min(Math.ceil(this.playbackIndex) - 1.0, (double)this.recordedRotations.size()); i++) {
          double[] doubles = (double[])this.recordedRotations.get(i);
          Vec3 lookVector = RotationUtil.getLookVector((float)doubles[1], (float)doubles[0]);
-         Vec3 vec = ((Vec3)this.playerPositions.get(i)).subtract(this.originOffset).addVector(0.0, 1.62, 0.0);
-         Vec3 vec2 = ((Vec3)this.targetPositions.get(i)).subtract(this.originOffset);
+         Vec3 vec = this.playerPositions.get(i).subtract(this.originOffset).addVector(0.0, 1.62, 0.0);
+         Vec3 vec2 = this.targetPositions.get(i).subtract(this.originOffset);
          Vec3 vec3 = vec.add(lookVector.scale(6.0));
          Vec3 vec4 = vec.add(lookVector.scale(0.1));
          AxisAlignedBB box = EntityBoundsUtil.createPlayerBoundingBox(vec2, true);
@@ -243,7 +243,7 @@ public class RotationRenderer extends Module implements RenderListener, TickList
       int n2 = MathHelper.clamp_int((int)(Math.ceil(this.playbackIndex) - 1.0), 0, this.recordedRotations.size());
       int n3 = (int)Math.min(Math.ceil(this.playbackIndex), (double)this.recordedRotations.size());
       double d = this.playbackIndex % 1.0;
-      Vec3 vec5 = ((Vec3)this.targetPositions.get(n2)).lerp((Vec3)this.targetPositions.get(n3), d).subtract(this.originOffset);
+      Vec3 vec5 = this.targetPositions.get(n2).lerp(this.targetPositions.get(n3), d).subtract(this.originOffset);
       AxisAlignedBB box2 = EntityBoundsUtil.createPlayerBoundingBox(vec5, true);
       GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
       RenderUtil.drawOutlinedBoundingBox(AxisAlignedBB.fromCenter(vec5.addVector(0.0, 1.62, 0.0), 0.05));
@@ -279,7 +279,7 @@ public class RotationRenderer extends Module implements RenderListener, TickList
       BoundedHistoryList boundedHistoryList2 = new BoundedHistoryList(10);
 
       for (int k = Math.max((int)this.playbackIndex - 10, 0); (double)k < Math.min(Math.ceil(this.playbackIndex) - 1.0, (double)this.playerPositions.size()); k++) {
-         boundedHistoryList.add(new PlayerTickSnapshot((Vec3)this.playerPositions.get(k), k));
+         boundedHistoryList.add(new PlayerTickSnapshot(this.playerPositions.get(k), k));
       }
 
       for (int m = Math.max((int)this.playbackIndex - 10, 0); (double)m < Math.min(Math.ceil(this.playbackIndex) - 1.0, (double)this.targetPositions.size()); m++) {
@@ -292,27 +292,19 @@ public class RotationRenderer extends Module implements RenderListener, TickList
          Vec3 vec6 = vec5.addVector(0.0, 1.62, 0.0);
          double[] doubles6 = new double[]{d5, doubles2[1]};
          double[] doubles7 = new double[]{d5, doubles3[1]};
-         float f3 = 0.0F;
-         float f4 = 1.0F;
-         this.renderInterpolatedLookRay(vec6, doubles6, doubles7, d, n2, n3, 1.0F, f4, f3);
+         this.renderInterpolatedLookRay(vec6, doubles6, doubles7, d, n2, n3, 1.0F, 1.0F, 0.0F);
          vec6 = vec5.addVector(0.0, 1.62, 0.0);
          doubles6 = new double[]{d6, doubles2[1]};
          doubles7 = new double[]{d6, doubles3[1]};
-         float f6 = 0.0F;
-         float f7 = 1.0F;
-         this.renderInterpolatedLookRay(vec6, doubles6, doubles7, d, n2, n3, 1.0F, f7, f6);
+         this.renderInterpolatedLookRay(vec6, doubles6, doubles7, d, n2, n3, 1.0F, 1.0F, 0.0F);
       }
 
       Vec3 vec9 = vec5.addVector(0.0, 1.62, 0.0);
-      float f9 = 1.0F;
-      float f10 = 1.0F;
-      this.renderInterpolatedLookRay(vec9, doubles2, doubles3, d, n2, n3, 1.0F, f10, f9);
+      this.renderInterpolatedLookRay(vec9, doubles2, doubles3, d, n2, n3, 1.0F, 1.0F, 1.0F);
       vec9 = vec5.addVector(0.0, 1.62, 0.0);
       double[] doubles12 = new double[]{d3, doubles2[1]};
       double[] doubles13 = new double[]{d3, doubles3[1]};
-      float f12 = 0.4F;
-      float f13 = 0.5F;
-      this.renderInterpolatedLookRay(vec9, doubles12, doubles13, d, n2, n3, 0.8F, f13, f12);
+      this.renderInterpolatedLookRay(vec9, doubles12, doubles13, d, n2, n3, 0.8F, 0.5F, 0.4F);
       GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
       RenderUtil.drawOutlinedBoundingBox(box2);
       RenderUtil.end3DRender();
@@ -397,7 +389,7 @@ public class RotationRenderer extends Module implements RenderListener, TickList
       double shortestSignedAngleDelta = EntityBoundsUtil.getShortestSignedAngleDelta(MathHelper.wrapAngleTo180_double(doubles[0]), MathHelper.wrapAngleTo180_double(doubles2[0]));
       double d3 = doubles2[1] - doubles[1];
       Vec3 lookVector = RotationUtil.getLookVector((float)(doubles[1] + d3 * d), (float)(doubles[0] + shortestSignedAngleDelta * d));
-      Vec3 vec2 = ((Vec3)this.playerPositions.get(n)).lerp((Vec3)this.playerPositions.get(n2), d).subtract(this.originOffset).addVector(0.0, 1.62, 0.0);
+      Vec3 vec2 = this.playerPositions.get(n).lerp(this.playerPositions.get(n2), d).subtract(this.originOffset).addVector(0.0, 1.62, 0.0);
       Vec3 vec3 = vec2.add(lookVector.scale(6.0));
       Vec3 vec4 = vec2.add(lookVector.scale(0.1));
       GlStateManager.color(f, f2, f3, 1.0F);
@@ -412,5 +404,4 @@ public class RotationRenderer extends Module implements RenderListener, TickList
       GL11.glEnd();
       GlStateManager.color(0.0F, 0.0F, 1.0F, 1.0F);
    }
-
 }

@@ -5,11 +5,9 @@ import java.util.List;
 import net.augustus.utils.TimeHelper;
 
 public class TextWrapper {
-
    public static List wrapText(String str, int n, CustomFontUtil customFontUtil) {
       ArrayList list = new ArrayList();
       if (str != null && !str.isEmpty()) {
-
          for (String str2 : str.split("\n")) {
             if (str2.trim().isEmpty()) {
                list.add("");
@@ -23,9 +21,9 @@ public class TextWrapper {
          }
 
          return list;
-      } else {
-         return list;
       }
+
+      return list;
    }
 
    private static void wrapLongWord(String str, int n, CustomFontUtil customFontUtil, List list) {

@@ -9,13 +9,12 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 
 public class TargetPriorityMetrics implements MC {
-
    public static double ultimateTargetScore(Entity entity, Rotation rotation, Entity entity2, double d, boolean flag) {
       if (entity instanceof EntityLivingBase) {
          float pitch = rotation.pitch;
          float yaw = rotation.yaw;
          if (RayTraceUtil.canSeeEntity(entity, 1.0F, yaw, pitch, d)) {
-            double distanceToEntity = (double)mc.thePlayer.getDistanceToEntity(entity);
+            double distanceToEntity = mc.thePlayer.getDistanceToEntity(entity);
             return ((double)(((EntityLivingBase)entity).hurtTime * 6)) + distanceToEntity;
          }
       }
@@ -27,12 +26,12 @@ public class TargetPriorityMetrics implements MC {
       if (entity instanceof EntityLivingBase) {
          if (entity2 != null && entity.getEntityId() == entity2.getEntityId()) {
             return -1.0;
-         } else {
-            return (double)Math.abs(RotationUtil.getAngleDiffToPos(entity.posX, entity.posY, entity.posZ, Augustus.getInstance().getYawPitchHelper().realYaw, Augustus.getInstance().getYawPitchHelper().realPitch)[0]);
          }
-      } else {
-         return 1000000.0;
+
+         return (double)Math.abs(RotationUtil.getAngleDiffToPos(entity.posX, entity.posY, entity.posZ, Augustus.getInstance().getYawPitchHelper().realYaw, Augustus.getInstance().getYawPitchHelper().realPitch)[0]);
       }
+
+      return 1000000.0;
    }
 
    public static double healthScore(Entity entity) {
@@ -51,12 +50,12 @@ public class TargetPriorityMetrics implements MC {
          float yaw2 = rotation.yaw;
          if (RayTraceUtil.canSeeEntity(entity, 1.0F, yaw2, pitch2, d)) {
             return ((double)(((EntityLivingBase)entity).hurtTime * 1000)) + Math.sqrt((double)(floats[0] * floats[0] + floats[1] * floats[1]));
-         } else {
-            return 11000.0 + Math.sqrt((double)(floats[0] * floats[0] + floats[1] * floats[1]));
          }
-      } else {
-         return 100000.0;
+
+         return 11000.0 + Math.sqrt((double)(floats[0] * floats[0] + floats[1] * floats[1]));
       }
+
+      return 100000.0;
    }
 
    public static double shortAimScore(Entity entity, Rotation rotation, double d) {
@@ -68,16 +67,16 @@ public class TargetPriorityMetrics implements MC {
          return RayTraceUtil.canSeeEntity(entity, 1.0F, yaw2, pitch2, d)
             ? Math.sqrt((double)(floats[0] * floats[0] + floats[1] * floats[1]))
             : 11000.0 + Math.sqrt((double)(floats[0] * floats[0] + floats[1] * floats[1]));
-      } else {
-         return 1000000.0;
       }
+
+      return 1000000.0;
    }
 
    public static double fovScore(Entity entity) {
       if (entity instanceof EntityLivingBase) {
          return (double)Math.abs(RotationUtil.getAngleDiffToPos(entity.posX, entity.posY, entity.posZ, Augustus.getInstance().getYawPitchHelper().realYaw, Augustus.getInstance().getYawPitchHelper().realPitch)[0]);
-      } else {
-         return 1000000.0;
       }
+
+      return 1000000.0;
    }
 }

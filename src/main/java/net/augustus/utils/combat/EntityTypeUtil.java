@@ -16,7 +16,6 @@ import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
 
 public class EntityTypeUtil {
-
    public static boolean isVillager(Entity entity) {
       return entity instanceof EntityVillager;
    }
@@ -36,15 +35,15 @@ public class EntityTypeUtil {
    public static boolean isShopNpc(Entity entity) {
       if (!isPlayer(entity) && !isVillager(entity) && !isMob(entity)) {
          return false;
-      } else {
-         String name = entity.getName();
-         return name.equals("§aShop")
-            || name.equals("§e§lITEM SHOP")
-            || name.equals("SHOP")
-            || name.equals("UPGRADES")
-            || name.contains("§lUpgrades")
-            || name.contains("§lShop");
       }
+
+      String name = entity.getName();
+      return name.equals("§aShop")
+         || name.equals("§e§lITEM SHOP")
+         || name.equals("SHOP")
+         || name.equals("UPGRADES")
+         || name.contains("§lUpgrades")
+         || name.contains("§lShop");
    }
 
    public static boolean isArmorStand(Entity entity) {
@@ -99,5 +98,4 @@ public class EntityTypeUtil {
 
       return true;
    }
-
 }

@@ -124,7 +124,7 @@ public class ClickGuiWindow extends AbstractFeature implements MC {
 
          int colorInt3 = clickGui.textColor.getColorInt((byte)0);
          int n8 = RenderUtil.adjustColorBrightness(colorInt3, 0.1);
-         float width3 = (float)this.getWidth();
+         float width3 = this.getWidth();
          float f8 = this.isFullScreen() ? 0.0F : (float)this.cornerRadius;
          RenderUtil.drawTopRoundedRect(0.0F, 0.0F, width3, 30.0F, f8, (byte)1, colorInt2);
          int n9 = this.getWidth() - 46;
@@ -156,10 +156,8 @@ public class ClickGuiWindow extends AbstractFeature implements MC {
          RenderUtil.drawLine(this.getWidth() - 65, 10, this.getWidth() - 65, 19, 1.0F, n13);
          RenderUtil.drawLine(this.getWidth() - 74, 10, this.getWidth() - 74, 19, 1.0F, n13);
          RenderUtil.drawLine(this.getWidth() - 111, 15, this.getWidth() - 121, 15, 1.0F, n15);
-         double d = 8.0;
-         double d2 = 10.0;
          String title2 = this.title;
-         this.titleFont.drawString(title2, d2, d, colorInt3);
+         this.titleFont.drawString(title2, 10.0, 8.0, colorInt3);
          this.lastMouseX = n;
          this.lastMouseY = n2;
          GL11.glPopMatrix();
@@ -168,7 +166,7 @@ public class ClickGuiWindow extends AbstractFeature implements MC {
    }
 
    public ClickGuiWindow(String str, int n, int n2, int n3, int n4) {
-       super(ClientSettingsConfigFile.abstractFeature, str);
+      super(ClientSettingsConfigFile.abstractFeature, str);
       this.lastMouseX = 0;
       this.lastMouseY = 0;
       this.dragStartMouseX = 0;
@@ -249,18 +247,16 @@ public class ClickGuiWindow extends AbstractFeature implements MC {
 
    private void renderBackgroundPass(int n, ClickGui clickGui, ShaderRenderPass shaderRenderPass) {
       if (shaderRenderPass != ShaderRenderPass.SHADOW) {
-         float width2 = (float)this.getWidth();
-         float height2 = (float)this.getHeight();
+         float width2 = this.getWidth();
+         float height2 = this.getHeight();
          float f = this.isFullScreen() ? 0.0F : (float)this.cornerRadius;
-         float f5 = 0.0F;
-         RenderUtil.drawRoundedRect(0.0F, f5, width2, height2, f, (byte)1, n);
+         RenderUtil.drawRoundedRect(0.0F, 0.0F, width2, height2, f, (byte)1, n);
       } else {
-         float width3 = (float)this.getWidth();
-         float height3 = (float)this.getHeight();
+         float width3 = this.getWidth();
+         float height3 = this.getHeight();
          float f7 = this.isFullScreen() ? 0.0F : (float)this.cornerRadius;
          int n3 = clickGui.clickGui.resolveShadowColor(ColorUtil.resolvePassColor(shaderRenderPass, n));
-         float f11 = 0.0F;
-         RenderUtil.drawRoundedRect(0.0F, f11, width3, height3, f7, (byte)1, n3);
+         RenderUtil.drawRoundedRect(0.0F, 0.0F, width3, height3, f7, (byte)1, n3);
       }
    }
 
@@ -383,8 +379,8 @@ public class ClickGuiWindow extends AbstractFeature implements MC {
       this.setVisible(false);
       this.closed = false;
       this.title = str;
-      float framebufferWidth = (float)mc.getFramebuffer().framebufferWidth;
-      float framebufferHeight = (float)mc.getFramebuffer().framebufferHeight;
+      float framebufferWidth = mc.getFramebuffer().framebufferWidth;
+      float framebufferHeight = mc.getFramebuffer().framebufferHeight;
       int n = (int)(framebufferWidth / 2.0F);
       int n2 = (int)(framebufferHeight / 2.0F);
       this.setWindowWidth(n);
@@ -423,8 +419,4 @@ public class ClickGuiWindow extends AbstractFeature implements MC {
          this.setVisible(!this.isVisible());
       }
    }
-
-
-
-
 }

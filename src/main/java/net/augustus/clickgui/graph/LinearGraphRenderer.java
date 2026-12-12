@@ -14,12 +14,12 @@ public class LinearGraphRenderer implements GraphCurveRenderer {
 
    public void renderCurve(List list, GraphViewport graphViewport) {
       if (list != null && list.size() >= 2) {
-         ArrayList list2 = new ArrayList(list);
+         ArrayList<GraphPoint> list2 = new ArrayList<>(list);
          list2.sort(Comparator.comparingDouble(GraphPoint::getX));
 
          for (int i = 0; i < list2.size() - 1; i++) {
-            GraphPoint graphPoint = (GraphPoint)list2.get(i);
-            GraphPoint graphPoint2 = (GraphPoint)list2.get(i + 1);
+            GraphPoint graphPoint = list2.get(i);
+            GraphPoint graphPoint2 = list2.get(i + 1);
             double x = graphPoint.getX();
             int n;
             int n2 = graphViewport.toScreenX(x);

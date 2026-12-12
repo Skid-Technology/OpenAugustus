@@ -1,6 +1,5 @@
 package net.augustus.cosmetics.ui;
 
-
 import net.augustus.cosmetics.CosmeticsMenuRenderer;
 public interface CosmeticsMenuHook {
    default void onKeyTyped() {

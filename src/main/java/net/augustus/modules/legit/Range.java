@@ -40,7 +40,7 @@ public class Range extends Module implements LoadWorldListener, TickListener, At
    private final ActionRateAccumulator actionRateAccumulator;
 
    public Range() {
-       super("Range", "Distanz", new Color(65, 140, 35), Categorys.LEGIT);
+      super("Range", "Distanz", new Color(65, 140, 35), Categorys.LEGIT);
       this.combat = new SettingGroup(this, "Combat", true);
       this.rangeMode = new StringValue(this, "RangeMode", "Default", new String[]{"Default", "Dual"}, this.combat);
       DoubleValue rangeInternalSetting = new DoubleValue(this, "RangeInternal", 3.0, 3.0, 4.5, 2, this.combat).named("Range");
@@ -139,9 +139,4 @@ public class Range extends Module implements LoadWorldListener, TickListener, At
    private boolean isBaseRangeVisible() {
       return this.rangeMode.getSelectedValue().equals("Dual");
    }
-
-
-
-
-
 }

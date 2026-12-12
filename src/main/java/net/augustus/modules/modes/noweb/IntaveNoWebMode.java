@@ -42,5 +42,4 @@ public class IntaveNoWebMode extends AbstractNoWebMode implements UpdateListener
          event.setMoveForward(mc.thePlayer.ticksExisted % 5 == 0 ? 0.0F : 1.0F);
       }
    }
-
 }

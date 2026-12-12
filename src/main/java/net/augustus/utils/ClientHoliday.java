@@ -12,10 +12,7 @@ public enum ClientHoliday {
    CHRISTMAS_25(3, "25.12"),
    CHRISTMAS_26(4, "26.12");
 
-public boolean active;
-
-
-
+   public boolean active;
 
    private ClientHoliday(int param3, String str) {
       this.active = new SimpleDateFormat("dd.MM.yy").format(new Date()).startsWith(str);

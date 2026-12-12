@@ -55,9 +55,9 @@ public class ClientFileUtil {
       File file = new File(WORKING_DIR + str);
       if (!file.exists()) {
          throw new FileNotFoundException();
-      } else {
-         return file;
       }
+
+      return file;
    }
 
    public static synchronized void ensureDirectory(String str) {
@@ -102,7 +102,7 @@ public class ClientFileUtil {
 
       for (int i = 0; i < 5; i++) {
          try (BufferedReader reader = Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8)) {
-            array = (JsonArray)GSON.fromJson(reader, JsonArray.class);
+            array = GSON.fromJson(reader, JsonArray.class);
          } catch (Exception e) {
             try {
                if (runnable != null) {
@@ -142,27 +142,26 @@ public class ClientFileUtil {
          InputStream resourceAsStream = BlockStateHelper.class.getClassLoader().getResourceAsStream(str);
          if (resourceAsStream == null) {
             throw new IllegalArgumentException("The embedded resource '" + str + "' cannot be found in client");
-         } else {
-            File file = new File(str);
-            File file2 = new File(WORKING_DIR + str2 + "/" + file.getName());
-            if (!file2.getParentFile().exists()) {
-               ensureDirectory(file2.getParentFile().getAbsolutePath());
-            }
+         }
 
-            try {
-               if (!file2.exists() || flag) {
-                  FileUtils.copyInputStreamToFile(resourceAsStream, file2);
-                  resourceAsStream.close();
-               }
-            } catch (IOException e) {
-               System.err.println(Level.SEVERE + "Could not save " + file2.getName() + " to " + file2.getAbsolutePath());
+         File file = new File(str);
+         File file2 = new File(WORKING_DIR + str2 + "/" + file.getName());
+         if (!file2.getParentFile().exists()) {
+            ensureDirectory(file2.getParentFile().getAbsolutePath());
+         }
+
+         try {
+            if (!file2.exists() || flag) {
+               FileUtils.copyInputStreamToFile(resourceAsStream, file2);
+               resourceAsStream.close();
             }
+         } catch (IOException e) {
+            System.err.println(Level.SEVERE + "Could not save " + file2.getName() + " to " + file2.getAbsolutePath());
          }
       } else {
          throw new IllegalArgumentException("ResourcePath cannot be null or empty");
       }
    }
-
 
    public static JsonObject readJsonObject(String str, String str2, Runnable runnable) {
       return readJsonObject(new File(str, str2), runnable);
@@ -195,7 +194,6 @@ public class ClientFileUtil {
    }
 
    public static void waitForFileStable(Path path, Duration duration, Duration duration2, Duration duration3) {
-
       try {
          long l = -1L;
          FileTime fileTime = null;
@@ -235,7 +233,7 @@ public class ClientFileUtil {
 
       for (int i = 0; i < 5; i++) {
          try (BufferedReader reader = Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8)) {
-            json = (JsonObject)GSON.fromJson(reader, JsonObject.class);
+            json = GSON.fromJson(reader, JsonObject.class);
          } catch (Exception e) {
             try {
                if (runnable != null) {

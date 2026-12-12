@@ -12,13 +12,13 @@ public enum VelocityCancelPacketOption implements SelectableOption {
    S32PacketConfirmTransaction("S32PacketConfirmTransaction", S32PacketConfirmTransaction.class),
    S48PacketResourcePackSend("S48PacketResourcePackSend", S48PacketResourcePackSend.class);
 
-private String name;
+   private String name;
    private boolean selected;
    private Class packetClass;
    private StringValue cancelTypeSetting;
    private DoubleValue packetCountSetting;
    private int remainingCancelCount = 0;
-private VelocityCancelPacketOption(String str, Class clazz) {
+   private VelocityCancelPacketOption(String str, Class clazz) {
       this.name = str;
       this.packetClass = clazz;
    }

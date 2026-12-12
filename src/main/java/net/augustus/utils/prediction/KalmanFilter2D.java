@@ -27,7 +27,7 @@ public class KalmanFilter2D {
    }
 
    public KalmanFilter2D() {
-       super();
+      super();
       this.stateDim = 6;
       this.measurementDim = 2;
       this.state = new double[6];

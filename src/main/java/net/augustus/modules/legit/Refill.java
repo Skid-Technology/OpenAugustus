@@ -70,30 +70,18 @@ public class Refill extends Module implements SilentSlotListener, InventoryClose
    private final TimeHelper lastInventoryActionTimer;
 
    public Refill() {
-       super("Refill", "Auffüllen", new Color(66, 203, 245), Categorys.LEGIT);
+      super("Refill", "Auffüllen", new Color(66, 203, 245), Categorys.LEGIT);
       this.autoOpen = new BooleanValue(this, "AutoOpen", false);
-      RandomizedRangeSettings randomizedRangeSettings = (new RandomizedRangeSettings(this, "AutoOpenDelay", 150.0, 250.0, 0.0, 1000.0, 0)).withoutNotInARow();
-      BooleanValue autoOpen2 = this.autoOpen;
-      BooleanValue booleanValue = autoOpen2;
-      this.autoOpenDelay = (RandomizedRangeSettings)randomizedRangeSettings.withVisibility(() -> booleanValue.getValue());
+      this.autoOpenDelay = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "AutoOpenDelay", 150.0, 250.0, 0.0, 1000.0, 0)).withoutNotInARow().withVisibility(this.autoOpen::getValue);
       this.autoClose = new BooleanValue(this, "AutoClose", true);
-      RandomizedRangeSettings randomizedRangeSettings2 = (new RandomizedRangeSettings(this, "AutoCloseDelay", 150.0, 250.0, 0.0, 1000.0, 0)).withoutNotInARow();
-      autoOpen2 = this.autoClose;
-      BooleanValue booleanValue2 = autoOpen2;
-      this.autoCloseDelay = (RandomizedRangeSettings)randomizedRangeSettings2.withVisibility(() -> booleanValue2.getValue());
+      this.autoCloseDelay = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "AutoCloseDelay", 150.0, 250.0, 0.0, 1000.0, 0)).withoutNotInARow().withVisibility(this.autoClose::getValue);
       this.startDelay = (new RandomizedRangeSettings(this, "StartDelay", 200.0, 260.0, 0.0, 1000.0, 0)).withoutNotInARow();
       this.types = new MultiOptionSetting(this, "Types", RefillItemTypeOption.values());
       this.blockInvActions = new BooleanValue(this, "BlockInvActions", false);
       this.craftGroup = ((SettingGroup)new SettingGroup(this, "CraftGroup", true).withDisplayName("Craft")).visibleWhen(RefillItemTypeOption.SOUPS::isSelected);
       this.craft = new BooleanValue(this, "Craft", true, this.craftGroup);
-      DoubleValue reCraftIfSoupsLowerThan2 = new DoubleValue(this, "ReCraftIfSoupsLowerThan", 4.0, 0.0, 20.0, 0, this.craftGroup);
-      autoOpen2 = this.craft;
-      BooleanValue booleanValue3 = autoOpen2;
-      this.reCraftIfSoupsLowerThan = reCraftIfSoupsLowerThan2.visibleWhen(() -> booleanValue3.getValue());
-      BooleanValue booleanValue4 = new BooleanValue(this, "CraftInstant", false, this.craftGroup);
-      autoOpen2 = this.craft;
-      BooleanValue booleanValue5 = autoOpen2;
-      this.craftInstant = (BooleanValue)booleanValue4.withVisibility(() -> booleanValue5.getValue());
+      this.reCraftIfSoupsLowerThan = new DoubleValue(this, "ReCraftIfSoupsLowerThan", 4.0, 0.0, 20.0, 0, this.craftGroup).visibleWhen(this.craft::getValue);
+      this.craftInstant = (BooleanValue)new BooleanValue(this, "CraftInstant", false, this.craftGroup).withVisibility(this.craft::getValue);
       this.maxMouseMoveSpeedCraft = new DoubleValue(this, "MaxMouseMoveSpeedCraft", 19.0, 0.0, 200.0, 0, this.craftGroup).named("MaxMouseMoveSpeed").visibleWhen(() -> this.isCraftMouseSpeedVisible());
       RandomizedRangeSettings randomizedRangeSettings3 = (new RandomizedRangeSettings(this, "CraftCPS", 13.0, 16.0, 0.0, 20.0, 0, this.craftGroup)).withoutNotInARow();
       SettingVisibilityCondition condition7 = () -> {
@@ -227,19 +215,19 @@ public class Refill extends Module implements SilentSlotListener, InventoryClose
          }
 
          return false;
-      } else {
-         if (!this.inventoryOpenTimer.reached((long)this.startDelay.getLastIntValue())) {
-            this.lastInventoryActionTimer.reset();
-            return true;
-         } else {
-            boolean flag = this.processRefill();
-            if (flag) {
-               this.lastInventoryActionTimer.reset();
-            }
-
-            return flag;
-         }
       }
+
+      if (!this.inventoryOpenTimer.reached((long)this.startDelay.getLastIntValue())) {
+         this.lastInventoryActionTimer.reset();
+         return true;
+      }
+
+      boolean flag = this.processRefill();
+      if (flag) {
+         this.lastInventoryActionTimer.reset();
+      }
+
+      return flag;
    }
 
    @Override
@@ -258,194 +246,193 @@ public class Refill extends Module implements SilentSlotListener, InventoryClose
       this.craftMouseMoveBudget = this.craftMouseMoveBudget + this.maxMouseMoveSpeedCraft.getValue();
       if (!this.processSoupCrafting()) {
          return true;
-      } else {
-         this.refillMouseMoveBudget = this.refillMouseMoveBudget + this.maxMouseMoveSpeedRefill.getValue();
-         boolean flag = false;
+      }
 
-         for (int i = 9; i < 36; i++) {
-            ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
-            if (stack == null || stack.getItem().equals(Items.bowl) && stack.stackSize < stack.getMaxStackSize()) {
-               flag = true;
-               break;
-            }
-         }
+      this.refillMouseMoveBudget = this.refillMouseMoveBudget + this.maxMouseMoveSpeedRefill.getValue();
+      boolean flag = false;
 
-         if (flag) {
-            for (int j = 36; j < mc.thePlayer.inventoryContainer.inventorySlots.size(); j++) {
-               ItemStack stack2 = mc.thePlayer.inventoryContainer.getSlot(j).getStack();
-               if (stack2 != null && stack2.getItem().equals(Items.bowl)) {
-                  if (this.isRefillClickDelayed(j)) {
-                     return true;
-                  }
-
-                  this.clickRefillSlot(j);
-               }
-            }
-         }
-
-         int n = 0;
-
-         for (int k = 36; k < mc.thePlayer.inventoryContainer.inventorySlots.size(); k++) {
-            if (mc.thePlayer.inventoryContainer.getSlot(k).getStack() == null) {
-               n++;
-            }
-         }
-
-         ArrayList list = new ArrayList();
-         int n2 = n;
-
-         for (RefillItemTypeOption refillItemTypeOption : RefillItemTypeOption.values()) {
-
-            for (int n3 : (Iterable<Integer>)(refillItemTypeOption.findMatchingSlots((byte)9, (byte)36))) {
-               n2--;
-               list.add(n3);
-            }
-
-            if (n2 != n) {
-               break;
-            }
-         }
-
-         List list2 = InventoryUtil.sortSlotsByMode(mc.thePlayer.inventoryContainer, list, this.sequence.getSelectedValue());
-
-         for (int m = 0; m < list2.size() && n > 0; m++) {
-            int n4 = (Integer)list2.get(m);
-            if (this.isRefillClickDelayed(n4)) {
-               return true;
-            }
-
-            this.clickRefillSlot(n4);
-            n--;
-         }
-
-         if (this.autoClose.getValue() && !mc.isNotInGui() && this.performedAction) {
-            if (this.awaitingAutoCloseStart) {
-               this.autoCloseTimer.reset();
-               this.awaitingAutoCloseStart = false;
-               this.autoCloseDelay.nextValue();
-            }
-
-            return false;
-         } else {
-            return false;
+      for (int i = 9; i < 36; i++) {
+         ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
+         if (stack == null || stack.getItem().equals(Items.bowl) && stack.stackSize < stack.getMaxStackSize()) {
+            flag = true;
+            break;
          }
       }
+
+      if (flag) {
+         for (int j = 36; j < mc.thePlayer.inventoryContainer.inventorySlots.size(); j++) {
+            ItemStack stack2 = mc.thePlayer.inventoryContainer.getSlot(j).getStack();
+            if (stack2 != null && stack2.getItem().equals(Items.bowl)) {
+               if (this.isRefillClickDelayed(j)) {
+                  return true;
+               }
+
+               this.clickRefillSlot(j);
+            }
+         }
+      }
+
+      int n = 0;
+
+      for (int k = 36; k < mc.thePlayer.inventoryContainer.inventorySlots.size(); k++) {
+         if (mc.thePlayer.inventoryContainer.getSlot(k).getStack() == null) {
+            n++;
+         }
+      }
+
+      ArrayList list = new ArrayList();
+      int n2 = n;
+
+      for (RefillItemTypeOption refillItemTypeOption : RefillItemTypeOption.values()) {
+         for (int n3 : (Iterable<Integer>)(refillItemTypeOption.findMatchingSlots((byte)9, (byte)36))) {
+            n2--;
+            list.add(n3);
+         }
+
+         if (n2 != n) {
+            break;
+         }
+      }
+
+      List<Integer> list2 = InventoryUtil.sortSlotsByMode(mc.thePlayer.inventoryContainer, list, this.sequence.getSelectedValue());
+
+      for (int m = 0; m < list2.size() && n > 0; m++) {
+         int n4 = list2.get(m);
+         if (this.isRefillClickDelayed(n4)) {
+            return true;
+         }
+
+         this.clickRefillSlot(n4);
+         n--;
+      }
+
+      if (this.autoClose.getValue() && !mc.isNotInGui() && this.performedAction) {
+         if (this.awaitingAutoCloseStart) {
+            this.autoCloseTimer.reset();
+            this.awaitingAutoCloseStart = false;
+            this.autoCloseDelay.nextValue();
+         }
+
+         return false;
+      }
+
+      return false;
    }
 
    private boolean processSoupCrafting() {
       if (!RefillItemTypeOption.SOUPS.isSelected()) {
          return true;
-      } else if (mc.currentScreen instanceof GuiInventory && this.craft.getValue()) {
+      }
+
+      if (mc.currentScreen instanceof GuiInventory && this.craft.getValue()) {
          int[] ints = this.countSoupIngredients(mc.thePlayer.inventoryContainer);
          if (ints[1] != 0 && ints[2] != 0 && ints[3] != 0) {
             int n = Math.min(ints[1], Math.min(ints[2], ints[3]));
             int n2 = ints[0];
             if (n <= 0) {
                return true;
-            } else {
-               int n3 = n > n2 ? 1 : 0;
-               Item[] items = new Item[]{Items.bowl, Item.getItemById(40), Item.getItemById(39)};
-               boolean[] flags = new boolean[]{false, false, false};
-               boolean flag = false;
+            }
 
-               for (int i = 1; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
-                  if (i == 1) {
-                     flags = new boolean[]{false, false, false};
-                     n2 = this.countSoupIngredients(mc.thePlayer.inventoryContainer)[0];
+            int n3 = n > n2 ? 1 : 0;
+            Item[] items = new Item[]{Items.bowl, Item.getItemById(40), Item.getItemById(39)};
+            boolean[] flags = new boolean[]{false, false, false};
+            boolean flag = false;
+
+            for (int i = 1; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
+               if (i == 1) {
+                  flags = new boolean[]{false, false, false};
+                  n2 = this.countSoupIngredients(mc.thePlayer.inventoryContainer)[0];
+               }
+
+               ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
+               if (stack != null) {
+                  Item item = stack.getItem();
+                  if (i < 5) {
+                     for (int j = 0; j < items.length; j++) {
+                        if (items[j].equals(item)) {
+                           flags[j] = true;
+                        }
+                     }
                   }
 
-                  ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
-                  if (stack != null) {
-                     Item item = stack.getItem();
-                     if (i < 5) {
-                        for (int j = 0; j < items.length; j++) {
-                           if (items[j].equals(item)) {
-                              flags[j] = true;
+                  if (n2 > 0 && (double)ints[4] <= this.reCraftIfSoupsLowerThan.getValue()) {
+                     if (mc.thePlayer.inventory.getItemStack() == null) {
+                        if (i > 8 && (item.equals(items[0]) && !flags[0] || item.equals(items[1]) && !flags[1] || item.equals(items[2]) && !flags[2])) {
+                           if (this.isCraftClickDelayed(i)) {
+                              return false;
+                           }
+
+                           this.clickContainerSlot(mc.thePlayer.inventoryContainer, i, n3);
+                           flag = true;
+                           i = 0;
+                        }
+
+                        if (flags[0] && flags[1] && flags[2]) {
+                           if (this.isCraftClickDelayed((byte)0)) {
+                              return false;
+                           }
+
+                           this.simulateInventorySlotClick((byte)0);
+                           flag = true;
+                           i = 0;
+                        }
+                     } else {
+                        Item item2 = mc.thePlayer.inventory.getItemStack().getItem();
+
+                        for (int k = 0; k < 3; k++) {
+                           if (item2.equals(items[k]) && !flags[k]) {
+                              if (this.isCraftClickDelayed(k + 1)) {
+                                 return false;
+                              }
+
+                              int n5 = k + 1;
+                              this.clickContainerSlot(mc.thePlayer.inventoryContainer, n5, (byte)0);
+                              flag = true;
+                              i = 0;
                            }
                         }
                      }
+                  } else if (i > 5) {
+                     for (int m = 0; m < items.length; m++) {
+                        if (flags[m]) {
+                           ItemStack stack2 = null;
+                           int n7 = 0;
 
-                     if (n2 > 0 && (double)ints[4] <= this.reCraftIfSoupsLowerThan.getValue()) {
-                        if (mc.thePlayer.inventory.getItemStack() == null) {
-                           if (i > 8 && (item.equals(items[0]) && !flags[0] || item.equals(items[1]) && !flags[1] || item.equals(items[2]) && !flags[2])
-                              )
-                            {
-                              if (this.isCraftClickDelayed(i)) {
-                                 return false;
+                           for (int idx = 0; idx < 5; idx++) {
+                              ItemStack stack3 = mc.thePlayer.inventoryContainer.getSlot(idx).getStack();
+                              if (stack3 != null && stack3.getItem().equals(items[m])) {
+                                 stack2 = stack3;
+                                 n7 = idx;
+                                 break;
                               }
-
-                              this.clickContainerSlot(mc.thePlayer.inventoryContainer, i, n3);
-                              flag = true;
-                              i = 0;
                            }
 
-                           if (flags[0] && flags[1] && flags[2]) {
-                              if (this.isCraftClickDelayed((byte)0)) {
-                                 return false;
-                              }
-
-                              this.simulateInventorySlotClick((byte)0);
-                              flag = true;
-                              i = 0;
-                           }
-                        } else {
-                           Item item2 = mc.thePlayer.inventory.getItemStack().getItem();
-
-                           for (int k = 0; k < 3; k++) {
-                              if (item2.equals(items[k]) && !flags[k]) {
-                                 if (this.isCraftClickDelayed(k + 1)) {
+                           for (int index = 9; index < mc.thePlayer.inventoryContainer.inventorySlots.size(); index++) {
+                              ItemStack stack4 = mc.thePlayer.inventoryContainer.getSlot(index).getStack();
+                              if (stack2 != null && (stack4 == null || stack4.getItem().equals(stack2.getItem()) && stack4.stackSize < stack2.getMaxStackSize())) {
+                                 if (this.isCraftClickDelayed(n7)) {
                                     return false;
                                  }
 
-                                 int n5 = k + 1;
-                                 this.clickContainerSlot(mc.thePlayer.inventoryContainer, n5, (byte)0);
+                                 this.simulateInventorySlotClick(n7);
                                  flag = true;
                                  i = 0;
-                              }
-                           }
-                        }
-                     } else if (i > 5) {
-                        for (int m = 0; m < items.length; m++) {
-                           if (flags[m]) {
-                              ItemStack stack2 = null;
-                              int n7 = 0;
-
-                              for (int idx = 0; idx < 5; idx++) {
-                                 ItemStack stack3 = mc.thePlayer.inventoryContainer.getSlot(idx).getStack();
-                                 if (stack3 != null && stack3.getItem().equals(items[m])) {
-                                    stack2 = stack3;
-                                    n7 = idx;
-                                    break;
-                                 }
-                              }
-
-                              for (int index = 9; index < mc.thePlayer.inventoryContainer.inventorySlots.size(); index++) {
-                                 ItemStack stack4 = mc.thePlayer.inventoryContainer.getSlot(index).getStack();
-                                 if (stack2 != null && (stack4 == null || stack4.getItem().equals(stack2.getItem()) && stack4.stackSize < stack2.getMaxStackSize())) {
-                                    if (this.isCraftClickDelayed(n7)) {
-                                       return false;
-                                    }
-
-                                    this.simulateInventorySlotClick(n7);
-                                    flag = true;
-                                    i = 0;
-                                    break;
-                                 }
+                                 break;
                               }
                            }
                         }
                      }
                   }
                }
-
-               return !flag;
             }
-         } else {
-            return true;
+
+            return !flag;
          }
-      } else {
+
          return true;
       }
+
+      return true;
    }
 
    private int[] countSoupIngredients(Container container) {
@@ -477,31 +464,31 @@ public class Refill extends Module implements SilentSlotListener, InventoryClose
    private boolean isCraftClickDelayed(int n) {
       if (this.craftInstant.getValue()) {
          return false;
-      } else {
-         int n2 = this.clickRateAccumulator.accumulate(this.craftCPS.getLastIntValue());
-         Container inventoryContainer = mc.thePlayer.inventoryContainer;
-         n2 = this.filterClicksByMouseSpeed(this.craftMouseMoveBudget, inventoryContainer, n, n2);
-         if (n2 > 0) {
-            this.craftCPS.nextValue();
-         }
-
-         return n2 <= 0;
       }
+
+      int n2 = this.clickRateAccumulator.accumulate(this.craftCPS.getLastIntValue());
+      Container inventoryContainer = mc.thePlayer.inventoryContainer;
+      n2 = this.filterClicksByMouseSpeed(this.craftMouseMoveBudget, inventoryContainer, n, n2);
+      if (n2 > 0) {
+         this.craftCPS.nextValue();
+      }
+
+      return n2 <= 0;
    }
 
    private boolean isRefillClickDelayed(int n) {
       if (this.refillInstant.getValue()) {
          return false;
-      } else {
-         int n2 = this.clickRateAccumulator.accumulate(this.refillCPS.getLastIntValue());
-         Container inventoryContainer = mc.thePlayer.inventoryContainer;
-         n2 = this.filterClicksByMouseSpeed(this.refillMouseMoveBudget, inventoryContainer, n, n2);
-         if (n2 > 0) {
-            this.refillCPS.nextValue();
-         }
-
-         return n2 <= 0;
       }
+
+      int n2 = this.clickRateAccumulator.accumulate(this.refillCPS.getLastIntValue());
+      Container inventoryContainer = mc.thePlayer.inventoryContainer;
+      n2 = this.filterClicksByMouseSpeed(this.refillMouseMoveBudget, inventoryContainer, n, n2);
+      if (n2 > 0) {
+         this.refillCPS.nextValue();
+      }
+
+      return n2 <= 0;
    }
 
    private int filterClicksByMouseSpeed(double d, Container container, int n, int n2) {
@@ -640,5 +627,4 @@ public class Refill extends Module implements SilentSlotListener, InventoryClose
    private boolean isCraftMouseSpeedVisible() {
       return this.craft.getValue() && !this.craftInstant.getValue();
    }
-
 }

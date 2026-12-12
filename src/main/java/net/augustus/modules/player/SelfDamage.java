@@ -34,7 +34,7 @@ public class SelfDamage extends Module implements UpdateListener, PacketListener
    private int jumpCount;
 
    public SelfDamage() {
-       super("SelfDamage", "SelbstSchaden", new Color(235, 64, 52), Categorys.PLAYER);
+      super("SelfDamage", "SelbstSchaden", new Color(235, 64, 52), Categorys.PLAYER);
       this.modes = new StringValue(this, "Modes", "Motion", new String[]{"Motion", "Packet1", "Packet2", "Custom", "Fake", "SetPosition", "3Jump"});
       this.setPositionYAdd = new DoubleValue(this, "SetPositionYAdd", 3.1, -4.0, 4.0, 4).named("YAdd").visibleWhen(() -> this.isSetPositionYAddVisible());
       DoubleValue motionSetting = new DoubleValue(this, "Motion", 5.0, 0.0, 10.0, 2);
@@ -193,5 +193,4 @@ public class SelfDamage extends Module implements UpdateListener, PacketListener
    private boolean isSetPositionYAddVisible() {
       return this.modes.getSelectedValue().equals("SetPosition");
    }
-
 }

@@ -37,9 +37,7 @@ public enum GeoEasingType {
    EaseOutBounce,
    EaseInOutBounce;
 
-
    public static GeoEasingType getEasingTypeFromString(String str) {
-
       for (GeoEasingType geoEasingType : values()) {
          if (geoEasingType.name().compareToIgnoreCase(str) == 0) {
             return geoEasingType;
@@ -48,10 +46,4 @@ public enum GeoEasingType {
 
       return null;
    }
-
-
-
-
-
-
 }

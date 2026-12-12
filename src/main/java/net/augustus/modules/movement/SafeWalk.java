@@ -25,12 +25,11 @@ public class SafeWalk extends Module implements SafeWalkListener, MoveInputListe
    private final DoubleValue pitchToActivate;
 
    public SafeWalk() {
-       super("SafeWalk", "SichererWeg", new Color(115, 135, 26), Categorys.MOVEMENT);
+      super("SafeWalk", "SichererWeg", new Color(115, 135, 26), Categorys.MOVEMENT);
       this.mode = new StringValue(this, "Mode", "Basic", new String[]{"Basic", "Sneak"});
       this.inAir = (BooleanValue)new BooleanValue(this, "InAir", true).withDisplayName("In air");
       BooleanValue booleanValue2 = new BooleanValue(this, "EdgeCheck", true);
-      BooleanValue inAir2 = this.inAir;
-      this.edgeCheck = (BooleanValue)((BooleanValue)booleanValue2.withVisibility(() -> inAir2.getValue())).withDisplayName("Edge Check");
+      this.edgeCheck = (BooleanValue)((BooleanValue)booleanValue2.withVisibility(this.inAir::getValue)).withDisplayName("Edge Check");
       this.activateOnlyIfLookingDown = new BooleanValue(this, "Activate only if looking down", false);
       this.pitchToActivate = new DoubleValue(this, "Pitch to activate", 70.0, 0.0, 90.0, 0);
    }
@@ -98,6 +97,4 @@ public class SafeWalk extends Module implements SafeWalkListener, MoveInputListe
    private boolean passesPitchCondition() {
       return !this.activateOnlyIfLookingDown.getValue() || (double)mc.thePlayer.rotationPitch <= this.pitchToActivate.getValue();
    }
-
-
 }

@@ -13,7 +13,7 @@ public class ConstantKBDisplacementMode extends KBDisplacementMode {
    public final RandomizedRangeSettings yawOffset;
 
    public ConstantKBDisplacementMode(KBDisplacement kbDisplacement, SettingGroup doubleValue) {
-       super(kbDisplacement, doubleValue, "Constant");
+      super(kbDisplacement, doubleValue, "Constant");
       this.yawOffset = (RandomizedRangeSettings)new RandomizedRangeSettings(this.parentModule, "YawOffset", 80.0, 100.0, -180.0, 180.0, 0, this.modeSetting).withVisibility(() -> this.isSelected());
    }
 
@@ -25,5 +25,4 @@ public class ConstantKBDisplacementMode extends KBDisplacementMode {
    public static BiFunction factory() {
       return (obj, obj2) -> new ConstantKBDisplacementMode((KBDisplacement)obj, (SettingGroup)obj2);
    }
-
 }

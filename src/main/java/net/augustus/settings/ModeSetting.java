@@ -85,7 +85,7 @@ public class ModeSetting extends StringValue implements ModuleToggleListener {
    }
 
    public ModeSetting(Module module, String str, String str2, BiFunction[] biFunctions) {
-       super(module, str, str2, new String[0]);
+      super(module, str, str2, new String[0]);
       this.builtInModes = new HashMap();
       this.builtInModeNames = new ArrayList();
       this.modesByName = new ConcurrentHashMap();
@@ -118,7 +118,7 @@ public class ModeSetting extends StringValue implements ModuleToggleListener {
    }
 
    public ModeSetting(Module module, String str, String str2, SettingGroup doubleValue, BiFunction[] biFunctions) {
-       super(module, str, str2, new String[0], doubleValue);
+      super(module, str, str2, new String[0], doubleValue);
       this.builtInModes = new HashMap();
       this.builtInModeNames = new ArrayList();
       this.modesByName = new ConcurrentHashMap();
@@ -226,15 +226,15 @@ public class ModeSetting extends StringValue implements ModuleToggleListener {
       JsonObject json = ClientFileUtil.readJsonObject(file.getParentFile().getAbsolutePath(), file.getName(), (Runnable)null);
       if (json == null) {
          return false;
-      } else {
-         CUSTOM_MODE_CODEC.setFeatures2(new Module[]{dummy});
-         if (!CUSTOM_MODE_CODEC.deserializeFromObject(json, true, obj2 -> true)) {
-            System.out.println("Failed to read custom mode");
-            return false;
-         } else {
-            return true;
-         }
       }
+
+      CUSTOM_MODE_CODEC.setFeatures2(new Module[]{dummy});
+      if (!CUSTOM_MODE_CODEC.deserializeFromObject(json, true, obj2 -> true)) {
+         System.out.println("Failed to read custom mode");
+         return false;
+      }
+
+      return true;
    }
 
    private void onCustomModeFileDeleted(Path path) {
@@ -328,5 +328,4 @@ public class ModeSetting extends StringValue implements ModuleToggleListener {
       File file = path.toFile();
       CompletableFuture.runAsync(() -> this.loadCustomModeAndRefresh(file, customSubModeFactory));
    }
-
 }

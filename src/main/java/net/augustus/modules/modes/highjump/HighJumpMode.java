@@ -17,7 +17,7 @@ public abstract class HighJumpMode extends AbstractSubMode implements UpdateList
    private boolean triggeredByJumpKey;
 
    public HighJumpMode(HighJump highJump, SettingGroup doubleValue, String str) {
-       super(highJump, doubleValue, str);
+      super(highJump, doubleValue, str);
       this.jumpActive = false;
       this.groundTicks = 0;
       BooleanValue booleanValue = new BooleanValue(highJump, "AutoDisable" + str, true, doubleValue);
@@ -74,8 +74,4 @@ public abstract class HighJumpMode extends AbstractSubMode implements UpdateList
    public boolean isJumpActive() {
       return this.jumpActive;
    }
-
-
-
-
 }

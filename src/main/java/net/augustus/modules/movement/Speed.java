@@ -110,7 +110,7 @@ public class Speed
    private AtomicBoolean suppressedByEnvironment;
 
    public Speed() {
-       super("Speed", "Schnell", new Color(74, 133, 93), Categorys.MOVEMENT);
+      super("Speed", "Schnell", new Color(74, 133, 93), Categorys.MOVEMENT);
       this.mode = new StringValue(this, "Mode", "VBhop", new String[0]);
       this.vanillaSpeed = new DoubleValue(this, "VanillaSpeed", 1.0, 0.0, 10.0, 2).named("Speed").visibleWhen(() -> this.isVanillaSpeedVisible());
       this.dojoSpeed = new DoubleValue(this, "DojoSpeed", 5.0, 1.0, 10.0, 2).visibleWhen(() -> this.isDojoSpeedVisible());
@@ -259,17 +259,17 @@ public class Speed
       JsonObject json = ClientFileUtil.readJsonObject(this.customModesDir, name2, (Runnable)null);
       if (json == null) {
          return null;
-      } else {
-         FeatureListJsonCodec featureListJsonCodec = JSON_CODEC;
-         featureListJsonCodec.setFeatures2(new Module[]{motionModifierSpeedMode.dummy});
-         featureListJsonCodec = JSON_CODEC;
-         if (!featureListJsonCodec.deserializeFromObject(json, true, obj2 -> true)) {
-            System.out.println("Failed to read speed");
-            return null;
-         } else {
-            return motionModifierSpeedMode;
-         }
       }
+
+      FeatureListJsonCodec featureListJsonCodec = JSON_CODEC;
+      featureListJsonCodec.setFeatures2(new Module[]{motionModifierSpeedMode.dummy});
+      featureListJsonCodec = JSON_CODEC;
+      if (!featureListJsonCodec.deserializeFromObject(json, true, obj2 -> true)) {
+         System.out.println("Failed to read speed");
+         return null;
+      }
+
+      return motionModifierSpeedMode;
    }
 
    @Override
@@ -464,9 +464,4 @@ public class Speed
    private boolean isVanillaSpeedVisible() {
       return this.mode.getSelectedValue().equals("VOnGround") || this.mode.getSelectedValue().equals("VBhop");
    }
-
-
-
-
-
 }

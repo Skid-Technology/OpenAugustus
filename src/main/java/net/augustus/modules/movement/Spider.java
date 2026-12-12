@@ -20,7 +20,7 @@ public class Spider extends Module implements TickListener, MotionListener {
    public final DoubleValue timer;
 
    public Spider() {
-       super("Spider", "Spinne", new Color(168, 127, 50), Categorys.MOVEMENT);
+      super("Spider", "Spinne", new Color(168, 127, 50), Categorys.MOVEMENT);
       BiFunction[] biFunctions = new BiFunction[]{
          MotionSpiderMode.factory(),
          JumpSpiderMode.factory(),
@@ -65,6 +65,4 @@ public class Spider extends Module implements TickListener, MotionListener {
 
       return false;
    }
-
-
 }

@@ -30,7 +30,6 @@ public class RiasP103HurtTimeHitCheck extends ModuleMode {
    }
 
    private boolean areAllBuffersReady() {
-
       for (StatisticalSampleBuffer statisticalSampleBuffer : this.hurtTimeBuffers) {
          if (!statisticalSampleBuffer.isFull()) {
             return false;

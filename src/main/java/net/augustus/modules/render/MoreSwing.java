@@ -16,7 +16,7 @@ public class MoreSwing extends Module implements ClickListener {
    private final BooleanValue whileLeftClick;
 
    public MoreSwing() {
-       super("MoreSwing", "MehrSchwingen", new Color(50, 168, 164), Categorys.RENDER);
+      super("MoreSwing", "MehrSchwingen", new Color(50, 168, 164), Categorys.RENDER);
       this.whileKillAura = new BooleanValue(this, "WhileKillAura", true);
       this.whileAutoClicker = new BooleanValue(this, "WhileAutoClicker", true);
       this.whileLeftClick = new BooleanValue(this, "WhileLeftClick", false);
@@ -59,5 +59,4 @@ public class MoreSwing extends Module implements ClickListener {
                || this.whileLeftClick.getValue() && MouseInputUtil.isButtonDown(0)
          );
    }
-
 }

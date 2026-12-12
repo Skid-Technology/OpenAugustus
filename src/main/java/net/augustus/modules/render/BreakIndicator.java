@@ -35,16 +35,14 @@ public class BreakIndicator extends Module implements RenderListener {
    private float lastBlockDamage;
 
    public BreakIndicator() {
-       super("BreakIndicator", "BlockBrechAnzeige", new Color(50, 168, 123), Categorys.RENDER);
+      super("BreakIndicator", "BlockBrechAnzeige", new Color(50, 168, 123), Categorys.RENDER);
       this.decimalPlaces = new DoubleValue(this, "DecimalPlaces", 1.0, 0.0, 4.0, 0);
       this.scale = new DoubleValue(this, "Scale", 2.0, 1.0, 4.0, 2);
       this.posX = new DoubleValue(this, "PosX", 52.0, 0.0, 100.0, 2);
       this.posY = new DoubleValue(this, "PosY", 50.0, 0.0, 100.0, 2);
       this.color2 = new ColorSetting(this, "Color", Color.white);
       this.backGround = new BooleanValue(this, "BackGround", true);
-      ColorSetting colorSetting = new ColorSetting(this, "BackGroundColor", new Color(0, 0, 0, 100));
-      BooleanValue backGround2 = this.backGround;
-      this.backgroundColor = (ColorSetting)colorSetting.withVisibility(() -> backGround2.getValue());
+      this.backgroundColor = (ColorSetting)new ColorSetting(this, "BackGroundColor", new Color(0, 0, 0, 100)).withVisibility(this.backGround::getValue);
       this.blurShadowSettings = new BlurShadowSettings(this).withCustomShadowColor(Color.black);
       this.toggleAnimationMode = new StringValue(this, "ToggleAnimation", "easeInOutCubic", AnimationUtil.getEasingNames(true));
       this.animationTime = new DoubleValue(this, "AnimationTime", 500.0, 0.0, 1000.0, 0).visibleWhen(() -> this.isAnimationTimeVisible());
@@ -106,7 +104,7 @@ public class BreakIndicator extends Module implements RenderListener {
          BlurShadowManager.submitRenderTask(false, shaderRenderPass -> {
             if (this.backGround.getValue()) {
                double d = (double)(-f3);
-               double d2 = (double)f3;
+               double d2 = f3;
                BlurShadowSettings blurShadowSettings2 = this.blurShadowSettings;
                int n3 = ColorUtil.resolvePassColor(shaderRenderPass, n2);
                RenderUtil.drawRect(d, -6.0, d2, 6.0, blurShadowSettings2.resolvePassColor(shaderRenderPass, n3));
@@ -124,5 +122,4 @@ public class BreakIndicator extends Module implements RenderListener {
    private boolean isAnimationTimeVisible() {
       return !this.toggleAnimationMode.getSelectedValue().equals("None");
    }
-
 }

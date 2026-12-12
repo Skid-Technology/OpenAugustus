@@ -21,7 +21,6 @@ public class EventRenderEntities extends AbstractEvent<RenderEntitiesListener> {
       return this.viewerPosY;
    }
 
-
    public ICamera getCamera() {
       return this.camera;
    }

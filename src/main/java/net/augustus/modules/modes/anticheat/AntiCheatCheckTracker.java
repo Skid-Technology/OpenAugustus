@@ -1,7 +1,5 @@
 package net.augustus.modules.modes.anticheat;
 
-
-
 import net.augustus.utils.ChatUtil;
 public class AntiCheatCheckTracker {
    private int checkId;

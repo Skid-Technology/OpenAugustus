@@ -1,11 +1,9 @@
 package net.augustus.events.listeners;
 
-
 import net.augustus.events.EventManager;
 import net.augustus.events.EventMoveInput;
 import net.augustus.events.MoveInputStage;
 public interface MoveInputListener {
-
    default void onPostMoveInput(EventMoveInput event) {
    }
 

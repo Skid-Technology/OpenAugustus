@@ -93,14 +93,14 @@ import net.minecraft.entity.EntityLivingBase;
 public class ClientAntiCheat extends Module implements LoadWorldListener, AttackEntityListener, MoveListener, MoveInputListener, UpdateListener, RenderListener, PacketListener, TickListener {
    private final AntiCheatPlayerData antiCheatPlayerData;
    private final HashMap checkToggleSettings;
-   private final ArrayList checks;
+   private final ArrayList<ModuleMode> checks;
    private EntityLivingBase lastTarget;
 
    public ClientAntiCheat() {
-       super("ClientAntiCheat", "KundenAntiSchummel", new Color(78, 60, 102), Categorys.MISC);
+      super("ClientAntiCheat", "KundenAntiSchummel", new Color(78, 60, 102), Categorys.MISC);
       this.antiCheatPlayerData = new AntiCheatPlayerData();
       this.checkToggleSettings = new HashMap();
-      this.checks = new ArrayList();
+      this.checks = new ArrayList<>();
       this.lastTarget = null;
       this.checks.add(new Intave13P19AttackTimingCheck("Intave13P_19", this.antiCheatPlayerData));
       this.checks.add(new Intave13P56RotationSmoothnessCheck("Intave13P_56", this.antiCheatPlayerData));
@@ -165,7 +165,7 @@ public class ClientAntiCheat extends Module implements LoadWorldListener, Attack
       this.checks.add(new NoJumpDelayACheck("NoJumpDelayA", this.antiCheatPlayerData));
       SettingGroup checksForMyselfGroup = new SettingGroup(this, "ChecksForMyself");
 
-      for (ModuleMode moduleMode : (Iterable<ModuleMode>)(this.checks)) {
+      for (ModuleMode moduleMode : this.checks) {
          BooleanValue booleanValue = new BooleanValue(this, moduleMode.getName(), true, checksForMyselfGroup);
          SettingVisibilityCondition condition = () -> {
             return moduleMode.visibleInGui;
@@ -173,7 +173,6 @@ public class ClientAntiCheat extends Module implements LoadWorldListener, Attack
          BooleanValue booleanValue2 = (BooleanValue)booleanValue.withVisibility(condition);
          this.checkToggleSettings.put(moduleMode, booleanValue2);
       }
-
    }
 
    @Override
@@ -260,5 +259,4 @@ public class ClientAntiCheat extends Module implements LoadWorldListener, Attack
    public void onLoadWorld(EventLoadWorld event) {
       this.antiCheatPlayerData.resetTarget();
    }
-
 }

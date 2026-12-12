@@ -34,9 +34,9 @@ public class CosmeticsHttpUtil {
          }
 
          return new String(chars);
-      } else {
-         return str;
       }
+
+      return str;
    }
 
    public static int packRgba(int n, int n2, int n3, int n4) {
@@ -67,15 +67,15 @@ public class CosmeticsHttpUtil {
    public static SSLSocketFactory getTrustAllSocketFactory() {
       if (trustAllSocketFactory != null) {
          return trustAllSocketFactory;
-      } else {
-         try {
-            SSLContext instance = SSLContext.getInstance("SSL");
-            instance.init((KeyManager[])null, new TrustManager[]{new TrustAllX509TrustManager()}, new SecureRandom());
-            return trustAllSocketFactory = instance.getSocketFactory();
-         } catch (KeyManagementException | NoSuchAlgorithmException e) {
-            MoreCosmeticsCore.logError(e);
-            return null;
-         }
+      }
+
+      try {
+         SSLContext instance = SSLContext.getInstance("SSL");
+         instance.init((KeyManager[])null, new TrustManager[]{new TrustAllX509TrustManager()}, new SecureRandom());
+         return trustAllSocketFactory = instance.getSocketFactory();
+      } catch (KeyManagementException | NoSuchAlgorithmException e) {
+         MoreCosmeticsCore.logError(e);
+         return null;
       }
    }
 
@@ -97,18 +97,17 @@ public class CosmeticsHttpUtil {
          }
 
          return conn.getInputStream();
-      } else {
-         InputStream errorStream = conn.getErrorStream();
-         String str2 = errorStream != null ? " " + IOUtils.toString(errorStream) : "";
-         throw new IOException("Response code: " + responseCode + str2);
       }
+
+      InputStream errorStream = conn.getErrorStream();
+      String str2 = errorStream != null ? " " + IOUtils.toString(errorStream) : "";
+      throw new IOException("Response code: " + responseCode + str2);
    }
 
    public static String getStackTraceString(Throwable t) {
-
       try (
          StringWriter stringWriter = new StringWriter();
-         PrintWriter writer = new PrintWriter(stringWriter);
+      PrintWriter writer = new PrintWriter(stringWriter);
       ) {
          t.printStackTrace(writer);
          return stringWriter.toString();
@@ -123,6 +122,4 @@ public class CosmeticsHttpUtil {
          | ((int)((double)(f2 * 255.0F) + 0.5) & 0xFF) << 8
          | ((int)((double)(f3 * 255.0F) + 0.5) & 0xFF) << 0;
    }
-
-
 }

@@ -1,11 +1,8 @@
 package net.augustus.commands.impl;
 
-
-
 import net.augustus.ClientManagers;
 import net.augustus.commands.Command;
 public class CustomNameCommand extends Command {
-
    public void commandAction(String[] args, String rawMessage) {
       if (args.length == 2) {
          String str3 = args[1];
@@ -24,5 +21,4 @@ public class CustomNameCommand extends Command {
    public CustomNameCommand() {
       super("customName");
    }
-
 }

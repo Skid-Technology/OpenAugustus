@@ -53,6 +53,4 @@ public class NetworkStatsTrafficHandler extends ChannelTrafficShapingHandler {
    public double getIncomingPacketsPerSecond() {
       return this.incomingPacketsPerSecond;
    }
-
-
 }

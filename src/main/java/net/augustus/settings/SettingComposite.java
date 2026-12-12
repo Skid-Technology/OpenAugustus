@@ -53,8 +53,4 @@ public class SettingComposite {
       });
       return this;
    }
-
-
-
-
 }

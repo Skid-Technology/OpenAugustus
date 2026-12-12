@@ -4,7 +4,6 @@ import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.Validate;
 
 public class GeoVectorUtil {
-
    public static GeoVector3f copyVector(GeoVector3f geoVector3f) {
       return new GeoVector3f(geoVector3f.getX(), geoVector3f.getY(), geoVector3f.getZ());
    }
@@ -22,7 +21,4 @@ public class GeoVectorUtil {
       Validate.validIndex(ArrayUtils.toObject(doubles), 2);
       return new GeoVector3d(doubles[0], doubles[1], doubles[2]);
    }
-
-
-
 }

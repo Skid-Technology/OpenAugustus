@@ -25,7 +25,7 @@ public class MoreCosmeticsCore {
    public static final Logger LOGGER = LogManager.getLogger("MoreCosmetics");
    public static final ExecutorService EXECUTOR = Executors.newFixedThreadPool(3);
    private MinecraftBridge minecraftBridge;
-   private ArrayList tickListeners = new ArrayList();
+   private ArrayList<CosmeticTickListener> tickListeners = new ArrayList<>();
 
    public void runAsync(Runnable runnable) {
       EXECUTOR.execute(runnable);
@@ -84,14 +84,13 @@ public class MoreCosmeticsCore {
    }
 
    public void onClientTick() {
-
       try {
          if (!this.rendererInitialized) {
             this.rendererInitialized = true;
             this.cosmeticRenderer.registerRenderLayers();
          }
 
-         for (CosmeticTickListener listener : (Iterable<CosmeticTickListener>)(this.tickListeners)) {
+         for (CosmeticTickListener listener : this.tickListeners) {
             listener.onTick(CosmeticRenderState.tickCount);
          }
 
@@ -108,7 +107,6 @@ public class MoreCosmeticsCore {
    public MinecraftBridge getMinecraftBridge() {
       return this.minecraftBridge;
    }
-
 
    private void initCore() {
       CosmeticsEnvironment.detectEnvironment();
@@ -129,8 +127,4 @@ public class MoreCosmeticsCore {
    public static void logDebug(String str) {
       CosmeticsDebugConsole.appendMessage(str, ConsoleMessageType.DEBUG);
    }
-
-
-
-
 }

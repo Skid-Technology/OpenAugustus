@@ -6,11 +6,4 @@ public enum FeatureScalingMethod {
    MINMAX,
    DIVIDE,
    CLAMP;
-
-
-
-
-
-
-
 }

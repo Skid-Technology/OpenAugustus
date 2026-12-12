@@ -1,12 +1,9 @@
 package net.augustus.commands.impl;
 
-
-
 import net.augustus.ClientManagers;
 import net.augustus.commands.Command;
 import net.augustus.settings.TextInputSetting;
 public class ClientSpooferCommand extends Command {
-
    public void helpMessage() {
       this.sendChat("§c" + this.getCommand() + "§7 (set a custom string for clientspoofing)");
    }
@@ -23,5 +20,4 @@ public class ClientSpooferCommand extends Command {
          this.sendChat("§7" + this.getCommand() + " [§2Custom string§7]");
       }
    }
-
 }

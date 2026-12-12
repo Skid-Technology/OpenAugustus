@@ -2161,7 +2161,6 @@ public class SyllableUsernameGenerator {
    private static final String[] VOWELS = new String[]{"a", "e", "i", "o", "u"};
 
    public static String generateUsername() {
-
       String str;
       do {
          ArrayList list = new ArrayList();

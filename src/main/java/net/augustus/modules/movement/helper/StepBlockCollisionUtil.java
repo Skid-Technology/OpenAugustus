@@ -8,7 +8,6 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.BlockPos;
 
 public class StepBlockCollisionUtil implements MC {
-
    public static int calculateStepTransitionCost(TraceBlockPos traceBlockPos, TraceBlockPos traceBlockPos2) {
       BlockPos blockPos = traceBlockPos.getBlockPos();
       BlockPos blockPos2 = traceBlockPos2.getBlockPos();

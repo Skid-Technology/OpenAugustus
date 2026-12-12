@@ -71,7 +71,7 @@ public class RangeSetting extends Setting {
    }
 
    public RangeSetting(Module module, String str, String str2, double d, double d2, double d3, double d4, int n, SettingGroup doubleValue) {
-       super(module, doubleValue, str + str2);
+      super(module, doubleValue, str + str2);
       this.f = (DoubleProperty)new DoubleProperty(this, "F", 0.0).withOnValueChanged(obj -> this.setMinValue((double)obj));
       this.s = (DoubleProperty)new DoubleProperty(this, "S", 0.0).withOnValueChanged(obj2 -> this.setMaxValue((double)obj2));
       this.maxFirst = false;
@@ -101,7 +101,7 @@ public class RangeSetting extends Setting {
    }
 
    public RangeSetting(Module module, String str, double d, double d2, double d3, double d4, int n) {
-       super(module, null, str);
+      super(module, null, str);
       this.f = (DoubleProperty)new DoubleProperty(this, "F", 0.0).withOnValueChanged(obj -> this.setMinValue((double)obj));
       this.s = (DoubleProperty)new DoubleProperty(this, "S", 0.0).withOnValueChanged(obj2 -> this.setMaxValue((double)obj2));
       this.maxFirst = false;
@@ -170,10 +170,8 @@ public class RangeSetting extends Setting {
       if (str2.equals("English_Default")) {
          this.min.setLabelDirty(true);
          this.max.setLabelDirty(true);
-         String str3 = "";
-         this.min.setTranslatedName(str3);
-         String str4 = "";
-         this.max.setTranslatedName(str4);
+         this.min.setTranslatedName("");
+         this.max.setTranslatedName("");
       } else {
          if (this.min.getName().equalsIgnoreCase(str)) {
             this.min.setLabelDirty(true);
@@ -196,7 +194,7 @@ public class RangeSetting extends Setting {
    }
 
    public RangeSetting(Module module, String str, String str2, double d, double d2, double d3, double d4, int n) {
-       super(module, null, str + str2);
+      super(module, null, str + str2);
       this.f = (DoubleProperty)new DoubleProperty(this, "F", 0.0).withOnValueChanged(obj -> this.setMinValue((double)obj));
       this.s = (DoubleProperty)new DoubleProperty(this, "S", 0.0).withOnValueChanged(obj2 -> this.setMaxValue((double)obj2));
       this.maxFirst = false;
@@ -237,7 +235,7 @@ public class RangeSetting extends Setting {
    }
 
    public RangeSetting(Module module, String str, double d, double d2, double d3, double d4, int n, SettingGroup doubleValue) {
-       super(module, doubleValue, str);
+      super(module, doubleValue, str);
       this.f = (DoubleProperty)new DoubleProperty(this, "F", 0.0).withOnValueChanged(obj -> this.setMinValue((double)obj));
       this.s = (DoubleProperty)new DoubleProperty(this, "S", 0.0).withOnValueChanged(obj2 -> this.setMaxValue((double)obj2));
       this.maxFirst = false;
@@ -336,6 +334,4 @@ public class RangeSetting extends Setting {
       this.max = (DoubleValue)this.max.withChangeListener(listener);
       return this;
    }
-
-
 }

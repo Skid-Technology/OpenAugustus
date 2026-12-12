@@ -10,5 +10,4 @@ public class EventLeftClick extends AbstractEvent<LeftClickListener> {
    public void call(LeftClickListener listener) {
       listener.onLeftClick(this);
    }
-
 }

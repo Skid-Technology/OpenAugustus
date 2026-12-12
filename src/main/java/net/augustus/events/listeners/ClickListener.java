@@ -1,11 +1,9 @@
 package net.augustus.events.listeners;
 
-
 import net.augustus.events.ClickButtonType;
 import net.augustus.events.EventClick;
 import net.augustus.events.EventManager;
 public interface ClickListener {
-
    void onClick(EventClick event);
 
    static EventClick onClick(ClickButtonType clickButtonType) {

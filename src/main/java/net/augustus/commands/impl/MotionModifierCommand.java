@@ -141,5 +141,4 @@ public class MotionModifierCommand extends Command {
          }
       }
    }
-
 }

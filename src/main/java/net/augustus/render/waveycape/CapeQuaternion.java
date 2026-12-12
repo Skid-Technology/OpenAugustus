@@ -1,6 +1,5 @@
 package net.augustus.render.waveycape;
 
-
 import net.augustus.render.cape.CapeVector3f;
 public final class CapeQuaternion {
    private float i;
@@ -34,7 +33,7 @@ public final class CapeQuaternion {
 
    public CapeQuaternion(CapeVector3f capeVector3f, float f, boolean flag) {
       if (flag) {
-         f *= (float) (Math.PI / 180.0);
+         f *= (float)(Math.PI / 180.0);
       }
 
       float f2 = sin(f / 2.0F);

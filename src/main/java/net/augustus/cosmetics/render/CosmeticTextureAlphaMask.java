@@ -20,27 +20,27 @@ public class CosmeticTextureAlphaMask {
          }
 
          return image;
-      } else {
-         boolean flag = !image.getColorModel().hasAlpha();
-         BufferedImage image2 = flag ? new BufferedImage(this.width, this.height, 2) : image;
-         WritableRaster raster = this.maskImage.getRaster();
+      }
 
-         for (int i = 0; i < this.width; i++) {
-            for (int j = 0; j < this.height; j++) {
-               if (((byte[])raster.getDataElements(i, j, null))[0] == 0) {
-                  image2.setRGB(i, j, 0);
-               } else if (flag) {
-                  image2.setRGB(i, j, image.getRGB(i, j));
-               }
+      boolean flag = !image.getColorModel().hasAlpha();
+      BufferedImage image2 = flag ? new BufferedImage(this.width, this.height, 2) : image;
+      WritableRaster raster = this.maskImage.getRaster();
+
+      for (int i = 0; i < this.width; i++) {
+         for (int j = 0; j < this.height; j++) {
+            if (((byte[])raster.getDataElements(i, j, null))[0] == 0) {
+               image2.setRGB(i, j, 0);
+            } else if (flag) {
+               image2.setRGB(i, j, image.getRGB(i, j));
             }
          }
-
-         return image2;
       }
+
+      return image2;
    }
 
    public CosmeticTextureAlphaMask(BufferedImage image, int n, int n2) {
-       this(image, n, n2, false);
+      this(image, n, n2, false);
    }
 
    private BufferedImage resizeMask(BufferedImage image, int n, int n2) {
@@ -74,7 +74,4 @@ public class CosmeticTextureAlphaMask {
          }
       }
    }
-
-
-
 }

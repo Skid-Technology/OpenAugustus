@@ -136,103 +136,111 @@ public class GuiPasswordField extends Gui {
    public boolean textboxKeyTyped(char ch, int n) {
       if (!this.isFocused) {
          return false;
-      } else if (GuiScreen.isKeyComboCtrlA(n)) {
+      }
+
+      if (GuiScreen.isKeyComboCtrlA(n)) {
          this.setCursorPositionEnd();
          this.setSelectionPos((byte)0);
          return true;
-      } else if (GuiScreen.isKeyComboCtrlC(n)) {
+      }
+
+      if (GuiScreen.isKeyComboCtrlC(n)) {
          GuiScreen.setClipboardString(this.getSelectedText());
          return true;
-      } else if (GuiScreen.isKeyComboCtrlV(n)) {
+      }
+
+      if (GuiScreen.isKeyComboCtrlV(n)) {
          if (this.isEnabled) {
             this.writeText(GuiScreen.getClipboardString());
          }
 
          return true;
-      } else if (GuiScreen.isKeyComboCtrlX(n)) {
+      }
+
+      if (GuiScreen.isKeyComboCtrlX(n)) {
          GuiScreen.setClipboardString(this.getSelectedText());
          if (this.isEnabled) {
             this.writeText("");
          }
 
          return true;
-      } else {
-         switch (n) {
-            case 14:
+      }
+
+      switch (n) {
+         case 14:
+            if (GuiScreen.isCtrlKeyDown()) {
+               if (this.isEnabled) {
+                  this.deleteWords((byte)-1);
+               }
+            } else if (this.isEnabled) {
+               this.deleteFromCursor((byte)-1);
+            }
+
+            return true;
+         case 199:
+            if (GuiScreen.isShiftKeyDown()) {
+               this.setSelectionPos((byte)0);
+            } else {
+               this.setCursorPositionZero();
+            }
+
+            return true;
+         case 203:
+            if (GuiScreen.isShiftKeyDown()) {
                if (GuiScreen.isCtrlKeyDown()) {
-                  if (this.isEnabled) {
-                     this.deleteWords((byte)-1);
-                  }
-               } else if (this.isEnabled) {
-                  this.deleteFromCursor((byte)-1);
-               }
-
-               return true;
-            case 199:
-               if (GuiScreen.isShiftKeyDown()) {
-                  this.setSelectionPos((byte)0);
+                  this.setSelectionPos(this.getNthWordFromPos((byte)-1, this.getSelectionEnd()));
                } else {
-                  this.setCursorPositionZero();
+                  this.setSelectionPos(this.getSelectionEnd() - 1);
                }
+            } else if (GuiScreen.isCtrlKeyDown()) {
+               this.setCursorPosition(this.getNthWordFromCursor((byte)-1));
+            } else {
+               this.moveCursorBy((byte)-1);
+            }
 
-               return true;
-            case 203:
-               if (GuiScreen.isShiftKeyDown()) {
-                  if (GuiScreen.isCtrlKeyDown()) {
-                     this.setSelectionPos(this.getNthWordFromPos((byte)-1, this.getSelectionEnd()));
-                  } else {
-                     this.setSelectionPos(this.getSelectionEnd() - 1);
-                  }
-               } else if (GuiScreen.isCtrlKeyDown()) {
-                  this.setCursorPosition(this.getNthWordFromCursor((byte)-1));
-               } else {
-                  this.moveCursorBy((byte)-1);
-               }
-
-               return true;
-            case 205:
-               if (GuiScreen.isShiftKeyDown()) {
-                  if (GuiScreen.isCtrlKeyDown()) {
-                     this.setSelectionPos(this.getNthWordFromPos((byte)1, this.getSelectionEnd()));
-                  } else {
-                     this.setSelectionPos(this.getSelectionEnd() + 1);
-                  }
-               } else if (GuiScreen.isCtrlKeyDown()) {
-                  this.setCursorPosition(this.getNthWordFromCursor((byte)1));
-               } else {
-                  this.moveCursorBy((byte)1);
-               }
-
-               return true;
-            case 207:
-               if (GuiScreen.isShiftKeyDown()) {
-                  this.setSelectionPos(this.text.length());
-               } else {
-                  this.setCursorPositionEnd();
-               }
-
-               return true;
-            case 211:
+            return true;
+         case 205:
+            if (GuiScreen.isShiftKeyDown()) {
                if (GuiScreen.isCtrlKeyDown()) {
-                  if (this.isEnabled) {
-                     this.deleteWords((byte)1);
-                  }
-               } else if (this.isEnabled) {
-                  this.deleteFromCursor((byte)1);
+                  this.setSelectionPos(this.getNthWordFromPos((byte)1, this.getSelectionEnd()));
+               } else {
+                  this.setSelectionPos(this.getSelectionEnd() + 1);
+               }
+            } else if (GuiScreen.isCtrlKeyDown()) {
+               this.setCursorPosition(this.getNthWordFromCursor((byte)1));
+            } else {
+               this.moveCursorBy((byte)1);
+            }
+
+            return true;
+         case 207:
+            if (GuiScreen.isShiftKeyDown()) {
+               this.setSelectionPos(this.text.length());
+            } else {
+               this.setCursorPositionEnd();
+            }
+
+            return true;
+         case 211:
+            if (GuiScreen.isCtrlKeyDown()) {
+               if (this.isEnabled) {
+                  this.deleteWords((byte)1);
+               }
+            } else if (this.isEnabled) {
+               this.deleteFromCursor((byte)1);
+            }
+
+            return true;
+         default:
+            if (ChatAllowedCharacters.isAllowedCharacter(ch)) {
+               if (this.isEnabled) {
+                  this.writeText(Character.toString(ch));
                }
 
                return true;
-            default:
-               if (ChatAllowedCharacters.isAllowedCharacter(ch)) {
-                  if (this.isEnabled) {
-                     this.writeText(Character.toString(ch));
-                  }
+            }
 
-                  return true;
-               } else {
-                  return false;
-               }
-         }
+            return false;
       }
    }
 

@@ -7,7 +7,6 @@ import net.augustus.modules.movement.LongJump;
 import net.augustus.settings.SettingGroup;
 
 public abstract class AbstractLongJumpMode extends AbstractSubMode implements MoveInputListener {
-
    public AbstractLongJumpMode(LongJump longJump, SettingGroup doubleValue, String str) {
       super(longJump, doubleValue, str);
    }
@@ -21,7 +20,4 @@ public abstract class AbstractLongJumpMode extends AbstractSubMode implements Mo
    public void onPreMoveInput(EventMoveInput event) {
       event.setMoveForward(1.0F);
    }
-
-
-
 }

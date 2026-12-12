@@ -25,9 +25,9 @@ public class ResourceShaderProgram {
          String str2 = GL20.glGetShaderInfoLog(n2, 2048);
          System.out.printf("Failed to compile shader %s (stage: %s); Message\n%s%n", str, GL11.glGetString(n), str2);
          return -1;
-      } else {
-         return n2;
       }
+
+      return n2;
    }
 
    public void unbind() {
@@ -75,7 +75,7 @@ public class ResourceShaderProgram {
    }
 
    public ResourceShaderProgram(String str, String str2) {
-       super();
+      super();
       this.vertexShaderPath = str;
       this.fragmentShaderPath = str2;
       this.vertexShaderId = compileShader(35633, str);
@@ -95,5 +95,4 @@ public class ResourceShaderProgram {
    public void bind() {
       GL20.glUseProgram(this.programId);
    }
-
 }

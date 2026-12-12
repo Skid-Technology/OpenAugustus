@@ -39,20 +39,20 @@ public class MLG extends Module implements LoadWorldListener, WorldColorListener
    private int attackHitCounter;
    private EntityLivingBase lastAttackedTarget;
    private long lastAttackTimeMs;
-   private final List randomSoundLocations;
+   private final List<ResourceLocation> randomSoundLocations;
    private final ArrayList allGifSequences;
-   private final ArrayList unusedGifQueue;
-   private final CopyOnWriteArrayList activeOverlayTasks;
+   private final ArrayList<AnimatedGifSequence> unusedGifQueue;
+   private final CopyOnWriteArrayList<TimedOverlayRenderTask> activeOverlayTasks;
 
    public MLG() {
-       super("MLG", "MLG", new Color(50, 168, 82), Categorys.FUN);
+      super("MLG", "MLG", new Color(50, 168, 82), Categorys.FUN);
       this.musicTrackIndex = 1;
       this.musicPlayer = new JavaFxAudioPlayer();
       this.attackHitCounter = 10;
-      this.randomSoundLocations = new ArrayList();
+      this.randomSoundLocations = new ArrayList<>();
       this.allGifSequences = new ArrayList();
-      this.unusedGifQueue = new ArrayList();
-      this.activeOverlayTasks = new CopyOnWriteArrayList();
+      this.unusedGifQueue = new ArrayList<>();
+      this.activeOverlayTasks = new CopyOnWriteArrayList<>();
 
       for (String str : (Iterable<String>)(JarResourceListingUtil.listResourceEntries("sounds/mlg/randomsounds"))) {
          if (str.length() >= 4) {
@@ -61,7 +61,6 @@ public class MLG extends Module implements LoadWorldListener, WorldColorListener
             this.randomSoundLocations.add(location);
          }
       }
-
 
       for (String str2 : (Iterable<String>)(JarResourceListingUtil.listResourceEntries("gifs/mlg/"))) {
          this.allGifSequences.add(new AnimatedGifSequence("gifs/mlg/" + str2, 60));
@@ -143,8 +142,7 @@ public class MLG extends Module implements LoadWorldListener, WorldColorListener
 
    @Override
    public void onRender2DPost(float partialTicks, ScaledResolution sr) {
-
-      for (TimedOverlayRenderTask timedOverlayRenderTask : (Iterable<TimedOverlayRenderTask>)(this.activeOverlayTasks)) {
+      for (TimedOverlayRenderTask timedOverlayRenderTask : this.activeOverlayTasks) {
          timedOverlayRenderTask.renderOrExpire();
       }
 
@@ -173,7 +171,7 @@ public class MLG extends Module implements LoadWorldListener, WorldColorListener
 
    private void playRandomSound() {
       int n2 = DefaultRandomGenerator.instance.nextInt((byte)0, this.randomSoundLocations.size() - 1);
-      ClientSounds.playSound((ResourceLocation)this.randomSoundLocations.get(n2));
+      ClientSounds.playSound(this.randomSoundLocations.get(n2));
    }
 
    private void spawnRandomGifOverlay() {
@@ -186,11 +184,9 @@ public class MLG extends Module implements LoadWorldListener, WorldColorListener
       double d = (double)(1.0F / (float)sr.getScaleFactor());
       RandomNumberGenerator instance = DefaultRandomGenerator.instance;
       int n3 = instance.nextInt((byte)0, this.unusedGifQueue.size() - 1);
-      AnimatedGifSequence animatedGifSequence = (AnimatedGifSequence)this.unusedGifQueue.get(n3);
+      AnimatedGifSequence animatedGifSequence = this.unusedGifQueue.get(n3);
       this.unusedGifQueue.remove(n3);
-      double d2 = 1.2;
-      double d3 = 0.7;
-      double d4 = DefaultRandomGenerator.instance.nextDouble(d3, d2);
+      double d4 = DefaultRandomGenerator.instance.nextDouble(0.7, 1.2);
       int n4;
       if (!animatedGifSequence.getResourceFolder().contains("sonic") && !animatedGifSequence.getResourceFolder().contains("yolo")) {
          n4 = DefaultRandomGenerator.instance.nextInt((short)5000, (short)7000);
@@ -214,7 +210,7 @@ public class MLG extends Module implements LoadWorldListener, WorldColorListener
       if (animatedGifSequence.getResourceFolder().contains("sonic")) {
          this.activeOverlayTasks.add(new TimedOverlayRenderTask(this, System.currentTimeMillis(), n, () -> renderScaledGifFrame(d, animatedGifSequence, n9, n10, n7, n6)));
       } else {
-         CopyOnWriteArrayList activeOverlayTasks2 = this.activeOverlayTasks;
+         CopyOnWriteArrayList<TimedOverlayRenderTask> activeOverlayTasks2 = this.activeOverlayTasks;
          long currentTimeMs = System.currentTimeMillis();
          activeOverlayTasks2.add(new TimedOverlayRenderTask(this, currentTimeMs, n, () -> {
             GL11.glPushMatrix();
@@ -235,6 +231,4 @@ public class MLG extends Module implements LoadWorldListener, WorldColorListener
    public static CopyOnWriteArrayList getActiveOverlayTasks(MLG mlg) {
       return mlg.activeOverlayTasks;
    }
-
-
 }

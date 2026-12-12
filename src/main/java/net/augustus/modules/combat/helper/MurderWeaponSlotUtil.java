@@ -10,7 +10,6 @@ import net.minecraft.item.ItemStack;
 
 public class MurderWeaponSlotUtil {
    public static int findMurderWeaponSlot() {
-
       for (int i = 36; i < MC.mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
          ItemStack stack = MC.mc.thePlayer.inventoryContainer.getSlot(i).getStack();
          if (stack != null) {
@@ -25,7 +24,6 @@ public class MurderWeaponSlotUtil {
    }
 
    public static int findBowSlot() {
-
       for (int i = 36; i < MC.mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
          ItemStack stack = MC.mc.thePlayer.inventoryContainer.getSlot(i).getStack();
          if (stack != null) {

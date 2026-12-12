@@ -36,11 +36,9 @@ public class ArrowDodger extends Module implements MoveInputListener, ClickListe
    private boolean arrowIncoming;
 
    public ArrowDodger() {
-       super("ArrowDodger", "PfeilAusweicher", new Color(49, 234, 247), Categorys.MOVEMENT);
+      super("ArrowDodger", "PfeilAusweicher", new Color(49, 234, 247), Categorys.MOVEMENT);
       this.doge = (BooleanValue)(new BooleanValue(this, "Doge", true)).markVisualOnly();
-      DoubleValue arrowHitboxExpandSetting = new DoubleValue(this, "Arrow hitbox expand", 0.2, 0.0, 2.0, 2);
-      BooleanValue doge2 = this.doge;
-      this.arrowHitboxExpand = (DoubleValue)arrowHitboxExpandSetting.visibleWhen(() -> doge2.getValue()).markVisualOnly();
+      this.arrowHitboxExpand = (DoubleValue)new DoubleValue(this, "Arrow hitbox expand", 0.2, 0.0, 2.0, 2).visibleWhen(this.doge::getValue).markVisualOnly();
       this.releaseItemAtCollisionIncoming = (BooleanValue)(new BooleanValue(this, "Release item at collision incoming", true)).markVisualOnly();
       this.notWhileEating = (BooleanValue)(new BooleanValue(this, "NotWhileEating", false)).markVisualOnly();
       this.inInv = (BooleanValue)(new BooleanValue(this, "InInv", false)).markVisualOnly();
@@ -87,7 +85,7 @@ public class ArrowDodger extends Module implements MoveInputListener, ClickListe
          this.dodgeForward = -2;
          this.dodgeStrafe = -2;
          int maxvalue = Integer.MAX_VALUE;
-         ArrayList list = new ArrayList();
+         ArrayList<ArrayList> list = new ArrayList<>();
 
          for (Entity entity : (Iterable<Entity>)(mc.theWorld.loadedEntityList)) {
             if (entity instanceof EntityArrow && entity.ticksExisted >= 1) {
@@ -123,7 +121,7 @@ public class ArrowDodger extends Module implements MoveInputListener, ClickListe
                   );
                   double d4 = 0.0;
 
-                  for (ArrayList list3 : (Iterable<ArrayList>)(list)) {
+                  for (ArrayList list3 : list) {
                      Vec3 vec = (Vec3)(list3.stream().min(Comparator.comparingDouble(obj2 -> ((Vec3)obj2).distanceTo(RotationUtil.clampPointToBox((Vec3)obj2, box)))).orElse(null));
                      if (vec != null) {
                         d4 += vec.distanceTo(RotationUtil.clampPointToBox(vec, box));
@@ -148,5 +146,4 @@ public class ArrowDodger extends Module implements MoveInputListener, ClickListe
          this.dodgeForward = -2;
       }
    }
-
 }

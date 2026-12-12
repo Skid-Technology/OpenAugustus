@@ -7,7 +7,6 @@ import java.awt.Color;
 import net.minecraft.util.MathHelper;
 
 public class ColorSaturationSliderComponent extends SliderComponent {
-
    public double drawSaturationSlider(
       int n,
       int n2,

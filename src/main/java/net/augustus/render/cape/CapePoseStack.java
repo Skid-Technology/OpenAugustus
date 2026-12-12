@@ -9,10 +9,10 @@ import com.google.common.collect.Queues;
 import java.util.Deque;
 
 public class CapePoseStack {
-   private final Deque poseStack = Queues.newArrayDeque();
+   private final Deque<CapePoseEntry> poseStack = Queues.newArrayDeque();
 
    public void pushPose() {
-      CapePoseEntry last = (CapePoseEntry)this.poseStack.getLast();
+      CapePoseEntry last = this.poseStack.getLast();
       this.poseStack.addLast(new CapePoseEntry(last.pose.copy(), last.normal.copy()));
    }
 
@@ -29,13 +29,13 @@ public class CapePoseStack {
    }
 
    public void mulPose(CapeQuaternion capeQuaternion) {
-      CapePoseEntry last = (CapePoseEntry)this.poseStack.getLast();
+      CapePoseEntry last = this.poseStack.getLast();
       last.pose.multiply(capeQuaternion);
       last.normal.mul(capeQuaternion);
    }
 
    public void translate(double d, double d2, double d3) {
-      CapePoseEntry last = (CapePoseEntry)this.poseStack.getLast();
+      CapePoseEntry last = this.poseStack.getLast();
       float f = (float)d;
       float f2 = (float)d2;
       float f3 = (float)d3;
@@ -43,19 +43,18 @@ public class CapePoseStack {
    }
 
    public CapePoseEntry last() {
-      return (CapePoseEntry)this.poseStack.getLast();
+      return this.poseStack.getLast();
    }
 
    public void scale(float f, float f2, float f3) {
-      CapePoseEntry last = (CapePoseEntry)this.poseStack.getLast();
+      CapePoseEntry last = this.poseStack.getLast();
       last.pose.multiply(CapeMatrix4f.createScaleMatrix(f, f2, f3));
       if (f == f2 && f2 == f3) {
          if (f > 0.0F) {
             return;
          }
 
-         float f4 = -1.0F;
-         last.normal.mul(f4);
+         last.normal.mul(-1.0F);
       }
 
       float f5 = 1.0F / f;

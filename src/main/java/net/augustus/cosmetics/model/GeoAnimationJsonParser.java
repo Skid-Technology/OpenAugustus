@@ -17,14 +17,13 @@ import java.util.AbstractMap.SimpleEntry;
 import java.util.Map.Entry;
 
 public class GeoAnimationJsonParser {
-
    public static ArrayList getSoundEffectFrames(JsonObject json) {
       JsonObject asJsonObject = json.getAsJsonObject("sound_effects");
       return asJsonObject == null ? new ArrayList() : new ArrayList(getObjectListAsArray(asJsonObject));
    }
 
    public static List convertJsonArrayToList(JsonArray array) {
-      return (List)new Gson().fromJson(array, ArrayList.class);
+      return new Gson().fromJson(array, ArrayList.class);
    }
 
    private static double calculateAnimationLength(List list) {
@@ -77,9 +76,9 @@ public class GeoAnimationJsonParser {
       geoAnimation.boneAnimations = new ArrayList();
       JsonElement elem2 = asJsonObject.get("loop");
       geoAnimation.loop = elem2 != null && elem2.getAsBoolean();
-      ArrayList soundEffectFrames = getSoundEffectFrames(asJsonObject);
+      ArrayList<Entry> soundEffectFrames = getSoundEffectFrames(asJsonObject);
       if (soundEffectFrames != null) {
-         for (Entry entry2 : (Iterable<Entry>)(soundEffectFrames)) {
+         for (Entry entry2 : soundEffectFrames) {
             geoAnimation.soundKeyFrames
                .add(
                   new GeoEventKeyFrame(
@@ -89,9 +88,9 @@ public class GeoAnimationJsonParser {
          }
       }
 
-      ArrayList particleEffectFrames = getParticleEffectFrames(asJsonObject);
+      ArrayList<Entry> particleEffectFrames = getParticleEffectFrames(asJsonObject);
       if (particleEffectFrames != null) {
-         for (Entry entry3 : (Iterable<Entry>)(particleEffectFrames)) {
+         for (Entry entry3 : particleEffectFrames) {
             JsonObject asJsonObject2 = ((JsonElement)entry3.getValue()).getAsJsonObject();
             JsonElement elem3 = asJsonObject2.get("effect");
             JsonElement elem4 = asJsonObject2.get("locator");
@@ -156,13 +155,15 @@ public class GeoAnimationJsonParser {
       JsonElement elem = json.get("position");
       if (elem.isJsonArray()) {
          return ImmutableSet.of(new SimpleEntry<>("0", elem.getAsJsonArray()));
-      } else if (elem.isJsonPrimitive()) {
+      }
+
+      if (elem.isJsonPrimitive()) {
          JsonPrimitive asJsonPrimitive = elem.getAsJsonPrimitive();
          JsonElement elem2 = new Gson().toJsonTree(Arrays.asList(asJsonPrimitive, asJsonPrimitive, asJsonPrimitive));
          return ImmutableSet.of(new SimpleEntry<>("0", elem2));
-      } else {
-         return getObjectListAsArray(elem.getAsJsonObject());
       }
+
+      return getObjectListAsArray(elem.getAsJsonObject());
    }
 
    private static JsonElement getElementByKey(Set set, String str) throws JsonParseException {
@@ -178,13 +179,15 @@ public class GeoAnimationJsonParser {
       JsonElement elem = json.get("rotation");
       if (elem.isJsonArray()) {
          return ImmutableSet.of(new SimpleEntry<>("0", elem.getAsJsonArray()));
-      } else if (elem.isJsonPrimitive()) {
+      }
+
+      if (elem.isJsonPrimitive()) {
          JsonPrimitive asJsonPrimitive = elem.getAsJsonPrimitive();
          JsonElement elem2 = new Gson().toJsonTree(Arrays.asList(asJsonPrimitive, asJsonPrimitive, asJsonPrimitive));
          return ImmutableSet.of(new SimpleEntry<>("0", elem2));
-      } else {
-         return getObjectListAsArray(elem.getAsJsonObject());
       }
+
+      return getObjectListAsArray(elem.getAsJsonObject());
    }
 
    public static List getBones(JsonObject json) {
@@ -196,17 +199,14 @@ public class GeoAnimationJsonParser {
       JsonElement elem = json.get("scale");
       if (elem.isJsonArray()) {
          return ImmutableSet.of(new SimpleEntry<>("0", elem.getAsJsonArray()));
-      } else if (elem.isJsonPrimitive()) {
+      }
+
+      if (elem.isJsonPrimitive()) {
          JsonPrimitive asJsonPrimitive = elem.getAsJsonPrimitive();
          JsonElement elem2 = new Gson().toJsonTree(Arrays.asList(asJsonPrimitive, asJsonPrimitive, asJsonPrimitive));
          return ImmutableSet.of(new SimpleEntry<>("0", elem2));
-      } else {
-         return getObjectListAsArray(elem.getAsJsonObject());
       }
+
+      return getObjectListAsArray(elem.getAsJsonObject());
    }
-
-
-
-
-
 }

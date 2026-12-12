@@ -34,7 +34,7 @@ public class UNoise3MovementFilter implements MC {
    }
 
    public UNoise3MovementFilter(UNoise3SettingContext uNoise3SettingContext2) {
-       super();
+      super();
       this.inaccuracyWindow = new DoubleSampleWindow(10);
       this.uNoise3SettingContext = uNoise3SettingContext2;
       this.uNoise3MinInaccuracyForFilterToApply = new DoubleValue(uNoise3SettingContext2.getModule(), "UNoise3MinInaccuracyForFilterToApply", 20.0, 10.0, 30.0, 1, uNoise3SettingContext2.getParentGroup()).named("Min inaccuracy for filter to apply");
@@ -97,9 +97,9 @@ public class UNoise3MovementFilter implements MC {
    public Vec3 getHistoricalPosition(EntityLivingBase entity, int n) {
       if (entity instanceof EntityPlayerSP) {
          return this.getHistoricalPlayerPos((EntityPlayerSP)entity, n);
-      } else {
-         return this.getHistoricalTargetPos(entity, n);
       }
+
+      return this.getHistoricalTargetPos(entity, n);
    }
 
    public double predictMinDistance(EntityPlayerSP player2, EntityLivingBase entity, int n) {
@@ -127,9 +127,9 @@ public class UNoise3MovementFilter implements MC {
    public ArrayList predictEntityPositions(EntityLivingBase entity, int n, int n2) {
       if (entity instanceof EntityPlayerSP) {
          return this.predictPlayerPositions((EntityPlayerSP)entity, n, n2);
-      } else {
-         return TrajectoryPredictionUtil.predictTargetPositions(this.player, entity, n, n2);
       }
+
+      return TrajectoryPredictionUtil.predictTargetPositions(this.player, entity, n, n2);
    }
 
    public UNoise3PredictionEntry[] predictYawEntries(EntityPlayerSP player2, EntityLivingBase entity, int n, int n2, int n3, int n4) {
@@ -152,10 +152,7 @@ public class UNoise3MovementFilter implements MC {
             Vec2d vec2d4 = new Vec2d(historicalTargetPos.xCoord, historicalTargetPos.zCoord);
             if (vec2d.subtract(vec2d2).angleDegrees(vec2d3.subtract(vec2d4)) > this.uNoise3MinInaccuracyForFilterToApplyMoment.getValue(true)) {
                flag5 = true;
-               int n15 = n4;
                n4 = Math.min(i + (int)this.uNoise3FilterTimeOffset.getValue(true), n4);
-               if (n15 != n4) {
-               }
             }
          }
       }
@@ -212,5 +209,4 @@ public class UNoise3MovementFilter implements MC {
    public Vec3 getHistoricalTargetPos(EntityLivingBase entity, int n) {
       return (Vec3)entity.positionHistory.getFromEnd(MathHelper.clamp_int(this.player.ticksExisted - n, 0, Math.max(entity.positionHistory.size() - 1, 0)));
    }
-
 }

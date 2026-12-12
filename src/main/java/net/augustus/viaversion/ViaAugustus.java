@@ -64,7 +64,6 @@ public final class ViaAugustus {
       }
    }
 
-
    public static double getMotionZeroThreshold() {
       return targetProtocolVersion.newerThan(ProtocolVersion.v1_9) ? 0.003 : 0.005;
    }
@@ -76,14 +75,10 @@ public final class ViaAugustus {
          new ViaAprilFoolsPlatformImpl();
          new ViaLegacyPlatformImpl();
       }});
-      Protocol1_17To1_16_4 protocol = (Protocol1_17To1_16_4)Via.getManager().getProtocolManager().getProtocol(Protocol1_17To1_16_4.class);
+      Protocol1_17To1_16_4 protocol = Via.getManager().getProtocolManager().getProtocol(Protocol1_17To1_16_4.class);
       protocol.registerClientbound(ClientboundPackets1_17.PING, ClientboundPackets1_16_2.CONTAINER_ACK, packetWrapper -> {
       }, true);
       protocol.registerServerbound(ServerboundPackets1_16_2.CONTAINER_ACK, ServerboundPackets1_17.PONG, packetWrapper2 -> {
       }, true);
    }
-
-
-
-
 }

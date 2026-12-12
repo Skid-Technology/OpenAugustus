@@ -21,7 +21,7 @@ public class GommeMode extends Module implements AttackEntityListener, SilentSlo
    private Entity lastAttackedEntity;
 
    public GommeMode() {
-       super("GommeMode", "GommeModus", new Color(167, 85, 250), Categorys.COMBAT);
+      super("GommeMode", "GommeModus", new Color(167, 85, 250), Categorys.COMBAT);
       this.silentSlotSwitching = new BooleanValue(this, "SilentSlotSwitching", true);
       this.lastAttackedEntity = null;
    }
@@ -49,9 +49,9 @@ public class GommeMode extends Module implements AttackEntityListener, SilentSlo
          } else {
             ItemStack currentEquippedItem = mc.thePlayer.getCurrentEquippedItem();
             if ((currentEquippedItem == null || currentEquippedItem.getItem() instanceof ItemSword || !mc.thePlayer.isUsingItem()) && !mc.playerController.isHittingBlock) {
-               ArrayList sortedWeapons = InventoryUtil.getSortedWeapons(mc.thePlayer.inventoryContainer, (byte)36);
+               ArrayList<TuplePair> sortedWeapons = InventoryUtil.getSortedWeapons(mc.thePlayer.inventoryContainer, (byte)36);
                if (!sortedWeapons.isEmpty()) {
-                  TuplePair tuplePair = (TuplePair)sortedWeapons.get(0);
+                  TuplePair tuplePair = sortedWeapons.get(0);
                   if ((Integer)tuplePair.getSecond() - 36 != mc.thePlayer.inventory.currentItem) {
                      SilentSlotManager.requestSlot(this, (byte)8, (Integer)tuplePair.getSecond() - 36, this.silentSlotSwitching.getValue());
                   }
@@ -60,5 +60,4 @@ public class GommeMode extends Module implements AttackEntityListener, SilentSlo
          }
       }
    }
-
 }

@@ -16,7 +16,4 @@ public class GeoEventKeyFrame {
    public Object getEventData() {
       return this.eventData;
    }
-
-
-
 }

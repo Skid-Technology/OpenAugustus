@@ -54,19 +54,13 @@ public class Shadow extends Module implements TickListener, RenderEntityListener
    private String lastShadowMode;
 
    public Shadow() {
-       super("Shadow", "Schatten", new Color(170, 181, 182, 255), Categorys.RENDER);
+      super("Shadow", "Schatten", new Color(170, 181, 182, 255), Categorys.RENDER);
       this.shadowMode = new StringValue(this, "ShadowMode", "Gaussian", new String[]{"Gaussian", "Box"});
       this.customColor = new BooleanValue(this, "CustomColor", true);
-      ColorSetting colorSetting = new ColorSetting(this, "Color", new Color(0, 0, 0, 1));
-      BooleanValue customColor2 = this.customColor;
-      BooleanValue booleanValue = customColor2;
-      this.shadowColor = (ColorSetting)colorSetting.withVisibility(() -> booleanValue.getValue());
+      this.shadowColor = (ColorSetting)new ColorSetting(this, "Color", new Color(0, 0, 0, 1)).withVisibility(this.customColor::getValue);
       this.sigma = new DoubleValue(this, "Sigma", 5.0, 0.0, 30.0, 1);
       this.shadowEntities = new BooleanValue(this, "ShadowEntities", false);
-      TargetSelectionSettings targetSelectionSettings2 = new TargetSelectionSettings(this, TargetFilterPresets.createRenderFilterWithSelf()).withTargetsDisplayName("Entities");
-      customColor2 = this.shadowEntities;
-      BooleanValue booleanValue2 = customColor2;
-      this.entities = targetSelectionSettings2.withVisibility(() -> booleanValue2.getValue());
+      this.entities = new TargetSelectionSettings(this, TargetFilterPresets.createRenderFilterWithSelf()).withTargetsDisplayName("Entities").withVisibility(this.shadowEntities::getValue);
       this.itemsToShadow = new MultiOptionSetting(this, "ItemsToShadow", ShadowItemOption.values());
       this.horizontalPassFramebuffer = new ResizableFramebuffer(mc.displayWidth, mc.displayHeight, false);
       this.verticalPassFramebuffer = new ResizableFramebuffer(mc.displayWidth, mc.displayHeight, false);
@@ -86,9 +80,9 @@ public class Shadow extends Module implements TickListener, RenderEntityListener
          }
 
          return str;
-      } else {
-         return this.customColor.getValue() ? "alphaBlur2.glsl" : "alphaBlur.glsl";
       }
+
+      return this.customColor.getValue() ? "alphaBlur2.glsl" : "alphaBlur.glsl";
    }
 
    private String getShadowMode() {
@@ -116,10 +110,10 @@ public class Shadow extends Module implements TickListener, RenderEntityListener
       JsonObject json2 = super.serialize(configSerializerProvider, json, unaryFunction);
       if (!mc.isCallingFromMinecraftThread()) {
          return json2;
-      } else {
-         this.shadowShader = new ResourceShaderProgram("vertex.vert", this.getFragmentShaderPath());
-         return json2;
       }
+
+      this.shadowShader = new ResourceShaderProgram("vertex.vert", this.getFragmentShaderPath());
+      return json2;
    }
 
    @Override
@@ -234,36 +228,29 @@ public class Shadow extends Module implements TickListener, RenderEntityListener
    public void renderBlurPass(int n, int n2, Framebuffer framebuffer, int n3, int n4) {
       framebuffer.framebufferClear();
       framebuffer.bindFramebuffer(false);
-      String str = "direction";
-      GL20.glUniform2f(this.shadowShader.getUniformLocation(str), (float)(1 - n), (float)n);
+      GL20.glUniform2f(this.shadowShader.getUniformLocation("direction"), (float)(1 - n), (float)n);
       GL11.glBindTexture(3553, n2);
-      float f = (float)n3;
-      float f3 = (float)n4;
+      float f = n3;
+      float f3 = n4;
       this.shadowShader.drawFullscreenQuad(f, f3);
    }
 
    public void uploadShaderUniforms() {
-      String str = "texelSize";
-      GL20.glUniform2f(this.shadowShader.getUniformLocation(str), 1.0F / (float)mc.displayWidth, 1.0F / (float)mc.displayHeight);
-      String str2 = "texture";
-      GL20.glUniform1i(this.shadowShader.getUniformLocation(str2), 0);
+      GL20.glUniform2f(this.shadowShader.getUniformLocation("texelSize"), 1.0F / (float)mc.displayWidth, 1.0F / (float)mc.displayHeight);
+      GL20.glUniform1i(this.shadowShader.getUniformLocation("texture"), 0);
       float value = (float)this.sigma.getValue();
       String shadowMode2 = this.getShadowMode();
       if (shadowMode2.equals("Box")) {
-         String str3 = "radius";
-         GL20.glUniform1f(this.shadowShader.getUniformLocation(str3), value);
+         GL20.glUniform1f(this.shadowShader.getUniformLocation("radius"), value);
          if (this.customColor.getValue()) {
             this.shadowColor.getColorInt((byte)0);
-            String str4 = "startColor";
-            GL20.glUniform3f(this.shadowShader.getUniformLocation(str4), this.shadowColor.getRedFloat(), this.shadowColor.getGreenFloat(), this.shadowColor.getBlueFloat());
+            GL20.glUniform3f(this.shadowShader.getUniformLocation("startColor"), this.shadowColor.getRedFloat(), this.shadowColor.getGreenFloat(), this.shadowColor.getBlueFloat());
          }
       } else if (shadowMode2.equals("Gaussian")) {
-         String str5 = "sigma";
-         GL20.glUniform1f(this.shadowShader.getUniformLocation(str5), value);
+         GL20.glUniform1f(this.shadowShader.getUniformLocation("sigma"), value);
          if (this.customColor.getValue()) {
             this.shadowColor.getColorInt((byte)0);
-            String str6 = "startColor";
-            GL20.glUniform3f(this.shadowShader.getUniformLocation(str6), this.shadowColor.getRedFloat(), this.shadowColor.getGreenFloat(), this.shadowColor.getBlueFloat());
+            GL20.glUniform3f(this.shadowShader.getUniformLocation("startColor"), this.shadowColor.getRedFloat(), this.shadowColor.getGreenFloat(), this.shadowColor.getBlueFloat());
          }
       }
    }
@@ -282,5 +269,4 @@ public class Shadow extends Module implements TickListener, RenderEntityListener
       GL11.glVertex2d(d, 0.0);
       GL11.glEnd();
    }
-
 }

@@ -28,5 +28,4 @@ public class IntaveJesusMode extends AbstractJesusMode implements UpdateListener
          MoveUtil.setSpeed(0.26F);
       }
    }
-
 }

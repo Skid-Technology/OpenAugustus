@@ -11,7 +11,6 @@ import java.util.List;
 import net.augustus.modules.movement.Speed;
 
 public interface ArrayPropertySerializer extends JsonPropertyCodec {
-
    default void writeArray(String str, Object[] array, JsonObject json) {
       JsonArray array2 = new JsonArray();
       Arrays.stream(array).forEach(obj -> this.appendElement(array2, obj));
@@ -32,9 +31,9 @@ public interface ArrayPropertySerializer extends JsonPropertyCodec {
          ArrayList list2 = Lists.newArrayList();
          list.forEach(obj -> this.collectElement(list2, (JsonElement)obj));
          return list.toArray();
-      } else {
-         return array;
       }
+
+      return array;
    }
 
    default void collectElement(List list, JsonElement elem) {

@@ -1,6 +1,5 @@
 package net.augustus.utils.random;
 
-
 import net.augustus.utils.math.RandomNumberGenerator;
 public class DeterministicRandomProvider implements RandomNumberGenerator {
    @Override

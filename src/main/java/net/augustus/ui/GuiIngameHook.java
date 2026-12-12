@@ -119,7 +119,7 @@ public class GuiIngameHook extends GuiIngame implements MC {
             GregorianCalendar gregorianCalendar = new GregorianCalendar();
             String str3 = DateFormat.getDateInstance(2).format(gregorianCalendar.getTime());
             String str4 = DateFormat.getTimeInstance(3).format(gregorianCalendar.getTime());
-            float stringWidth = (float)fontRendererObj.getStringWidth(str3);
+            float stringWidth = fontRendererObj.getStringWidth(str3);
             fontRendererObj.drawStringWithShadowOffset(str3, (float)(n - 10) - stringWidth, (float)(n2 - 1 - fontRendererObj.FONT_HEIGHT), -570425345, true, 0.5F);
             fontRendererObj.drawStringWithShadowOffset(
                str4,
@@ -260,7 +260,6 @@ public class GuiIngameHook extends GuiIngame implements MC {
       });
    }
 
-
    @Override
    public void updateTick() {
       super.updateTick();
@@ -274,7 +273,7 @@ public class GuiIngameHook extends GuiIngame implements MC {
    }
 
    public GuiIngameHook(Minecraft mc2) {
-       super(mc2);
+      super(mc2);
       this.overlayFadeActive = false;
       this.overlayCounter = 0;
       this.colorUtil = new ColorUtil();
@@ -294,5 +293,4 @@ public class GuiIngameHook extends GuiIngame implements MC {
          RenderUtil.renderItemIntoGuiElevated(MC.mc.thePlayer.getCurrentArmor(2), n - 61, n2, flag);
       }
    }
-
 }

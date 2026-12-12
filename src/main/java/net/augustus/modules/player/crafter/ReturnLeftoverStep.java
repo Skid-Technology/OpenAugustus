@@ -7,9 +7,9 @@ public class ReturnLeftoverStep implements CraftingStep {
    public boolean execute(CraftingInventoryActions craftingInventoryActions, GuiCrafting guiCrafting) {
       if (!craftingInventoryActions.hasHeldCursorStack()) {
          return true;
-      } else {
-         int n = craftingInventoryActions.findInventorySlot(guiCrafting, (Item)null, (byte)0);
-         return n < 0 ? false : craftingInventoryActions.pickupFromSlot(guiCrafting, n);
       }
+
+      int n = craftingInventoryActions.findInventorySlot(guiCrafting, (Item)null, (byte)0);
+      return n < 0 ? false : craftingInventoryActions.pickupFromSlot(guiCrafting, n);
    }
 }

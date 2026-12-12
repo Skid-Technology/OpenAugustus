@@ -53,7 +53,7 @@ public class MiniMap extends Module implements TickListener, RenderListener, Pac
    private int maxHeight;
 
    public MiniMap() {
-       super("MiniMap", "TomTom", new Color(92, 214, 98), Categorys.RENDER);
+      super("MiniMap", "TomTom", new Color(92, 214, 98), Categorys.RENDER);
       this.height = new DoubleValue(this, "Height", 255.0, 0.0, 255.0, 0);
       this.posX = new DoubleValue(this, "PosX", 0.0, 0.0, 100.0, 2);
       this.posY = new DoubleValue(this, "PosY", 20.0, 0.0, 100.0, 2);
@@ -301,7 +301,6 @@ public class MiniMap extends Module implements TickListener, RenderListener, Pac
    }
 
    private void uploadPixelGridToTexture(ByteBuffer buf, int n, int[][] intsArr, int n2, int n3) {
-
       for (int i = 0; i < n3; i++) {
          for (int j = 0; j < n2; j++) {
             int n4 = intsArr[j][i];
@@ -345,5 +344,4 @@ public class MiniMap extends Module implements TickListener, RenderListener, Pac
       GlStateManager.resetColor();
       RenderUtil.setGlColorRgba(255, 255, 255, 255);
    }
-
 }

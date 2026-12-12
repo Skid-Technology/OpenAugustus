@@ -23,8 +23,6 @@ public class HolidayDetector {
       return detectedHoliday;
    }
 
-
-
    static {
       detectedHoliday = null;
       checked = false;

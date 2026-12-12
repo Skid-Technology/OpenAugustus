@@ -1,6 +1,5 @@
 package net.augustus.events.listeners;
 
-
 import net.augustus.events.EventAIMoveSpeed;
 import net.augustus.events.EventManager;
 public interface AIMoveSpeedListener {

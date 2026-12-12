@@ -113,7 +113,6 @@ public class ProjectileSimulator implements MC {
    }
 
    public boolean willArrowHitTarget(int n, EntityLivingBase entity, AxisAlignedBB box, double d, double d2) {
-
       for (int i = 0; i < n; i++) {
          if (this.motionY < 0.0 && this.posY < box.minY) {
             return false;
@@ -151,12 +150,12 @@ public class ProjectileSimulator implements MC {
             }
 
             Entity entity2 = null;
-            List list = mc.theWorld
+            List<Entity> list = mc.theWorld
                .getEntitiesWithinAABBExcludingEntity(this.arrowEntity, this.boundingBox.addCoord(this.motionX, this.motionY, this.motionZ).expand(1.0, 1.0, 1.0));
             double d3 = 0.0;
 
             for (int j = 0; j < list.size(); j++) {
-               Entity entity3 = (Entity)list.get(j);
+               Entity entity3 = list.get(j);
                if (this.shooter != null && entity3.canBeCollidedWith() && entity3 != this.shooter) {
                   float f = 0.3F;
                   MovingObjectPosition hit2 = entity3.getEntityBoundingBox().expand((double)f, (double)f, (double)f).calculateIntercept(vec2, vec);
@@ -185,7 +184,6 @@ public class ProjectileSimulator implements MC {
          this.posY = this.posY + this.motionY;
          this.posZ = this.posZ + this.motionZ;
          float f2 = 0.99F;
-         float f3 = 0.05F;
          if (this.inWater) {
             f2 = 0.6F;
          }
@@ -193,7 +191,7 @@ public class ProjectileSimulator implements MC {
          this.motionX *= (double)f2;
          this.motionY *= (double)f2;
          this.motionZ *= (double)f2;
-         this.motionY -= (double)f3;
+         this.motionY -= (double)0.05F;
          double posZ2 = this.posZ;
          double posY2 = this.posY;
          this.updateBoundingBox(this.posX, posY2, posZ2);
@@ -229,12 +227,12 @@ public class ProjectileSimulator implements MC {
             }
 
             Entity entity = null;
-            List list2 = mc.theWorld
+            List<Entity> list2 = mc.theWorld
                .getEntitiesWithinAABBExcludingEntity(this.arrowEntity, this.boundingBox.addCoord(this.motionX, this.motionY, this.motionZ).expand(1.0, 1.0, 1.0));
             double d = 0.0;
 
             for (int j = 0; j < list2.size(); j++) {
-               Entity entity2 = (Entity)list2.get(j);
+               Entity entity2 = list2.get(j);
                if (this.shooter != null && entity2.canBeCollidedWith() && entity2 != this.shooter) {
                   float f = 0.3F;
                   MovingObjectPosition hit2 = entity2.getEntityBoundingBox().expand((double)f, (double)f, (double)f).calculateIntercept(vec2, vec);
@@ -337,7 +335,6 @@ public class ProjectileSimulator implements MC {
    }
 
    public int simulateArrowHitTick(int n, EntityLivingBase entity, AxisAlignedBB box) {
-
       for (int i = 0; i < n; i++) {
          this.prevPosX = this.posX;
          this.prevPosY = this.posY;
@@ -387,7 +384,6 @@ public class ProjectileSimulator implements MC {
          this.posY = this.posY + this.motionY;
          this.posZ = this.posZ + this.motionZ;
          float f = 0.99F;
-         float f2 = 0.05F;
          if (this.inWater) {
             f = 0.6F;
          }
@@ -395,7 +391,7 @@ public class ProjectileSimulator implements MC {
          this.motionX *= (double)f;
          this.motionY *= (double)f;
          this.motionZ *= (double)f;
-         this.motionY -= (double)f2;
+         this.motionY -= (double)0.05F;
          double posZ2 = this.posZ;
          double posY2 = this.posY;
          this.updateBoundingBoxBounds(this.posX, posY2, posZ2);
@@ -443,7 +439,6 @@ public class ProjectileSimulator implements MC {
    }
 
    public int simulateFishingHookHitTick(int n, EntityLivingBase entity, AxisAlignedBB box) {
-
       for (int i = 0; i < n; i++) {
          this.handleWaterMovement();
          if (this.inGround) {
@@ -518,23 +513,27 @@ public class ProjectileSimulator implements MC {
       Item item = stack.getItem();
       if (item.equals(Items.experience_bottle)) {
          return 0.7F;
-      } else if (item.equals(Items.potionitem) && ItemPotion.isSplash(stack.getMetadata())) {
+      }
+
+      if (item.equals(Items.potionitem) && ItemPotion.isSplash(stack.getMetadata())) {
          return 0.5F;
-      } else if (item instanceof ItemBow) {
+      }
+
+      if (item instanceof ItemBow) {
          float f = (float)(((ItemBow)item).getMaxItemUseDuration(stack) - mc.thePlayer.getItemInUseCount()) / 20.0F;
          f = (f * f + f * 2.0F) / 3.0F;
          if ((double)f < 0.1) {
             return 0.0F;
-         } else {
-            if (f > 1.0F) {
-               f = 1.0F;
-            }
-
-            return f * 2.0F * 1.5F;
          }
-      } else {
-         return 1.5F;
+
+         if (f > 1.0F) {
+            f = 1.0F;
+         }
+
+         return f * 2.0F * 1.5F;
       }
+
+      return 1.5F;
    }
 
    private boolean handleMaterialAcceleration(double d, double d2, double d3, double d4, double d5, double d6, Material material) {
@@ -546,69 +545,69 @@ public class ProjectileSimulator implements MC {
       int n6 = MathHelper.floor_double(d6 + 1.0);
       if (!mc.theWorld.isAreaLoaded(n, n3, n5, n2, n4, n6, true)) {
          return false;
-      } else {
-         boolean flag = false;
-         double d7 = 0.0;
-         double d8 = 0.0;
-         double d9 = 0.0;
-         int n7 = 8000;
-         int n8 = n >> 4;
-         int n9 = n5 >> 4;
-         Chunk chunkFromChunkCoords = mc.theWorld.getChunkFromChunkCoords(n8, n9);
+      }
 
-         outerLoop:
-         for (int i = n; i < n2; i++) {
-            for (int j = n5; j < n6; j++) {
-               int n10 = i >> 4;
-               int n11 = j >> 4;
-               if (n10 != n8 || n11 != n9) {
-                  chunkFromChunkCoords = mc.theWorld.getChunkFromChunkCoords(n10, n11);
-                  n8 = n10;
-                  n9 = n11;
-               }
+      boolean flag = false;
+      double d7 = 0.0;
+      double d8 = 0.0;
+      double d9 = 0.0;
+      int n7 = 8000;
+      int n8 = n >> 4;
+      int n9 = n5 >> 4;
+      Chunk chunkFromChunkCoords = mc.theWorld.getChunkFromChunkCoords(n8, n9);
 
-               for (int k = n3; k < n4; k++) {
-                  IBlockState blockState = chunkFromChunkCoords.getBlockState(i, k, j);
-                  Block block = blockState.getBlock();
-                  if (block.getMaterial() == material) {
-                     if ((double)n4 >= ((double)((float)(k + 1) - BlockLiquid.getLiquidHeightPercent((Integer)blockState.getValue(BlockLiquid.LEVEL))))) {
-                        flag = true;
-                        if (block instanceof BlockLiquid) {
-                           Vec3 flowVector = ((BlockLiquid)block).getFlowVector(mc.theWorld, blockState, chunkFromChunkCoords, i, k, j);
-                           d7 += flowVector.xCoord;
-                           d8 += flowVector.yCoord;
-                           d9 += flowVector.zCoord;
-                        }
+      outerLoop:
+      for (int i = n; i < n2; i++) {
+         for (int j = n5; j < n6; j++) {
+            int n10 = i >> 4;
+            int n11 = j >> 4;
+            if (n10 != n8 || n11 != n9) {
+               chunkFromChunkCoords = mc.theWorld.getChunkFromChunkCoords(n10, n11);
+               n8 = n10;
+               n9 = n11;
+            }
+
+            for (int k = n3; k < n4; k++) {
+               IBlockState blockState = chunkFromChunkCoords.getBlockState(i, k, j);
+               Block block = blockState.getBlock();
+               if (block.getMaterial() == material) {
+                  if ((double)n4 >= ((double)((float)(k + 1) - BlockLiquid.getLiquidHeightPercent((Integer)blockState.getValue(BlockLiquid.LEVEL))))) {
+                     flag = true;
+                     if (block instanceof BlockLiquid) {
+                        Vec3 flowVector = ((BlockLiquid)block).getFlowVector(mc.theWorld, blockState, chunkFromChunkCoords, i, k, j);
+                        d7 += flowVector.xCoord;
+                        d8 += flowVector.yCoord;
+                        d9 += flowVector.zCoord;
                      }
                   }
+               }
 
-                  if (--n7 == 0) {
-                     break outerLoop;
-                  }
+               if (--n7 == 0) {
+                  break outerLoop;
                }
             }
          }
+      }
 
-         if (this.vectorLength(d7, d8, d9) > 0.0) {
-            double d11 = this.vectorLength(d7, d8, d9);
-            if (d11 < 1.0E-4) {
-               d7 = 0.0;
-               d8 = 0.0;
-               d9 = 0.0;
-            } else {
-               d7 /= d11;
-               d8 /= d11;
-               d9 /= d11;
-            }
-
-            double d12 = 0.014;
-            this.motionX += d7 * d12;
-            this.motionY += d8 * d12;
-            this.motionZ += d9 * d12;
+      if (this.vectorLength(d7, d8, d9) > 0.0) {
+         double d11 = this.vectorLength(d7, d8, d9);
+         if (d11 < 1.0E-4) {
+            d7 = 0.0;
+            d8 = 0.0;
+            d9 = 0.0;
+         } else {
+            d7 /= d11;
+            d8 /= d11;
+            d9 /= d11;
          }
 
-         return flag;
+         double d12 = 0.014;
+         this.motionX += d7 * d12;
+         this.motionY += d8 * d12;
+         this.motionZ += d9 * d12;
       }
+
+      return flag;
    }
 
    public void initFromArrow(EntityArrow entityArrow) {
@@ -696,12 +695,12 @@ public class ProjectileSimulator implements MC {
                }
 
                Entity entity = null;
-               List list2 = mc.theWorld
+               List<Entity> list2 = mc.theWorld
                   .getEntitiesWithinAABBExcludingEntity(this.arrowEntity, this.boundingBox.addCoord(this.motionX, this.motionY, this.motionZ).expand(1.0, 1.0, 1.0));
                double d = 0.0;
 
                for (int j = 0; j < list2.size(); j++) {
-                  Entity entity2 = (Entity)list2.get(j);
+                  Entity entity2 = list2.get(j);
                   if (this.shooter != null && entity2.canBeCollidedWith()) {
                      float f2 = 0.3F + (entity2 == this.shooter ? f : 0.1F);
                      MovingObjectPosition hit2 = entity2.getEntityBoundingBox().expand((double)f2, (double)f2, (double)f2).calculateIntercept(vec2, vec);
@@ -725,7 +724,6 @@ public class ProjectileSimulator implements MC {
             this.posY = this.posY + this.motionY;
             this.posZ = this.posZ + this.motionZ;
             float f3 = 0.99F;
-            float f4 = 0.05F;
             if (this.inWater) {
                f3 = 0.6F;
             }
@@ -733,7 +731,7 @@ public class ProjectileSimulator implements MC {
             this.motionX *= (double)f3;
             this.motionY *= (double)f3;
             this.motionZ *= (double)f3;
-            this.motionY -= (double)f4;
+            this.motionY -= (double)0.05F;
             double posZ2 = this.posZ;
             double posY2 = this.posY;
             this.updateBoundingBox(this.posX, posY2, posZ2);
@@ -744,9 +742,9 @@ public class ProjectileSimulator implements MC {
          }
 
          return list;
-      } else {
-         return null;
       }
+
+      return null;
    }
 
    private void copyBoundingBoxBounds(AxisAlignedBB box) {
@@ -759,7 +757,6 @@ public class ProjectileSimulator implements MC {
    }
 
    public void stepThrowableTicks(int n) {
-
       for (int i = 0; i < n; i++) {
          this.prevPosX = this.posX;
          this.prevPosY = this.posY;
@@ -858,7 +855,6 @@ public class ProjectileSimulator implements MC {
    }
 
    private int estimateTicksToHeight(double d, double d2, double d3) {
-
       for (int i = 0; i < 300; i++) {
          d *= d3;
          if (d + 2.0 > d2 && d - 2.0 < d2) {
@@ -949,12 +945,12 @@ public class ProjectileSimulator implements MC {
                }
 
                Entity entity = null;
-               List list2 = mc.theWorld
+               List<Entity> list2 = mc.theWorld
                   .getEntitiesWithinAABBExcludingEntity(this.arrowEntity, this.boundingBox.addCoord(this.motionX, this.motionY, this.motionZ).expand(1.0, 1.0, 1.0));
                double d = 0.0;
 
                for (int j = 0; j < list2.size(); j++) {
-                  Entity entity2 = (Entity)list2.get(j);
+                  Entity entity2 = list2.get(j);
                   if (this.shooter != null && entity2.canBeCollidedWith() && entity2 != this.shooter) {
                      float f = 0.3F;
                      MovingObjectPosition hit2 = entity2.getEntityBoundingBox().expand((double)f, (double)f, (double)f).calculateIntercept(vec2, vec);
@@ -994,7 +990,6 @@ public class ProjectileSimulator implements MC {
             this.posY = this.posY + this.motionY;
             this.posZ = this.posZ + this.motionZ;
             float f3 = 0.99F;
-            float f4 = 0.05F;
             if (this.inWater) {
                f3 = 0.6F;
             }
@@ -1002,7 +997,7 @@ public class ProjectileSimulator implements MC {
             this.motionX *= (double)f3;
             this.motionY *= (double)f3;
             this.motionZ *= (double)f3;
-            this.motionY -= (double)f4;
+            this.motionY -= (double)0.05F;
             double posZ2 = this.posZ;
             double posY2 = this.posY;
             this.updateBoundingBox(this.posX, posY2, posZ2);
@@ -1013,9 +1008,9 @@ public class ProjectileSimulator implements MC {
          }
 
          return list;
-      } else {
-         return new ArrayList();
       }
+
+      return new ArrayList();
    }
 
    public void initFromShooterAngles(EntityLivingBase entity, ItemStack stack, float f, float f2) {
@@ -1025,7 +1020,6 @@ public class ProjectileSimulator implements MC {
    }
 
    public int simulateThrowableHitTick(int n, EntityLivingBase entity, AxisAlignedBB box) {
-
       for (int i = 0; i < n; i++) {
          this.prevPosX = this.posX;
          this.prevPosY = this.posY;
@@ -1095,7 +1089,6 @@ public class ProjectileSimulator implements MC {
    }
 
    public boolean willFishingHookHitTarget(int n, EntityLivingBase entity, AxisAlignedBB box) {
-
       for (int i = 0; i < n; i++) {
          this.handleWaterMovement();
          if (this.inGround) {
@@ -1219,11 +1212,11 @@ public class ProjectileSimulator implements MC {
          }
 
          Entity entity = null;
-         List list2 = mc.theWorld.getEntitiesWithinAABBExcludingEntity(this.throwableEntity, this.boundingBox.addCoord(this.motionX, this.motionY, this.motionZ).expand(1.0, 1.0, 1.0));
+         List<Entity> list2 = mc.theWorld.getEntitiesWithinAABBExcludingEntity(this.throwableEntity, this.boundingBox.addCoord(this.motionX, this.motionY, this.motionZ).expand(1.0, 1.0, 1.0));
          double d = 0.0;
          Object obj = this.throwableEntity == null ? mc.thePlayer : this.throwableEntity.getThrower();
          if (obj != null) {
-            for (Entity entity2 : (Iterable<Entity>)(list2)) {
+            for (Entity entity2 : list2) {
                if (entity2.canBeCollidedWith() && (entity2 != obj || this.ticksInAir >= 5)) {
                   float f = 0.3F;
                   MovingObjectPosition hit2 = entity2.getEntityBoundingBox().expand((double)f, (double)f, (double)f).calculateIntercept(vec, vec2);
@@ -1285,9 +1278,9 @@ public class ProjectileSimulator implements MC {
       Item item = stack.getItem();
       if (item.equals(Items.experience_bottle)) {
          return 0.07F;
-      } else {
-         return item.equals(Items.potionitem) && ItemPotion.isSplash(stack.getMetadata()) ? 0.05F : 0.03F;
       }
+
+      return item.equals(Items.potionitem) && ItemPotion.isSplash(stack.getMetadata()) ? 0.05F : 0.03F;
    }
 
    private void updateBoundingBoxBounds(double d, double d2, double d3) {
@@ -1304,8 +1297,4 @@ public class ProjectileSimulator implements MC {
    public double vectorLength(double d, double d2, double d3) {
       return (double)MathHelper.sqrt_double(d * d + d2 * d2 + d3 * d3);
    }
-
-
-
-
 }

@@ -1,15 +1,14 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum FastUseItemOption implements SelectableOption {
    FOOD("Food"),
    BOW("Bow"),
    OTHER("Other");
 
-private String name;
+   private String name;
    private boolean selected = true;
-private FastUseItemOption(String str) {
+   private FastUseItemOption(String str) {
       this.name = str;
    }
 

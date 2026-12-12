@@ -49,6 +49,4 @@ public class AbstractMainMenuScreen extends AugustusGuiScreen {
    public static GuiScreen createMainMenuScreen() {
       return (GuiScreen)(Augustus.getInstance().getModuleManager().clientSettings.sideMainMenu.getValue() ? new SideMainMenuScreen() : new ClassicMainMenuScreen());
    }
-
-
 }

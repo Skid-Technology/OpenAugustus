@@ -9,7 +9,6 @@ public class TrustedHostWhitelist {
    private static Set thirdPartyHosts;
 
    static {
-
       officialHosts = new HashSet();
       thirdPartyHosts = new HashSet();
       officialHosts.add("https://cl.cosmeticsmod.com/");
@@ -45,7 +44,4 @@ public class TrustedHostWhitelist {
 
       return false;
    }
-
-
-
 }

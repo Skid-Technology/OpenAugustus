@@ -10,7 +10,7 @@ public class NoBob extends Module implements UpdateListener {
    public final StringValue mode;
 
    public NoBob() {
-       super("NoBob", "KeinBob", new Color(121, 232, 163), Categorys.RENDER);
+      super("NoBob", "KeinBob", new Color(121, 232, 163), Categorys.RENDER);
       this.mode = new StringValue(this, "Mode", "Normal", new String[]{"Normal", "NoScreenBobbing"});
    }
 
@@ -29,5 +29,4 @@ public class NoBob extends Module implements UpdateListener {
          mc.thePlayer.distanceWalkedModified = 0.0F;
       }
    }
-
 }

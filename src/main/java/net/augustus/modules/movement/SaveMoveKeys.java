@@ -19,7 +19,7 @@ public class SaveMoveKeys extends Module implements PacketListener {
    private final RandomizedRangeSettings loadKeyDelay;
 
    public SaveMoveKeys() {
-       super("SaveMoveKeys", "SchlüsselSpeicherung", new Color(235, 64, 52), Categorys.MOVEMENT);
+      super("SaveMoveKeys", "SchlüsselSpeicherung", new Color(235, 64, 52), Categorys.MOVEMENT);
       this.savedKeyStates = new HashMap();
       this.ticksSinceGuiClose = 0;
       this.loadKeyDelay = (new RandomizedRangeSettings(this, "LoadKeyDelay", 1.0, 3.0, 0.0, 5.0, 0)).withoutNotInARow();
@@ -79,5 +79,4 @@ public class SaveMoveKeys extends Module implements PacketListener {
          this.savedKeyStates.clear();
       }
    }
-
 }

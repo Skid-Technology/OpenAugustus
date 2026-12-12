@@ -109,7 +109,7 @@ public class MotionModifierRuleSettings {
    }
 
    public MotionModifierRuleSettings(Module module, String str, SettingGroup doubleValue, double d) {
-       super();
+      super();
       this.editSpeedInAir = null;
       this.selfDamageMode = (StringValue)new StringValue(
          module, str + "SelfDamageMode", "None", new String[]{"None", "Motion", "Packet1", "Packet2", "Custom", "Fake", "SetPosition", "3Jump"}, doubleValue
@@ -159,11 +159,9 @@ public class MotionModifierRuleSettings {
    }
 
    public MotionModifierRuleSettings(Module module, String str, SettingGroup doubleValue) {
-       super();
+      super();
       this.editSpeedInAir = null;
-      RangeSetting rangeSetting = new RangeSetting(module, str + "ResetTicksAt", 0.0, 59.0, 0.0, 59.0, 0, doubleValue);
-      String str2 = "ResetTicksTo";
-      this.resetTicksAt = rangeSetting.withBoundNames("ResetTicksFrom", str2);
+      this.resetTicksAt = new RangeSetting(module, str + "ResetTicksAt", 0.0, 59.0, 0.0, 59.0, 0, doubleValue).withBoundNames("ResetTicksFrom", "ResetTicksTo");
       this.resetAtOppositeState = (BooleanValue)new BooleanValue(module, str + "ResetAtOppositeState", true, doubleValue).withDisplayName("ResetAtOppositeState");
    }
 
@@ -172,7 +170,7 @@ public class MotionModifierRuleSettings {
    }
 
    public MotionModifierRuleSettings(Module module, String str, SettingGroup doubleValue, boolean flag) {
-       super();
+      super();
       this.editSpeedInAir = null;
       this.editTick = (BooleanValue)new BooleanValue(module, str + "EditTick", false, doubleValue).withDisplayName("EditTick");
       this.notWhileKB = (BooleanValue)((BooleanValue)new BooleanValue(module, str + "NotWhileKB", false, doubleValue).withDisplayName("NotWhileKB")).withVisibility(() -> this.isNotWhileKBVisible());
@@ -198,44 +196,28 @@ public class MotionModifierRuleSettings {
       booleanValue12 = new BooleanValue(module, str + "EditStaticY", false, doubleValue);
       booleanValue12 = (BooleanValue)booleanValue12.withDisplayName("EditStaticY");
       this.editStaticY = (BooleanValue)booleanValue12.withVisibility(() -> this.isEditStaticYVisible());
-      RangeSetting rangeSetting = new RangeSetting(module, str + "StaticY", 0.42, 0.42, 0.0, 1.0, 4, doubleValue);
-      String str10 = "MaxStaticY";
-      this.staticY = rangeSetting.withBoundNames("MinStaticY", str10).visibleWhen(() -> this.isStaticYRangeVisible());
+      this.staticY = new RangeSetting(module, str + "StaticY", 0.42, 0.42, 0.0, 1.0, 4, doubleValue).withBoundNames("MinStaticY", "MaxStaticY").visibleWhen(() -> this.isStaticYRangeVisible());
       this.editStaticXZ = (BooleanValue)((BooleanValue)new BooleanValue(module, str + "EditStaticXZ", false, doubleValue).withDisplayName("EditStaticXZ")).withVisibility(() -> this.isEditStaticXZVisible());
-      RangeSetting rangeSetting3 = new RangeSetting(module, str + "StaticXZ", 0.2, 0.2, 0.0, 1.0, 4, doubleValue);
-      String str13 = "MaxStaticXZ";
-      this.staticXZ = rangeSetting3.withBoundNames("MinStaticXZ", str13).visibleWhen(() -> this.isStaticXZRangeVisible());
+      this.staticXZ = new RangeSetting(module, str + "StaticXZ", 0.2, 0.2, 0.0, 1.0, 4, doubleValue).withBoundNames("MinStaticXZ", "MaxStaticXZ").visibleWhen(() -> this.isStaticXZRangeVisible());
       this.editAddY = (BooleanValue)((BooleanValue)new BooleanValue(module, str + "EditAddY", false, doubleValue).withDisplayName("EditAddY")).withVisibility(() -> this.isEditAddYVisible());
-      RangeSetting rangeSetting5 = new RangeSetting(module, str + "AddY", 0.02, 0.02, -1.0, 1.0, 4, doubleValue);
-      String str16 = "MaxAddY";
-      this.addY = rangeSetting5.withBoundNames("MinAddY", str16).visibleWhen(() -> this.isAddYRangeVisible());
+      this.addY = new RangeSetting(module, str + "AddY", 0.02, 0.02, -1.0, 1.0, 4, doubleValue).withBoundNames("MinAddY", "MaxAddY").visibleWhen(() -> this.isAddYRangeVisible());
       this.editAddXZ = (BooleanValue)((BooleanValue)new BooleanValue(module, str + "EditAddXZ", false, doubleValue).withDisplayName("EditAddXZ")).withVisibility(() -> this.isEditAddXZVisible());
-      RangeSetting rangeSetting7 = new RangeSetting(module, str + "AddXZ", 0.02, 0.02, -1.0, 1.0, 4, doubleValue);
-      String str19 = "MaxAddXZ";
-      this.addXZ = rangeSetting7.withBoundNames("MinAddXZ", str19).visibleWhen(() -> this.isAddXZRangeVisible());
+      this.addXZ = new RangeSetting(module, str + "AddXZ", 0.02, 0.02, -1.0, 1.0, 4, doubleValue).withBoundNames("MinAddXZ", "MaxAddXZ").visibleWhen(() -> this.isAddXZRangeVisible());
       BooleanValue booleanValue20 = (BooleanValue)new BooleanValue(module, str + "EditMultiplyY", false, doubleValue).withDisplayName("EditMultiplyY");
       SettingVisibilityCondition condition15 = () -> {
          return this.editTick.getValue();
       };
       this.editMultiplyY = (BooleanValue)booleanValue20.withVisibility(condition15);
-      RangeSetting rangeSetting9 = new RangeSetting(module, str + "MultiplyY", 1.1, 1.1, 0.0, 2.0, 4, doubleValue);
-      String str22 = "MaxMultiplyY";
-      this.multiplyY = rangeSetting9.withBoundNames("MinMultiplyY", str22).visibleWhen(() -> this.isMultiplyYRangeVisible());
+      this.multiplyY = new RangeSetting(module, str + "MultiplyY", 1.1, 1.1, 0.0, 2.0, 4, doubleValue).withBoundNames("MinMultiplyY", "MaxMultiplyY").visibleWhen(() -> this.isMultiplyYRangeVisible());
       this.editMultiplyXZ = (BooleanValue)((BooleanValue)new BooleanValue(module, str + "EditMultiplyXZ", false, doubleValue).withDisplayName("EditMultiplyXZ")).withVisibility(() -> this.isEditMultiplyXZVisible());
-      RangeSetting rangeSetting11 = new RangeSetting(module, str + "MultiplyXZ", 1.1, 1.1, 0.0, 2.0, 4, doubleValue);
-      String str25 = "MaxMultiplyXZ";
-      this.multiplyXZ = rangeSetting11.withBoundNames("MinMultiplyXZ", str25).visibleWhen(() -> this.isMultiplyXZRangeVisible());
+      this.multiplyXZ = new RangeSetting(module, str + "MultiplyXZ", 1.1, 1.1, 0.0, 2.0, 4, doubleValue).withBoundNames("MinMultiplyXZ", "MaxMultiplyXZ").visibleWhen(() -> this.isMultiplyXZRangeVisible());
       if (flag) {
          this.editSpeedInAir = (BooleanValue)((BooleanValue)new BooleanValue(module, str + "EditSpeedInAir", false, doubleValue).withDisplayName("EditSpeedInAir")).withVisibility(() -> this.isEditSpeedInAirVisible());
-         RangeSetting rangeSetting13 = new RangeSetting(module, str + "SpeedInAir", 0.02, 0.02, 0.0, 1.0, 6, doubleValue);
-         String str28 = "MaxSpeedInAir";
-         this.speedInAir = rangeSetting13.withBoundNames("MinSpeedInAir", str28).visibleWhen(() -> this.isSpeedInAirRangeVisible());
+         this.speedInAir = new RangeSetting(module, str + "SpeedInAir", 0.02, 0.02, 0.0, 1.0, 6, doubleValue).withBoundNames("MinSpeedInAir", "MaxSpeedInAir").visibleWhen(() -> this.isSpeedInAirRangeVisible());
       }
 
       this.editTimerSpeed = (BooleanValue)((BooleanValue)new BooleanValue(module, str + "EditTimerSpeed", false, doubleValue).withDisplayName("EditTimerSpeed")).withVisibility(() -> this.isEditTimerSpeedVisible());
-      RangeSetting rangeSetting15 = new RangeSetting(module, str + "TimerSpeed", 1.0, 1.0, 0.1, 4.0, 4, doubleValue);
-      String str31 = "MaxTimerSpeed";
-      RangeSetting rangeSetting16 = rangeSetting15.withBoundNames("MinTimerSpeed", str31);
+      RangeSetting rangeSetting16 = new RangeSetting(module, str + "TimerSpeed", 1.0, 1.0, 0.1, 4.0, 4, doubleValue).withBoundNames("MinTimerSpeed", "MaxTimerSpeed");
       SettingVisibilityCondition condition22 = () -> {
          return this.editTick.getValue() && this.editTimerSpeed.getValue();
       };
@@ -306,5 +288,4 @@ public class MotionModifierRuleSettings {
    private boolean isStaticYRangeVisible() {
       return this.editStaticY.getValue() && this.editTick.getValue();
    }
-
 }

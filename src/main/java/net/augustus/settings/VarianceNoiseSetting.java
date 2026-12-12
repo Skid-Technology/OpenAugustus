@@ -24,7 +24,7 @@ public class VarianceNoiseSetting extends AbstractNoiseSetting {
    }
 
    public VarianceNoiseSetting(Module module, String str, SettingGroup doubleValue, boolean flag) {
-       super(module, str, doubleValue, flag);
+      super(module, str, doubleValue, flag);
       this.creationTrace = new Exception();
    }
 
@@ -33,7 +33,7 @@ public class VarianceNoiseSetting extends AbstractNoiseSetting {
    }
 
    public VarianceNoiseSetting(UNoise3SettingContext uNoise3SettingContext, boolean flag) {
-       super(uNoise3SettingContext.getModule(), uNoise3SettingContext.getParentGroup().getName() + "_noise", uNoise3SettingContext.getParentGroup(), flag);
+      super(uNoise3SettingContext.getModule(), uNoise3SettingContext.getParentGroup().getName() + "_noise", uNoise3SettingContext.getParentGroup(), flag);
       this.creationTrace = new Exception();
    }
 
@@ -43,7 +43,7 @@ public class VarianceNoiseSetting extends AbstractNoiseSetting {
    }
 
    public VarianceNoiseSetting(UNoise3SettingContext uNoise3SettingContext, String str, boolean flag) {
-       super(uNoise3SettingContext.getModule(), uNoise3SettingContext.getParentGroup().getName() + "_" + str, uNoise3SettingContext.getParentGroup(), flag);
+      super(uNoise3SettingContext.getModule(), uNoise3SettingContext.getParentGroup().getName() + "_" + str, uNoise3SettingContext.getParentGroup(), flag);
       this.creationTrace = new Exception();
    }
 
@@ -66,8 +66,7 @@ public class VarianceNoiseSetting extends AbstractNoiseSetting {
 
    @Override
    public double sample() {
-      float f = 0.0F;
-      return this.sampleWithOffset(this.normalized, f);
+      return this.sampleWithOffset(this.normalized, 0.0F);
    }
 
    public double sample(boolean flag) {
@@ -82,31 +81,29 @@ public class VarianceNoiseSetting extends AbstractNoiseSetting {
       if (this.strengthSetting == null && !flag) {
          this.creationTrace.printStackTrace();
          return 0.0;
-      } else {
-         double d = 0.0;
-         double d2 = 0.0;
-
-         for (NoiseLayerSetting noiseLayerSetting : (Iterable<NoiseLayerSetting>)(this.layers)) {
-            double effectiveStrength = noiseLayerSetting.getEffectiveStrength();
-            if (effectiveStrength != 0.0) {
-               float f2 = noiseLayerSetting.getPhaseOffset() + f;
-               d += noiseLayerSetting.sampleAt(f2) * effectiveStrength;
-               d2 += effectiveStrength;
-            }
-         }
-
-         if (d2 == 0.0) {
-            d2 = 1.0;
-         }
-
-         double d3 = d / d2;
-         if (!flag) {
-            d3 *= this.strengthSetting.getValue(true);
-         }
-
-         return d3;
       }
+
+      double d = 0.0;
+      double d2 = 0.0;
+
+      for (NoiseLayerSetting noiseLayerSetting : this.layers) {
+         double effectiveStrength = noiseLayerSetting.getEffectiveStrength();
+         if (effectiveStrength != 0.0) {
+            float f2 = noiseLayerSetting.getPhaseOffset() + f;
+            d += noiseLayerSetting.sampleAt(f2) * effectiveStrength;
+            d2 += effectiveStrength;
+         }
+      }
+
+      if (d2 == 0.0) {
+         d2 = 1.0;
+      }
+
+      double d3 = d / d2;
+      if (!flag) {
+         d3 *= this.strengthSetting.getValue(true);
+      }
+
+      return d3;
    }
-
-
 }

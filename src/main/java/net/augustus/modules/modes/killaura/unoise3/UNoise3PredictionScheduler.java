@@ -29,7 +29,7 @@ public class UNoise3PredictionScheduler {
    public int lookaheadEndTick;
 
    public UNoise3PredictionScheduler(UNoise3SettingContext uNoise3SettingContext2) {
-       super();
+      super();
       this.forceRecompute = false;
       this.uNoise3SettingContext = uNoise3SettingContext2;
       this.uNoise3MovementFilter = new UNoise3MovementFilter(uNoise3SettingContext2);
@@ -95,5 +95,4 @@ public class UNoise3PredictionScheduler {
    public void resetSnapshotTick(int n) {
       this.baseSnapshotTick = n - this.uNoise3timeoffset.nextInt(true);
    }
-
 }

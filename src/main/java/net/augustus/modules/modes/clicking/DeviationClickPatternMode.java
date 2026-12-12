@@ -20,11 +20,9 @@ public class DeviationClickPatternMode extends AbstractClickPatternMode {
    private long nextClickTimeMs;
 
    public DeviationClickPatternMode(Module module, SettingGroup doubleValue) {
-       super(module, doubleValue, "Deviation");
+      super(module, doubleValue, "Deviation");
       this.nextClickTimeMs = 0L;
-      RandomizedRangeSettings randomizedRangeSettings = (new RandomizedRangeSettings(module, "DeviationCPS", 13.0, 20.0, 0.0, 40.0, 0, doubleValue)).withoutNotInARow();
-      String str = "MaxCPS";
-      this.deviationCPS = (RandomizedRangeSettings)randomizedRangeSettings.withRangeNames("MinCPS", str).withVisibility(() -> this.isSelected());
+      this.deviationCPS = (RandomizedRangeSettings)(new RandomizedRangeSettings(module, "DeviationCPS", 13.0, 20.0, 0.0, 40.0, 0, doubleValue)).withoutNotInARow().withRangeNames("MinCPS", "MaxCPS").withVisibility(() -> this.isSelected());
       this.deviationDoubleClick = (BooleanValue)((BooleanValue)new BooleanValue(module, "DeviationDoubleClick", true, doubleValue).withDisplayName("DoubleClick")).withVisibility(() -> this.isSelected());
       this.deviationAirMultiplier = new DoubleValue(module, "DeviationAirMultiplier", 0.4, 0.0, 1.0, 2, doubleValue).named("AirMultiplier").visibleWhen(() -> this.isSelected());
    }
@@ -78,5 +76,4 @@ public class DeviationClickPatternMode extends AbstractClickPatternMode {
    public void resetNextClickTime() {
       this.nextClickTimeMs = System.currentTimeMillis() - (long)DefaultRandomGenerator.instance.nextInt((byte)0, (byte)45);
    }
-
 }

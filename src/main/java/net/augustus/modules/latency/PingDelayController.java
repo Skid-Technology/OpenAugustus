@@ -37,7 +37,7 @@ public class PingDelayController {
 
    public void updateAsync() {
       if (this.decelerating.get()) {
-         double d = (double)Math.max(this.pingDecelerationTime.getLastIntValue(), 1);
+         double d = Math.max(this.pingDecelerationTime.getLastIntValue(), 1);
          double d2 = MathHelper.clamp_double(d - (double)this.decelerationTimer.getTime(), 0.0, d) / d;
          double d3 = this.decelerationStartDelay.get() * d2;
          this.currentDelayMs.set(d3);
@@ -98,9 +98,9 @@ public class PingDelayController {
          this.currentDelayMs.set(0.0);
          this.resetAccelerationState();
          return -1;
-      } else {
-         return this.getCurrentDelayMs();
       }
+
+      return this.getCurrentDelayMs();
    }
 
    public double getConfiguredMaxDelay() {
@@ -108,7 +108,7 @@ public class PingDelayController {
    }
 
    public PingDelayController(Module module, String str, SettingGroup doubleValue) {
-       super();
+      super();
       this.accelerationRecalculateTimer = new TimeHelper();
       this.recalculateTimer = new TimeHelper();
       this.accelerationApplyTimer = new TimeHelper();
@@ -147,5 +147,4 @@ public class PingDelayController {
    private boolean isAccelerationRateVisible() {
       return !this.pingAccelerationMode.getSelectedValue().equals("Instant");
    }
-
 }

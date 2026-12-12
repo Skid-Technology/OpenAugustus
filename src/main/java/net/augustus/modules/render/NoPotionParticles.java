@@ -12,7 +12,7 @@ public class NoPotionParticles extends Module implements PotionParticleListener 
    private final StringValue particlesToRemoveFrom;
 
    public NoPotionParticles() {
-       super("NoPotionParticles", "KeineTränkePartikel", new Color(66, 245, 161), Categorys.RENDER);
+      super("NoPotionParticles", "KeineTränkePartikel", new Color(66, 245, 161), Categorys.RENDER);
       this.particlesToRemoveFrom = new StringValue(this, "Particles to remove from", "Myself", new String[]{"Myself", "OtherEntities", "AllEntities"});
    }
 
@@ -44,5 +44,4 @@ public class NoPotionParticles extends Module implements PotionParticleListener 
    private boolean isAllEntitiesMode() {
       return this.particlesToRemoveFrom.getSelectedValue().equals("AllEntities");
    }
-
 }

@@ -61,7 +61,4 @@ public class GeoAnimationEvent {
    public void setController(GeoAnimationController geoAnimationController) {
       this.controller = geoAnimationController;
    }
-
-
-
 }

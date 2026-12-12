@@ -37,7 +37,6 @@ public class EventSound extends AbstractEvent<SoundListener> {
       this.x = d;
    }
 
-
    public double getY() {
       return this.y;
    }

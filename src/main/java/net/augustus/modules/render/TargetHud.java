@@ -40,21 +40,15 @@ public class TargetHud extends Module implements RenderListener, TickListener {
    public Vec3 projectedTargetPos;
 
    public TargetHud() {
-       super("TargetHud", "Angriffszieloberfläche", new Color(50, 168, 158), Categorys.RENDER);
+      super("TargetHud", "Angriffszieloberfläche", new Color(50, 168, 158), Categorys.RENDER);
       BiFunction[] biFunctions = new BiFunction[]{
          MinecraftTargetHudMode.factory(), ModernTargetHudMode.factory(), LiquidGlassTargetHudMode.factory()
       };
       this.modes = new ModeSetting(this, "Modes", "LiquidGlass", biFunctions);
       this.healthMode = new StringValue(this, "HealthMode", "Entity", new String[]{"Entity", "Scoreboard", "NameTags"});
       this.trackEntity = new BooleanValue(this, "TrackEntity", true);
-      DoubleValue trackYSetting = new DoubleValue(this, "TrackY", 0.0, -2.0, 2.0, 2);
-      BooleanValue trackEntity2 = this.trackEntity;
-      BooleanValue booleanValue = trackEntity2;
-      this.trackY = trackYSetting.visibleWhen(() -> booleanValue.getValue());
-      DoubleValue trackXSetting = new DoubleValue(this, "TrackX", 0.0, -200.0, 200.0, 2);
-      trackEntity2 = this.trackEntity;
-      BooleanValue booleanValue2 = trackEntity2;
-      this.trackX = trackXSetting.visibleWhen(() -> booleanValue2.getValue());
+      this.trackY = new DoubleValue(this, "TrackY", 0.0, -2.0, 2.0, 2).visibleWhen(this.trackEntity::getValue);
+      this.trackX = new DoubleValue(this, "TrackX", 0.0, -200.0, 200.0, 2).visibleWhen(this.trackEntity::getValue);
       this.xCoord = new DoubleValue(this, "XCoord", 60.0, 0.0, 100.0, 2).visibleWhen(() -> this.isXCoordVisible());
       this.yCoord = new DoubleValue(this, "YCoord", 50.0, 0.0, 100.0, 2).visibleWhen(() -> this.isYCoordVisible());
       this.toggleAnimationMode = new StringValue(this, "ToggleAnimation", "easeOutBack", AnimationUtil.getEasingNames(true));
@@ -131,11 +125,13 @@ public class TargetHud extends Module implements RenderListener, TickListener {
    private AbstractClientPlayer getActiveTarget() {
       if (ClientManagers.moduleManager.killAura.target instanceof AbstractClientPlayer) {
          return (AbstractClientPlayer)ClientManagers.moduleManager.killAura.target;
-      } else if (ClientManagers.moduleManager.aimBot.target instanceof AbstractClientPlayer) {
-         return (AbstractClientPlayer)ClientManagers.moduleManager.aimBot.target;
-      } else {
-         return ClientManagers.moduleManager.aimAssist.target instanceof AbstractClientPlayer ? (AbstractClientPlayer)ClientManagers.moduleManager.aimAssist.target : null;
       }
+
+      if (ClientManagers.moduleManager.aimBot.target instanceof AbstractClientPlayer) {
+         return (AbstractClientPlayer)ClientManagers.moduleManager.aimBot.target;
+      }
+
+      return ClientManagers.moduleManager.aimAssist.target instanceof AbstractClientPlayer ? (AbstractClientPlayer)ClientManagers.moduleManager.aimAssist.target : null;
    }
 
    private boolean isAnimationTimeVisible() {
@@ -149,5 +145,4 @@ public class TargetHud extends Module implements RenderListener, TickListener {
    private boolean isXCoordVisible() {
       return !this.trackEntity.getValue();
    }
-
 }

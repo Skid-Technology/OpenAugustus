@@ -90,7 +90,6 @@ public class CosmeticsDebugConsole extends JFrame {
    }
 
    private static void createAndShowConsole() {
-
       try {
          UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
          instance = new CosmeticsDebugConsole();
@@ -108,5 +107,4 @@ public class CosmeticsDebugConsole extends JFrame {
          MoreCosmeticsCore.logError(e2);
       }
    }
-
 }

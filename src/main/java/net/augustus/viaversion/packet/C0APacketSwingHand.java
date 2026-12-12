@@ -39,7 +39,4 @@ public class C0APacketSwingHand implements Packet {
    public void writePacketData(PacketBuffer buf) throws IOException {
       buf.writeEnumValue(this.hand);
    }
-
-
-
 }

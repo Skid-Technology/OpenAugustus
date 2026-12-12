@@ -38,7 +38,7 @@ public class Jesus extends Module implements TickListener, LiquidJumpListener {
    public final DoubleValue customLavaUpMotionValue;
 
    public Jesus() {
-       super("Jesus", "JesusChristus", new Color(39, 103, 146), Categorys.MOVEMENT);
+      super("Jesus", "JesusChristus", new Color(39, 103, 146), Categorys.MOVEMENT);
       BiFunction[] biFunctions = new BiFunction[]{
          (obj, obj2) -> new SolidJesusMode((Jesus)obj, (SettingGroup)obj2),
          (obj3, obj4) -> new SpeedJesusMode((Jesus)obj3, (SettingGroup)obj4),
@@ -67,9 +67,7 @@ public class Jesus extends Module implements TickListener, LiquidJumpListener {
       this.customWaterUpMotion = (BooleanValue)booleanValue.withVisibility(condition);
       this.customWaterUpMotionValue = new DoubleValue(this, "CustomWaterUpMotionValue", 0.042, 0.03, 0.15, 5).visibleWhen(() -> this.isCustomWaterMotionValueVisible());
       this.customLavaUpMotion = new BooleanValue(this, "CustomLavaUpMotion", false);
-      DoubleValue customLavaUpMotionValue2 = new DoubleValue(this, "CustomLavaUpMotionValue", 0.042, 0.03, 0.15, 5);
-      BooleanValue customLavaUpMotion2 = this.customLavaUpMotion;
-      this.customLavaUpMotionValue = customLavaUpMotionValue2.visibleWhen(() -> customLavaUpMotion2.getValue());
+      this.customLavaUpMotionValue = new DoubleValue(this, "CustomLavaUpMotionValue", 0.042, 0.03, 0.15, 5).visibleWhen(this.customLavaUpMotion::getValue);
    }
 
    @Override
@@ -125,6 +123,4 @@ public class Jesus extends Module implements TickListener, LiquidJumpListener {
    private boolean isCustomWaterMotionValueVisible() {
       return this.customWaterUpMotion.getValue() && this.customWaterUpMotion.isVisible();
    }
-
-
 }

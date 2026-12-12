@@ -12,7 +12,7 @@ public class FakeGamemode extends Module implements TickListener {
    private StringValue gamemode;
 
    public FakeGamemode() {
-       super("FakeGamemode", "UnechterSpielmodus", new Color(243, 245, 152), Categorys.MISC);
+      super("FakeGamemode", "UnechterSpielmodus", new Color(243, 245, 152), Categorys.MISC);
       this.previousGameType = WorldSettings.GameType.SURVIVAL;
       this.gamemode = (StringValue)(new StringValue(this, "Gamemode", "Creative", new String[]{"Survival", "Creative", "Adventure", "Spectator"}))
          .markVisualOnly();
@@ -54,5 +54,4 @@ public class FakeGamemode extends Module implements TickListener {
 
       mc.playerController.setGameType(gameType);
    }
-
 }

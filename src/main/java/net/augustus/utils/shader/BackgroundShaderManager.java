@@ -37,25 +37,25 @@ public class BackgroundShaderManager {
          InputStream resourceAsStream = BlockStateHelper.class.getClassLoader().getResourceAsStream(str);
          if (resourceAsStream == null) {
             throw new IllegalArgumentException("The embedded resource '" + str + "' cannot be found in client");
-         } else {
-            File file = new File(str);
-            File file2 = new File(ClientFileUtil.WORKING_DIR + str2 + "/" + file.getName());
-            if (!file2.getParentFile().exists()) {
-               try {
-                  Files.createDirectories(file2.getParentFile().toPath());
-               } catch (IOException e) {
-                  e.printStackTrace();
-               }
-            }
+         }
 
+         File file = new File(str);
+         File file2 = new File(ClientFileUtil.WORKING_DIR + str2 + "/" + file.getName());
+         if (!file2.getParentFile().exists()) {
             try {
-               if (!file2.exists() || flag) {
-                  FileUtils.copyInputStreamToFile(resourceAsStream, file2);
-                  resourceAsStream.close();
-               }
-            } catch (IOException e2) {
-               System.err.println(Level.SEVERE + "Could not save " + file2.getName() + " to " + file2.getAbsolutePath());
+               Files.createDirectories(file2.getParentFile().toPath());
+            } catch (IOException e) {
+               e.printStackTrace();
             }
+         }
+
+         try {
+            if (!file2.exists() || flag) {
+               FileUtils.copyInputStreamToFile(resourceAsStream, file2);
+               resourceAsStream.close();
+            }
+         } catch (IOException e2) {
+            System.err.println(Level.SEVERE + "Could not save " + file2.getName() + " to " + file2.getAbsolutePath());
          }
       } else {
          throw new IllegalArgumentException("ResourcePath cannot be null or empty");
@@ -82,7 +82,7 @@ public class BackgroundShaderManager {
    }
 
    public BackgroundShaderManager() {
-       super();
+      super();
       this.shadersByName = new HashMap();
       this.selectedShader = (StringProperty)((StringProperty)new StringProperty(ClientSettingsConfigFile.abstractFeature, "SelectedShader", "").withOnValueChanged(obj -> this.selectShader((String)obj))).withValueSupplier(() -> this.getCurrentShaderName());
       String str = Augustus.getInstance().getName().toLowerCase(Locale.ROOT);
@@ -492,5 +492,4 @@ public class BackgroundShaderManager {
       this.currentShader = backgroundShader2;
       this.sortedShaders = (List)this.shadersByName.values().stream().sorted(Comparator.comparing(obj2 -> ((BackgroundShader)obj2).getName())).collect(Collectors.toList());
    }
-
 }

@@ -46,5 +46,4 @@ public class UnlegitEdgeFastStopMode extends FastStopMode {
          this.safeWalkActive = false;
       }
    }
-
 }

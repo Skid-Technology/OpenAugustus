@@ -24,12 +24,12 @@ public class IntegerListSetting extends AbstractListSetting {
    }
 
    public IntegerListSetting(Module module, String str) {
-       super(module, str);
+      super(module, str);
       this.l = new IntegerListProperty(this, "L", Lists.newArrayList());
    }
 
    public IntegerListSetting(Module module, String str, List list) {
-       super(module, str);
+      super(module, str);
       this.l = new IntegerListProperty(this, "L", Lists.newArrayList());
       this.setList(list);
       this.l.setDefaultValue(list);

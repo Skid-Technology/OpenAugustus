@@ -40,7 +40,6 @@ public class EventSlowDown extends AbstractEvent<SlowDownListener> {
       return this.strafeMultiplier;
    }
 
-
    public static void reset(EventSlowDown event, float f, float f2) {
       event.reset(f, f2);
    }

@@ -18,7 +18,7 @@ public class BooleanValue extends Setting {
    private static final int TRUE_LABEL_WIDTH = 32;
 
    private BooleanValue(String str, Module module, SettingGroup doubleValue, boolean flag) {
-       super(module, doubleValue, str);
+      super(module, doubleValue, str);
       this.b = (BooleanProperty)new BooleanProperty(this, "B", false).withOnValueChanged(obj -> this.setValue((boolean)obj));
       this.labelWidth = -1;
       BooleanProperty booleanProperty2 = this.b;
@@ -40,14 +40,14 @@ public class BooleanValue extends Setting {
 
       if (flag) {
          int colorInt = ClientManagers.moduleManager.clickGui.textColor.getColorInt((byte)0);
-         double d = (double)n3;
+         double d = n3;
          customFontUtil.drawString(str, d, (double)n4, colorInt);
          String str2 = String.valueOf(this.getValue());
          float f = this.getValue() ? 32.0F : 40.0F;
          GlStateManager.enableBlend();
          GlStateManager.tryBlendFuncSeparate(770, 771, 1, 771);
          d = (double)(n3 + this.labelWidth);
-         double d4 = (double)n4;
+         double d4 = n4;
          int n7;
          if (this.getValue()) {
             n7 = ClientManagers.moduleManager.clickGui.enabledColor.getColorInt((byte)0);
@@ -76,15 +76,15 @@ public class BooleanValue extends Setting {
    }
 
    public BooleanValue(Module module, String str, boolean flag, SettingGroup doubleValue) {
-       this(str, module, doubleValue, flag);
+      this(str, module, doubleValue, flag);
    }
 
    public BooleanValue(Module module, String str, boolean flag) {
-       this(str, module, null, flag);
+      this(str, module, null, flag);
    }
 
    public BooleanValue(String str, boolean flag) {
-       this(str, null, null, flag);
+      this(str, null, null, flag);
    }
 
    @Override
@@ -100,9 +100,9 @@ public class BooleanValue extends Setting {
          && RenderUtil.isHovered((float)(this.renderX + this.labelWidth - 8), (float)(this.renderY - 4), 60.0F, (float)((int)this.renderFont.getFontHeight() + 5), mouseX, mouseY)) {
          this.setValue(!this.getValue());
          return true;
-      } else {
-         return false;
       }
+
+      return false;
    }
 
    public void setValue(boolean value) {
@@ -124,5 +124,4 @@ public class BooleanValue extends Setting {
    public void randomize() {
       this.setValue(ThreadLocalRandom.current().nextBoolean());
    }
-
 }

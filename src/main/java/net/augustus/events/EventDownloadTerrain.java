@@ -10,5 +10,4 @@ public class EventDownloadTerrain extends AbstractEvent<DownloadTerrainListener>
    public void call(DownloadTerrainListener listener) {
       listener.onDownloadTerrain();
    }
-
 }

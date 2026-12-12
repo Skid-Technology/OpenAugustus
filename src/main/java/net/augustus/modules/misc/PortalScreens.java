@@ -9,7 +9,7 @@ public class PortalScreens extends Module {
    public BooleanValue inventories;
 
    public PortalScreens() {
-       super("PortalScreens", "PortalBildschirme", Color.MAGENTA, Categorys.MISC);
+      super("PortalScreens", "PortalBildschirme", Color.MAGENTA, Categorys.MISC);
       this.inventories = (BooleanValue)(new BooleanValue(this, "Inventories", false)).markVisualOnly();
    }
 

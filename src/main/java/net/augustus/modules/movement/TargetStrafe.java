@@ -42,7 +42,7 @@ public class TargetStrafe extends Module implements MoveListener, MoveInputListe
    private int previousThirdPersonView;
 
    public TargetStrafe() {
-       super("TargetStrafe", "Zielbeschuss", new Color(52, 0, 194), Categorys.MOVEMENT);
+      super("TargetStrafe", "Zielbeschuss", new Color(52, 0, 194), Categorys.MOVEMENT);
       this.conditionsToTargetStrafe = new StringValue(
          this,
          "ConditionsToTargetStrafe",
@@ -164,7 +164,7 @@ public class TargetStrafe extends Module implements MoveListener, MoveInputListe
             RotationUtil rotationUtil = new RotationUtil();
             float rotationPitch = mc.thePlayer.rotationPitch;
             float rotationYaw = mc.thePlayer.rotationYaw;
-            double yaw = (double)rotationUtil.faceEntityEyes(this.target, rotationYaw, rotationPitch, false).yaw;
+            double yaw = rotationUtil.faceEntityEyes(this.target, rotationYaw, rotationPitch, false).yaw;
             yaw += (double)((this.strafeLeft ? -1 : 1) * 45);
             double d = Math.toRadians(yaw);
             double d2 = this.target.posX + Math.sin(d) * value;
@@ -207,5 +207,4 @@ public class TargetStrafe extends Module implements MoveListener, MoveInputListe
          this.active = false;
       }
    }
-
 }

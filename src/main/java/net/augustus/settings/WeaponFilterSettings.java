@@ -44,35 +44,39 @@ public class WeaponFilterSettings extends SettingComposite {
    }
 
    public WeaponFilterSettings(Module module, SettingGroup doubleValue) {
-       super();
+      super();
       this.initOptions(module, "Weapons", doubleValue);
    }
 
    public WeaponFilterSettings(Module module) {
-       super();
+      super();
       this.initOptions(module, "Weapons", (SettingGroup)null);
    }
 
    public WeaponFilterSettings(Module module, String str) {
-       super();
+      super();
       this.initOptions(module, str, (SettingGroup)null);
    }
 
    public boolean isItemAllowed(ItemStack stack) {
       if (stack == null) {
          return this.fistsOption.isSelected();
-      } else {
-         Item item = stack.getItem();
-         if (item instanceof ItemSword) {
-            return this.swordsOption.isSelected();
-         } else if (item instanceof ItemAxe) {
-            return this.axesOption.isSelected();
-         } else if (item.equals(Items.stick)) {
-            return this.sticksOption.isSelected();
-         } else {
-            return item instanceof ItemFishingRod ? this.rodsOption.isSelected() : this.restOption.isSelected();
-         }
       }
+
+      Item item = stack.getItem();
+      if (item instanceof ItemSword) {
+         return this.swordsOption.isSelected();
+      }
+
+      if (item instanceof ItemAxe) {
+         return this.axesOption.isSelected();
+      }
+
+      if (item.equals(Items.stick)) {
+         return this.sticksOption.isSelected();
+      }
+
+      return item instanceof ItemFishingRod ? this.rodsOption.isSelected() : this.restOption.isSelected();
    }
 
    public boolean isHeldItemAllowed() {
@@ -80,7 +84,7 @@ public class WeaponFilterSettings extends SettingComposite {
    }
 
    public WeaponFilterSettings(Module module, String str, SettingGroup doubleValue) {
-       super();
+      super();
       this.initOptions(module, str, doubleValue);
    }
 
@@ -102,6 +106,4 @@ public class WeaponFilterSettings extends SettingComposite {
          this.registerNamedSetting("", multiOptionSetting4);
       }
    }
-
-
 }

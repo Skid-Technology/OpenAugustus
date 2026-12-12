@@ -46,12 +46,9 @@ public class FastBreak extends Module implements PacketListener {
    private boolean startedBreakingBlock;
 
    public FastBreak() {
-       super("FastBreak", "Schnellbruch", new Color(52, 152, 219), Categorys.WORLD);
+      super("FastBreak", "Schnellbruch", new Color(52, 152, 219), Categorys.WORLD);
       this.customBlockHitDelay = (BooleanValue)new BooleanValue(this, "CustomBlockHitDelay", false).withDisplayName("CustomBlockBreakDelay");
-      DoubleValue blockHitDelaySetting = new DoubleValue(this, "BlockHitDelay", 0.0, 0.0, 5.0, 0);
-      BooleanValue customBlockHitDelay2 = this.customBlockHitDelay;
-      BooleanValue booleanValue2 = customBlockHitDelay2;
-      this.blockHitDelay = blockHitDelaySetting.visibleWhen(() -> booleanValue2.getValue()).named("BlockBreakDelay");
+      this.blockHitDelay = new DoubleValue(this, "BlockHitDelay", 0.0, 0.0, 5.0, 0).visibleWhen(this.customBlockHitDelay::getValue).named("BlockBreakDelay");
       this.ignoreMiningFatigue = new BooleanValue(this, "IgnoreMiningFatigue", false);
       this.onlyWhenBlink = new BooleanValue(this, "OnlyWhenBlink", false);
       this.ignoreBeds = new BooleanValue(this, "IgnoreBeds", false);
@@ -59,9 +56,7 @@ public class FastBreak extends Module implements PacketListener {
       this.mode = new StringValue(this, "Mode", "Simple", new String[]{"Simple", "Expert"});
       this.simpleSettings = new SettingGroup(this, "SimpleSettings", true).visibleWhen(() -> this.isSimpleMode());
       this.customInAirMultiplier = new BooleanValue(this, "CustomInAirMultiplier", false, this.simpleSettings);
-      DoubleValue inAirMultiplierSetting = new DoubleValue(this, "InAirMultiplier", 0.2, 0.0, 1.0, 2, this.simpleSettings);
-      BooleanValue customInAirMultiplier2 = this.customInAirMultiplier;
-      this.inAirMultiplier = inAirMultiplierSetting.visibleWhen(() -> customInAirMultiplier2.getValue());
+      this.inAirMultiplier = new DoubleValue(this, "InAirMultiplier", 0.2, 0.0, 1.0, 2, this.simpleSettings).visibleWhen(this.customInAirMultiplier::getValue);
       this.multiplier = new DoubleValue(this, "Multiplier", 1.0, 1.0, 2.0, 2, this.simpleSettings);
       this.artificialMiningSpeedEffect = new DoubleValue(this, "ArtificialMiningSpeedEffect", 0.0, 0.0, 3.0, 0, this.simpleSettings);
       this.instant = new BooleanValue(this, "Instant", false, this.simpleSettings);
@@ -77,8 +72,7 @@ public class FastBreak extends Module implements PacketListener {
          SettingVisibilityCondition condition4 = () -> {
             return this.mode.getSelectedValue().equals("Expert");
          };
-         String str3 = "";
-         ((FastBreakBlockOption)obj).initSettings(str3, mode2, (SettingGroup)null, condition4);
+         ((FastBreakBlockOption)obj).initSettings("", mode2, (SettingGroup)null, condition4);
       });
       Item[] items = new Item[]{
          Items.wooden_pickaxe,
@@ -99,10 +93,7 @@ public class FastBreak extends Module implements PacketListener {
          Items.shears
       };
       this.dedicatedItemHandling = new BooleanValue(this, "DedicatedItemHandling", false);
-      SettingGroup dedicatedItemsGroup = new SettingGroup(this, "DedicatedItems", true);
-      customBlockHitDelay2 = this.dedicatedItemHandling;
-      BooleanValue booleanValue4 = customBlockHitDelay2;
-      this.dedicatedItems = dedicatedItemsGroup.visibleWhen(() -> booleanValue4.getValue());
+      this.dedicatedItems = new SettingGroup(this, "DedicatedItems", true).visibleWhen(this.dedicatedItemHandling::getValue);
 
       for (Item item : items) {
          String resourcePath = ((ResourceLocation)Item.itemRegistry.getNameForObject(item)).getResourcePath();
@@ -116,7 +107,6 @@ public class FastBreak extends Module implements PacketListener {
    }
 
    private void populateBlockOptions(HashMap map) {
-
       for (ResourceLocation location : (Iterable<ResourceLocation>)(Block.blockRegistry.getKeys())) {
          String resourcePath = location.getResourcePath();
          map.put(Block.getBlockFromName(resourcePath), new FastBreakBlockOption(this, this, resourcePath));
@@ -189,9 +179,9 @@ public class FastBreak extends Module implements PacketListener {
 
          FastBreakBlockOption blockOption = this.getBlockOption(block);
          return blockOption != null && FastBreakBlockOption.isOptionSelected(blockOption);
-      } else {
-         return false;
       }
+
+      return false;
    }
 
    private FastBreakBlockOption getBlockOption(Block block) {
@@ -252,9 +242,4 @@ public class FastBreak extends Module implements PacketListener {
    public static BooleanValue accessDedicatedItemHandlingSetting(FastBreak fastBreak) {
       return fastBreak.dedicatedItemHandling;
    }
-
-
-
-
-
 }

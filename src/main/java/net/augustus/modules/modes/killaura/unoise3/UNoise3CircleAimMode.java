@@ -15,7 +15,7 @@ public class UNoise3CircleAimMode extends UNoise3AimMode {
    public IntervalNoiseSetting angleChange;
    public VarianceNoiseSetting center;
    private static long SHARED_SEED = ThreadLocalRandom.current().nextLong();
-   private static ArrayList INSTANCES = new ArrayList();
+   private static ArrayList<UNoise3CircleAimMode> INSTANCES = new ArrayList<>();
 
    public static void clearInstances() {
       INSTANCES.clear();
@@ -31,49 +31,37 @@ public class UNoise3CircleAimMode extends UNoise3AimMode {
    }
 
    public UNoise3CircleAimMode(UNoise3SettingContext uNoise3SettingContext2, boolean flag) {
-       super(uNoise3SettingContext2, "Circle", UNoise3AimConstraintType.SURFACE_LIMITER, true, flag);
+      super(uNoise3SettingContext2, "Circle", UNoise3AimConstraintType.SURFACE_LIMITER, true, flag);
       INSTANCES.add(this);
       this.radius = new IntervalNoiseSetting(uNoise3SettingContext2.getModule(), this.getSettingsGroup().getName() + "_radius", this.getSettingsGroup(), false).named("Radius");
-      double d = 0.4;
-      double d2 = 0.15;
-      double d3 = 0.5;
-      double d4 = 0.01;
-      this.radius.withInterval(d4, d3, d2, d, (byte)2);
+      this.radius.withInterval(0.01, 0.5, 0.15, 0.4, (byte)2);
       this.radius.addDefaultLayer();
       this.angleChange = new IntervalNoiseSetting(uNoise3SettingContext2.getModule(), this.getSettingsGroup().getName() + "_angleChange", this.getSettingsGroup(), false).named("Angle rate of change");
-      double d5 = 0.4;
-      double d6 = 0.2;
-      double d7 = 180.0;
-      double d8 = 0.01;
-      this.angleChange.withInterval(d8, d7, d6, d5, (byte)2);
+      this.angleChange.withInterval(0.01, 180.0, 0.2, 0.4, (byte)2);
       this.angleChange.addDefaultLayer();
       this.center = new VarianceNoiseSetting(uNoise3SettingContext2.getModule(), this.getSettingsGroup().getName() + "_center", this.getSettingsGroup(), false).named("Center");
-      double d9 = 100.0;
-      double d10 = 0.0;
-      double d11 = 0.0;
-      this.center.withVariance(d11, d10, d9);
+      this.center.withVariance(0.0, 0.0, 100.0);
       this.center.addDefaultLayer();
       Random rand = new Random(SHARED_SEED);
 
-      for (NoiseLayerSetting noiseLayerSetting : (Iterable<NoiseLayerSetting>)(this.radius.getLayers())) {
+      for (NoiseLayerSetting noiseLayerSetting : this.radius.getLayers()) {
          noiseLayerSetting.setPhaseOffset(rand.nextFloat() * 200.0F - 100.0F);
       }
 
-      for (NoiseLayerSetting noiseLayerSetting2 : (Iterable<NoiseLayerSetting>)(this.angleChange.getLayers())) {
+      for (NoiseLayerSetting noiseLayerSetting2 : this.angleChange.getLayers()) {
          noiseLayerSetting2.setPhaseOffset(rand.nextFloat() * 200.0F - 100.0F);
       }
 
-      for (NoiseLayerSetting noiseLayerSetting3 : (Iterable<NoiseLayerSetting>)(this.center.getLayers())) {
+      for (NoiseLayerSetting noiseLayerSetting3 : this.center.getLayers()) {
          noiseLayerSetting3.setPhaseOffset(rand.nextFloat() * 200.0F - 100.0F);
       }
-
    }
 
    public static void randomizeAllPhases() {
       float f = (float)ThreadLocalRandom.current().nextDouble(-5.0, 5.0);
       float f2 = (float)ThreadLocalRandom.current().nextDouble(-3.141592653589793, 3.141592653589793);
 
-      for (UNoise3CircleAimMode uNoise3CircleAimMode : (Iterable<UNoise3CircleAimMode>)(INSTANCES)) {
+      for (UNoise3CircleAimMode uNoise3CircleAimMode : INSTANCES) {
          uNoise3CircleAimMode.radius.setPhasePosition(f);
          uNoise3CircleAimMode.angleChange.setPhasePosition(f);
          uNoise3CircleAimMode.center.setPhasePosition(f);
@@ -81,20 +69,14 @@ public class UNoise3CircleAimMode extends UNoise3AimMode {
       }
    }
 
-
    @Override
    public double computeTargetAngle(UNoise3AimContext uNoise3AimContext) {
       double d = this.radius.sample();
-      double d2 = 0.5;
-      double d3 = 0.0;
-      double d4 = this.center.sampleWithVariance(d3, d2);
+      double d4 = this.center.sampleWithVariance(0.0, 0.5);
       if (uNoise3AimContext.vertical) {
          return HitboxAngleUtil.lerpRange(this.getEffectiveAngleBounds(uNoise3AimContext, true), MathStatisticsUtil.lerp(0.5 - d, 0.5 + d, Math.sin(this.currentPhaseRadians) * 0.5 + 0.5) - d4);
-      } else {
-         return HitboxAngleUtil.lerpRange(this.getEffectiveAngleBounds(uNoise3AimContext, true), MathStatisticsUtil.lerp(0.5 - d, 0.5 + d, Math.cos(this.currentPhaseRadians) * 0.5 + 0.5) - d4);
       }
+
+      return HitboxAngleUtil.lerpRange(this.getEffectiveAngleBounds(uNoise3AimContext, true), MathStatisticsUtil.lerp(0.5 - d, 0.5 + d, Math.cos(this.currentPhaseRadians) * 0.5 + 0.5) - d4);
    }
-
-
-
 }

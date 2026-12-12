@@ -1,6 +1,5 @@
 package net.augustus.cosmetics.model;
 
-
 import net.augustus.cosmetics.molang.MolangParser;
 import net.augustus.cosmetics.molang.MolangQueryRegistrar;
 public class GeckoLibRegistry {

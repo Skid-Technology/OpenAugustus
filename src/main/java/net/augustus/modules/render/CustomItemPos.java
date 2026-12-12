@@ -21,7 +21,7 @@ public class CustomItemPos extends Module implements ItemPosListener {
    public final BooleanValue leftHand;
 
    public CustomItemPos() {
-       super("CustomItemPos", "KundenspeziefischeObjektPos", new Color(42, 145, 95), Categorys.RENDER);
+      super("CustomItemPos", "KundenspeziefischeObjektPos", new Color(42, 145, 95), Categorys.RENDER);
       this.x = new DoubleValue(this, "X", 0.13, -1.0, 1.0, 2);
       this.y = new DoubleValue(this, "Y", 0.13, -1.0, 1.0, 2);
       this.z = new DoubleValue(this, "Z", 0.04, -1.0, 1.0, 2);
@@ -54,5 +54,4 @@ public class CustomItemPos extends Module implements ItemPosListener {
          event.setScale(this.scale.getValue());
       }
    }
-
 }
