@@ -35,7 +35,6 @@ public class EventRenderEntity extends AbstractEvent<RenderEntityListener> {
       event.reset(entity2, rendererLivingEntity, f, d, d2, d3);
    }
 
-
    @Override
    public void call(RenderEntityListener listener) {
       listener.onRenderEntity(this);

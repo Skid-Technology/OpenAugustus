@@ -111,7 +111,6 @@ public class EventLiquidPhysics extends AbstractEvent<LiquidPhysicsListener> {
       this.lavaHorizontalFriction = d;
    }
 
-
    public void setWaterHorizontalFriction(float f) {
       this.waterHorizontalFriction = f;
    }

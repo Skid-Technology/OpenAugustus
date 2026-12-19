@@ -36,7 +36,6 @@ public class EventSafeWalk extends AbstractEvent<SafeWalkListener> {
       event.reset(stateTypes, flag);
    }
 
-
    public boolean isClippedAtEdge() {
       return this.clippedAtEdge;
    }

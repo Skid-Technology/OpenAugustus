@@ -1,6 +1,5 @@
 package net.augustus.events.listeners;
 
-
 import net.augustus.events.AttackSlowdownStage;
 import net.augustus.events.EventAttackSlowdown;
 import net.augustus.events.EventManager;

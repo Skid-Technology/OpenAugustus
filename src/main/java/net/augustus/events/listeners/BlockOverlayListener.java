@@ -1,6 +1,5 @@
 package net.augustus.events.listeners;
 
-
 import net.augustus.events.EventBlockOverlay;
 import net.augustus.events.EventManager;
 public interface BlockOverlayListener {

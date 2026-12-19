@@ -12,7 +12,6 @@ public interface IpLookupService {
    }
 
    default IpLookupResult lookupUnchecked(String str) {
-
       try {
          return this.lookup(str);
       } catch (Exception e) {

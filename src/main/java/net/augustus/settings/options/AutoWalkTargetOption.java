@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum AutoWalkTargetOption implements SelectableOption {
    PLAYER("Player", true),
@@ -10,9 +9,9 @@ public enum AutoWalkTargetOption implements SelectableOption {
    ARMOR_STAND("ArmorStand", false),
    INVISIBLE("Invisible", false);
 
-private final String name;
+   private final String name;
    private boolean selected;
-private AutoWalkTargetOption(String str, boolean flag) {
+   private AutoWalkTargetOption(String str, boolean flag) {
       this.name = str;
       this.selected = flag;
    }

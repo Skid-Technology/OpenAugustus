@@ -28,12 +28,10 @@ public class Crosshair extends Module implements RenderListener {
    public final BooleanValue shadow;
 
    public Crosshair() {
-       super("Crosshair", "Fadenkreuz", new Color(157, 230, 106), Categorys.RENDER);
+      super("Crosshair", "Fadenkreuz", new Color(157, 230, 106), Categorys.RENDER);
       this.defaultCrossHair = new BooleanValue(this, "DefaultCrossHair", false);
       this.thirdPerson = new BooleanValue(this, "ThirdPerson", false);
-      DoubleValue scaleSetting = new DoubleValue(this, "Scale", 2.0, 1.0, 4.0, 2);
-      BooleanValue defaultCrossHair2 = this.defaultCrossHair;
-      this.scale = scaleSetting.visibleWhen(() -> defaultCrossHair2.getValue());
+      this.scale = new DoubleValue(this, "Scale", 2.0, 1.0, 4.0, 2).visibleWhen(this.defaultCrossHair::getValue);
       this.color2 = (ColorSetting)new ColorSetting(this, "Color", new Color(94, 0, 255, 255)).withVisibility(() -> this.isColorVisible());
       DoubleValue lengthSetting = new DoubleValue(this, "Length", 4.0, 0.0, 40.0, 0);
       SettingVisibilityCondition condition3 = () -> {
@@ -98,5 +96,4 @@ public class Crosshair extends Module implements RenderListener {
    private boolean isColorVisible() {
       return !this.defaultCrossHair.getValue();
    }
-
 }

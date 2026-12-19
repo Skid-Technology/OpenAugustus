@@ -7,7 +7,6 @@ import net.augustus.modules.Module;
 import org.lwjgl.input.Keyboard;
 
 public class BindCommand extends Command {
-
    public void sendUsageMessage() {
       this.sendChat("§7" + this.getCommand() + " [§cModule§7] [§2Key§7]");
    }
@@ -41,5 +40,4 @@ public class BindCommand extends Command {
       module.setKeyCode(n);
       this.sendChat("§c" + ((FeatureBase)module).getName() + " §7bound to §2" + str.toUpperCase());
    }
-
 }

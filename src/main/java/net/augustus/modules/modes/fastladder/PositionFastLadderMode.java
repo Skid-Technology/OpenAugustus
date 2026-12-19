@@ -13,7 +13,7 @@ public class PositionFastLadderMode extends FastLadderMode implements MotionList
    public final DoubleValue positionTickDelay;
 
    public PositionFastLadderMode(FastLadder fastLadder, SettingGroup doubleValue) {
-       super(fastLadder, doubleValue, "Position");
+      super(fastLadder, doubleValue, "Position");
       DoubleValue positionSpeedSetting = new DoubleValue(this.parentModule, "PositionSpeed", 0.4, 0.2, 2.0, 3, this.modeSetting);
       positionSpeedSetting = positionSpeedSetting.named("Speed");
       this.positionSpeed = positionSpeedSetting.visibleWhen(() -> this.isSelected());
@@ -53,5 +53,4 @@ public class PositionFastLadderMode extends FastLadderMode implements MotionList
          }
       }
    }
-
 }

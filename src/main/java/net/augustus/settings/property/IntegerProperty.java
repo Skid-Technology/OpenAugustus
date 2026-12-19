@@ -6,13 +6,12 @@ import com.google.gson.JsonObject;
 import net.augustus.modules.FeatureBase;
 
 public class IntegerProperty extends AbstractConfigProperty {
-
    public IntegerProperty(FeatureBase featureBase2, String str, Integer num, Integer num2) {
-       super(featureBase2, str, num, num2);
+      super(featureBase2, str, num, num2);
    }
 
    public IntegerProperty(FeatureBase featureBase2, String str, Integer num) {
-       super(featureBase2, str, num);
+      super(featureBase2, str, num);
    }
 
    @Override

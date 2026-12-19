@@ -16,7 +16,7 @@ public enum DisablerEntityActionOption implements SelectableOption {
    RIDING_JUMP("RidingJump", C0BPacketEntityAction.Action.RIDING_JUMP),
    OPEN_INVENTORY("OpenInventory", C0BPacketEntityAction.Action.OPEN_INVENTORY);
 
-private String name;
+   private String name;
    private C0BPacketEntityAction.Action action;
    private boolean selected;
    private DoubleValue intervalSetting;
@@ -25,7 +25,7 @@ private String name;
    private StringValue cancelConditionSetting;
    private RangeSetting tickRangeSetting;
    private int packetCount = 0;
-private DisablerEntityActionOption(String str, C0BPacketEntityAction.Action action2) {
+   private DisablerEntityActionOption(String str, C0BPacketEntityAction.Action action2) {
       this.name = str;
       this.action = action2;
    }

@@ -13,7 +13,7 @@ public class NoPlaceDelay extends Module {
    private static final HashMap FACING_OPTIONS = new HashMap();
 
    public NoPlaceDelay() {
-       super("NoPlaceDelay", "OhnePlazierungsDelay", new Color(235, 64, 52), Categorys.WORLD);
+      super("NoPlaceDelay", "OhnePlazierungsDelay", new Color(235, 64, 52), Categorys.WORLD);
       NoPlaceDelayFacingOption[] noPlaceDelayFacingOptions = new NoPlaceDelayFacingOption[6];
 
       for (int i = 0; i < noPlaceDelayFacingOptions.length; i++) {
@@ -37,5 +37,4 @@ public class NoPlaceDelay extends Module {
    public static boolean isFacingEnabled(EnumFacing facing) {
       return ((NoPlaceDelayFacingOption)FACING_OPTIONS.get(facing)).isSelected();
    }
-
 }

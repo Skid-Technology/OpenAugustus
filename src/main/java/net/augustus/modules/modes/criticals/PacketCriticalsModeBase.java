@@ -12,7 +12,7 @@ public abstract class PacketCriticalsModeBase extends CriticalsMode implements A
    private boolean pendingAttack;
 
    public PacketCriticalsModeBase(Criticals criticals, SettingGroup doubleValue, String str) {
-       super(criticals, doubleValue, str);
+      super(criticals, doubleValue, str);
       BooleanValue booleanValue = new BooleanValue(this.parentModule, this.getName() + "OnlyOnHit", false, this.modeSetting);
       booleanValue = (BooleanValue)booleanValue.withVisibility(() -> this.isSelected());
       this.onlyOnHit = (BooleanValue)booleanValue.withDisplayName("OnlyOnHit");
@@ -42,5 +42,4 @@ public abstract class PacketCriticalsModeBase extends CriticalsMode implements A
    public void clearPendingAttack() {
       this.pendingAttack = false;
    }
-
 }

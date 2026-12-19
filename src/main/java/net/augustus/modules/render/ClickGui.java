@@ -46,13 +46,12 @@ public class ClickGui extends Module implements DownloadTerrainListener, TickLis
    public final ColorSetting disabledColor;
 
    public ClickGui() {
-       super("ClickGui", "KlickbareGrafischeBenutzeroberfläche", Color.BLACK, Categorys.RENDER);
+      super("ClickGui", "KlickbareGrafischeBenutzeroberfläche", Color.BLACK, Categorys.RENDER);
       StringValue setting = new StringValue(this, "Sorting", "Alphabet", new String[]{"Random", "Length", "Alphabet"});
       SettingChangeListener listener = () -> this.sortCategoryModules();
       this.sorting = (StringValue)setting.withChangeListener(listener);
       BooleanValue booleanValue = new BooleanValue(this, "GermanMode", false);
       listener = () -> {
-
          for (Module module : (Iterable<Module>)(ClientManagers.moduleManager.getModules())) {
             module.setName(this.germanMode.getValue() ? module.getGermanName() : module.getName());
          }
@@ -150,7 +149,6 @@ public class ClickGui extends Module implements DownloadTerrainListener, TickLis
 
    @Override
    public void onDownloadTerrain() {
-
       for (Module module : (Iterable<Module>)(ClientManagers.moduleManager.getModules())) {
          module.setName(this.germanMode.getValue() ? module.getGermanName() : module.getName());
       }
@@ -199,8 +197,4 @@ public class ClickGui extends Module implements DownloadTerrainListener, TickLis
    private void reloadSettingDescriptions() {
       Augustus.getInstance().getSettingDescriptionManager().loadDescriptions(this.descriptions.getSelectedValue());
    }
-
-
-
-
 }

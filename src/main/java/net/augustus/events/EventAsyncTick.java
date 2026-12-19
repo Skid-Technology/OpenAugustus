@@ -10,5 +10,4 @@ public class EventAsyncTick extends AbstractEvent<AsyncTickListener> {
    public void call(AsyncTickListener listener) {
       listener.onAsyncTick();
    }
-
 }

@@ -1,12 +1,9 @@
 package net.augustus.commands.impl;
 
-
-
 import net.augustus.ClientManagers;
 import net.augustus.commands.Command;
 import net.augustus.settings.TextInputSetting;
 public class SpammerCommand extends Command {
-
    public void helpMessage() {
       this.sendChat("§c" + this.getCommand() + "§7 (Sets your spam message)");
    }
@@ -35,5 +32,4 @@ public class SpammerCommand extends Command {
          this.sendChat("§7" + this.getCommand() + " [§2Custom message§7]");
       }
    }
-
 }

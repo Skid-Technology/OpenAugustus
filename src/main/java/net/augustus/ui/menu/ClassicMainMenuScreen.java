@@ -14,7 +14,6 @@ import net.minecraft.client.gui.GuiSelectWorld;
 import net.minecraft.client.renderer.GlStateManager;
 
 public class ClassicMainMenuScreen extends AbstractMainMenuScreen {
-
    private void onClientMenuClick(GuiButton button) {
       this.openScreen(new ClientTabContainerScreen(this, 0));
    }
@@ -36,7 +35,7 @@ public class ClassicMainMenuScreen extends AbstractMainMenuScreen {
    }
 
    public ClassicMainMenuScreen() {
-       super();
+      super();
    }
 
    @Override

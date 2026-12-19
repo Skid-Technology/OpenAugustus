@@ -22,7 +22,7 @@ public class Radio extends Module implements ClickGuiListener, TickListener {
    private boolean isPlayingIngame;
 
    public Radio() {
-       super("Radio", "Radio", Color.orange, Categorys.MISC);
+      super("Radio", "Radio", Color.orange, Categorys.MISC);
       this.volume = (DoubleValue)(new DoubleValue(this, "Volume", 50.0, 0.0, 100.0, 0)).markVisualOnly();
       this.radioChannels = (StringValue)(new StringValue(
             this,
@@ -101,7 +101,6 @@ public class Radio extends Module implements ClickGuiListener, TickListener {
    }
 
    private void switchRadioChannel() {
-
       try {
          if (!this.currentChannel.equals(this.radioChannels.getSelectedValue())) {
             switch (this.radioChannels.getSelectedValue()) {
@@ -170,5 +169,4 @@ public class Radio extends Module implements ClickGuiListener, TickListener {
    private void playStreamUrl(String str) throws IOException, JavaLayerException {
       this.streamThread.playStream(str);
    }
-
 }

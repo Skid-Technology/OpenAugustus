@@ -7,7 +7,6 @@ import net.minecraft.client.network.NetHandlerPlayClient;
 import net.minecraft.client.network.NetworkPlayerInfo;
 
 public class FriendCommand extends Command {
-
    public void commandAction(String[] args, String rawMessage) {
       if (args.length != 3) {
          if (args.length == 2 && args[1].equalsIgnoreCase("removeall")) {
@@ -42,7 +41,6 @@ public class FriendCommand extends Command {
                   return;
                }
 
-
                for (NetworkPlayerInfo networkPlayerInfo : (Iterable<NetworkPlayerInfo>)(mc.thePlayer.sendQueue.getPlayerInfoMap())) {
                   String name = networkPlayerInfo.getGameProfile().getName();
                   if (!name.equals(mc.thePlayer.getGameProfile().getName()) && str3.equals(name)) {
@@ -73,5 +71,4 @@ public class FriendCommand extends Command {
    public void helpMessage() {
       this.sendChat("§c" + this.getCommand() + "§7 (Add or remove friends)");
    }
-
 }

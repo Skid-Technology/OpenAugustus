@@ -24,7 +24,7 @@ public class TestLatencyModule extends Module implements PacketDelayListener, Ti
    private final TimeHelper timeHelper;
 
    public TestLatencyModule() {
-       super("TestLatencyModule", "TestModul", Color.red, Categorys.LATENCY);
+      super("TestLatencyModule", "TestModul", Color.red, Categorys.LATENCY);
       this.delayingOutgoing = false;
       this.remainingTicks = 0;
       this.pendingExtraClick = false;
@@ -98,5 +98,4 @@ public class TestLatencyModule extends Module implements PacketDelayListener, Ti
          }
       }
    }
-
 }

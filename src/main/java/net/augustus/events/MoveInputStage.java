@@ -5,10 +5,4 @@ public enum MoveInputStage {
 
    PRE,
    POST;
-
-
-
-
-
-
 }

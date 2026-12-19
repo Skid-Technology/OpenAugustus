@@ -1,11 +1,8 @@
 package net.augustus.commands.impl;
 
-
-
 import net.augustus.commands.Command;
 import net.augustus.utils.MoveUtil;
 public class HClipCommand extends Command {
-
    public void helpMessage() {
       this.sendChat("§c" + this.getCommand() + "§7 (clip forwards and sidewards through walls)");
    }
@@ -38,5 +35,4 @@ public class HClipCommand extends Command {
    public HClipCommand() {
       super("hclip");
    }
-
 }

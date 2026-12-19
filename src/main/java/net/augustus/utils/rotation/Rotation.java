@@ -57,5 +57,4 @@ public class Rotation {
    public boolean equalsRotation(Rotation rotation) {
       return rotation != null && rotation.yaw == this.yaw && rotation.pitch == this.pitch;
    }
-
 }

@@ -12,7 +12,7 @@ public class LegacyBasicClickMode extends AbstractLegacyClickMode {
    private final TimeHelper timeHelper;
 
    public LegacyBasicClickMode(Module module, SettingGroup doubleValue) {
-       super(module, doubleValue, "Basic");
+      super(module, doubleValue, "Basic");
       this.basicDelay = (RandomizedRangeSettings)new RandomizedRangeSettings(this.parentModule, "BasicDelay", 50.0, 100.0, 0.0, 400.0, 0, this.modeSetting).withDisplayNamePrefix("Delay");
       this.timeHelper = new TimeHelper();
    }
@@ -51,5 +51,4 @@ public class LegacyBasicClickMode extends AbstractLegacyClickMode {
    public static BiFunction factory() {
       return (obj, obj2) -> new LegacyBasicClickMode((Module)obj, (SettingGroup)obj2);
    }
-
 }

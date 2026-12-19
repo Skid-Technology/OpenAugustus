@@ -11,7 +11,6 @@ public class EventClickGui extends AbstractEvent<ClickGuiListener> {
       event.setRenderPass(flag);
    }
 
-
    @Override
    public void call(ClickGuiListener listener) {
       if (this.renderPass) {

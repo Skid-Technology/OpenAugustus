@@ -5,13 +5,13 @@ import java.util.ArrayList;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class RotationPatternData {
-   private ArrayList yawSamples;
+   private ArrayList<Double> yawSamples;
    private final String patternName;
-   private ArrayList pitchSamples;
+   private ArrayList<Double> pitchSamples;
    private double pitchIndex;
    private double yawIndex;
 
-   public ArrayList getYawSamples() {
+   public ArrayList<Double> getYawSamples() {
       return this.yawSamples;
    }
 
@@ -27,7 +27,7 @@ public class RotationPatternData {
       }
 
       double d2 = d % 1.0;
-      return MathStatisticsUtil.lerp((Double)this.pitchSamples.get(n), (Double)this.pitchSamples.get(n2), d2);
+      return MathStatisticsUtil.lerp(this.pitchSamples.get(n), this.pitchSamples.get(n2), d2);
    }
 
    public String getPatternName() {
@@ -75,7 +75,7 @@ public class RotationPatternData {
       }
 
       double d2 = d % 1.0;
-      return MathStatisticsUtil.lerp((Double)this.yawSamples.get(n), (Double)this.yawSamples.get(n2), d2);
+      return MathStatisticsUtil.lerp(this.yawSamples.get(n), this.yawSamples.get(n2), d2);
    }
 
    public RotationPatternData(ArrayList list, ArrayList list2, String str) {
@@ -84,10 +84,7 @@ public class RotationPatternData {
       this.patternName = str;
    }
 
-   public ArrayList getPitchSamples() {
+   public ArrayList<Double> getPitchSamples() {
       return this.pitchSamples;
    }
-
-
-
 }

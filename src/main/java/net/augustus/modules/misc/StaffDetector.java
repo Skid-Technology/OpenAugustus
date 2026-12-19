@@ -106,107 +106,69 @@ public class StaffDetector extends Module implements LoadWorldListener, RenderLi
    private final DoubleValue scale;
    private final BlurShadowSettings blurShadowSettings;
    private final TimeHelper timeHelper;
-   private final ArrayList gommeTabSpectators;
+   private final ArrayList<String> gommeTabSpectators;
    private final HashSet gommeDetectedStaff;
    private final HashMap gommeSeenPlayersTimestamps;
    private boolean simpleStaffDetected;
-   private final HashSet listDetectedStaff;
+   private final HashSet<String> listDetectedStaff;
    private final HashSet configuredStaffNames;
    private long otherModeLastDetectedMs;
-   private final HashSet normalDetectedStaff;
+   private final HashSet<String> normalDetectedStaff;
    private final HashMap spectatorOverlayEntries;
-   private final ArrayList pendingLookupTasks;
+   private final ArrayList<Runnable> pendingLookupTasks;
    private CompletableFuture activeLookupFuture;
 
    public StaffDetector() {
-       super("StaffDetector", "Moderatorerkenner", new Color(80, 162, 181), Categorys.MISC);
+      super("StaffDetector", "Moderatorerkenner", new Color(80, 162, 181), Categorys.MISC);
       this.modes = new MultiOptionSetting(this, "Modes", StaffDetectorModeOption.values());
       this.normalModeSettings = new SettingGroup(this, "Normal-Mode settings").visibleWhen(StaffDetectorModeOption.NORMAL::isSelected);
-      BooleanValue booleanValue = new BooleanValue(this, "Exclude raw UUIDS", true, this.normalModeSettings);
-      SettingGroup normalModeSettings2 = this.normalModeSettings;
-      SettingGroup settingGroup = normalModeSettings2;
-      this.excludeRawUuids = (BooleanValue)booleanValue.withVisibility(() -> settingGroup.isVisible());
+      this.excludeRawUuids = (BooleanValue)new BooleanValue(this, "Exclude raw UUIDS", true, this.normalModeSettings).withVisibility(this.normalModeSettings::isVisible);
       BooleanValue booleanValue3 = (BooleanValue)new BooleanValue(this, "Show in spectator list normal", true, this.normalModeSettings).withDisplayName("Show in spectator list");
-      normalModeSettings2 = this.normalModeSettings;
-      SettingGroup settingGroup2 = normalModeSettings2;
-      this.showInSpectatorListNormal = (BooleanValue)booleanValue3.withVisibility(() -> settingGroup2.isVisible());
+      this.showInSpectatorListNormal = (BooleanValue)booleanValue3.withVisibility(this.normalModeSettings::isVisible);
       BooleanValue booleanValue5 = (BooleanValue)new BooleanValue(this, "Chat message normal", true, this.normalModeSettings).withDisplayName("Send chat message");
-      normalModeSettings2 = this.normalModeSettings;
-      SettingGroup settingGroup3 = normalModeSettings2;
-      this.chatMessageNormal = (BooleanValue)booleanValue5.withVisibility(() -> settingGroup3.isVisible());
+      this.chatMessageNormal = (BooleanValue)booleanValue5.withVisibility(this.normalModeSettings::isVisible);
       this.notificationNormal = (BooleanValue)((BooleanValue)new BooleanValue(this, "Notification normal", true, this.normalModeSettings).withDisplayName("Show notification")).withVisibility(() -> this.isNormalNotificationVisible());
       BooleanValue booleanValue9 = (BooleanValue)new BooleanValue(this, "Acoustic warning normal", true, this.normalModeSettings).withDisplayName("Acoustic warning");
-      normalModeSettings2 = this.normalModeSettings;
-      SettingGroup settingGroup4 = normalModeSettings2;
-      this.acousticWarningNormal = (BooleanValue)booleanValue9.withVisibility(() -> settingGroup4.isVisible());
+      this.acousticWarningNormal = (BooleanValue)booleanValue9.withVisibility(this.normalModeSettings::isVisible);
       this.simpleModeSettings = new SettingGroup(this, "Simple-Mode settings").visibleWhen(StaffDetectorModeOption.SIMPLE::isSelected);
       BooleanValue booleanValue11 = (BooleanValue)new BooleanValue(this, "Show in spectator list simple", true, this.simpleModeSettings).withDisplayName("Show in spectator list");
-      normalModeSettings2 = this.simpleModeSettings;
-      SettingGroup settingGroup5 = normalModeSettings2;
-      this.showInSpectatorListSimple = (BooleanValue)booleanValue11.withVisibility(() -> settingGroup5.isVisible());
+      this.showInSpectatorListSimple = (BooleanValue)booleanValue11.withVisibility(this.simpleModeSettings::isVisible);
       BooleanValue booleanValue13 = (BooleanValue)new BooleanValue(this, "Chat message simple", true, this.simpleModeSettings).withDisplayName("Send chat message");
-      normalModeSettings2 = this.simpleModeSettings;
-      SettingGroup settingGroup6 = normalModeSettings2;
-      this.chatMessageSimple = (BooleanValue)booleanValue13.withVisibility(() -> settingGroup6.isVisible());
+      this.chatMessageSimple = (BooleanValue)booleanValue13.withVisibility(this.simpleModeSettings::isVisible);
       BooleanValue booleanValue15 = (BooleanValue)new BooleanValue(this, "Notification simple", true, this.simpleModeSettings).withDisplayName("Show notification");
       SettingVisibilityCondition condition10 = () -> {
          return this.simpleModeSettings.isVisible() && this.isVanishNotificationActive();
       };
       this.notificationSimple = (BooleanValue)booleanValue15.withVisibility(condition10);
       BooleanValue booleanValue17 = (BooleanValue)new BooleanValue(this, "Acoustic warning simple", true, this.simpleModeSettings).withDisplayName("Acoustic warning");
-      normalModeSettings2 = this.simpleModeSettings;
-      SettingGroup settingGroup7 = normalModeSettings2;
-      this.acousticWarningSimple = (BooleanValue)booleanValue17.withVisibility(() -> settingGroup7.isVisible());
+      this.acousticWarningSimple = (BooleanValue)booleanValue17.withVisibility(this.simpleModeSettings::isVisible);
       this.oldgommeModeSettings = new SettingGroup(this, "OldGomme-Mode settings").visibleWhen(StaffDetectorModeOption.GOMME::isSelected);
-      RandomizedRangeSettings randomizedRangeSettings = (new RandomizedRangeSettings(this, "CheckDelay", 2000.0, 3000.0, 500.0, 5000.0, 0, this.oldgommeModeSettings)).withoutNotInARow();
-      normalModeSettings2 = this.oldgommeModeSettings;
-      SettingGroup settingGroup8 = normalModeSettings2;
-      this.checkDelay = (RandomizedRangeSettings)randomizedRangeSettings.withVisibility(() -> settingGroup8.isVisible());
+      this.checkDelay = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "CheckDelay", 2000.0, 3000.0, 500.0, 5000.0, 0, this.oldgommeModeSettings)).withoutNotInARow().withVisibility(this.oldgommeModeSettings::isVisible);
       BooleanValue booleanValue19 = (BooleanValue)new BooleanValue(this, "Show in spectator list gomme", true, this.oldgommeModeSettings).withDisplayName("Show in spectator list");
-      normalModeSettings2 = this.oldgommeModeSettings;
-      SettingGroup settingGroup9 = normalModeSettings2;
-      this.showInSpectatorListGomme = (BooleanValue)booleanValue19.withVisibility(() -> settingGroup9.isVisible());
+      this.showInSpectatorListGomme = (BooleanValue)booleanValue19.withVisibility(this.oldgommeModeSettings::isVisible);
       BooleanValue booleanValue21 = (BooleanValue)new BooleanValue(this, "Chat message gomme", true, this.oldgommeModeSettings).withDisplayName("Send chat message");
-      normalModeSettings2 = this.oldgommeModeSettings;
-      SettingGroup settingGroup10 = normalModeSettings2;
-      this.chatMessageGomme = (BooleanValue)booleanValue21.withVisibility(() -> settingGroup10.isVisible());
+      this.chatMessageGomme = (BooleanValue)booleanValue21.withVisibility(this.oldgommeModeSettings::isVisible);
       this.notificationGomme = (BooleanValue)((BooleanValue)new BooleanValue(this, "Notification gomme", true, this.oldgommeModeSettings).withDisplayName("Show notification")).withVisibility(() -> this.isGommeNotificationVisible());
       BooleanValue booleanValue25 = (BooleanValue)new BooleanValue(this, "Acoustic warning gomme", true, this.oldgommeModeSettings).withDisplayName("Acoustic warning");
-      normalModeSettings2 = this.oldgommeModeSettings;
-      SettingGroup settingGroup11 = normalModeSettings2;
-      this.acousticWarningGomme = (BooleanValue)booleanValue25.withVisibility(() -> settingGroup11.isVisible());
+      this.acousticWarningGomme = (BooleanValue)booleanValue25.withVisibility(this.oldgommeModeSettings::isVisible);
       this.otherModeSettings = new SettingGroup(this, "Other-Mode settings").visibleWhen(StaffDetectorModeOption.OTHER::isSelected);
       BooleanValue booleanValue27 = (BooleanValue)new BooleanValue(this, "Show in spectator list other", true, this.otherModeSettings).withDisplayName("Show in spectator list");
-      normalModeSettings2 = this.otherModeSettings;
-      SettingGroup settingGroup12 = normalModeSettings2;
-      this.showInSpectatorListOther = (BooleanValue)booleanValue27.withVisibility(() -> settingGroup12.isVisible());
+      this.showInSpectatorListOther = (BooleanValue)booleanValue27.withVisibility(this.otherModeSettings::isVisible);
       BooleanValue booleanValue29 = (BooleanValue)new BooleanValue(this, "Chat message other", true, this.otherModeSettings).withDisplayName("Send chat message");
-      normalModeSettings2 = this.otherModeSettings;
-      SettingGroup settingGroup13 = normalModeSettings2;
-      this.chatMessageOther = (BooleanValue)booleanValue29.withVisibility(() -> settingGroup13.isVisible());
+      this.chatMessageOther = (BooleanValue)booleanValue29.withVisibility(this.otherModeSettings::isVisible);
       this.notificationOther = (BooleanValue)((BooleanValue)new BooleanValue(this, "Notification other", true, this.otherModeSettings).withDisplayName("Show notification")).withVisibility(() -> this.isOtherNotificationVisible());
       BooleanValue booleanValue33 = (BooleanValue)new BooleanValue(this, "Acoustic warning other", true, this.otherModeSettings).withDisplayName("Acoustic warning");
-      normalModeSettings2 = this.otherModeSettings;
-      SettingGroup settingGroup14 = normalModeSettings2;
-      this.acousticWarningOther = (BooleanValue)booleanValue33.withVisibility(() -> settingGroup14.isVisible());
+      this.acousticWarningOther = (BooleanValue)booleanValue33.withVisibility(this.otherModeSettings::isVisible);
       this.listbasedModeSettings = new SettingGroup(this, "ListBased-Mode settings").visibleWhen(StaffDetectorModeOption.LIST_BASED::isSelected);
       StringValue setting = new StringValue(this, "Lists", "GommeHDDefault", new String[0], this.listbasedModeSettings);
-      normalModeSettings2 = this.listbasedModeSettings;
-      SettingGroup settingGroup15 = normalModeSettings2;
-      this.lists = (StringValue)((StringValue)setting.withVisibility(() -> settingGroup15.isVisible())).withChangeListener(() -> this.loadSelectedStaffList());
+      this.lists = (StringValue)((StringValue)setting.withVisibility(this.listbasedModeSettings::isVisible)).withChangeListener(() -> this.loadSelectedStaffList());
       BooleanValue booleanValue35 = (BooleanValue)new BooleanValue(this, "Show in spectator list list based", true, this.listbasedModeSettings).withDisplayName("Show in spectator list");
-      normalModeSettings2 = this.listbasedModeSettings;
-      SettingGroup settingGroup16 = normalModeSettings2;
-      this.showInSpectatorListListBased = (BooleanValue)booleanValue35.withVisibility(() -> settingGroup16.isVisible());
+      this.showInSpectatorListListBased = (BooleanValue)booleanValue35.withVisibility(this.listbasedModeSettings::isVisible);
       BooleanValue booleanValue37 = (BooleanValue)new BooleanValue(this, "Chat message list based", true, this.listbasedModeSettings).withDisplayName("Send chat message");
-      normalModeSettings2 = this.listbasedModeSettings;
-      SettingGroup settingGroup17 = normalModeSettings2;
-      this.chatMessageListBased = (BooleanValue)booleanValue37.withVisibility(() -> settingGroup17.isVisible());
+      this.chatMessageListBased = (BooleanValue)booleanValue37.withVisibility(this.listbasedModeSettings::isVisible);
       this.notificationListBased = (BooleanValue)((BooleanValue)new BooleanValue(this, "Notification list based", true, this.listbasedModeSettings).withDisplayName("Show notification")).withVisibility(() -> this.isListNotificationVisible());
       BooleanValue booleanValue41 = (BooleanValue)new BooleanValue(this, "Acoustic warning list based", true, this.listbasedModeSettings).withDisplayName("Acoustic warning");
-      normalModeSettings2 = this.listbasedModeSettings;
-      SettingGroup settingGroup18 = normalModeSettings2;
-      this.acousticWarningListBased = (BooleanValue)booleanValue41.withVisibility(() -> settingGroup18.isVisible());
+      this.acousticWarningListBased = (BooleanValue)booleanValue41.withVisibility(this.listbasedModeSettings::isVisible);
       DoubleValue acousticWaringVolumeSetting = new DoubleValue(this, "Acoustic waring volume", 93.0, 0.0, 100.0, 0);
       SettingVisibilityCondition condition29 = () -> {
          return this.acousticWarningNormal.getValue() && this.acousticWarningNormal.isVisible()
@@ -225,16 +187,16 @@ public class StaffDetector extends Module implements LoadWorldListener, RenderLi
       this.scale = scaleSetting.visibleWhen(condition30);
       this.blurShadowSettings = (BlurShadowSettings)new BlurShadowSettings(this).withCustomShadowColor(Color.black).withVisibility(() -> this.isBlurShadowVisible());
       this.timeHelper = new TimeHelper();
-      this.gommeTabSpectators = new ArrayList();
+      this.gommeTabSpectators = new ArrayList<>();
       this.gommeDetectedStaff = new HashSet();
       this.gommeSeenPlayersTimestamps = new HashMap();
       this.simpleStaffDetected = false;
-      this.listDetectedStaff = new HashSet();
+      this.listDetectedStaff = new HashSet<>();
       this.configuredStaffNames = new HashSet();
       this.otherModeLastDetectedMs = 0L;
-      this.normalDetectedStaff = new HashSet();
+      this.normalDetectedStaff = new HashSet<>();
       this.spectatorOverlayEntries = new HashMap();
-      this.pendingLookupTasks = new ArrayList();
+      this.pendingLookupTasks = new ArrayList<>();
       this.activeLookupFuture = null;
       this.extractDefaultStaffLists();
    }
@@ -333,7 +295,7 @@ public class StaffDetector extends Module implements LoadWorldListener, RenderLi
                this.gommeSeenPlayersTimestamps.put(name2, System.currentTimeMillis());
             }
 
-            LinkedList list = new LinkedList();
+            LinkedList<String> list = new LinkedList<>();
 
             for (String str : (Iterable<String>)(this.gommeSeenPlayersTimestamps.keySet())) {
                Long val = (Long)this.gommeSeenPlayersTimestamps.get(str);
@@ -342,11 +304,11 @@ public class StaffDetector extends Module implements LoadWorldListener, RenderLi
                }
             }
 
-            for (String str2 : (Iterable<String>)(list)) {
+            for (String str2 : list) {
                this.gommeSeenPlayersTimestamps.remove(str2);
             }
 
-            for (String str3 : (Iterable<String>)(this.gommeTabSpectators)) {
+            for (String str3 : this.gommeTabSpectators) {
                if (this.gommeSeenPlayersTimestamps.get(str3) == null) {
                   if (this.acousticWarningGomme.getValue()) {
                      this.playWarningSound();
@@ -374,7 +336,7 @@ public class StaffDetector extends Module implements LoadWorldListener, RenderLi
       }
 
       if (StaffDetectorModeOption.NORMAL.isSelected() && !this.pendingLookupTasks.isEmpty() && (this.activeLookupFuture == null || !this.activeLookupFuture.isDone())) {
-         this.activeLookupFuture = CompletableFuture.runAsync((Runnable)this.pendingLookupTasks.get(0));
+         this.activeLookupFuture = CompletableFuture.runAsync(this.pendingLookupTasks.get(0));
          this.pendingLookupTasks.remove(0);
       }
 
@@ -448,13 +410,11 @@ public class StaffDetector extends Module implements LoadWorldListener, RenderLi
                      }
 
                      if (this.chatMessageSimple.getValue()) {
-                        String str4 = "unknown";
-                        this.sendStaffChatAlert(StaffDetectorModeOption.SIMPLE, str4);
+                        this.sendStaffChatAlert(StaffDetectorModeOption.SIMPLE, "unknown");
                      }
 
                      if (this.notificationSimple.getValue()) {
-                        String str5 = "unknown";
-                        this.sendStaffNotification(StaffDetectorModeOption.SIMPLE, str5);
+                        this.sendStaffNotification(StaffDetectorModeOption.SIMPLE, "unknown");
                      }
                   }
 
@@ -467,7 +427,7 @@ public class StaffDetector extends Module implements LoadWorldListener, RenderLi
 
          if (StaffDetectorModeOption.GOMME.isSelected() && packet instanceof S3APacketTabComplete && !(mc.currentScreen instanceof GuiChat)) {
             String[] matches = ((S3APacketTabComplete)packet).getMatches();
-            ArrayList list2 = new ArrayList();
+            ArrayList<String> list2 = new ArrayList<>();
 
             for (String str6 : matches) {
                boolean flag = !str6.equals(mc.session.getUsername());
@@ -489,7 +449,7 @@ public class StaffDetector extends Module implements LoadWorldListener, RenderLi
                }
 
                if (this.chatMessageGomme.getValue() || this.notificationGomme.getValue()) {
-                  for (String str8 : (Iterable<String>)(list2)) {
+                  for (String str8 : list2) {
                      if (!this.gommeTabSpectators.contains(str8)) {
                         if (this.chatMessageGomme.getValue()) {
                            this.sendStaffChatAlert(StaffDetectorModeOption.GOMME, str8);
@@ -518,13 +478,11 @@ public class StaffDetector extends Module implements LoadWorldListener, RenderLi
                   }
 
                   if (this.chatMessageOther.getValue()) {
-                     String str9 = "unknown";
-                     this.sendStaffChatAlert(StaffDetectorModeOption.OTHER, str9);
+                     this.sendStaffChatAlert(StaffDetectorModeOption.OTHER, "unknown");
                   }
 
                   if (this.notificationOther.getValue()) {
-                     String str10 = "unknown";
-                     this.sendStaffNotification(StaffDetectorModeOption.OTHER, str10);
+                     this.sendStaffNotification(StaffDetectorModeOption.OTHER, "unknown");
                   }
                }
 
@@ -597,7 +555,7 @@ public class StaffDetector extends Module implements LoadWorldListener, RenderLi
    private void rebuildSpectatorOverlayMap() {
       this.spectatorOverlayEntries.clear();
       if (StaffDetectorModeOption.GOMME.isSelected() && this.showInSpectatorListGomme.getValue()) {
-         for (String str : (Iterable<String>)(this.gommeTabSpectators)) {
+         for (String str : this.gommeTabSpectators) {
             this.spectatorOverlayEntries.put(str, this.gommeDetectedStaff.contains(str));
          }
       }
@@ -611,13 +569,13 @@ public class StaffDetector extends Module implements LoadWorldListener, RenderLi
       }
 
       if (StaffDetectorModeOption.LIST_BASED.isSelected() && this.showInSpectatorListListBased.getValue()) {
-         for (String str2 : (Iterable<String>)(this.listDetectedStaff)) {
+         for (String str2 : this.listDetectedStaff) {
             this.spectatorOverlayEntries.put(str2, true);
          }
       }
 
       if (StaffDetectorModeOption.NORMAL.isSelected() && this.showInSpectatorListNormal.getValue()) {
-         for (String str3 : (Iterable<String>)(this.normalDetectedStaff)) {
+         for (String str3 : this.normalDetectedStaff) {
             this.spectatorOverlayEntries.put(str3, true);
          }
       }
@@ -694,8 +652,7 @@ public class StaffDetector extends Module implements LoadWorldListener, RenderLi
       ClientFileUtil.ensureDirectory(STAFF_LISTS_DIR);
       File[] files = file.listFiles();
       if (files != null) {
-         Stream stream = Arrays.stream(files);
-         File file2 = (File)stream.filter(obj -> {
+         File file2 = (File)Arrays.stream(files).filter(obj -> {
             return ((File)obj).getName().equals(this.lists.getSelectedValue() + ".txt");
          }).findFirst().orElse(null);
          if (file2 != null) {
@@ -727,7 +684,6 @@ public class StaffDetector extends Module implements LoadWorldListener, RenderLi
    }
 
    public boolean hasConfirmedStaff() {
-
       for (String str : (Iterable<String>)(this.spectatorOverlayEntries.keySet())) {
          Boolean bool = (Boolean)this.spectatorOverlayEntries.get(str);
          if (bool != null && bool) {
@@ -764,5 +720,4 @@ public class StaffDetector extends Module implements LoadWorldListener, RenderLi
    private boolean isNormalNotificationVisible() {
       return this.normalModeSettings.isVisible() && this.isVanishNotificationActive();
    }
-
 }

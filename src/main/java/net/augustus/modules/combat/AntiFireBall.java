@@ -33,7 +33,7 @@ public class AntiFireBall extends EntityRotationModule implements ClickListener,
    private Entity targetFireball;
 
    public AntiFireBall() {
-       super("AntiFireBall", "GegenFeuerbälle", new Color(232, 147, 0), Categorys.COMBAT);
+      super("AntiFireBall", "GegenFeuerbälle", new Color(232, 147, 0), Categorys.COMBAT);
       this.noRotate = new BooleanValue(this, "NoRotate", true);
       this.preAimRange = new DoubleValue(this, "PreAimRange", 4.0, 0.0, 15.0, 1).visibleWhen(() -> isRotateEnabled());
       this.delay = new DoubleValue(this, "Delay", 60.0, 0.0, 400.0, 0);
@@ -146,5 +146,4 @@ public class AntiFireBall extends EntityRotationModule implements ClickListener,
    private static boolean isRotateEnabled() {
       return !ClientManagers.moduleManager.antiFireBall.noRotate.getValue();
    }
-
 }

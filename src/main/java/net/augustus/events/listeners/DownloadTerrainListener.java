@@ -1,6 +1,5 @@
 package net.augustus.events.listeners;
 
-
 import net.augustus.events.EventDownloadTerrain;
 import net.augustus.events.EventManager;
 public interface DownloadTerrainListener {

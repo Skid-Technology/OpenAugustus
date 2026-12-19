@@ -15,7 +15,7 @@ public class DynamicFontUtil extends CustomFontUtil {
    private int currentFontSize;
 
    public DynamicFontUtil(String str, String str2, int n) {
-       super(str, FontManager.loadFontResource(str2, n));
+      super(str, FontManager.loadFontResource(str2, n));
       this.sizedFontCache = new Int2ObjectOpenHashMap();
       this.currentFontSize = this.awtFont.getSize();
       this.resourcePath = str2;
@@ -23,7 +23,7 @@ public class DynamicFontUtil extends CustomFontUtil {
    }
 
    public DynamicFontUtil(String str, File file, int n, int n2) {
-       super(str, FontManager.loadFontFile(file, n), n2);
+      super(str, FontManager.loadFontFile(file, n), n2);
       this.sizedFontCache = new Int2ObjectOpenHashMap();
       this.currentFontSize = this.awtFont.getSize();
       this.fontFile = file;
@@ -35,7 +35,6 @@ public class DynamicFontUtil extends CustomFontUtil {
    }
 
    private void preloadFontSizes(int n) {
-
       try {
          Font font;
          if (this.fontFile != null) {
@@ -79,14 +78,13 @@ public class DynamicFontUtil extends CustomFontUtil {
          }
 
          this.awtFont = this.unicodeFontRenderer.getAwtFont();
-         String str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqurstuvwxyz1234567890";
-         this.fontHeight = (float)this.unicodeFontRenderer.getStringHeight(str);
+         this.fontHeight = (float)this.unicodeFontRenderer.getStringHeight("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqurstuvwxyz1234567890");
          this.currentFontSize = this.awtFont.getSize();
       }
    }
 
    public DynamicFontUtil(String str, String str2, int n, int n2) {
-       super(str, FontManager.loadFontResource(str2, n), n2);
+      super(str, FontManager.loadFontResource(str2, n), n2);
       this.sizedFontCache = new Int2ObjectOpenHashMap();
       this.currentFontSize = this.awtFont.getSize();
       this.resourcePath = str2;
@@ -96,5 +94,4 @@ public class DynamicFontUtil extends CustomFontUtil {
    private void preloadResourceFontsAsync(int n) {
       this.preloadFontSizes(n);
    }
-
 }

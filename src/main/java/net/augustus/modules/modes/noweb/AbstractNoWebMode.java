@@ -52,7 +52,4 @@ public abstract class AbstractNoWebMode extends AbstractSubMode implements Updat
 
       this.wasInWeb = mc.thePlayer.isInWeb();
    }
-
-
-
 }

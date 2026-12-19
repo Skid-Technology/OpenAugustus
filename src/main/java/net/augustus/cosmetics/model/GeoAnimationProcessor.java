@@ -16,21 +16,21 @@ public class GeoAnimationProcessor {
    private final IGeoAnimatableModel model;
    private double lastTickValue;
    public boolean reloadAnimations;
-   private List modelRendererList;
+   private List<IGeoBone> modelRendererList;
 
    public void registerModelRenderer(IGeoBone geoBone) {
       geoBone.saveInitialSnapshot();
       this.modelRendererList.add(geoBone);
    }
 
-   public List getModelRendererList() {
+   public List<IGeoBone> getModelRendererList() {
       return this.modelRendererList;
    }
 
    private HashMap createNewDirtyTracker() {
       HashMap map = new HashMap();
 
-      for (IGeoBone geoBone : (Iterable<IGeoBone>)(this.modelRendererList)) {
+      for (IGeoBone geoBone : this.modelRendererList) {
          map.put(geoBone.getName(), new GeoBoneDirtyTracker(false, false, false, geoBone));
       }
 
@@ -43,7 +43,7 @@ public class GeoAnimationProcessor {
 
    public GeoAnimationProcessor(IGeoAnimatableModel geoAnimatableModel) {
       this.reloadAnimations = false;
-      this.modelRendererList = new ArrayList();
+      this.modelRendererList = new ArrayList<>();
       this.lastTickValue = -1.0;
       this.animatedEntities = new HashSet();
       this.model = geoAnimatableModel;
@@ -210,8 +210,7 @@ public class GeoAnimationProcessor {
    }
 
    private void updateBoneSnapshots(HashMap map) {
-
-      for (IGeoBone geoBone : (Iterable<IGeoBone>)(this.modelRendererList)) {
+      for (IGeoBone geoBone : this.modelRendererList) {
          if (!map.containsKey(geoBone.getName())) {
             map.put(geoBone.getName(), Pair.of(geoBone, new GeoBoneSnapshot(geoBone.getInitialSnapshot())));
          }
@@ -221,8 +220,4 @@ public class GeoAnimationProcessor {
    public void preAnimationSetup(GeoAnimatable geoAnimatable, double d) {
       this.model.setMolangQueries(geoAnimatable, d);
    }
-
-
-
-
 }

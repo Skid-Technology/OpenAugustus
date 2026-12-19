@@ -30,7 +30,7 @@ public class SimpleV2ClickPatternMode extends AbstractClickPatternMode {
    private final TimeHelper lastTargetAimTimer;
 
    public SimpleV2ClickPatternMode(Module module, SettingGroup doubleValue) {
-       super(module, doubleValue, "SimpleV2");
+      super(module, doubleValue, "SimpleV2");
       this.simpleClickPatternSimulator = new SimpleClickPatternSimulator();
       this.tickCounter = new TickCounter();
       this.combatElapsedTimer = new TimeHelper();
@@ -126,5 +126,4 @@ public class SimpleV2ClickPatternMode extends AbstractClickPatternMode {
 
       return false;
    }
-
 }

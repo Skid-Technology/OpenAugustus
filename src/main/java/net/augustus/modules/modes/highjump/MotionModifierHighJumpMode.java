@@ -21,7 +21,7 @@ public class MotionModifierHighJumpMode extends HighJumpMode implements MotionMo
    private final MotionModifierEngine motionModifierEngine;
 
    public MotionModifierHighJumpMode(HighJump highJump, SettingGroup doubleValue, String str) {
-       super(highJump, doubleValue, str);
+      super(highJump, doubleValue, str);
       this.dummy = new Dummy();
       this.motionModifierEngine = new MotionModifierEngine(this.dummy);
    }

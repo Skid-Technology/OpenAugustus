@@ -18,7 +18,6 @@ import net.augustus.modules.Module;
 import net.augustus.modules.ModuleManager;
 
 public class ConfigFormatV2 implements ModuleConfigCodec {
-
    @Override
    public String[] readHeaderInfo(JsonObject json) {
       if (json == null || !json.has("Config_Header") || !json.get("Config_Header").isJsonObject()) {
@@ -37,34 +36,42 @@ public class ConfigFormatV2 implements ModuleConfigCodec {
       FeatureBase featureBase = configProperty.getFeatureBase();
       if (!(featureBase instanceof Module)) {
          return true;
-      } else {
-         Module module = (Module)featureBase;
-         if (!(configProperty instanceof AbstractFeature)) {
-            String propName = configProperty.getName();
-            if ("M_T".equals(propName)) {
-               return !(module instanceof ClickGui) && module.isLoadFromConfig();
-            } else if ("M_A".equals(propName)) {
-               return module.isLoadFromConfig();
-            } else if ("M_K".equals(propName)) {
-               return Augustus.getInstance().getModuleManager().clientSettings.loadKeysFromConfigs.getValue()
-                  && module.isLoadFromConfig();
-            } else {
-               return false;
-            }
-         } else {
-            String name = configProperty.getName();
-            ModuleManager moduleManager = Augustus.getInstance().getModuleManager();
-            if (name.endsWith("Groupygroupy")) {
-               return false;
-            } else if (name.contains("Blur")) {
-               return moduleManager.blur.isLoadFromConfig();
-            } else if (name.contains("Shadow")) {
-               return moduleManager.shadow.isLoadFromConfig();
-            } else {
-               return module.isLoadFromConfig();
-            }
-         }
       }
+
+      Module module = (Module)featureBase;
+      if (!(configProperty instanceof AbstractFeature)) {
+         String propName = configProperty.getName();
+         if ("M_T".equals(propName)) {
+            return !(module instanceof ClickGui) && module.isLoadFromConfig();
+         }
+
+         if ("M_A".equals(propName)) {
+            return module.isLoadFromConfig();
+         }
+
+         if ("M_K".equals(propName)) {
+            return Augustus.getInstance().getModuleManager().clientSettings.loadKeysFromConfigs.getValue()
+               && module.isLoadFromConfig();
+         }
+
+         return false;
+      }
+
+      String name = configProperty.getName();
+      ModuleManager moduleManager = Augustus.getInstance().getModuleManager();
+      if (name.endsWith("Groupygroupy")) {
+         return false;
+      }
+
+      if (name.contains("Blur")) {
+         return moduleManager.blur.isLoadFromConfig();
+      }
+
+      if (name.contains("Shadow")) {
+         return moduleManager.shadow.isLoadFromConfig();
+      }
+
+      return module.isLoadFromConfig();
    }
 
    @Override
@@ -89,10 +96,10 @@ public class ConfigFormatV2 implements ModuleConfigCodec {
    private static Boolean shouldSaveProperty(ConfigProperty configProperty) {
       if (!(configProperty instanceof Module)) {
          return true;
-      } else {
-         Module module = (Module)configProperty;
-         return !module.isHiddenFromConfig() && !module.getCategorys().special;
       }
+
+      Module module = (Module)configProperty;
+      return !module.isHiddenFromConfig() && !module.getCategorys().special;
    }
 
    @Override
@@ -155,5 +162,4 @@ public class ConfigFormatV2 implements ModuleConfigCodec {
       }
       return false;
    }
-
 }

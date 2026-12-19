@@ -9,7 +9,7 @@ import java.util.function.Supplier;
 import net.augustus.modules.FeatureBase;
 
 public abstract class AbstractConfigProperty implements ConfigProperty {
-   private ArrayList changeListeners;
+   private ArrayList<Runnable> changeListeners;
    private FeatureBase featureBase;
    private boolean locked;
    private Object defaultValue;
@@ -57,7 +57,7 @@ public abstract class AbstractConfigProperty implements ConfigProperty {
          this.value = obj;
 
          for (int i = 0; i < this.changeListeners.size(); i++) {
-            ((Runnable)this.changeListeners.get(i)).run();
+            this.changeListeners.get(i).run();
          }
       }
    }
@@ -70,7 +70,7 @@ public abstract class AbstractConfigProperty implements ConfigProperty {
       this.onValueChanged = null;
       this.onValueApplied = null;
       this.valueSupplier = null;
-      this.changeListeners = new ArrayList();
+      this.changeListeners = new ArrayList<>();
       this.locked = false;
       this.featureBase = featureBase2;
       this.name = str;
@@ -121,7 +121,7 @@ public abstract class AbstractConfigProperty implements ConfigProperty {
       this.onValueChanged = null;
       this.onValueApplied = null;
       this.valueSupplier = null;
-      this.changeListeners = new ArrayList();
+      this.changeListeners = new ArrayList<>();
       this.locked = false;
       this.featureBase = featureBase2;
       this.name = str;
@@ -137,7 +137,4 @@ public abstract class AbstractConfigProperty implements ConfigProperty {
    public void setDefaultValue(Object obj) {
       this.defaultValue = obj;
    }
-
-
-
 }

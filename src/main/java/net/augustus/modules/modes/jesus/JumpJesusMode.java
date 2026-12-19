@@ -41,7 +41,7 @@ public class JumpJesusMode extends AbstractJesusMode implements TickListener {
          if (!this.onlyMove.getValue() || MoveUtil.isMoving()) {
             mc.thePlayer.motionY = this.motion.getValue();
             if (this.timeHelper.reached(200L) && mc.thePlayer.isSprinting()) {
-               float f = mc.thePlayer.rotationYaw * (float) (Math.PI / 180.0);
+               float f = mc.thePlayer.rotationYaw * (float)(Math.PI / 180.0);
                mc.thePlayer.motionX = mc.thePlayer.motionX - (double)(MathHelper.sin(f) * 0.2F);
                mc.thePlayer.motionZ = mc.thePlayer.motionZ + (double)(MathHelper.cos(f) * 0.2F);
                MoveUtil.strafe();
@@ -51,5 +51,4 @@ public class JumpJesusMode extends AbstractJesusMode implements TickListener {
          this.timeHelper.reset();
       }
    }
-
 }

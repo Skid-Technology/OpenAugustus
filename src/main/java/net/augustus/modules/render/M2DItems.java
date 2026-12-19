@@ -42,20 +42,14 @@ public class M2DItems extends Module implements RenderListener, TickListener, Lo
    private final HashMap projectedItemCoords;
 
    public M2DItems() {
-       super("2DItems", "2DGegenstände", new Color(66, 135, 245), Categorys.RENDER);
+      super("2DItems", "2DGegenstände", new Color(66, 135, 245), Categorys.RENDER);
       this.items = new MultiOptionSetting(this, "Items", M2DItemsFilterOption.values());
       this.scale = new DoubleValue(this, "Scale", 1.0, 0.25, 4.0, 2);
       this.remove3DItems = new BooleanValue(this, "Remove3DItems", true);
       this.showStackSize = new BooleanValue(this, "ShowStackSize", false);
       this.background = new BooleanValue(this, "Background", false);
-      ColorSetting colorSetting = new ColorSetting(this, "BackgroundColor", new Color(0, 0, 0, 128));
-      BooleanValue background3 = this.background;
-      BooleanValue booleanValue = background3;
-      this.backgroundColor = (ColorSetting)colorSetting.withVisibility(() -> booleanValue.getValue());
-      BlurShadowSettings blurShadowSettings = new BlurShadowSettings(this, "Background");
-      background3 = this.background;
-      BooleanValue booleanValue2 = background3;
-      this.background2 = (BlurShadowSettings)blurShadowSettings.withVisibility(() -> booleanValue2.getValue());
+      this.backgroundColor = (ColorSetting)new ColorSetting(this, "BackgroundColor", new Color(0, 0, 0, 128)).withVisibility(this.background::getValue);
+      this.background2 = (BlurShadowSettings)new BlurShadowSettings(this, "Background").withVisibility(this.background::getValue);
       this.onlyAtOptifineZoom = new BooleanValue(this, "OnlyAtOptifineZoom", false);
       this.filteredItemEntities = new java.util.ArrayList();
       this.projectedItemCoords = new HashMap();
@@ -86,7 +80,6 @@ public class M2DItems extends Module implements RenderListener, TickListener, Lo
 
    @Override
    public void onRender2DPost(float partialTicks, ScaledResolution sr) {
-
       for (EntityItem entityItem : (Iterable<EntityItem>)(this.filteredItemEntities)) {
          Vec3 vec = (Vec3)this.projectedItemCoords.get(entityItem);
          if (vec.zCoord >= 0.0 && vec.zCoord <= 1.0) {
@@ -196,5 +189,4 @@ public class M2DItems extends Module implements RenderListener, TickListener, Lo
 
       this.endItemTransform();
    }
-
 }

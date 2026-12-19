@@ -28,7 +28,4 @@ public abstract class CreditsSection {
    public String getSectionTitle() {
       return this.sectionTitle;
    }
-
-
-
 }

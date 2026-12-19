@@ -144,10 +144,10 @@ public class AccountAuthenticator implements MC {
    }
 
    private static synchronized AccountEntry findOrCreateAccountEntry(String str, JsonObject json, AccountLoginType accountLoginType) {
-      Iterator it = AccountManagerScreen.accounts.iterator();
+      Iterator<AccountEntry> it = AccountManagerScreen.accounts.iterator();
 
       while (it.hasNext()) {
-         AccountEntry accountEntry = (AccountEntry)it.next();
+         AccountEntry accountEntry = it.next();
          if (accountEntry.getUsername().equals(str) && accountLoginType == accountEntry.getLoginType()) {
             return accountEntry;
          }
@@ -281,9 +281,6 @@ public class AccountAuthenticator implements MC {
    }
 
    public static void recordLoggedInUsername(String str) {
-      if (!lastLoggedInUsername.equals(str)) {
-      }
-
       lastLoggedInUsername = str;
    }
 
@@ -294,37 +291,36 @@ public class AccountAuthenticator implements MC {
    }
 
    public static boolean openUrlInBrowserOrClipboard(String str, boolean flag) {
-
       try {
          if (KeyboardInputUtil.isCtrlDown()) {
             GuiScreen.setClipboardString(str);
             return true;
-         } else {
-            if (!str.toLowerCase().startsWith("https://") && !str.toLowerCase().startsWith("http://")) {
-               str = "http://" + str;
-            }
+         }
 
-            URI uri = (new URL(str)).toURI();
-            Desktop desktop = Desktop.isDesktopSupported() ? Desktop.getDesktop() : null;
-            if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
-               File file = new File("C:\\Program Files\\Mozilla Firefox\\firefox.exe");
-               if (flag && file.exists()) {
-                  (new ProcessBuilder(new String[]{file.getAbsolutePath(), uri.toString()})).start();
-                  return true;
-               } else {
-                  try {
-                     desktop.browse(uri);
-                  } catch (Exception e) {
-                     e.printStackTrace();
-                  }
+         if (!str.toLowerCase().startsWith("https://") && !str.toLowerCase().startsWith("http://")) {
+            str = "http://" + str;
+         }
 
-                  return true;
-               }
-            } else {
-               GuiScreen.setClipboardString(str);
+         URI uri = (new URL(str)).toURI();
+         Desktop desktop = Desktop.isDesktopSupported() ? Desktop.getDesktop() : null;
+         if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
+            File file = new File("C:\\Program Files\\Mozilla Firefox\\firefox.exe");
+            if (flag && file.exists()) {
+               (new ProcessBuilder(new String[]{file.getAbsolutePath(), uri.toString()})).start();
                return true;
             }
+
+            try {
+               desktop.browse(uri);
+            } catch (Exception e) {
+               e.printStackTrace();
+            }
+
+            return true;
          }
+
+         GuiScreen.setClipboardString(str);
+         return true;
       } catch (Exception e2) {
          e2.printStackTrace();
          return false;
@@ -386,9 +382,6 @@ public class AccountAuthenticator implements MC {
    }
 
    public static void recordServerConnection(String str, String str2) {
-      if (!lastConnectedUsername.equals(str)) {
-      }
-
       lastConnectedUsername = str;
    }
 
@@ -443,8 +436,6 @@ public class AccountAuthenticator implements MC {
    ) {
       PacketThreadUtil.runOnMainThread(() -> applySession(str, str2, str3, playerCertificates, accountEntry));
    }
-
-
 
    static {
       ALTENING_AUTH = TheAlteningAuthentication.mojang();

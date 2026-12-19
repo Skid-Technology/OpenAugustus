@@ -23,7 +23,7 @@ public class Chat extends Module implements RenderListener {
    public final BlurShadowSettings blurShadowSettings;
 
    public Chat() {
-       super("Chat", "Plaudern", new Color(169, 3, 252), Categorys.RENDER);
+      super("Chat", "Plaudern", new Color(169, 3, 252), Categorys.RENDER);
       this.remove = new BooleanValue(this, "Remove", false);
       this.noChatLimit = (BooleanValue)new BooleanValue(this, "NoChatLimit", true).withVisibility(() -> this.isNoChatLimitVisible());
       BooleanValue booleanValue2 = new BooleanValue(this, "FontShadow", true);
@@ -97,6 +97,4 @@ public class Chat extends Module implements RenderListener {
    private boolean isNoChatLimitVisible() {
       return !this.remove.getValue();
    }
-
-
 }

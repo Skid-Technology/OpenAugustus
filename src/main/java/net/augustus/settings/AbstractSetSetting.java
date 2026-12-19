@@ -5,7 +5,6 @@ import java.util.Set;
 import net.augustus.modules.Module;
 
 public abstract class AbstractSetSetting extends Setting {
-
    public void add(Object obj) {
       this.getSet().add(obj);
    }
@@ -28,7 +27,7 @@ public abstract class AbstractSetSetting extends Setting {
    }
 
    public AbstractSetSetting(Module module, String str) {
-       super(module, null, str, false);
+      super(module, null, str, false);
       ClientManagers.settingManager.getSettings().add(this);
    }
 

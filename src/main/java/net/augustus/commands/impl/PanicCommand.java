@@ -6,7 +6,6 @@ import net.augustus.modules.Categorys;
 import net.augustus.modules.Module;
 
 public class PanicCommand extends Command {
-
    public PanicCommand() {
       super("panic");
    }
@@ -26,5 +25,4 @@ public class PanicCommand extends Command {
    public void helpMessage() {
       this.sendChat("§c" + this.getCommand() + "§7 (disables all modules, except for visuals when norender is specified (.panic norender))");
    }
-
 }

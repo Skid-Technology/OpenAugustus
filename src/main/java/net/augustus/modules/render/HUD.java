@@ -55,7 +55,7 @@ public class HUD extends Module implements RenderListener {
    private int lastSimpleFontSize;
 
    public HUD() {
-       super("HUD", "ÜberlagerungsElemente", new Color(75, 166, 91), Categorys.RENDER);
+      super("HUD", "ÜberlagerungsElemente", new Color(75, 166, 91), Categorys.RENDER);
       this.mode = new StringValue(
          this, "Mode", "Basic", new String[]{"None", "Basic", "Other", "Simple", "Ausustus", "Xave", "Augustus", "Amogus", "Logo", "Fanart"}
       );
@@ -246,8 +246,8 @@ public class HUD extends Module implements RenderListener {
                }
 
                String str4 = sb.append(str3).append(" ").append(Augustus.getInstance().getVersion()).toString();
-               float stringWidth3 = (float)fontRendererObj.getStringWidth(str4);
-               float stringWidth4 = (float)fontRendererObj.getStringWidth(str2);
+               float stringWidth3 = fontRendererObj.getStringWidth(str4);
+               float stringWidth4 = fontRendererObj.getStringWidth(str2);
                this.updateArrayListOffset((double)(fontRendererObj.FONT_HEIGHT + 1), d);
                int rgb = new Color(182, 186, 189).getRGB();
                int colorInt3 = this.color2.getColorInt((byte)0);
@@ -325,8 +325,7 @@ public class HUD extends Module implements RenderListener {
                      CustomFontUtil esp60 = FontManager.esp60;
                      String upperCaseClientName2 = this.upperCaseClientName;
                      int n9 = this.hud.resolvePassColor(shaderRenderPass6, colorInt5);
-                     double d7 = 2.0;
-                     esp60.drawStringWithShadow(upperCaseClientName2, 2.0, d7, n9);
+                     esp60.drawStringWithShadow(upperCaseClientName2, 2.0, 2.0, n9);
                   });
                } else {
                   BlurShadowManager.submitRenderTask(false, shaderRenderPass7 -> this.renderXaveRightText(sr2, colorInt5, shaderRenderPass7));
@@ -392,14 +391,12 @@ public class HUD extends Module implements RenderListener {
                this.updateArrayListOffset((double)f3 + (double)f3 / 1.25, 1.0);
                break;
             default:
-               double d18 = 1.0;
-               this.updateArrayListOffset(0.0, d18);
+               this.updateArrayListOffset(0.0, 1.0);
          }
 
          GL11.glPopMatrix();
       } else {
-         double d20 = 1.0;
-         this.updateArrayListOffset(0.0, d20);
+         this.updateArrayListOffset(0.0, 1.0);
       }
 
       RenderUtil.resetGlColorState();
@@ -441,7 +438,7 @@ public class HUD extends Module implements RenderListener {
    private void renderXaveRightText(ScaledResolution sr, int n, ShaderRenderPass shaderRenderPass) {
       CustomFontUtil esp60 = FontManager.esp60;
       String upperCaseClientName2 = this.upperCaseClientName;
-      float scaledWidth = (float)sr.getScaledWidth();
+      float scaledWidth = sr.getScaledWidth();
       String upperCaseClientName3 = this.upperCaseClientName;
       double d = (double)(scaledWidth - FontManager.esp60.getStringWidth(upperCaseClientName3));
       int n2 = this.hud.resolvePassColor(shaderRenderPass, n);
@@ -527,5 +524,4 @@ public class HUD extends Module implements RenderListener {
    private boolean isSideVisible() {
       return !this.mode.getSelectedValue().equals("None");
    }
-
 }

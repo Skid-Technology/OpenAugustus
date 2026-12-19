@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum RotationRecorderTargetOption implements SelectableOption {
    PLAYER("Player"),
@@ -11,9 +10,9 @@ public enum RotationRecorderTargetOption implements SelectableOption {
    INVISIBLE("Invisible"),
    DEAD("Dead");
 
-private final String name;
+   private final String name;
    private boolean selected;
-private RotationRecorderTargetOption(String str) {
+   private RotationRecorderTargetOption(String str) {
       this.name = str;
    }
 

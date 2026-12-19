@@ -23,7 +23,7 @@ public class FriendFinder extends Module implements PacketListener, TickListener
    private final ArrayList invitedPlayers;
 
    public FriendFinder() {
-       super("FriendFinder", "FreundeFinder", new Color(235, 201, 52), Categorys.FUN);
+      super("FriendFinder", "FreundeFinder", new Color(235, 201, 52), Categorys.FUN);
       this.inviteDelay = new DoubleValue(this, "InviteDelay", 1000.0, 0.0, 10000.0, 0);
       this.hideFriendMessage = new BooleanValue(this, "HideFriendMessage", true);
       this.timeHelper = new TimeHelper();
@@ -72,5 +72,4 @@ public class FriendFinder extends Module implements PacketListener, TickListener
          }
       }
    }
-
 }

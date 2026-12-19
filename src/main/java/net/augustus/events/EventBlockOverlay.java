@@ -10,5 +10,4 @@ public class EventBlockOverlay extends CancellableEvent<BlockOverlayListener> {
    public void call(BlockOverlayListener listener) {
       listener.onBlockOverlay(this);
    }
-
 }

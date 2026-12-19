@@ -25,7 +25,7 @@ public class LegacyDragClickMode extends AbstractLegacyClickMode {
    private final TickCounter airCpsRecalcCounter;
 
    public LegacyDragClickMode(Module module, SettingGroup doubleValue) {
-       super(module, doubleValue, "DragClick");
+      super(module, doubleValue, "DragClick");
       this.dragCPSInAir = (RandomizedRangeSettings)new RandomizedRangeSettings(this.parentModule, "DragCPSInAir", 4.0, 8.0, 0.0, 20.0, 0, this.modeSetting).withDisplayNamePrefix("CPSInAir");
       RandomizedRangeSettings randomizedRangeSettings2 = new RandomizedRangeSettings(this.parentModule, "DragCPSInAirRecalculateTickDelay", 10.0, 30.0, 0.0, 60.0, 0, this.modeSetting);
       this.dragCPSInAirRecalculateTickDelay = ((RandomizedRangeSettings)randomizedRangeSettings2.withDisplayNamePrefix("CPSInAirRecalculateTickDelay")).withoutNotInARow();
@@ -102,5 +102,4 @@ public class LegacyDragClickMode extends AbstractLegacyClickMode {
    public static BiFunction factory() {
       return (obj, obj2) -> new LegacyDragClickMode((Module)obj, (SettingGroup)obj2);
    }
-
 }

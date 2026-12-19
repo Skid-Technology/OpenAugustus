@@ -18,13 +18,12 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 
 public class RayCastUtil implements MC {
-
    public static MovingObjectPosition rayCastFromPosition(float f, Vec3 vec, float f2, float f3) {
       MovingObjectPosition hit = null;
       Entity renderViewEntity = mc.getRenderViewEntity();
       if (renderViewEntity != null && mc.theWorld != null) {
          mc.pointedEntity = (Entity)null;
-         double blockReachDistance = (double)mc.playerController.getBlockReachDistance();
+         double blockReachDistance = mc.playerController.getBlockReachDistance();
          hit = renderViewEntity.rayTraceCustom(blockReachDistance, f, f2, f3, vec.xCoord, vec.yCoord, vec.zCoord);
          double d = blockReachDistance;
          Vec3 vec2 = vec.addVector(0.0, (double)renderViewEntity.getEyeHeight(), 0.0);
@@ -112,7 +111,7 @@ public class RayCastUtil implements MC {
       Entity renderViewEntity = mc.getRenderViewEntity();
       if (renderViewEntity != null && mc.theWorld != null) {
          mc.pointedEntity = (Entity)null;
-         double blockReachDistance = (double)mc.playerController.getBlockReachDistance();
+         double blockReachDistance = mc.playerController.getBlockReachDistance();
          blockReachDistance = Math.max(blockReachDistance, d);
          hit = renderViewEntity.rayTraceCustom(blockReachDistance, (float)n + 1.0F, rotation.yaw, rotation.pitch);
          double d2 = blockReachDistance;
@@ -145,17 +144,16 @@ public class RayCastUtil implements MC {
          AxisAlignedBB box = new AxisAlignedBB(
             doubles[0] - (double)f2, doubles[1], doubles[2] - (double)f2, doubles[0] + (double)f2, doubles[1] + (double)renderViewEntity.height, doubles[2] + (double)f2
          );
-         List list = mc.theWorld
+         List<Entity> list = mc.theWorld
             .getEntitiesInAABBexcluding(
                renderViewEntity,
                box.addCoord(lookCustom2.xCoord * blockReachDistance, lookCustom2.yCoord * blockReachDistance, lookCustom2.zCoord * blockReachDistance).expand((double)f, (double)f, (double)f),
                Predicates.and(new Predicate[]{EntitySelectors.NOT_SPECTATING})
             );
          double d3 = d2;
-         Object obj2 = null;
 
          for (int i = 0; i < list.size(); i++) {
-            Entity entity2 = (Entity)list.get(i);
+            Entity entity2 = list.get(i);
             float collisionBorderSize = entity2.getCollisionBorderSize();
             float f3 = entity2.width / 2.0F;
             AxisAlignedBB entityBoundingBox = renderViewEntity.getEntityBoundingBox();

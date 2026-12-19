@@ -62,7 +62,7 @@ public class IntaveBoatLongJumpMode extends AbstractLongJumpMode implements Rend
    private boolean hasInteracted;
 
    public IntaveBoatLongJumpMode(LongJump longJump, SettingGroup doubleValue) {
-       super(longJump, doubleValue, "IntaveBoat");
+      super(longJump, doubleValue, "IntaveBoat");
       BooleanValue booleanValue = new BooleanValue(this.parentModule, "IntaveLonger", true, this.modeSetting);
       this.intaveLonger = (BooleanValue)booleanValue.withVisibility(() -> this.isSelected());
       booleanValue = new BooleanValue(this.parentModule, "DisplayDirection", true, this.modeSetting);
@@ -163,15 +163,14 @@ public class IntaveBoatLongJumpMode extends AbstractLongJumpMode implements Rend
          Vec3 vec2 = RotationUtil.getInterpolatedNearestPoint(this.targetVehicle, partialTicks).subtract(vec);
          vec2 = vec2.scale(-1.0);
          System.out.println(vec2.toString());
-         ArrayList list = new ArrayList(2);
+         ArrayList<Vec3> list = new ArrayList<>(2);
          list.add(vec);
          list.add(vec.add(vec2.scale(20.0)));
          double xCoord = vec2.xCoord;
          double yCoord = vec2.yCoord;
          double zCoord = vec2.zCoord;
          Rotation previousRotation = ClientManagers.rotationController.getPreviousRotation();
-         float f2 = 180.0F;
-         Rotation rotationsToPos = RotationUtil.getRotationsToPos(xCoord, yCoord, zCoord, previousRotation, 180.0F, f2, false);
+         Rotation rotationsToPos = RotationUtil.getRotationsToPos(xCoord, yCoord, zCoord, previousRotation, 180.0F, 180.0F, false);
          rotationsToPos.yaw -= 180.0F;
          RenderUtil.setGlColor(Color.green);
          GL11.glLineWidth(4.0F);
@@ -180,7 +179,7 @@ public class IntaveBoatLongJumpMode extends AbstractLongJumpMode implements Rend
          WorldRenderer worldRenderer = instance.getWorldRenderer();
          worldRenderer.begin(3, DefaultVertexFormats.POSITION);
 
-         for (Vec3 vec3 : (Iterable<Vec3>)(list)) {
+         for (Vec3 vec3 : list) {
             worldRenderer.pos(
                   (double)((float)vec3.xCoord) - mc.getRenderManager().getRenderPosX(),
                   (double)((float)vec3.yCoord) - mc.getRenderManager().getRenderPosY(),
@@ -289,13 +288,11 @@ public class IntaveBoatLongJumpMode extends AbstractLongJumpMode implements Rend
          double yCoord = nearestPointOnEntity.yCoord;
          double zCoord = nearestPointOnEntity.zCoord;
          Rotation previousRotation = ClientManagers.rotationController.getPreviousRotation();
-         float f = 180.0F;
-         rotationController.requestRotation(RotationUtil.applyGcdFix(RotationUtil.getRotationsToPos(xCoord, yCoord, zCoord, previousRotation, 180.0F, f, false), ClientManagers.rotationController.getPreviousRotation()), (byte)-10, this.parentModule);
+         rotationController.requestRotation(RotationUtil.applyGcdFix(RotationUtil.getRotationsToPos(xCoord, yCoord, zCoord, previousRotation, 180.0F, 180.0F, false), ClientManagers.rotationController.getPreviousRotation()), (byte)-10, this.parentModule);
       }
    }
 
    private boolean isClickRangeVisible() {
       return this.isSelected() && this.click.getValue();
    }
-
 }

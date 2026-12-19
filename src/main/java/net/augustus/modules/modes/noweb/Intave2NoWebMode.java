@@ -44,5 +44,4 @@ public class Intave2NoWebMode extends AbstractNoWebMode implements UpdateListene
    private int getSlowTickInterval() {
       return mc.thePlayer.isSprinting() ? 5 : 7;
    }
-
 }

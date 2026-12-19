@@ -13,7 +13,7 @@ import java.util.function.Supplier;
 import net.augustus.modules.FeatureBase;
 
 public abstract class AbstractIndexedFeatureConfigFile extends JsonConfigFile {
-   public final List features;
+   public final List<FeatureBase> features;
 
    public UnaryFunction getLoadFilter() {
       return obj -> acceptLoadProperty((ConfigProperty)obj);
@@ -35,8 +35,7 @@ public abstract class AbstractIndexedFeatureConfigFile extends JsonConfigFile {
    public JsonObject serializeIndexed() {
       JsonObject json = new JsonObject();
       for (int i = 0; i < this.features.size(); i++) {
-         FeatureBase featureBase = (FeatureBase)this.features.get(i);
-         JsonObject serialized = featureBase.serialize(JsonCodecRegistryHolder.GSON_SERIALIZER_PROVIDER, null, this.getSaveFilter());
+         JsonObject serialized = this.features.get(i).serialize(JsonCodecRegistryHolder.GSON_SERIALIZER_PROVIDER, null, this.getSaveFilter());
          json.add("E_" + i, serialized);
       }
       return json;
@@ -75,5 +74,4 @@ public abstract class AbstractIndexedFeatureConfigFile extends JsonConfigFile {
    public UnaryFunction getSaveFilter() {
       return obj -> acceptSaveProperty((ConfigProperty)obj);
    }
-
 }

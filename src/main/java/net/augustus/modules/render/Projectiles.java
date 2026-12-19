@@ -42,7 +42,7 @@ public class Projectiles extends Module implements RenderListener, TickListener 
    private final java.util.ArrayList simulatedTrajectories;
 
    public Projectiles() {
-       super("Projectiles", "Projektile", new Color(80, 107, 91), Categorys.RENDER);
+      super("Projectiles", "Projektile", new Color(80, 107, 91), Categorys.RENDER);
       this.lineColor = new ColorSetting(this, "Color", new Color(21, 121, 230, 180));
       this.calculateColor = new BooleanValue(this, "CalculateColor", true);
       this.lineWidth = new DoubleValue(this, "LineWidth", 4.0, 1.0, 12.0, 0);
@@ -74,7 +74,6 @@ public class Projectiles extends Module implements RenderListener, TickListener 
    }
 
    public static void simulateLoadedProjectiles(java.util.ArrayList list, double d) {
-
       for (Entity entity : (Iterable<Entity>)(mc.theWorld.loadedEntityList)) {
          if (entity.ticksExisted >= 0
             && !entity.onGround
@@ -108,7 +107,6 @@ public class Projectiles extends Module implements RenderListener, TickListener 
                float prevRotationPitch = entity.prevRotationPitch;
                float prevRotationYaw = entity.prevRotationYaw;
                java.util.ArrayList list4 = new java.util.ArrayList();
-               Object obj = null;
 
                while (flag) {
                   if (n > 300 || posY < d) {
@@ -150,7 +148,6 @@ public class Projectiles extends Module implements RenderListener, TickListener 
    }
 
    public void renderTrajectories() {
-
       for (int i = 0; i < this.simulatedTrajectories.size(); i++) {
          java.util.ArrayList list = (java.util.ArrayList)this.simulatedTrajectories.get(i);
          if (list.size() > 1) {
@@ -187,5 +184,4 @@ public class Projectiles extends Module implements RenderListener, TickListener 
 
       instance.draw();
    }
-
 }

@@ -41,5 +41,4 @@ public class UnlegitFastStopMode extends FastStopMode {
    @Override
    public void onSafeWalk(EventSafeWalk event) {
    }
-
 }

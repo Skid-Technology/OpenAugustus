@@ -20,7 +20,7 @@ public class KeepSprint extends Module implements AttackSlowdownListener {
    private final BooleanValue smart;
 
    public KeepSprint() {
-       super("KeepSprint", "BeibehaltenSprinten", new Color(66, 132, 245), Categorys.COMBAT);
+      super("KeepSprint", "BeibehaltenSprinten", new Color(66, 132, 245), Categorys.COMBAT);
       this.moveSlowdownOnGround = new DoubleValue(this, "MoveSlowdownOnGround", 1.0, 0.0, 1.0, 2);
       this.sprintOnGround = new BooleanValue(this, "SprintOnGround", true);
       this.moveSlowdownInAir = new DoubleValue(this, "MoveSlowdownInAir", 1.0, 0.0, 1.0, 2);
@@ -63,5 +63,4 @@ public class KeepSprint extends Module implements AttackSlowdownListener {
          event.setSprint(this.sprintOnGroundInAir.getValue());
       }
    }
-
 }

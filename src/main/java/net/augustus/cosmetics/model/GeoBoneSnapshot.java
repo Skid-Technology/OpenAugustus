@@ -91,14 +91,13 @@ public class GeoBoneSnapshot {
    public boolean equals(Object obj) {
       if (this == obj) {
          return true;
-      } else if (obj != null && this.getClass() == obj.getClass()) {
+      }
+
+      if (obj != null && this.getClass() == obj.getClass()) {
          GeoBoneSnapshot geoBoneSnapshot = (GeoBoneSnapshot)obj;
          return this.name.equals(geoBoneSnapshot.name);
-      } else {
-         return false;
       }
+
+      return false;
    }
-
-
-
 }

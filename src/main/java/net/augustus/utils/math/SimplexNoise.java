@@ -494,7 +494,6 @@ public class SimplexNoise {
    }
 
    static {
-
       for (int i = 0; i < 512; i++) {
          PERM[i] = PERMUTATION_SEED[i & 0xFF];
          PERM_MOD_12[i] = (byte)((PERM[i] & 255) % 12);

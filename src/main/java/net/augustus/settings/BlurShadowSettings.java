@@ -24,11 +24,11 @@ public class BlurShadowSettings extends SettingComposite {
    }
 
    public BlurShadowSettings(Module module, SettingGroup doubleValue) {
-       this(module, "", doubleValue);
+      this(module, "", doubleValue);
    }
 
    public BlurShadowSettings(Module module, String str, SettingGroup doubleValue) {
-       super();
+      super();
       this.useCustomShadowColor = null;
       this.customShadowColor = null;
       this.namePrefix = "";
@@ -42,7 +42,7 @@ public class BlurShadowSettings extends SettingComposite {
    }
 
    public BlurShadowSettings(Module module) {
-       this(module, "", null);
+      this(module, "", null);
    }
 
    public int resolveShadowColor(int n) {
@@ -128,7 +128,7 @@ public class BlurShadowSettings extends SettingComposite {
    }
 
    public BlurShadowSettings(Module module, String str) {
-       this(module, str, null);
+      this(module, str, null);
    }
 
    private boolean isCustomShadowToggleVisible() {
@@ -154,6 +154,4 @@ public class BlurShadowSettings extends SettingComposite {
       this.blur = null;
       return this;
    }
-
-
 }

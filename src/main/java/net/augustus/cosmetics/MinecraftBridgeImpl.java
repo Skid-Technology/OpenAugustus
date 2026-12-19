@@ -18,7 +18,6 @@ import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 
 public class MinecraftBridgeImpl implements MinecraftBridge {
-
    @Override
    public AbstractCosmeticRenderer createCosmeticRenderer() {
       return new PlayerCosmeticRenderer();
@@ -27,16 +26,16 @@ public class MinecraftBridgeImpl implements MinecraftBridge {
    public UUID[] getLoadedPlayerUuids() {
       if (Minecraft.getMinecraft().theWorld == null) {
          return new UUID[0];
-      } else {
-         List playerEntities = Minecraft.getMinecraft().theWorld.playerEntities;
-         UUID[] uuids = new UUID[playerEntities.size()];
-
-         for (int i = 0; i < uuids.length; i++) {
-            uuids[i] = ((EntityPlayer)playerEntities.get(i)).getUniqueID();
-         }
-
-         return uuids;
       }
+
+      List<EntityPlayer> playerEntities = Minecraft.getMinecraft().theWorld.playerEntities;
+      UUID[] uuids = new UUID[playerEntities.size()];
+
+      for (int i = 0; i < uuids.length; i++) {
+         uuids[i] = playerEntities.get(i).getUniqueID();
+      }
+
+      return uuids;
    }
 
    @Override
@@ -45,13 +44,13 @@ public class MinecraftBridgeImpl implements MinecraftBridge {
       Session session = minecraft.getSession();
       if (session == null) {
          return false;
-      } else {
-         try {
-            minecraft.getSessionService().joinServer(session.getProfile(), session.getToken(), str);
-            return true;
-         } catch (Exception e) {
-            return false;
-         }
+      }
+
+      try {
+         minecraft.getSessionService().joinServer(session.getProfile(), session.getToken(), str);
+         return true;
+      } catch (Exception e) {
+         return false;
       }
    }
 
@@ -118,8 +117,4 @@ public class MinecraftBridgeImpl implements MinecraftBridge {
    public int getScrollDelta() {
       return Augustus.getInstance().getMouseWheelTracker().accumulatedDelta;
    }
-
-
-
-
 }

@@ -13,7 +13,7 @@ public class JumpOnSlime extends Module implements MoveInputListener {
    private final BooleanValue inInv;
 
    public JumpOnSlime() {
-       super("JumpOnSlime", "SpringeAufSchleim", new Color(35, 52, 45), Categorys.MOVEMENT);
+      super("JumpOnSlime", "SpringeAufSchleim", new Color(35, 52, 45), Categorys.MOVEMENT);
       this.inInv = new BooleanValue(this, "InInv", false);
    }
 
@@ -34,5 +34,4 @@ public class JumpOnSlime extends Module implements MoveInputListener {
          event.setJump(true);
       }
    }
-
 }

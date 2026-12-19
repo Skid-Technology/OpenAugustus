@@ -25,7 +25,7 @@ public final class ChunkAnimator extends Module {
    private final WeakHashMap chunkAnimations;
 
    public ChunkAnimator() {
-       super("ChunkAnimator", "LadungsAnimationFürBereiche", new Color(54, 21, 230), Categorys.RENDER);
+      super("ChunkAnimator", "LadungsAnimationFürBereiche", new Color(54, 21, 230), Categorys.RENDER);
       this.animationModes = new String[]{"Below", "Above", "Horizon", "Cardinal", "Variation"};
       this.mode = new StringValue(this, "Mode", this.animationModes[0], this.animationModes);
       this.animation = new StringValue(this, "Animation", "easeOutBack", AnimationUtil.getEasingNames(true));
@@ -81,16 +81,16 @@ public final class ChunkAnimator extends Module {
                switch (selectedIndex) {
                   case 0:
                      double d = (double)(-y);
-                     float f = (float)l;
-                     float f2 = (float)y;
-                     float f3 = (float)value;
+                     float f = l;
+                     float f2 = y;
+                     float f3 = value;
                      GlStateManager.translate(0.0, d + this.evaluateEasingOffset(f, f2, f3), 0.0);
                      break;
                   case 1:
                      double d2 = (double)(256 - y);
-                     float f6 = (float)l;
+                     float f6 = l;
                      float f7 = (float)(256 - y);
-                     float f8 = (float)value;
+                     float f8 = value;
                      GlStateManager.translate(0.0, d2 - this.evaluateEasingOffset(f6, f7, f8), 0.0);
                   case 2:
                   default:
@@ -98,10 +98,9 @@ public final class ChunkAnimator extends Module {
                   case 3:
                      if (chunkAnimationEntry.slideDirection != null) {
                         Vec3i directionVec = chunkAnimationEntry.slideDirection.getDirectionVec();
-                        float f11 = (float)l;
-                        float f12 = (float)value;
-                        float f13 = 200.0F;
-                        double d3 = -(200.0 - this.evaluateEasingOffset(f11, f13, f12));
+                        float f11 = l;
+                        float f12 = value;
+                        double d3 = -(200.0 - this.evaluateEasingOffset(f11, 200.0F, f12));
                         GlStateManager.translate((double)directionVec.getX() * d3, 0.0, (double)directionVec.getZ() * d3);
                      }
                }
@@ -164,5 +163,4 @@ public final class ChunkAnimator extends Module {
    private boolean isAnimationTimeVisible() {
       return !this.animation.getSelectedValue().equals("None");
    }
-
 }

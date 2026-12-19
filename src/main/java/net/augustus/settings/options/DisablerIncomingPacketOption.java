@@ -151,7 +151,7 @@ public enum DisablerIncomingPacketOption implements SelectableOption {
    S48PacketResourcePackSend("S48PacketResourcePackSend", S48PacketResourcePackSend.class),
    S49PacketUpdateEntityNBT("S49PacketUpdateEntityNBT", S49PacketUpdateEntityNBT.class);
 
-private String name;
+   private String name;
    private boolean selected;
    private Class packetClass;
    private DoubleValue intervalSetting;
@@ -160,7 +160,7 @@ private String name;
    private StringValue cancelConditionSetting;
    private RangeSetting tickRangeSetting;
    private int packetCount = 0;
-private DisablerIncomingPacketOption(String str, Class clazz) {
+   private DisablerIncomingPacketOption(String str, Class clazz) {
       this.name = str;
       this.packetClass = clazz;
    }

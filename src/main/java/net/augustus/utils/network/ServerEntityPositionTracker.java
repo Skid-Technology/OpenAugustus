@@ -66,8 +66,6 @@ public class ServerEntityPositionTracker implements MC {
       entity.predictedPosX = entity.realPosX;
       entity.predictedPosY = entity.realPosY;
       entity.predictedPosZ = entity.realPosZ;
-      if (entity instanceof EntityVillager) {
-      }
 
       entity.realPosX = (double)entity.realServerPosX / 32.0;
       entity.realPosY = (double)entity.realServerPosY / 32.0;

@@ -14,7 +14,6 @@ import java.util.jar.JarFile;
 import java.util.stream.Stream;
 
 public class JarResourceListingUtil {
-
    public static ArrayList listResourceEntries(String str) {
       ArrayList list = new ArrayList();
 
@@ -61,5 +60,4 @@ public class JarResourceListingUtil {
          return list;
       }
    }
-
 }

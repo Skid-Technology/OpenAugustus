@@ -13,7 +13,7 @@ public class CosmeticsWidgetList {
    private int countedRows;
    private int posX;
    private int topY;
-   private ArrayList entries = new ArrayList();
+   private ArrayList<CosmeticsMenuEntry> entries = new ArrayList<>();
    private int visibleRowCount;
    private int currentDrawY;
    private int scrollOffset;
@@ -22,7 +22,7 @@ public class CosmeticsWidgetList {
    private CosmeticsMenuGui parentGui;
    private int totalRowCount;
 
-   public ArrayList getEntries() {
+   public ArrayList<CosmeticsMenuEntry> getEntries() {
       return this.entries;
    }
 
@@ -87,7 +87,7 @@ public class CosmeticsWidgetList {
          }
 
          for (int i = this.scrollOffset; i < this.entries.size(); i++) {
-            CosmeticsMenuEntry cosmeticsMenuEntry = (CosmeticsMenuEntry)this.entries.get(i);
+            CosmeticsMenuEntry cosmeticsMenuEntry = this.entries.get(i);
             if (this.currentDrawY > this.bottomY) {
                break;
             }
@@ -169,7 +169,7 @@ public class CosmeticsWidgetList {
    public void recalculateScroll() {
       this.countedRows = 0;
 
-      for (CosmeticsMenuEntry cosmeticsMenuEntry : (Iterable<CosmeticsMenuEntry>)(this.entries)) {
+      for (CosmeticsMenuEntry cosmeticsMenuEntry : this.entries) {
          this.countEntryRows(cosmeticsMenuEntry);
       }
 

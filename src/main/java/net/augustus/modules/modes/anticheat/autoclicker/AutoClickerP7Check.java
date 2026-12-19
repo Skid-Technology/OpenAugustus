@@ -77,6 +77,4 @@ public class AutoClickerP7Check extends ModuleMode {
          }
       }
    }
-
-
 }

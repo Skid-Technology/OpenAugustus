@@ -5,7 +5,6 @@ import net.augustus.utils.interfaces.MC;
 import org.lwjgl.input.Keyboard;
 
 public class KeyboardInputUtil implements MC {
-
    private static int getAxisInput(int n, int n2) {
       if (isValidKeyCode(n) && isValidKeyCode(n2)) {
          int n3 = 0;
@@ -18,9 +17,9 @@ public class KeyboardInputUtil implements MC {
          }
 
          return n3;
-      } else {
-         return 0;
       }
+
+      return 0;
    }
 
    public static String getKeyDisplayName(int n) {

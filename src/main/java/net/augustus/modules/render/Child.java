@@ -12,7 +12,7 @@ public class Child extends Module implements OrientCameraListener {
    public final BooleanValue removeCapes;
 
    public Child() {
-       super("Child", "Kind", new Color(52, 217, 148), Categorys.RENDER);
+      super("Child", "Kind", new Color(52, 217, 148), Categorys.RENDER);
       this.editEyeHeight = new BooleanValue(this, "EditEyeHeight", true);
       this.removeCapes = new BooleanValue(this, "RemoveCapes", true);
    }
@@ -32,6 +32,4 @@ public class Child extends Module implements OrientCameraListener {
          event.setEyeHeight(0.85F);
       }
    }
-
-
 }

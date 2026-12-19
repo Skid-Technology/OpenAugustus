@@ -23,7 +23,7 @@ public class BeverageNotify extends Module implements TickListener, LoadWorldLis
    private final HashMap notifiedCooldowns;
 
    public BeverageNotify() {
-       super("BeverageNotify", "GetränkeWarnung", new Color(245, 200, 66), Categorys.MISC);
+      super("BeverageNotify", "GetränkeWarnung", new Color(245, 200, 66), Categorys.MISC);
       this.deadPlayers = (BooleanValue)(new BooleanValue(this, "DeadPlayers", true)).markVisualOnly();
       this.notifyDelay = (DoubleValue)(new DoubleValue(this, "NotifyDelay", 4000.0, 0.0, 10000.0, 0)).markVisualOnly();
       this.notifiedCooldowns = new HashMap();
@@ -88,5 +88,4 @@ public class BeverageNotify extends Module implements TickListener, LoadWorldLis
    public void onLoadWorld(EventLoadWorld event) {
       this.notifiedCooldowns.clear();
    }
-
 }

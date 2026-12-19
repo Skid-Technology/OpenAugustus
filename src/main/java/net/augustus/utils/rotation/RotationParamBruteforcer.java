@@ -39,7 +39,7 @@ import net.minecraft.util.Vec3;
 
 public class RotationParamBruteforcer implements AIMoveSpeedListener {
    private HashMap playerPredictionCache;
-   private ArrayList recordedFrames;
+   private ArrayList<RecordedTickFrame> recordedFrames;
    private HashMap targetPredictionCache;
    private float currentAiMoveSpeed;
 
@@ -62,8 +62,8 @@ public class RotationParamBruteforcer implements AIMoveSpeedListener {
    }
 
    public RotationParamBruteforcer() throws IOException {
-       super();
-      this.recordedFrames = new ArrayList();
+      super();
+      this.recordedFrames = new ArrayList<>();
       this.targetPredictionCache = new HashMap();
       this.playerPredictionCache = new HashMap();
       EventManager.getEventBus().subscribe(0, this);
@@ -117,15 +117,15 @@ public class RotationParamBruteforcer implements AIMoveSpeedListener {
       TrajectoryPredictionUtil.playerPredictionProvider = new CachedPlayerPredictionProvider(this, simulatedPlayerEntity);
       TrajectoryPredictionUtil.targetPredictionProvider = new CachedTargetPredictionProvider(this, simulatedPlayerEntity, simulatedTargetEntity);
       uNoise3RotationEngine.suppressTrailLogging = true;
-      RecordedTickFrame recordedTickFrame = (RecordedTickFrame)this.recordedFrames.get(0);
+      RecordedTickFrame recordedTickFrame = this.recordedFrames.get(0);
       float f = MathHelper.wrapAngleTo180_float(recordedTickFrame.yaw);
       float pitch = recordedTickFrame.pitch;
       simulatedPlayerEntity.prevReportedYaw = simulatedPlayerEntity.lastReportedYaw = f;
       simulatedPlayerEntity.prevReportedPitch = simulatedPlayerEntity.lastReportedPitch = pitch;
       DoubleSampleWindow doubleSampleWindow = new DoubleSampleWindow(this.recordedFrames.size());
-      RecordedTickFrame recordedTickFrame2 = (RecordedTickFrame)this.recordedFrames.get(0);
+      RecordedTickFrame recordedTickFrame2 = this.recordedFrames.get(0);
 
-      for (RecordedTickFrame recordedTickFrame3 : (Iterable<RecordedTickFrame>)(this.recordedFrames)) {
+      for (RecordedTickFrame recordedTickFrame3 : this.recordedFrames) {
          simulatedPlayerEntity.ticksExisted = recordedTickFrame3.ticksExisted;
          simulatedPlayerEntity.onGround = recordedTickFrame3.playerState.onGround;
          simulatedPlayerEntity.motionX = recordedTickFrame3.motionX;
@@ -150,8 +150,7 @@ public class RotationParamBruteforcer implements AIMoveSpeedListener {
             uNoise3RotationEngine.uNoise3PredictionScheduler.uNoise3MovementFilter.inaccuracyWindow.add(d);
          }
 
-         double d2 = 0.0;
-         Rotation rotation = uNoise3RotationEngine.computeRotation(simulatedTargetEntity, simulatedPlayerEntity, f, pitch, 0.0, d2, (Vec3)null, (Vec3)null);
+         Rotation rotation = uNoise3RotationEngine.computeRotation(simulatedTargetEntity, simulatedPlayerEntity, f, pitch, 0.0, 0.0, (Vec3)null, (Vec3)null);
          float f2 = f;
          float f3 = pitch;
          f = rotation.yaw;
@@ -165,7 +164,7 @@ public class RotationParamBruteforcer implements AIMoveSpeedListener {
          doubleSampleWindow.add(Math.sqrt(d8 * d8 + d9 * d9));
       }
 
-      ArrayList list = new ArrayList();
+      ArrayList<Setting> list = new ArrayList<>();
 
       for (Setting setting2 : (Iterable<Setting>)(Augustus.getInstance().getSettingManager().getSettings())) {
          if (setting2.getParentModule() == dummyAura) {
@@ -173,16 +172,11 @@ public class RotationParamBruteforcer implements AIMoveSpeedListener {
          }
       }
 
-      for (Setting setting3 : (Iterable<Setting>)(list)) {
+      for (Setting setting3 : list) {
          Augustus.getInstance().getSettingManager().getSettings().remove(setting3);
       }
 
       UNoise3CircleAimMode.clearInstances();
       return new Object[]{doubleSampleWindow, dummyAura};
    }
-
-
-
-
-
 }

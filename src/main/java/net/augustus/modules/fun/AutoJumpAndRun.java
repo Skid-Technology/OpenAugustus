@@ -25,7 +25,7 @@ public class AutoJumpAndRun extends Module implements TickListener, MoveInputLis
    private boolean wasAirborne;
 
    public AutoJumpAndRun() {
-       super("AutoJumpAndRun", "AutoSpringenUndLaufen", new Color(119, 148, 61), Categorys.FUN);
+      super("AutoJumpAndRun", "AutoSpringenUndLaufen", new Color(119, 148, 61), Categorys.FUN);
       this.mode = new StringValue(this, "Mode", "Gomme", new String[]{"Gomme"});
       this.timeHelper = new TimeHelper();
       this.nextWoolBlock = null;
@@ -64,15 +64,13 @@ public class AutoJumpAndRun extends Module implements TickListener, MoveInputLis
                double d2 = (double)this.nextWoolBlock.getY() + 0.5;
                double d3 = (double)this.nextWoolBlock.getZ() + 0.5;
                Rotation previousRotation = ClientManagers.rotationController.getPreviousRotation();
-               float f2 = 180.0F;
-               f = RotationUtil.getRotationsToPos(d, d2, d3, previousRotation, 180.0F, f2, false).yaw;
+               f = RotationUtil.getRotationsToPos(d, d2, d3, previousRotation, 180.0F, 180.0F, false).yaw;
             } else {
                double d4 = (double)this.currentStandingBlock.getX() + 0.5;
                double d5 = (double)this.currentStandingBlock.getY() + 0.5;
                double d6 = (double)this.currentStandingBlock.getZ() + 0.5;
                Rotation previousRotation2 = ClientManagers.rotationController.getPreviousRotation();
-               float f4 = 180.0F;
-               f = RotationUtil.getRotationsToPos(d4, d5, d6, previousRotation2, 180.0F, f4, false).yaw;
+               f = RotationUtil.getRotationsToPos(d4, d5, d6, previousRotation2, 180.0F, 180.0F, false).yaw;
             }
 
             ClientManagers.rotationController.requestYaw(f, (byte)10, this);
@@ -130,7 +128,6 @@ public class AutoJumpAndRun extends Module implements TickListener, MoveInputLis
    }
 
    private BlockPos findNearbyWoolBlock(BlockPos pos) {
-
       for (int i = -6; i <= 6; i++) {
          for (int j = 0; j <= 1; j++) {
             for (int k = -6; k <= 6; k++) {
@@ -150,6 +147,4 @@ public class AutoJumpAndRun extends Module implements TickListener, MoveInputLis
 
       return null;
    }
-
-
 }

@@ -1,11 +1,8 @@
 package net.augustus.commands.impl;
 
-
-
 import net.augustus.commands.Command;
 import net.augustus.utils.ChatUtil;
 public class GcCommand extends Command {
-
    public GcCommand() {
       super("gc");
    }

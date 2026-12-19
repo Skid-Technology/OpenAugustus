@@ -19,8 +19,8 @@ public class ChangelogMenuTab extends ClientMenuTab {
 
    public void mouseClicked(int mouseX, int mouseY, int mouseButton) throws IOException {
       super.mouseClicked(mouseX, mouseY, mouseButton);
-      double d = (double)mouseX;
-      double d3 = (double)mouseY;
+      double d = mouseX;
+      double d3 = mouseY;
       this.scrollBar.handleMouseClick(d, d3);
    }
 
@@ -35,7 +35,7 @@ public class ChangelogMenuTab extends ClientMenuTab {
 
    public void mouseClickMove(int mouseX, int mouseY, int clickedMouseButton, long timeSinceLastClick) {
       super.mouseClickMove(mouseX, mouseY, clickedMouseButton, timeSinceLastClick);
-      double d = (double)mouseY;
+      double d = mouseY;
       this.scrollBar.handleMouseDrag(d);
    }
 
@@ -58,7 +58,7 @@ public class ChangelogMenuTab extends ClientMenuTab {
    }
 
    public ChangelogMenuTab() {
-       super("Changelog");
+      super("Changelog");
       this.scrollBar = new ScrollBar(Minecraft.getMinecraft().fontRendererObj.FONT_HEIGHT + 1);
       this.wrappedSections = new ArrayList();
    }
@@ -72,7 +72,7 @@ public class ChangelogMenuTab extends ClientMenuTab {
 
       for (ChangeLogSection changeLogSection : (Iterable<ChangeLogSection>)(this.getWrappedSections())) {
          float f2 = (float)(this.width + 102) / 2.0F;
-         float f3 = (float)changeLogSection.calculateHeight();
+         float f3 = changeLogSection.calculateHeight();
          float f4 = (float)((double)((float)n3) + this.scrollBar.getClampedScrollOffset());
          if (ClientManagers.moduleManager.clientSettings.roundedButtons.getValue()) {
             RenderUtil.drawRoundedRect(
@@ -94,7 +94,7 @@ public class ChangelogMenuTab extends ClientMenuTab {
          ((AugustusGuiScreen)this).drawString(versionTitle, f5, f6);
          int n4 = 0;
 
-         for (ChangelogEntry changelogEntry : (Iterable<ChangelogEntry>)(changeLogSection.getEntries())) {
+         for (ChangelogEntry changelogEntry : changeLogSection.getEntries()) {
             for (int i = 0; i < changelogEntry.getLines().length; i++) {
                String str2 = changelogEntry.getLines()[i];
                float f8 = (float)((double)f4 + this.scrollBar.itemHeight + 6.0 + (double)n4 * this.scrollBar.itemHeight);
@@ -111,5 +111,4 @@ public class ChangelogMenuTab extends ClientMenuTab {
 
       GL11.glPopMatrix();
    }
-
 }

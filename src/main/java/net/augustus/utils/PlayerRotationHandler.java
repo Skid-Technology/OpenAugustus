@@ -11,7 +11,6 @@ import net.minecraft.entity.player.EntityPlayer;
 public class PlayerRotationHandler extends YawPitchHelper implements MC {
    @Override
    public float wrapRelativeYaw(float f, float f2) {
-
       while (f - f2 >= 180.0F) {
          f2 += 360.0F;
       }

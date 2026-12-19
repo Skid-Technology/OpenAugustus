@@ -7,7 +7,6 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.Vec3;
 
 public abstract class KBDisplacementMode extends AbstractSubMode {
-
    public KBDisplacementMode(KBDisplacement kbDisplacement, SettingGroup doubleValue, String str) {
       super(kbDisplacement, doubleValue, str);
    }
@@ -25,7 +24,4 @@ public abstract class KBDisplacementMode extends AbstractSubMode {
    }
 
    public abstract Float computeDisplacementYaw(EntityLivingBase entity, Vec3 vec);
-
-
-
 }

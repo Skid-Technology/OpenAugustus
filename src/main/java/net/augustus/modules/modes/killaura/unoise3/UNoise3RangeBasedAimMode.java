@@ -18,7 +18,7 @@ public class UNoise3RangeBasedAimMode extends UNoise3AimMode {
    private int ticksUntilReaim;
 
    public UNoise3RangeBasedAimMode(UNoise3SettingContext uNoise3SettingContext2) {
-       super(uNoise3SettingContext2, "Range based", UNoise3AimConstraintType.POINT, true, true);
+      super(uNoise3SettingContext2, "Range based", UNoise3AimConstraintType.POINT, true, true);
       this.ticksUntilReaim = 0;
       this.ticksOffTarget = 0;
       RandomizedRangeSettings randomizedRangeSettings = new RandomizedRangeSettings(
@@ -92,5 +92,4 @@ public class UNoise3RangeBasedAimMode extends UNoise3AimMode {
       this.lastTargetDistance = d;
       return (double)this.cachedPitch;
    }
-
 }

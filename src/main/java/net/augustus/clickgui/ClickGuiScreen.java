@@ -168,11 +168,9 @@ public class ClickGuiScreen extends GuiScreen {
          }
 
          int n21 = this.centerX - 36 - 7;
-         double d = 1.0;
-         UiIconResources.drawIcon(UiIconResources.AUGUSTUS_TEXTURE3, n21, (byte)2, (byte)36, (byte)36, d);
+         UiIconResources.drawIcon(UiIconResources.AUGUSTUS_TEXTURE3, n21, (byte)2, (byte)36, (byte)36, 1.0);
          int n23 = this.centerX + 7;
-         double d2 = 1.0;
-         UiIconResources.drawIcon(UiIconResources.AUGUSTUS_TEXTURE4, n23, (byte)2, (byte)36, (byte)36, d2);
+         UiIconResources.drawIcon(UiIconResources.AUGUSTUS_TEXTURE4, n23, (byte)2, (byte)36, (byte)36, 1.0);
       }
 
       GlStateManager.popMatrix();
@@ -293,8 +291,7 @@ public class ClickGuiScreen extends GuiScreen {
                      this.activeWindow = this.mainWindow;
                   }
 
-                  String str = "ClickGui";
-                  this.mainWindow.toggleWindow(str);
+                  this.mainWindow.toggleWindow("ClickGui");
                   this.activeWindow = this.mainWindow;
                   ClientSounds.playSound(ClientSounds.AUGUSTUS_TEXTURE);
                }
@@ -314,8 +311,7 @@ public class ClickGuiScreen extends GuiScreen {
                      this.activeWindow = this.configPanel;
                   }
 
-                  String str2 = "Configs";
-                  this.configPanel.toggleWindow(str2);
+                  this.configPanel.toggleWindow("Configs");
                   this.activeWindow = this.configPanel;
                   ClientSounds.playSound(ClientSounds.AUGUSTUS_TEXTURE);
                }
@@ -331,7 +327,7 @@ public class ClickGuiScreen extends GuiScreen {
    }
 
    public ClickGuiScreen() {
-       super();
+      super();
       this.mainWindow = new MainClickGuiWindow("ClickGui", -1, -1, 1154, 680);
       this.configPanel = (new ConfigSystemPanel("Configs", -1, -1, 872, 380)).initPanel();
       this.glStateSaver = GlStateSaver.create();
@@ -358,5 +354,4 @@ public class ClickGuiScreen extends GuiScreen {
       this.mainWindow.onClose();
       super.onGuiClosed();
    }
-
 }

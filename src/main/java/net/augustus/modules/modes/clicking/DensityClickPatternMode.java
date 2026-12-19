@@ -24,12 +24,12 @@ public class DensityClickPatternMode extends AbstractClickPatternMode {
    private int tickDurationMs;
    public SettingGroup pressedTimings;
    public SettingGroup unpressedTimings;
-   private ArrayList pressedSpikes;
-   private ArrayList unpressedSpikes;
+   private ArrayList<ClickDensitySpike> pressedSpikes;
+   private ArrayList<ClickDensitySpike> unpressedSpikes;
    private SecureRandom secureRandom;
 
    public DensityClickPatternMode(Module module, SettingGroup doubleValue) {
-       super(module, doubleValue, "Density");
+      super(module, doubleValue, "Density");
       this.nextClickTimeMs = 0L;
       this.releaseTimeMs = 0L;
       this.virtualTickTimeMs = 0L;
@@ -40,8 +40,8 @@ public class DensityClickPatternMode extends AbstractClickPatternMode {
       this.accumulatedMouseDelta = new double[2];
       this.appliedMouseDelta = new int[2];
       this.tickDurationMs = 0;
-      this.pressedSpikes = new ArrayList();
-      this.unpressedSpikes = new ArrayList();
+      this.pressedSpikes = new ArrayList<>();
+      this.unpressedSpikes = new ArrayList<>();
       this.secureRandom = new SecureRandom();
       SettingGroup pressedTimingsGroup = new SettingGroup(module, "Pressed Timings");
       this.pressedTimings = pressedTimingsGroup.visibleWhen(() -> this.isSelected());
@@ -145,24 +145,22 @@ public class DensityClickPatternMode extends AbstractClickPatternMode {
          }
 
          return ((ClickDensitySpike)list.get(list.size() - 1)).getTime();
-      } else {
-         return 0;
       }
+
+      return 0;
    }
 
    public void recalculateSpikes() {
-
       for (int i = 0; i < this.pressedSpikes.size(); i++) {
-         ((ClickDensitySpike)this.pressedSpikes.get(i)).randomize();
+         this.pressedSpikes.get(i).randomize();
       }
 
       for (int j = 0; j < this.unpressedSpikes.size(); j++) {
-         ((ClickDensitySpike)this.unpressedSpikes.get(j)).randomize();
+         this.unpressedSpikes.get(j).randomize();
       }
    }
 
    public void setTickDurationMs(int n) {
       this.tickDurationMs = n;
    }
-
 }

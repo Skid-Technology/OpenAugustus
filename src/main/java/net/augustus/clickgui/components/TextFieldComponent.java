@@ -121,7 +121,7 @@ public class TextFieldComponent extends GuiComponent {
    }
 
    public TextFieldComponent(String str, StringInputMode stringInputMode) {
-       super();
+      super();
       this.focused = false;
       this.cursorBlinkTime = 0L;
       this.lastClickTime = 0L;
@@ -285,7 +285,6 @@ public class TextFieldComponent extends GuiComponent {
    }
 
    private String getClipboardText() {
-
       try {
          Transferable contents = Toolkit.getDefaultToolkit().getSystemClipboard().getContents(null);
          if (contents != null && contents.isDataFlavorSupported(DataFlavor.stringFlavor)) {
@@ -323,7 +322,7 @@ public class TextFieldComponent extends GuiComponent {
    public void mouseClicked(int mouseX2, int mouseY2, int mouseButton) throws IOException {
       if (this.textFont != null) {
          int n = this.textBuffer.isEmpty() ? 40 : this.getTextWidth();
-         double fontHeight = (double)this.textFont.getFontHeight();
+         double fontHeight = this.textFont.getFontHeight();
          if (RenderUtil.isHovered((float)(this.x - 4), (float)this.y, (float)(n + 8), (float)((int)fontHeight + 1), mouseX2, mouseY2)) {
             if (mouseButton == 0) {
                long currentTimeMs = System.currentTimeMillis();
@@ -345,8 +344,8 @@ public class TextFieldComponent extends GuiComponent {
                         for (int i = 0; i < displayText.length(); i++) {
                            String str = displayText.substring(0, i);
                            String str2 = displayText.substring(0, i + 1);
-                           double stringWidth = (double)this.textFont.getStringWidth(str);
-                           double stringWidth2 = (double)this.textFont.getStringWidth(str2);
+                           double stringWidth = this.textFont.getStringWidth(str);
+                           double stringWidth2 = this.textFont.getStringWidth(str2);
                            if (d >= stringWidth && d < stringWidth2) {
                               double d2 = stringWidth2 - stringWidth;
                               if (d - stringWidth < d2 / 2.0) {
@@ -390,18 +389,15 @@ public class TextFieldComponent extends GuiComponent {
    public int getTextWidth() {
       if (this.textFont == null) {
          return this.textBuffer.getCachedWidth();
-      } else {
-         int n;
-         if (!this.focused && this.inputMode.hidden) {
-            String str = "**************";
-            n = (int)this.textFont.getStringWidth(str);
-         } else {
-            n = this.textBuffer.getCachedWidth();
-         }
-
-         return n;
       }
+
+      int n;
+      if (!this.focused && this.inputMode.hidden) {
+         n = (int)this.textFont.getStringWidth("**************");
+      } else {
+         n = this.textBuffer.getCachedWidth();
+      }
+
+      return n;
    }
-
-
 }

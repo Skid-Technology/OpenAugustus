@@ -14,10 +14,6 @@ public class IncolumitasIpLookup implements IpLookupService {
       StringBuilder sb = new StringBuilder();
       reader.lines().forEach(sb::append);
       reader.close();
-      return (IpLookupResult)GSON.fromJson(sb.toString(), IpLookupResult.class);
+      return GSON.fromJson(sb.toString(), IpLookupResult.class);
    }
-
-
-
-
 }

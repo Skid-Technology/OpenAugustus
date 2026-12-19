@@ -37,12 +37,11 @@ public class AlertCommand extends Command implements TickListener {
    }
 
    public AlertCommand() {
-       super("alert");
+      super("alert");
       this.alertNames = new StringListSetting(Augustus.getInstance().getModuleManager().clientSettings, "AlertNames", new ArrayList());
       ClientSettings augustusServer = Augustus.getInstance().getModuleManager().clientSettings;
       ArrayList list = new ArrayList();
-      String str = "AlertNumbers";
-      this.alertDistances = new DoubleListSetting(augustusServer, str, list);
+      this.alertDistances = new DoubleListSetting(augustusServer, "AlertNumbers", list);
       this.alertMap = new HashMap();
       this.alertedPlayers = new HashSet();
       this.needsInit = true;
@@ -230,8 +229,4 @@ public class AlertCommand extends Command implements TickListener {
          alertDistances2.add(d2);
       }
    }
-
-
-
-
 }

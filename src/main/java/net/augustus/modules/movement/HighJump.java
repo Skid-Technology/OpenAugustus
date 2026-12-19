@@ -18,7 +18,7 @@ public class HighJump extends Module implements MotionListener {
    private int jumpTicks;
 
    public HighJump() {
-       super("HighJump", "Hochsprung", new Color(131, 184, 222), Categorys.MOVEMENT);
+      super("HighJump", "Hochsprung", new Color(131, 184, 222), Categorys.MOVEMENT);
       BiFunction[] biFunctions = new BiFunction[]{VanillaHighJumpMode.factory(), DamageHighJumpMode.factory()};
       this.modes = new ModeSetting(this, "Modes", "Vanilla", biFunctions).enableCustomModes(MotionModifierHighJumpMode.factory());
       this.jumpTicks = 0;
@@ -41,5 +41,4 @@ public class HighJump extends Module implements MotionListener {
    public void onPreMotion(EventMotion event) {
       this.setSuffix(this.modes.getSelectedValue());
    }
-
 }

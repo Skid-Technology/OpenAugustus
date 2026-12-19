@@ -18,7 +18,6 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 
 public class RayTraceUtil implements MC {
-
    public static MovingObjectPosition rayTraceEntity(float f, Rotation rotation, double d, double d2) {
       return rayTrace(f, rotation.yaw, rotation.pitch, d, 4.5, d2);
    }
@@ -73,7 +72,7 @@ public class RayTraceUtil implements MC {
       MovingObjectPosition hit = null;
       Entity renderViewEntity = mc.getRenderViewEntity();
       if (renderViewEntity != null && mc.theWorld != null) {
-         double blockReachDistance = (double)mc.playerController.getBlockReachDistance();
+         double blockReachDistance = mc.playerController.getBlockReachDistance();
          hit = renderViewEntity.rayTrace(blockReachDistance, f);
          double d = blockReachDistance;
          Vec3 positionEyes = renderViewEntity.getPositionEyes(f);
@@ -98,7 +97,7 @@ public class RayTraceUtil implements MC {
          Entity entity = null;
          Vec3 vec2 = null;
          float f2 = 1.0F;
-         List list = mc.theWorld
+         List<Entity> list = mc.theWorld
             .getEntitiesInAABBexcluding(
                renderViewEntity,
                renderViewEntity.getEntityBoundingBox()
@@ -107,10 +106,9 @@ public class RayTraceUtil implements MC {
                Predicates.and(EntitySelectors.NOT_SPECTATING, new EntityCollidablePredicate(mc.entityRenderer))
             );
          double d2 = d;
-         Object obj = null;
 
          for (int i = 0; i < list.size(); i++) {
-            Entity entity2 = (Entity)list.get(i);
+            Entity entity2 = list.get(i);
             float collisionBorderSize = entity2.getCollisionBorderSize();
             AxisAlignedBB box = entity2.getEntityBoundingBox().expand((double)collisionBorderSize, (double)collisionBorderSize, (double)collisionBorderSize);
             MovingObjectPosition hit2 = box.calculateIntercept(positionEyes, vec);
@@ -213,12 +211,12 @@ public class RayTraceUtil implements MC {
             f4 = renderViewEntity.prevRotationYaw + (renderViewEntity.rotationYaw - renderViewEntity.prevRotationYaw) * f;
          }
 
-         float f6 = MathHelper.cos(-f4 * (float) (Math.PI / 180.0) - (float) Math.PI);
-         float f7 = MathHelper.sin(-f4 * (float) (Math.PI / 180.0) - (float) Math.PI);
-         float f8 = -MathHelper.cos(-f5 * (float) (Math.PI / 180.0));
-         float f9 = MathHelper.sin(-f5 * (float) (Math.PI / 180.0));
+         float f6 = MathHelper.cos(-f4 * (float)(Math.PI / 180.0) - (float)Math.PI);
+         float f7 = MathHelper.sin(-f4 * (float)(Math.PI / 180.0) - (float)Math.PI);
+         float f8 = -MathHelper.cos(-f5 * (float)(Math.PI / 180.0));
+         float f9 = MathHelper.sin(-f5 * (float)(Math.PI / 180.0));
          double d12 = (double)(f7 * f8);
-         double d13 = (double)f9;
+         double d13 = f9;
          double d14 = (double)(f6 * f8);
          double d15 = d9 + d12 * d7;
          double d16 = d10 + d13 * d7;
@@ -226,7 +224,7 @@ public class RayTraceUtil implements MC {
          Entity entity2 = null;
          Vec3 vec = null;
          float f10 = 1.0F;
-         List list = mc.theWorld
+         List<Entity> list = mc.theWorld
             .getEntitiesInAABBexcluding(
                renderViewEntity,
                renderViewEntity.getEntityBoundingBox().addCoord(d12 * d7, d13 * d7, d14 * d7).expand((double)f10, (double)f10, (double)f10),
@@ -239,7 +237,7 @@ public class RayTraceUtil implements MC {
          double d18 = d8;
 
          for (int i = 0; i < list.size(); i++) {
-            Entity entity3 = (Entity)list.get(i);
+            Entity entity3 = list.get(i);
             float f11 = (float)((double)entity3.getCollisionBorderSize() + d3);
             AxisAlignedBB box2;
             if (entity3 == entity) {
@@ -287,7 +285,7 @@ public class RayTraceUtil implements MC {
       MovingObjectPosition hit = null;
       Entity renderViewEntity = mc.getRenderViewEntity();
       if (renderViewEntity != null && mc.theWorld != null) {
-         double blockReachDistance = (double)mc.playerController.getBlockReachDistance();
+         double blockReachDistance = mc.playerController.getBlockReachDistance();
          hit = renderViewEntity.rayTrace(blockReachDistance, 1.0F);
          double d = blockReachDistance;
          Vec3 positionEyes = renderViewEntity.getPositionEyes(1.0F);
@@ -312,7 +310,7 @@ public class RayTraceUtil implements MC {
          Entity entity = null;
          Vec3 vec2 = null;
          float f = 1.0F;
-         List list = mc.theWorld
+         List<Entity> list = mc.theWorld
             .getEntitiesInAABBexcluding(
                renderViewEntity,
                renderViewEntity.getEntityBoundingBox()
@@ -321,10 +319,9 @@ public class RayTraceUtil implements MC {
                Predicates.and(EntitySelectors.NOT_SPECTATING, new EntityCollidablePredicate(mc.entityRenderer))
             );
          double d2 = d;
-         Object obj = null;
 
          for (int i = 0; i < list.size(); i++) {
-            Entity entity2 = (Entity)list.get(i);
+            Entity entity2 = list.get(i);
             float collisionBorderSize = entity2.getCollisionBorderSize();
             AxisAlignedBB box = entity2.getEntityBoundingBox().expand((double)collisionBorderSize, (double)collisionBorderSize, (double)collisionBorderSize);
             if (entity2 instanceof EntityLivingBase && ((EntityLivingBase)entity2).interpolatedServerPos != null) {
@@ -406,12 +403,12 @@ public class RayTraceUtil implements MC {
          }
 
          d5 = Math.max(d5, d);
-         float f3 = MathHelper.cos(-f * (float) (Math.PI / 180.0) - (float) Math.PI);
-         float f4 = MathHelper.sin(-f * (float) (Math.PI / 180.0) - (float) Math.PI);
-         float f5 = -MathHelper.cos(-f2 * (float) (Math.PI / 180.0));
-         float f6 = MathHelper.sin(-f2 * (float) (Math.PI / 180.0));
+         float f3 = MathHelper.cos(-f * (float)(Math.PI / 180.0) - (float)Math.PI);
+         float f4 = MathHelper.sin(-f * (float)(Math.PI / 180.0) - (float)Math.PI);
+         float f5 = -MathHelper.cos(-f2 * (float)(Math.PI / 180.0));
+         float f6 = MathHelper.sin(-f2 * (float)(Math.PI / 180.0));
          double d8 = (double)(f4 * f5);
-         double d9 = (double)f6;
+         double d9 = f6;
          double d10 = (double)(f3 * f5);
          double d11 = d2 + d8 * d5;
          double d12 = d7 + d9 * d5;

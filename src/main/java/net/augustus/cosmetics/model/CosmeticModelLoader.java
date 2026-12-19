@@ -98,7 +98,7 @@ public abstract class CosmeticModelLoader {
    }
 
    public CosmeticModelLoader() {
-       super();
+      super();
       this.modelsById = new HashMap();
       this.modelsByName = new HashMap();
       this.cosmeticsDir = new File(ClientPaths.CLIENT_DIR, "cosmetics");
@@ -156,7 +156,6 @@ public abstract class CosmeticModelLoader {
    }
 
    public void loadModelFile(File file, boolean flag) {
-
       try (InputStreamReader inputStreamReader = new InputStreamReader(new BufferedInputStream(new FileInputStream(file)), Charset.forName("UTF-8"))) {
          JsonObject asJsonObject = MoreCosmeticsCore.JSON_PARSER.parse(inputStreamReader).getAsJsonObject();
          if (!asJsonObject.has("name")) {
@@ -364,7 +363,6 @@ public abstract class CosmeticModelLoader {
       if (str2.startsWith("http")) {
          if (TrustedHostWhitelist.isTrustedHost(str2)) {
             MoreCosmeticsCore.EXECUTOR.execute(() -> {
-
                try {
                   Object[] array = new Object[0];
 
@@ -406,7 +404,6 @@ public abstract class CosmeticModelLoader {
    }
 
    public void saveModelFile(CosmeticModel cosmeticModel) {
-
       try (BufferedReader reader = new BufferedReader(new FileReader(cosmeticModel.getSourceFile()))) {
          JsonObject asJsonObject = MoreCosmeticsCore.JSON_PARSER.parse(reader).getAsJsonObject();
          asJsonObject.addProperty("name", cosmeticModel.getName());
@@ -474,7 +471,6 @@ public abstract class CosmeticModelLoader {
    }
 
    private void bindSubModelToBones(List list, CosmeticSubModel cosmeticSubModel, int n) {
-
       for (GeoBone geoBone : (Iterable<GeoBone>)(list)) {
          if (geoBone.getName().toLowerCase().startsWith(cosmeticSubModel.getName().toLowerCase())) {
             geoBone.subModelIndex = n;
@@ -507,5 +503,4 @@ public abstract class CosmeticModelLoader {
    }
 
    public abstract void registerModelTexture(String str, BufferedImage image);
-
 }

@@ -77,7 +77,7 @@ public class StorageESP extends Module implements RenderListener, TickListener, 
    private final Int2ObjectAVLTreeMap render3DPassesByPriority;
 
    public StorageESP() {
-       super("StorageESP", "SpeicherRöntgenBlick", new Color(100, 166, 148, 255), Categorys.RENDER);
+      super("StorageESP", "SpeicherRöntgenBlick", new Color(100, 166, 148, 255), Categorys.RENDER);
       this.modes = new MultiOptionSetting(this, "Modes", StorageEspRenderModeOption.values());
       this.box = new SettingGroup(this, "Box", true).visibleWhen(StorageEspRenderModeOption.BOX::isSelected);
       Color color2 = new Color(21, 121, 230, 65);
@@ -226,9 +226,7 @@ public class StorageESP extends Module implements RenderListener, TickListener, 
                   mc.thePlayer.getDistance((double)tileEntity.getPos().getX(), (double)tileEntity.getPos().getY(), (double)tileEntity.getPos().getZ())
                      > this.maxDistance.getValue() * 16.0
                )
-               && (!(tileEntity instanceof TileEntityChest) || ((TileEntityChest)tileEntity).adjacentChestXNeg == null && ((TileEntityChest)tileEntity).adjacentChestZNeg == null)
-               )
-             {
+               && (!(tileEntity instanceof TileEntityChest) || ((TileEntityChest)tileEntity).adjacentChestXNeg == null && ((TileEntityChest)tileEntity).adjacentChestZNeg == null)) {
                this.addIfInFrustum(tileEntity);
             }
          }
@@ -332,7 +330,6 @@ public class StorageESP extends Module implements RenderListener, TickListener, 
    }
 
    private void render3DCornersPass(ShaderRenderPass shaderRenderPass) {
-
       for (int i = 0; i < this.visibleTileEntities.size(); i++) {
          TileEntity tileEntity = (TileEntity)this.visibleTileEntities.get(i);
          ColorSetting enderChestColor32 = this.enderChestColor3;
@@ -349,15 +346,13 @@ public class StorageESP extends Module implements RenderListener, TickListener, 
    }
 
    private void renderBlockBoxesPass(ShaderRenderPass shaderRenderPass) {
-
       for (int i = 0; i < this.visibleTileEntities.size(); i++) {
          TileEntity tileEntity = (TileEntity)this.visibleTileEntities.get(i);
          ColorSetting enderChestColor23 = this.enderChestColor2;
          int n = this.resolveTileEntityColor(tileEntity, this.chestColor2, enderChestColor23, i);
          float f = this.scaleLineWidthByDistance(tileEntity, this.blockBoxLineWidth);
          int n2 = this.blockBoxShader.resolvePassColor(shaderRenderPass, n, i);
-         double d = 0.0;
-         RenderUtil.drawTileEntityEspBox(tileEntity, n2, 1.0F, f, d, true);
+         RenderUtil.drawTileEntityEspBox(tileEntity, n2, 1.0F, f, 0.0, true);
       }
    }
 
@@ -369,7 +364,6 @@ public class StorageESP extends Module implements RenderListener, TickListener, 
    }
 
    private void renderBoxesPass(ShaderRenderPass shaderRenderPass) {
-
       for (int i = 0; i < this.visibleTileEntities.size(); i++) {
          TileEntity tileEntity = (TileEntity)this.visibleTileEntities.get(i);
          ColorSetting enderChestColor5 = this.enderChestColor;
@@ -389,7 +383,6 @@ public class StorageESP extends Module implements RenderListener, TickListener, 
    }
 
    private void render2DCornersPass(ShaderRenderPass shaderRenderPass) {
-
       for (int i = 0; i < this.visibleTileEntities.size(); i++) {
          TileEntity tileEntity = (TileEntity)this.visibleTileEntities.get(i);
          ProjectedBounds2D projectedBounds2D = (ProjectedBounds2D)this.projectedTileBounds.get(tileEntity);
@@ -407,7 +400,6 @@ public class StorageESP extends Module implements RenderListener, TickListener, 
    }
 
    private void renderReal2DBoxesPass(ShaderRenderPass shaderRenderPass) {
-
       for (int i = 0; i < this.visibleTileEntities.size(); i++) {
          TileEntity tileEntity = (TileEntity)this.visibleTileEntities.get(i);
          ProjectedBounds2D projectedBounds2D = (ProjectedBounds2D)this.projectedTileBounds.get(tileEntity);
@@ -427,5 +419,4 @@ public class StorageESP extends Module implements RenderListener, TickListener, 
          }
       }
    }
-
 }

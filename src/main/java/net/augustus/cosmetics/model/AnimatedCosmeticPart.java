@@ -38,8 +38,4 @@ public abstract class AnimatedCosmeticPart {
    public CosmeticEffect getOrCreateEffect(CosmeticEffectType cosmeticEffectType) {
       return this.hasEffect(cosmeticEffectType) ? (CosmeticEffect)this.effects.get(cosmeticEffectType) : new CosmeticEffect(cosmeticEffectType);
    }
-
-
-
-
 }

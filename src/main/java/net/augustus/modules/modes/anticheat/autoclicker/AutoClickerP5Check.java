@@ -47,5 +47,4 @@ public class AutoClickerP5Check extends ModuleMode {
 
    public void onTick() {
    }
-
 }

@@ -7,8 +7,8 @@ public enum MlgJumpOutcome {
    JUMP("Jump"),
    BOTH("Both");
 
-private final String displayName;
-private MlgJumpOutcome(String str) {
+   private final String displayName;
+   private MlgJumpOutcome(String str) {
       this.displayName = str;
    }
 

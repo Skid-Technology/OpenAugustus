@@ -9,7 +9,7 @@ public class IntegerSetSetting extends AbstractSetSetting {
    private final IntegerSetProperty s;
 
    public IntegerSetSetting(Module module, String str, Set set) {
-       super(module, str);
+      super(module, str);
       HashSet set2 = new HashSet();
       this.s = new IntegerSetProperty(this, "S", set2);
       this.setSet(set);
@@ -27,7 +27,7 @@ public class IntegerSetSetting extends AbstractSetSetting {
    }
 
    public IntegerSetSetting(Module module, String str) {
-       super(module, str);
+      super(module, str);
       HashSet set = new HashSet();
       this.s = new IntegerSetProperty(this, "S", set);
    }

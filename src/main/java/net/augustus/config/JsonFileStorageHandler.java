@@ -67,19 +67,19 @@ public class JsonFileStorageHandler {
    public boolean isEmpty(JsonElement elem) {
       if (elem == null) {
          return true;
-      } else {
-         if (elem instanceof JsonObject) {
-            if (((JsonObject)elem).entrySet().isEmpty()) {
-               return true;
-            }
-         } else if (elem instanceof JsonArray) {
-            if (((JsonArray)elem).isEmpty()) {
-               return true;
-            }
-         }
-
-         return false;
       }
+
+      if (elem instanceof JsonObject) {
+         if (((JsonObject)elem).entrySet().isEmpty()) {
+            return true;
+         }
+      } else if (elem instanceof JsonArray) {
+         if (((JsonArray)elem).isEmpty()) {
+            return true;
+         }
+      }
+
+      return false;
    }
 
    public JsonFileStorageHandler(UnaryFunction unaryFunction, UnaryFunction unaryFunction2) {

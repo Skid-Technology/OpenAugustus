@@ -1,6 +1,5 @@
 package net.augustus.utils;
 
-
 public class TickCounter {
    private int ticks = 0;
 

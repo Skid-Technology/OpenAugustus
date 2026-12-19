@@ -61,7 +61,7 @@ public class UNoise3PointSelector {
    private UNoise3RandomForceTicker uNoise3RandomForceTicker;
    public double unsilencedYaw;
    private UNoise3PredictionScheduler uNoise3PredictionScheduler;
-   private ArrayList verticalAimModes;
+   private ArrayList<UNoise3AimMode> verticalAimModes;
    private DoubleValue uNoise3constantverticalboundingboxsize;
    public double lastOutputYaw;
    private RotationSilenceController horizontalSilenceController;
@@ -74,7 +74,7 @@ public class UNoise3PointSelector {
    private DoubleValue uNoise3constantvbbsizeoorv;
    private DoubleValue uNoise3constanthorizontalboundingboxsize;
    private VarianceNoiseSetting uNoise3VerticalOffset;
-   private ArrayList verticalPredictedAimModes;
+   private ArrayList<UNoise3AimMode> verticalPredictedAimModes;
    private BooleanValue uNoise3constanthorizontalbb;
    private BooleanValue uNoise3constantbbsizeoor;
 
@@ -92,7 +92,7 @@ public class UNoise3PointSelector {
    private double[] computeOptimalFuturePitchRange(ArrayList list, ArrayList list2, Entity entity, double d, double d2) {
       int n = Math.min(list.size(), list2.size());
       double[][] doublesArr = new double[n][];
-      ArrayList list3 = new ArrayList();
+      ArrayList<Double> list3 = new ArrayList<>();
 
       for (int i = 0; i < n; i++) {
          AxisAlignedBB entityBoundingBoxAt = EntityBoundsUtil.getEntityBoundingBoxAt(entity, (Vec3)list2.get(i), true);
@@ -109,7 +109,7 @@ public class UNoise3PointSelector {
       int n3 = 0;
 
       for (int j = 0; j < list3.size(); j++) {
-         double d6 = (Double)list3.get(j);
+         double d6 = list3.get(j);
          int n4 = 0;
 
          for (double[] doubles : doublesArr) {
@@ -131,7 +131,7 @@ public class UNoise3PointSelector {
 
       for (int k = 0; k < list3.size(); k++) {
          if (k != n3) {
-            double d7 = (Double)list3.get(k);
+            double d7 = list3.get(k);
             if (d7 != d3) {
                int n5 = 0;
 
@@ -281,12 +281,12 @@ public class UNoise3PointSelector {
          list = PlayerUtil.predictPlayerTrajectory(size, player2, posX, posY, posZ2, 0.25, event2);
          list.add(player2.getInterpolatedPos(1.0F));
          ArrayList list3 = (ArrayList)list.clone();
-         List list4 = Minecraft.getMinecraft().theWorld.getCollidingBoundingBoxesCapped(entity, entity.getEntityBoundingBox().addCoord(0.0, -0.11125, 0.0));
+         List<AxisAlignedBB> list4 = Minecraft.getMinecraft().theWorld.getCollidingBoundingBoxesCapped(entity, entity.getEntityBoundingBox().addCoord(0.0, -0.11125, 0.0));
          double posY2 = entity.posY;
          double d16 = -0.11125;
          boolean flag = false;
 
-         for (AxisAlignedBB box : (Iterable<AxisAlignedBB>)(list4)) {
+         for (AxisAlignedBB box : list4) {
             d16 = box.calculateYOffset(entity.getEntityBoundingBox(), d16);
             if (d16 != posY2) {
                flag = true;
@@ -296,9 +296,7 @@ public class UNoise3PointSelector {
 
          if (flag && entity.motionSnapshotHistory.size() > 0) {
             EntityMotionSnapshot fromEnd = (EntityMotionSnapshot)entity.motionSnapshotHistory.getFromEnd((byte)0);
-            double d17 = 0.0;
-            double d18 = 0.25;
-            ArrayList list5 = EntityMovementPredictor.predictTrajectoryFromSnapshot(entity, fromEnd, (byte)5, 0.0, d18, d17);
+            ArrayList list5 = EntityMovementPredictor.predictTrajectoryFromSnapshot(entity, fromEnd, (byte)5, 0.0, 0.25, 0.0);
             list2.addAll(list5);
             list2.add(entity.getInterpolatedPos(1.0F));
             list.addAll(list);
@@ -338,54 +336,53 @@ public class UNoise3PointSelector {
 
          if (n == 0) {
             return null;
-         } else {
-            int[] ints = new int[size];
-            UNoise3HitboxGridRect uNoise3HitboxGridRect = null;
-            int n2 = 0;
+         }
 
-            for (int i = 0; i < n; i++) {
-               for (int j = 0; j < size; j++) {
-                  List list3 = (List)list.get(j);
-                  ints[j] = (list3 != null && list3.size() > i && list3.get(i) != null) ? ints[j] + 1 : 0;
-               }
+         int[] ints = new int[size];
+         UNoise3HitboxGridRect uNoise3HitboxGridRect = null;
+         int n2 = 0;
 
-               ArrayDeque<Integer> arrayDeque = new ArrayDeque<>();
-
-               for (int k = 0; k <= size; k++) {
-                  int n3 = k == size ? 0 : ints[k];
-
-                  while (!arrayDeque.isEmpty() && n3 < ints[arrayDeque.peek()]) {
-                     int n4 = ints[arrayDeque.pop()];
-                     int n5 = k - 1;
-                     int n6 = arrayDeque.isEmpty() ? 0 : (Integer)arrayDeque.peek() + 1;
-                     int n7 = n4 * (n5 - n6 + 1);
-                     if (n7 > n2) {
-                        n2 = n7;
-                        uNoise3HitboxGridRect = new UNoise3HitboxGridRect(n6, n5, i - n4 + 1, i);
-                     }
-                  }
-
-                  if (k < size) {
-                     arrayDeque.push(k);
-                  }
-               }
+         for (int i = 0; i < n; i++) {
+            for (int j = 0; j < size; j++) {
+               List list3 = (List)list.get(j);
+               ints[j] = (list3 != null && list3.size() > i && list3.get(i) != null) ? ints[j] + 1 : 0;
             }
 
-            if (uNoise3HitboxGridRect == null) {
-               return null;
-            } else {
-               Vec2d vec2d = (Vec2d)((ArrayList)list.get(uNoise3HitboxGridRect.minCol)).get(uNoise3HitboxGridRect.minRow);
-               Vec2d vec2d2 = (Vec2d)((ArrayList)list.get(uNoise3HitboxGridRect.maxCol)).get(uNoise3HitboxGridRect.maxRow);
-               return new TuplePair(vec2d, vec2d2);
+            ArrayDeque<Integer> arrayDeque = new ArrayDeque<>();
+
+            for (int k = 0; k <= size; k++) {
+               int n3 = k == size ? 0 : ints[k];
+
+               while (!arrayDeque.isEmpty() && n3 < ints[arrayDeque.peek()]) {
+                  int n4 = ints[arrayDeque.pop()];
+                  int n5 = k - 1;
+                  int n6 = arrayDeque.isEmpty() ? 0 : (Integer)arrayDeque.peek() + 1;
+                  int n7 = n4 * (n5 - n6 + 1);
+                  if (n7 > n2) {
+                     n2 = n7;
+                     uNoise3HitboxGridRect = new UNoise3HitboxGridRect(n6, n5, i - n4 + 1, i);
+                  }
+               }
+
+               if (k < size) {
+                  arrayDeque.push(k);
+               }
             }
          }
-      } else {
-         return null;
+
+         if (uNoise3HitboxGridRect == null) {
+            return null;
+         }
+
+         Vec2d vec2d = (Vec2d)((ArrayList)list.get(uNoise3HitboxGridRect.minCol)).get(uNoise3HitboxGridRect.minRow);
+         Vec2d vec2d2 = (Vec2d)((ArrayList)list.get(uNoise3HitboxGridRect.maxCol)).get(uNoise3HitboxGridRect.maxRow);
+         return new TuplePair(vec2d, vec2d2);
       }
+
+      return null;
    }
 
    private boolean hasAnySurfaceRestriction(ArrayList list) {
-
       for (int i = 0; i < list.size(); i++) {
          if (((UNoise3AimMode)list.get(i)).isSurfaceRestrictionActive()) {
             return true;
@@ -396,7 +393,7 @@ public class UNoise3PointSelector {
    }
 
    public void recalculateModeStrengthLabels(boolean flag) {
-      ArrayList list = new ArrayList();
+      ArrayList<UNoise3AimMode> list = new ArrayList<>();
       if (flag) {
          list.addAll(this.verticalAimModes);
          list.addAll(this.verticalPredictedAimModes);
@@ -409,13 +406,13 @@ public class UNoise3PointSelector {
       double d2 = 0.0;
 
       for (int i = 0; i < list.size(); i++) {
-         UNoise3AimMode uNoise3AimMode = (UNoise3AimMode)list.get(i);
+         UNoise3AimMode uNoise3AimMode = list.get(i);
          d += uNoise3AimMode.getStrengthNoise().intervalRange.getMinValue(true);
          d2 += uNoise3AimMode.getStrengthNoise().intervalRange.getMaxValue(true);
       }
 
       for (int j = 0; j < list.size(); j++) {
-         UNoise3AimMode uNoise3AimMode2 = (UNoise3AimMode)list.get(j);
+         UNoise3AimMode uNoise3AimMode2 = list.get(j);
          RangeSetting intervalRange = uNoise3AimMode2.getStrengthNoise().intervalRange;
          double d3 = d - intervalRange.getMinValue(true);
          double d4 = d2 - intervalRange.getMaxValue(true);
@@ -436,7 +433,7 @@ public class UNoise3PointSelector {
    }
 
    private double[] findNearestUnobstructedAngle(EntityPlayerSP player2, EntityLivingBase entity, float f, float f2) {
-      double collisionBorderSize = (double)entity.getCollisionBorderSize();
+      double collisionBorderSize = entity.getCollisionBorderSize();
       Vec3 positionEyes = player2.getPositionEyes(1.0F);
       AxisAlignedBB box = entity.getEntityBoundingBox().expand(collisionBorderSize, collisionBorderSize, collisionBorderSize);
       double[] yawRange = HitboxAngleUtil.getYawRange(positionEyes, box);
@@ -476,12 +473,12 @@ public class UNoise3PointSelector {
    }
 
    public UNoise3PointSelector(UNoise3SettingContext uNoise3SettingContext2, UNoise3PredictionScheduler scheduler) {
-       super();
+      super();
       this.emptyBoundsPair = new double[2][];
       this.horizontalAimModes = new ArrayList();
       this.horizontalPredictedAimModes = new ArrayList();
-      this.verticalAimModes = new ArrayList();
-      this.verticalPredictedAimModes = new ArrayList();
+      this.verticalAimModes = new ArrayList<>();
+      this.verticalPredictedAimModes = new ArrayList<>();
       this.allAimModes = new ArrayList();
       this.firstTickOnTarget = false;
       uNoise3SettingContext2 = new UNoise3SettingContext(uNoise3SettingContext2.getModule(), uNoise3SettingContext2.getParentGroup(), this, null);
@@ -501,22 +498,14 @@ public class UNoise3PointSelector {
       this.horizontalAimModes.add(new UNoise3EsoundAimMode(uNoise3SettingContext3, false));
       this.horizontalAimModes.add(new UNoise3CircleAimMode(uNoise3SettingContext3, false));
       this.horizontalAimModes.add(new UNoise3RandomPointAimMode(uNoise3SettingContext3, this.uNoise3RandomForceTicker, false));
-      VarianceNoiseSetting varianceNoiseSetting = new VarianceNoiseSetting(uNoise3SettingContext2.getModule(), "UNoise3HorizontalOffset", settingGroup, false);
-      double d = 20.0;
-      double d2 = 0.0;
-      this.uNoise3HorizontalOffset = varianceNoiseSetting.withStrength(0.0, d2, d, (byte)1);
-      String str2 = "Horizontal offset";
-      this.uNoise3HorizontalOffset.named(str2);
+      this.uNoise3HorizontalOffset = new VarianceNoiseSetting(uNoise3SettingContext2.getModule(), "UNoise3HorizontalOffset", settingGroup, false).withStrength(0.0, 0.0, 20.0, (byte)1);
+      this.uNoise3HorizontalOffset.named("Horizontal offset");
       this.uNoise3HorizontalOffset.addLayer(this.uNoise3HorizontalOffset.newLayerBuilder().build());
       SettingGroup settingGroup2 = (SettingGroup)new SettingGroup(uNoise3SettingContext3.getModule(), "UNoise3horizontalconstantboundingbox", settingGroup).withDisplayName("Constant bounding box size");
       this.uNoise3constanthorizontalbb = (BooleanValue)new BooleanValue(uNoise3SettingContext3.getModule(), "UNoise3constanthorizontalbb", false, settingGroup2).withDisplayName("Bounding box size");
-      DoubleValue doubleSetting = new DoubleValue(uNoise3SettingContext2.getModule(), "UNoise3constanthorizontalboundingboxsize", 20.0, 1.0, 50.0, 1, settingGroup2).named("Size");
-      BooleanValue booleanValue2 = this.uNoise3constanthorizontalbb;
-      this.uNoise3constanthorizontalboundingboxsize = doubleSetting.visibleWhen(() -> booleanValue2.getValue());
+      this.uNoise3constanthorizontalboundingboxsize = new DoubleValue(uNoise3SettingContext2.getModule(), "UNoise3constanthorizontalboundingboxsize", 20.0, 1.0, 50.0, 1, settingGroup2).named("Size").visibleWhen(this.uNoise3constanthorizontalbb::getValue);
       this.uNoise3constantbbsizeoor = (BooleanValue)new BooleanValue(uNoise3SettingContext2.getModule(), "UNoise3constantbbsizeoor", true, settingGroup2).withDisplayName("Constant bounding box size if target is out of reach");
-      DoubleValue uNoise3constantbbsizeoorv2 = new DoubleValue(uNoise3SettingContext2.getModule(), "UNoise3constantbbsizeoorv", 20.0, 1.0, 50.0, 1, settingGroup2).named("Bounding box size if target is out of reach");
-      BooleanValue booleanValue5 = this.uNoise3constantbbsizeoor;
-      this.uNoise3constantbbsizeoorv = uNoise3constantbbsizeoorv2.visibleWhen(() -> booleanValue5.getValue());
+      this.uNoise3constantbbsizeoorv = new DoubleValue(uNoise3SettingContext2.getModule(), "UNoise3constantbbsizeoorv", 20.0, 1.0, 50.0, 1, settingGroup2).named("Bounding box size if target is out of reach").visibleWhen(this.uNoise3constantbbsizeoor::getValue);
       this.horizontalSilenceController = new RotationSilenceController(uNoise3SettingContext3, false);
       uNoise3SettingContext3 = uNoise3SettingContext2.withParentGroup(new SettingGroup(uNoise3SettingContext2.getModule(), "Horizontal relative to prediction", settingGroup));
       this.horizontalPredictedAimModes.add(new UNoise3BestVecAimMode(uNoise3SettingContext3, false));
@@ -549,24 +538,16 @@ public class UNoise3PointSelector {
       this.futureDelaySetting = uNoise3FutureAimMode.getUNoise3FutureDelay();
       this.futureIntervalDelaySetting = mode.getUNoise3FutureIntervalDelay();
       this.noobDelaySetting = uNoise3NoobAimMode.getDelay();
-      VarianceNoiseSetting varianceNoiseSetting3 = new VarianceNoiseSetting(uNoise3SettingContext2.getModule(), "UNoise3VerticalOffset", settingGroup3, false);
-      double d4 = 20.0;
-      double d5 = 0.0;
-      this.uNoise3VerticalOffset = varianceNoiseSetting3.withStrength(0.0, d5, d4, (byte)1);
-      String str9 = "Vertical offset";
-      this.uNoise3VerticalOffset.named(str9);
+      this.uNoise3VerticalOffset = new VarianceNoiseSetting(uNoise3SettingContext2.getModule(), "UNoise3VerticalOffset", settingGroup3, false).withStrength(0.0, 0.0, 20.0, (byte)1);
+      this.uNoise3VerticalOffset.named("Vertical offset");
       this.uNoise3VerticalOffset.addLayer(this.uNoise3VerticalOffset.newLayerBuilder().build());
       this.verticalSilenceController = new RotationSilenceController(uNoise3SettingContext3, false);
       uNoise3HorizontalGroup = new SettingGroup(uNoise3SettingContext3.getModule(), "UNoise3verticalconstantboundingbox", settingGroup3);
       SettingGroup settingGroup4 = (SettingGroup)uNoise3HorizontalGroup.withDisplayName("Constant bounding box size");
       this.uNoise3constantverticalbb = (BooleanValue)new BooleanValue(uNoise3SettingContext3.getModule(), "UNoise3constantverticalbb", false, settingGroup4).withDisplayName("Bounding box size");
-      DoubleValue doubleSetting2 = new DoubleValue(uNoise3SettingContext2.getModule(), "UNoise3constantverticalboundingboxsize", 20.0, 1.0, 50.0, 1, settingGroup4).named("Size");
-      BooleanValue booleanValue8 = this.uNoise3constantverticalbb;
-      this.uNoise3constantverticalboundingboxsize = doubleSetting2.visibleWhen(() -> booleanValue8.getValue());
+      this.uNoise3constantverticalboundingboxsize = new DoubleValue(uNoise3SettingContext2.getModule(), "UNoise3constantverticalboundingboxsize", 20.0, 1.0, 50.0, 1, settingGroup4).named("Size").visibleWhen(this.uNoise3constantverticalbb::getValue);
       this.uNoise3constantvbbsizeoor = (BooleanValue)new BooleanValue(uNoise3SettingContext2.getModule(), "UNoise3constantvbbsizeoor", true, settingGroup4).withDisplayName("Constant bounding box size if target is out of reach");
-      DoubleValue uNoise3constantvbbsizeoorv2 = new DoubleValue(uNoise3SettingContext2.getModule(), "UNoise3constantvbbsizeoorv", 20.0, 1.0, 50.0, 1, settingGroup4).named("Bounding box size if target is out of reach");
-      BooleanValue booleanValue11 = this.uNoise3constantvbbsizeoor;
-      this.uNoise3constantvbbsizeoorv = uNoise3constantvbbsizeoorv2.visibleWhen(() -> booleanValue11.getValue());
+      this.uNoise3constantvbbsizeoorv = new DoubleValue(uNoise3SettingContext2.getModule(), "UNoise3constantvbbsizeoorv", 20.0, 1.0, 50.0, 1, settingGroup4).named("Bounding box size if target is out of reach").visibleWhen(this.uNoise3constantvbbsizeoor::getValue);
       uNoise3SettingContext3 = uNoise3SettingContext2.withParentGroup(new SettingGroup(uNoise3SettingContext2.getModule(), "Vertical relative to prediction", settingGroup3));
       this.verticalPredictedAimModes.add(new UNoise3BestVecAimMode(uNoise3SettingContext3, true));
       this.verticalPredictedAimModes.add(new UNoise3MidAimMode(uNoise3SettingContext3, true));
@@ -584,11 +565,11 @@ public class UNoise3PointSelector {
       this.uNoise3RandomForceTicker.initSettings(uNoise3SettingContext2.withParentGroup(settingGroup5), settingGroup5, () -> true);
       this.globalSilenceController = new RotationSilenceController(uNoise3SettingContext2, true);
 
-      for (UNoise3AimMode uNoise3AimMode : (Iterable<UNoise3AimMode>)(this.verticalAimModes)) {
+      for (UNoise3AimMode uNoise3AimMode : this.verticalAimModes) {
          uNoise3AimMode.setVertical(true);
       }
 
-      for (UNoise3AimMode uNoise3AimMode2 : (Iterable<UNoise3AimMode>)(this.verticalPredictedAimModes)) {
+      for (UNoise3AimMode uNoise3AimMode2 : this.verticalPredictedAimModes) {
          uNoise3AimMode2.setVertical(true);
       }
 
@@ -617,112 +598,48 @@ public class UNoise3PointSelector {
       double d6,
       double d7
    ) {
-      Vec3 vec5;
-      Vec3 vec6;
-      Vec3 vec7;
-      AxisAlignedBB box;
-      boolean flag;
-      double d8;
-      boolean flag2;
-      boolean flag3;
-      UNoise3AimContext uNoise3AimContext;
-      boolean flag4;
       this.updateFuturePitchCaches(player2, entity, this.lastOutputPitch, d5);
-         double cachedValue = (Double)this.futurePitchCache.getCachedValue();
-         double[] cachedValue2 = (double[])this.futurePitchBoundsCache.getCachedValue();
-         double cachedValue3 = (Double)this.noobPitchCache.getCachedValue();
-         boolean flag5 = Math.abs(d6) > this.uNoise3horizontalfastthreshold.getValue();
-         boolean flag6 = Math.abs(d7) > this.uNoise3verticalfastthreshold.getValue();
-         flag = flag5 || flag6;
-         double d9 = 0.0;
-         d8 = this.globalSilenceController.computeSilenceFactor(d9);
-         flag2 = this.globalSilenceController.shouldKeepTicking(false);
-         flag3 = this.globalSilenceController.shouldSilenceOffTarget(false);
-         this.uNoise3RandomForceTicker.tick();
-         uNoise3AimContext = new UNoise3AimContext();
-         uNoise3AimContext.player = player2;
-         uNoise3AimContext.target = entity;
-         uNoise3AimContext.playerEyePos = vec5 = player2.getPositionEyes(1.0F);
-         uNoise3AimContext.targetPos = vec6 = entity.getInterpolatedPos(1.0F);
-         uNoise3AimContext.closestTargetPoint = vec7 = RotationUtil.clampPointToBox(uNoise3AimContext.playerEyePos, box = EntityBoundsUtil.getEntityBoundingBoxAt(entity, vec6, true));
-         uNoise3AimContext.targetBoundingBox = box;
-         uNoise3AimContext.expandedAngleBounds = HitboxAngleUtil.getYawRange(vec5, box);
-         uNoise3AimContext.exactAngleBounds = HitboxAngleUtil.getYawRange(vec5, EntityBoundsUtil.getEntityBoundingBoxAt(entity, vec6, false));
-         uNoise3AimContext.delayedFuturePitchBounds = cachedValue2;
-         uNoise3AimContext.delayedFuturePitch = cachedValue;
-         uNoise3AimContext.delayedNoobPitch = cachedValue3;
-         uNoise3AimContext.currentAngle = d;
-         uNoise3AimContext.lastGoalAngle = this.lastOutputYaw;
-         uNoise3AimContext.silencedGoalAngle = this.unsilencedYaw;
-         uNoise3AimContext.vertical = false;
-         uNoise3AimContext.firstTickOnTarget = this.firstTickOnTarget;
-         this.firstTickOnTarget = false;
-if (!this.hasAnySurfaceRestriction(this.horizontalAimModes)) {
-if (!this.hasAnySurfaceRestriction(this.verticalAimModes)) {
-flag4 = false;
-} else {
-flag4 = true;
-}
-} else {
-flag4 = true;
-}
-
-      boolean flag11;
-      flag11 = flag4;
-if (!this.hasAnySurfaceRestriction(this.horizontalPredictedAimModes)) {
-if (!this.hasAnySurfaceRestriction(this.verticalPredictedAimModes)) {
-flag4 = false;
-} else {
-flag4 = true;
-}
-} else {
-flag4 = true;
-}
-
-      boolean flag12 = flag4;
+      double cachedValue = (Double)this.futurePitchCache.getCachedValue();
+      double[] cachedValue2 = (double[])this.futurePitchBoundsCache.getCachedValue();
+      double cachedValue3 = (Double)this.noobPitchCache.getCachedValue();
+      boolean flag5 = Math.abs(d6) > this.uNoise3horizontalfastthreshold.getValue();
+      boolean flag6 = Math.abs(d7) > this.uNoise3verticalfastthreshold.getValue();
+      boolean flag = flag5 || flag6;
+      double d8 = this.globalSilenceController.computeSilenceFactor(0.0);
+      boolean flag2 = this.globalSilenceController.shouldKeepTicking(false);
+      boolean flag3 = this.globalSilenceController.shouldSilenceOffTarget(false);
+      this.uNoise3RandomForceTicker.tick();
+      Vec3 vec5 = player2.getPositionEyes(1.0F);
+      Vec3 vec6 = entity.getInterpolatedPos(1.0F);
+      AxisAlignedBB box = EntityBoundsUtil.getEntityBoundingBoxAt(entity, vec6, true);
+      Vec3 vec7 = RotationUtil.clampPointToBox(vec5, box);
+      UNoise3AimContext uNoise3AimContext = new UNoise3AimContext();
+      uNoise3AimContext.player = player2;
+      uNoise3AimContext.target = entity;
+      uNoise3AimContext.playerEyePos = vec5;
+      uNoise3AimContext.targetPos = vec6;
+      uNoise3AimContext.closestTargetPoint = vec7;
+      uNoise3AimContext.targetBoundingBox = box;
+      uNoise3AimContext.expandedAngleBounds = HitboxAngleUtil.getYawRange(vec5, box);
+      uNoise3AimContext.exactAngleBounds = HitboxAngleUtil.getYawRange(vec5, EntityBoundsUtil.getEntityBoundingBoxAt(entity, vec6, false));
+      uNoise3AimContext.delayedFuturePitchBounds = cachedValue2;
+      uNoise3AimContext.delayedFuturePitch = cachedValue;
+      uNoise3AimContext.delayedNoobPitch = cachedValue3;
+      uNoise3AimContext.currentAngle = d;
+      uNoise3AimContext.lastGoalAngle = this.lastOutputYaw;
+      uNoise3AimContext.silencedGoalAngle = this.unsilencedYaw;
+      uNoise3AimContext.vertical = false;
+      uNoise3AimContext.firstTickOnTarget = this.firstTickOnTarget;
+      this.firstTickOnTarget = false;
+      boolean flag11 = this.hasAnySurfaceRestriction(this.horizontalAimModes) || this.hasAnySurfaceRestriction(this.verticalAimModes);
+      boolean flag12 = this.hasAnySurfaceRestriction(this.horizontalPredictedAimModes) || this.hasAnySurfaceRestriction(this.verticalPredictedAimModes);
       Vec3 vec8 = vec3.addVector(0.0, (double)Minecraft.getMinecraft().thePlayer.getEyeHeight(), 0.0);
-      ArrayList[] lists = null;
-      ArrayList[] lists2 = null;
-      if (flag11) {
-         lists = this.sampleHittableSurfaceGrid(vec5, entity, box, 3.0);
-      }
-
-      if (flag12) {
-         lists2 = this.sampleHittableSurfaceGrid(vec8, entity, EntityBoundsUtil.getEntityBoundingBoxAt(entity, vec4, true), 3.0);
-      }
-
-      double[][] doublesArr;
-      if (flag11) {
-         doublesArr = this.extractBoundsFromSurfaceGrid(vec5, lists[0], box, false);
-      } else {
-         doublesArr = this.emptyBoundsPair;
-      }
-
-      double[][] doublesArr2 = doublesArr;
-      double[][] doublesArr3;
-      if (flag11) {
-         doublesArr3 = this.extractBoundsFromSurfaceGrid(vec5, lists[1], box, true);
-      } else {
-         doublesArr3 = this.emptyBoundsPair;
-      }
-
-      double[][] doublesArr4 = doublesArr3;
-      double[][] doublesArr5;
-      if (flag12) {
-         doublesArr5 = this.extractBoundsFromSurfaceGrid(vec5, lists2[0], box, false);
-      } else {
-         doublesArr5 = this.emptyBoundsPair;
-      }
-
-      double[][] doublesArr6 = doublesArr5;
-      double[][] doublesArr7;
-      if (flag12) {
-         doublesArr7 = this.extractBoundsFromSurfaceGrid(vec5, lists2[1], box, true);
-      } else {
-         doublesArr7 = this.emptyBoundsPair;
-      }
-
-      double[][] doublesArr8 = doublesArr7;
+      ArrayList[] lists = flag11 ? this.sampleHittableSurfaceGrid(vec5, entity, box, 3.0) : null;
+      ArrayList[] lists2 = flag12 ? this.sampleHittableSurfaceGrid(vec8, entity, EntityBoundsUtil.getEntityBoundingBoxAt(entity, vec4, true), 3.0) : null;
+      double[][] doublesArr2 = flag11 ? this.extractBoundsFromSurfaceGrid(vec5, lists[0], box, false) : this.emptyBoundsPair;
+      double[][] doublesArr4 = flag11 ? this.extractBoundsFromSurfaceGrid(vec5, lists[1], box, true) : this.emptyBoundsPair;
+      double[][] doublesArr6 = flag12 ? this.extractBoundsFromSurfaceGrid(vec5, lists2[0], box, false) : this.emptyBoundsPair;
+      double[][] doublesArr8 = flag12 ? this.extractBoundsFromSurfaceGrid(vec5, lists2[1], box, true) : this.emptyBoundsPair;
       if (doublesArr2 == null) {
          doublesArr2 = doublesArr4;
       }
@@ -741,28 +658,27 @@ flag4 = true;
       }
 
       if (Double.isFinite(naN)) {
-         double d12 = 0.5;
-         double d13 = HitboxAngleUtil.lerpRange(uNoise3AimContext.expandedAngleBounds, d12);
+         double d13 = HitboxAngleUtil.lerpRange(uNoise3AimContext.expandedAngleBounds, 0.5);
          uNoise3AimContext.expandedAngleBounds = uNoise3AimContext.exactAngleBounds = HitboxAngleUtil.normalizeYawInterval(MathHelper.wrapAngleTo180_double(d13 - naN), MathHelper.wrapAngleTo180_double(d13 + naN));
       }
 
       double d16;
       d16 = this.horizontalSilenceController.computeSilenceFactor(d8);
-if (!flag) {
-if (!(!(d16 > 0.0) || this.horizontalSilenceController.shouldSilenceOffTarget(flag3))) {
-double lastGoalAngle = uNoise3AimContext.lastGoalAngle;
-if (isAngleWithinBounds(uNoise3AimContext.expandedAngleBounds, lastGoalAngle, false)) {
-double silencedGoalAngle = uNoise3AimContext.silencedGoalAngle;
-if (!isAngleWithinBounds(uNoise3AimContext.expandedAngleBounds, silencedGoalAngle, false)) {
-d16 = 0.0;
-}
-} else {
-d16 = 0.0;
-}
-}
-} else {
-d16 = 0.0;
-}
+      if (!flag) {
+         if (!(!(d16 > 0.0) || this.horizontalSilenceController.shouldSilenceOffTarget(flag3))) {
+            double lastGoalAngle = uNoise3AimContext.lastGoalAngle;
+            if (isAngleWithinBounds(uNoise3AimContext.expandedAngleBounds, lastGoalAngle, false)) {
+               double silencedGoalAngle = uNoise3AimContext.silencedGoalAngle;
+               if (!isAngleWithinBounds(uNoise3AimContext.expandedAngleBounds, silencedGoalAngle, false)) {
+                  d16 = 0.0;
+               }
+            } else {
+               d16 = 0.0;
+            }
+         }
+      } else {
+         d16 = 0.0;
+      }
 
       ArrayList horizontalAimModes3 = this.horizontalAimModes;
       ArrayList list12 = this.evaluateAimModeGroup(uNoise3AimContext, horizontalAimModes3, d16, false, this.horizontalSilenceController.shouldKeepTicking(flag2));
@@ -778,28 +694,27 @@ d16 = 0.0;
       uNoise3AimContext.hittableAngleBounds = doublesArr6[0];
       uNoise3AimContext.unoccludedAngleBounds = doublesArr8[0];
       if (Double.isFinite(naN)) {
-         double d17 = 0.5;
-         double d18 = HitboxAngleUtil.lerpRange(uNoise3AimContext.expandedAngleBounds, d17);
+         double d18 = HitboxAngleUtil.lerpRange(uNoise3AimContext.expandedAngleBounds, 0.5);
          uNoise3AimContext.expandedAngleBounds = uNoise3AimContext.exactAngleBounds = HitboxAngleUtil.normalizeYawInterval(MathHelper.wrapAngleTo180_double(d18 - naN), MathHelper.wrapAngleTo180_double(d18 + naN));
       }
 
       double d21;
       d21 = this.horizontalPredSilenceController.computeSilenceFactor(d8);
-if (!flag) {
-if (!(this.horizontalPredSilenceController.shouldSilenceOffTarget(flag3) || !(d21 > 0.0))) {
-double lastGoalAngle2 = uNoise3AimContext.lastGoalAngle;
-if (isAngleWithinBounds(uNoise3AimContext.expandedAngleBounds, lastGoalAngle2, false)) {
-double silencedGoalAngle2 = uNoise3AimContext.silencedGoalAngle;
-if (!isAngleWithinBounds(uNoise3AimContext.expandedAngleBounds, silencedGoalAngle2, false)) {
-d21 = 0.0;
-}
-} else {
-d21 = 0.0;
-}
-}
-} else {
-d21 = 0.0;
-}
+      if (!flag) {
+         if (!(this.horizontalPredSilenceController.shouldSilenceOffTarget(flag3) || !(d21 > 0.0))) {
+            double lastGoalAngle2 = uNoise3AimContext.lastGoalAngle;
+            if (isAngleWithinBounds(uNoise3AimContext.expandedAngleBounds, lastGoalAngle2, false)) {
+               double silencedGoalAngle2 = uNoise3AimContext.silencedGoalAngle;
+               if (!isAngleWithinBounds(uNoise3AimContext.expandedAngleBounds, silencedGoalAngle2, false)) {
+                  d21 = 0.0;
+               }
+            } else {
+               d21 = 0.0;
+            }
+         }
+      } else {
+         d21 = 0.0;
+      }
 
       horizontalAimModes3 = this.horizontalPredictedAimModes;
       ArrayList list14 = this.evaluateAimModeGroup(uNoise3AimContext, horizontalAimModes3, d21, false, this.horizontalPredSilenceController.shouldKeepTicking(flag2));
@@ -824,28 +739,27 @@ d21 = 0.0;
       }
 
       if (Double.isFinite(naN2)) {
-         double d22 = 0.5;
-         double d23 = HitboxAngleUtil.lerpRange(uNoise3AimContext.expandedAngleBounds, d22);
+         double d23 = HitboxAngleUtil.lerpRange(uNoise3AimContext.expandedAngleBounds, 0.5);
          uNoise3AimContext.expandedAngleBounds = uNoise3AimContext.exactAngleBounds = new double[]{d23 - naN2, d23 + naN2};
       }
 
       double d24;
       d24 = this.verticalSilenceController.computeSilenceFactor(d8);
-if (!flag) {
-if (!(!(d24 > 0.0) || this.verticalSilenceController.shouldSilenceOffTarget(flag3))) {
-double lastGoalAngle3 = uNoise3AimContext.lastGoalAngle;
-if (isAngleWithinBounds(uNoise3AimContext.expandedAngleBounds, lastGoalAngle3, true)) {
-double silencedGoalAngle3 = uNoise3AimContext.silencedGoalAngle;
-if (!isAngleWithinBounds(uNoise3AimContext.expandedAngleBounds, silencedGoalAngle3, true)) {
-d24 = 0.0;
-}
-} else {
-d24 = 0.0;
-}
-}
-} else {
-d24 = 0.0;
-}
+      if (!flag) {
+         if (!(!(d24 > 0.0) || this.verticalSilenceController.shouldSilenceOffTarget(flag3))) {
+            double lastGoalAngle3 = uNoise3AimContext.lastGoalAngle;
+            if (isAngleWithinBounds(uNoise3AimContext.expandedAngleBounds, lastGoalAngle3, true)) {
+               double silencedGoalAngle3 = uNoise3AimContext.silencedGoalAngle;
+               if (!isAngleWithinBounds(uNoise3AimContext.expandedAngleBounds, silencedGoalAngle3, true)) {
+                  d24 = 0.0;
+               }
+            } else {
+               d24 = 0.0;
+            }
+         }
+      } else {
+         d24 = 0.0;
+      }
 
       horizontalAimModes3 = this.verticalAimModes;
       ArrayList list16 = this.evaluateAimModeGroup(uNoise3AimContext, horizontalAimModes3, d24, true, this.verticalSilenceController.shouldKeepTicking(flag2));
@@ -860,28 +774,27 @@ d24 = 0.0;
       uNoise3AimContext.hittableAngleBounds = doublesArr6[1];
       uNoise3AimContext.unoccludedAngleBounds = doublesArr8[1];
       if (Double.isFinite(naN2)) {
-         double d25 = 0.5;
-         double d26 = HitboxAngleUtil.lerpRange(uNoise3AimContext.expandedAngleBounds, d25);
+         double d26 = HitboxAngleUtil.lerpRange(uNoise3AimContext.expandedAngleBounds, 0.5);
          uNoise3AimContext.expandedAngleBounds = uNoise3AimContext.exactAngleBounds = new double[]{d26 - naN2, d26 + naN2};
       }
 
       double d27;
       d27 = this.verticalPredSilenceController.computeSilenceFactor(d8);
-if (!flag) {
-if (!(!(d27 > 0.0) || this.verticalPredSilenceController.shouldSilenceOffTarget(flag3))) {
-double lastGoalAngle4 = uNoise3AimContext.lastGoalAngle;
-if (isAngleWithinBounds(uNoise3AimContext.expandedAngleBounds, lastGoalAngle4, true)) {
-double silencedGoalAngle4 = uNoise3AimContext.silencedGoalAngle;
-if (!isAngleWithinBounds(uNoise3AimContext.expandedAngleBounds, silencedGoalAngle4, true)) {
-d27 = 0.0;
-}
-} else {
-d27 = 0.0;
-}
-}
-} else {
-d27 = 0.0;
-}
+      if (!flag) {
+         if (!(!(d27 > 0.0) || this.verticalPredSilenceController.shouldSilenceOffTarget(flag3))) {
+            double lastGoalAngle4 = uNoise3AimContext.lastGoalAngle;
+            if (isAngleWithinBounds(uNoise3AimContext.expandedAngleBounds, lastGoalAngle4, true)) {
+               double silencedGoalAngle4 = uNoise3AimContext.silencedGoalAngle;
+               if (!isAngleWithinBounds(uNoise3AimContext.expandedAngleBounds, silencedGoalAngle4, true)) {
+                  d27 = 0.0;
+               }
+            } else {
+               d27 = 0.0;
+            }
+         }
+      } else {
+         d27 = 0.0;
+      }
 
       horizontalAimModes3 = this.verticalPredictedAimModes;
       ArrayList list18 = this.evaluateAimModeGroup(uNoise3AimContext, horizontalAimModes3, d27, true, this.verticalPredSilenceController.shouldKeepTicking(flag2));
@@ -1004,5 +917,4 @@ d27 = 0.0;
 
       return list2;
    }
-
 }

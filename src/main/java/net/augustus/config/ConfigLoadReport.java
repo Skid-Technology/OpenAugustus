@@ -69,7 +69,9 @@ public final class ConfigLoadReport {
       int n = Math.min(bytes.length, maxBytes);
       StringBuilder sb = new StringBuilder(n * 3);
       for (int i = 0; i < n; i++) {
-         if (i > 0) sb.append(' ');
+         if (i > 0) {
+            sb.append(' ');
+         }
          sb.append(String.format("%02X", bytes[i] & 0xFF));
       }
       if (bytes.length > n) {

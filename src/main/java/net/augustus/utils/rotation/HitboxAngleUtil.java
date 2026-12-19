@@ -5,7 +5,6 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 
 public class HitboxAngleUtil {
-
    public static double[] getPitchRange(Vec3 vec, AxisAlignedBB box) {
       Vec3[] vecs = new Vec3[8];
       vecs[0] = new Vec3(box.minX, box.minY, box.minZ);

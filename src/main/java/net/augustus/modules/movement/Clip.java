@@ -22,12 +22,10 @@ public class Clip extends Module implements RenderListener, PacketListener {
    private final TimeHelper timeHelper;
 
    public Clip() {
-       super("Clip", "Clip", new Color(135, 168, 50), Categorys.MOVEMENT);
+      super("Clip", "Clip", new Color(135, 168, 50), Categorys.MOVEMENT);
       this.mode = new StringValue(this, "Mode", "IntaveInstant", new String[]{"Intave1", "Intave2", "IntaveInstant"});
       this.autoDisable = new BooleanValue(this, "AutoDisable", true);
-      DoubleValue timeSetting = new DoubleValue(this, "Time", 50.0, 0.0, 1000.0, 0);
-      BooleanValue autoDisable2 = this.autoDisable;
-      this.time = timeSetting.visibleWhen(() -> autoDisable2.getValue());
+      this.time = new DoubleValue(this, "Time", 50.0, 0.0, 1000.0, 0).visibleWhen(this.autoDisable::getValue);
       this.timeHelper = new TimeHelper();
    }
 
@@ -80,5 +78,4 @@ public class Clip extends Module implements RenderListener, PacketListener {
          }
       }
    }
-
 }

@@ -13,7 +13,7 @@ public class AspectRatio extends Module implements PerspectiveListener {
    private final BooleanValue hand;
 
    public AspectRatio() {
-       super("AspectRatio", "BildschirmVerzerrung", new Color(235, 119, 110), Categorys.RENDER);
+      super("AspectRatio", "BildschirmVerzerrung", new Color(235, 119, 110), Categorys.RENDER);
       this.aspect = new DoubleValue(this, "Aspect", 1.0, 0.0, 5.0, 2);
       this.hand = new BooleanValue(this, "Hand", true);
    }
@@ -33,5 +33,4 @@ public class AspectRatio extends Module implements PerspectiveListener {
          event.setAspectRatio(event.getAspectRatio() * (float)this.aspect.getValue());
       }
    }
-
 }

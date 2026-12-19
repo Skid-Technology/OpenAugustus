@@ -46,5 +46,4 @@ public class EmojiResourcePack implements IResourcePack {
    public String getPackName() {
       return "emojify";
    }
-
 }

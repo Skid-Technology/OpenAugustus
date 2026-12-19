@@ -15,7 +15,7 @@ public class Intave3NoWebMode extends AbstractNoWebMode implements MoveInputList
    public final BooleanValue intave3HideSneakAnimation;
 
    public Intave3NoWebMode(NoWeb noWeb, SettingGroup doubleValue) {
-       super(noWeb, doubleValue, "Intave3");
+      super(noWeb, doubleValue, "Intave3");
       BooleanValue booleanValue = new BooleanValue(this.parentModule, "Intave3HideSneakAnimation", true, this.modeSetting);
       booleanValue = (BooleanValue)booleanValue.withDisplayName("HideSneakAnimation");
       this.intave3HideSneakAnimation = (BooleanValue)booleanValue.withVisibility(() -> this.isSelected());
@@ -57,5 +57,4 @@ public class Intave3NoWebMode extends AbstractNoWebMode implements MoveInputList
          event.setEyeHeight(1.62F);
       }
    }
-
 }

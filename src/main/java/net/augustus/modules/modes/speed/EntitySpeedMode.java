@@ -28,7 +28,6 @@ public class EntitySpeedMode extends SpeedMode {
 
    @Override
    public void onPostUpdate() {
-
       for (Entity entity : (Iterable<Entity>)(mc.theWorld.loadedEntityList)) {
          if (entity instanceof EntityLivingBase
             && !(entity instanceof EntityPlayerSP)

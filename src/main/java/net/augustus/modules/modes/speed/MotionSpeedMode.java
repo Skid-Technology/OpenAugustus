@@ -23,7 +23,7 @@ public class MotionSpeedMode extends SpeedMode {
    private float moveStrafeInput;
 
    public MotionSpeedMode(String str, Speed speed2) {
-       super(str, speed2);
+      super(str, speed2);
       RandomizedRangeSettings randomizedRangeSettings = (new RandomizedRangeSettings(this.speed, " multiplier air forward", 1.0, 1.0, 0.1, 2.0, 2)).withoutNotInARow();
       SettingVisibilityCondition condition = () -> {
          return this.speed.mode.getSelectedValue().equals(this.getName());
@@ -131,5 +131,4 @@ public class MotionSpeedMode extends SpeedMode {
       event.setX(event.getX() * d);
       event.setZ(event.getZ() * d);
    }
-
 }

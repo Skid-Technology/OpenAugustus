@@ -5,7 +5,6 @@ import net.augustus.modules.fun.Spammer;
 import net.augustus.settings.SettingGroup;
 
 public class NoneSpammerRandomMode extends SpammerRandomMode {
-
    public NoneSpammerRandomMode(Spammer spammer, SettingGroup doubleValue) {
       super(spammer, doubleValue, "None");
    }
@@ -30,5 +29,4 @@ public class NoneSpammerRandomMode extends SpammerRandomMode {
    @Override
    public void onDisable() {
    }
-
 }

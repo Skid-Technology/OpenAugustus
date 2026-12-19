@@ -14,14 +14,14 @@ public class LookDownDisableSettings extends SettingComposite implements MC {
    private boolean isHoldingBlock() {
       if (mc.thePlayer == null) {
          return false;
-      } else {
-         ItemStack currentEquippedItem = mc.thePlayer.getCurrentEquippedItem();
-         if (currentEquippedItem == null) {
-            return false;
-         } else {
-            return currentEquippedItem.getItem() instanceof ItemBlock;
-         }
       }
+
+      ItemStack currentEquippedItem = mc.thePlayer.getCurrentEquippedItem();
+      if (currentEquippedItem == null) {
+         return false;
+      }
+
+      return currentEquippedItem.getItem() instanceof ItemBlock;
    }
 
    private boolean isPitchSettingVisible() {
@@ -29,7 +29,7 @@ public class LookDownDisableSettings extends SettingComposite implements MC {
    }
 
    public LookDownDisableSettings(Module module, String str, SettingGroup doubleValue) {
-       super();
+      super();
       this.disableWhileLookingDown = (StringValue)this.registerSetting(new StringValue(
          module, "_DisableWhileLookingDown" + str, "None", new String[]{"None", "OnlyHoldingBlock", "Always"}, doubleValue
       ).withDisplayName("DisableWhileLookingDown"));
@@ -37,7 +37,7 @@ public class LookDownDisableSettings extends SettingComposite implements MC {
    }
 
    public LookDownDisableSettings(Module module, String str) {
-       this(module, str, null);
+      this(module, str, null);
    }
 
    public boolean shouldDisable() {
@@ -52,7 +52,7 @@ public class LookDownDisableSettings extends SettingComposite implements MC {
    }
 
    public LookDownDisableSettings(Module module) {
-       this(module, "", null);
+      this(module, "", null);
    }
 
    private boolean isPitchBelowThreshold() {
@@ -60,8 +60,6 @@ public class LookDownDisableSettings extends SettingComposite implements MC {
    }
 
    public LookDownDisableSettings(Module module, SettingGroup doubleValue) {
-       this(module, "", doubleValue);
+      this(module, "", doubleValue);
    }
-
-
 }

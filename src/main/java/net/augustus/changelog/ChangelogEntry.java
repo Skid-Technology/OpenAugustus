@@ -20,7 +20,4 @@ public class ChangelogEntry {
    public ChangelogEntryType getType() {
       return this.type;
    }
-
-
-
 }

@@ -29,7 +29,7 @@ public class ModernTargetHudMode extends AbstractTargetHudMode {
    private final ColorSetting textColor;
 
    public ModernTargetHudMode(TargetHud targetHud, SettingGroup doubleValue) {
-       super(targetHud, doubleValue, "Modern", false);
+      super(targetHud, doubleValue, "Modern", false);
       String str = this.getName() + "BackGroundColor";
       Color color = new Color(0, 0, 0, 100);
       String str2 = str;
@@ -78,8 +78,8 @@ public class ModernTargetHudMode extends AbstractTargetHudMode {
       BlurShadowManager.submitRenderTask(true, shaderRenderPass -> {
          float f = (float)(-halfWidth);
          float f2 = (float)(-halfHeight);
-         float f3 = (float)halfWidth;
-         float f4 = (float)halfHeight;
+         float f3 = halfWidth;
+         float f4 = halfHeight;
          BlurShadowSettings blurShadowSettings = ((TargetHud)this.parentModule).blurShadowSettings;
          int n = ColorUtil.resolvePassColor(shaderRenderPass, colorInt);
          RenderUtil.drawRoundedRect(f, f2, f3, f4, 20.0F, 1, blurShadowSettings.resolvePassColor(shaderRenderPass, n));
@@ -166,5 +166,4 @@ public class ModernTargetHudMode extends AbstractTargetHudMode {
       int colorInt = this.textColor.getColorInt((byte)0);
       rubikBold32.drawString(name2, d, -25.0, colorInt);
    }
-
 }

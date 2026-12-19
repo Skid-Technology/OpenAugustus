@@ -21,7 +21,7 @@ public class Particle extends Module implements GameLoopListener {
    private final BooleanValue onlyWhileMoving;
 
    public Particle() {
-       super("Particle", "PartkelBeimLaufenUnterEinem", new Color(247, 186, 106), Categorys.RENDER);
+      super("Particle", "PartkelBeimLaufenUnterEinem", new Color(247, 186, 106), Categorys.RENDER);
       this.particleSettingsMap = new HashMap();
       this.onlyWhileMoving = new BooleanValue(this, "OnlyWhileMoving", true);
 
@@ -89,5 +89,4 @@ public class Particle extends Module implements GameLoopListener {
          }
       }
    }
-
 }

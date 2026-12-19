@@ -71,7 +71,6 @@ public class EventMouseMove extends AbstractEvent<MouseMoveListener> {
       this.bypassSmoothCamera = flag;
    }
 
-
    public int getDeltaX() {
       return this.deltaX;
    }

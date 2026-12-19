@@ -28,7 +28,7 @@ public class AutoWater extends Module implements ClickListener, SilentSlotListen
    private BlockPos lastAimedBlockPos;
 
    public AutoWater() {
-       super("AutoWater", "AutomatischesWasser", new Color(66, 135, 245), Categorys.LEGIT);
+      super("AutoWater", "AutomatischesWasser", new Color(66, 135, 245), Categorys.LEGIT);
       this.autoSlot = (BooleanValue)(new BooleanValue(this, "AutoSlot", true)).markVisualOnly();
       this.silentSlotSwitching = new BooleanValue(this, "SilentSlotSwitching", true);
       this.bucketHotbarSlot = -1;
@@ -121,7 +121,6 @@ public class AutoWater extends Module implements ClickListener, SilentSlotListen
    }
 
    private int findBucketHotbarSlot() {
-
       for (int i = 36; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
          ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
          if (stack != null
@@ -144,5 +143,4 @@ public class AutoWater extends Module implements ClickListener, SilentSlotListen
          ? -1
          : n - 36;
    }
-
 }

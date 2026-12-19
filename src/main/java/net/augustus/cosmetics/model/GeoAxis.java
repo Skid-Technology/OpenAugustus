@@ -9,7 +9,7 @@ public enum GeoAxis implements Predicate {
    Y("y", GeoDirectionPlane.VERTICAL),
    Z("z", GeoDirectionPlane.HORIZONTAL);
 
-private final String name;
+   private final String name;
    private static final Map NAME_LOOKUP = Maps.newHashMap();
    private final GeoDirectionPlane plane;
 

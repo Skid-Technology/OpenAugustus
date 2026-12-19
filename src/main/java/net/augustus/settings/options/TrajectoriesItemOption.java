@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum TrajectoriesItemOption implements SelectableOption {
    BOW("Bow"),
@@ -12,9 +11,9 @@ public enum TrajectoriesItemOption implements SelectableOption {
    ROD("Rod"),
    FIREBALL("Fireball");
 
-private final String name;
+   private final String name;
    private boolean selected = true;
-private TrajectoriesItemOption(String str) {
+   private TrajectoriesItemOption(String str) {
       this.name = str;
    }
 

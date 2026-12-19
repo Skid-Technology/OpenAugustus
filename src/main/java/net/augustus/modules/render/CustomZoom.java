@@ -22,7 +22,7 @@ public class CustomZoom extends Module implements ZoomListener, MouseMoveListene
    private boolean wasZoomKeyDown;
 
    public CustomZoom() {
-       super("CustomZoom", "EinstellbarerZoom", new Color(252, 186, 3), Categorys.RENDER);
+      super("CustomZoom", "EinstellbarerZoom", new Color(252, 186, 3), Categorys.RENDER);
       this.zoomFactor = new DoubleValue(this, "ZoomFactor", 4.0, 1.0, 10.0, 2);
       this.animationModes = new StringValue(this, "AnimationModes", "easeOutQuint", AnimationUtil.getEasingNames(true));
       DoubleValue animationTimeSetting = new DoubleValue(this, "AnimationTime", 200.0, 0.0, 1000.0, 0);
@@ -65,14 +65,10 @@ public class CustomZoom extends Module implements ZoomListener, MouseMoveListene
 
    @Override
    public void onMouseMove(EventMouseMove event) {
-      if (mc.gameSettings.ofKeyBindZoom.isKeyDown() && !this.wasZoomKeyDown) {
-      }
-
       this.wasZoomKeyDown = mc.gameSettings.ofKeyBindZoom.isKeyDown();
    }
 
    public AnimationUtil getZoomAnimation() {
       return this.zoomAnimation;
    }
-
 }

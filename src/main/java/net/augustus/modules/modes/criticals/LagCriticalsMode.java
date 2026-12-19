@@ -29,7 +29,7 @@ public class LagCriticalsMode extends CriticalsMode implements PacketDelayListen
    private boolean forceLagActive;
 
    public LagCriticalsMode(Criticals criticals, SettingGroup doubleValue) {
-       super(criticals, doubleValue, "Lag");
+      super(criticals, doubleValue, "Lag");
       this.lagDuration = new DoubleValue(this.parentModule, "LagDuration", 200.0, 0.0, 400.0, 0, this.modeSetting).visibleWhen(() -> this.isSelected());
       this.forceHit = (BooleanValue)new BooleanValue(this.parentModule, "ForceHit", true, this.modeSetting).withVisibility(() -> this.isSelected());
       this.lagDurationTimer = new TimeHelper();
@@ -120,8 +120,6 @@ public class LagCriticalsMode extends CriticalsMode implements PacketDelayListen
    public void onClick(EventClick event) {
       if (this.currentTarget != null) {
          int n = event.getLeftClicks() + (event.isIgnoreVanillaClicks() ? 0 : mc.gameSettings.keyBindAttack.getPressTime());
-         if (n > 0 && this.currentTarget.hurtTime < 2 && !delayingPackets) {
-         }
 
          if (delayingPackets) {
             if (n <= 0 && this.queuedClickCount == 0) {
@@ -139,5 +137,4 @@ public class LagCriticalsMode extends CriticalsMode implements PacketDelayListen
       this.queuedClickCount = 0;
       this.forceLagActive = false;
    }
-
 }

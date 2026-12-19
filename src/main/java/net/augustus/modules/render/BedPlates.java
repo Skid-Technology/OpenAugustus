@@ -60,7 +60,7 @@ public class BedPlates extends Module implements RenderListener, RenderBlockList
    private final Map projectedBedCoords;
 
    public BedPlates() {
-       super("BedPlates", "BettVerteidigung", new Color(255, 85, 85), Categorys.RENDER);
+      super("BedPlates", "BettVerteidigung", new Color(255, 85, 85), Categorys.RENDER);
       this.displayDistance = new DoubleValue(this, "DisplayDistance", 40.0, 5.0, 100.0, 0);
       this.scanRadius = new DoubleValue(this, "ScanRadius", 3.0, 1.0, 5.0, 0);
       this.scale = new DoubleValue(this, "Scale", 1.0, 0.5, 3.0, 2);
@@ -128,9 +128,9 @@ public class BedPlates extends Module implements RenderListener, RenderBlockList
 
    @Override
    public void onChunkUnload(long chunkKey) {
-      HashSet set = (HashSet)BEDS_BY_CHUNK.get(chunkKey);
+      HashSet<BlockPos> set = (HashSet)BEDS_BY_CHUNK.get(chunkKey);
       if (set != null) {
-         for (BlockPos pos : (Iterable<BlockPos>)(set)) {
+         for (BlockPos pos : set) {
             TRACKED_BED_POSITIONS.remove(pos);
             this.cachedBedDefenses.remove(pos);
          }
@@ -243,7 +243,7 @@ public class BedPlates extends Module implements RenderListener, RenderBlockList
 
       if (bedDefenseLayers.blocks.isEmpty()) {
          String str2 = "§cUnprotected";
-         double stringWidth = (double)mc.fontRendererObj.getStringWidth(str2);
+         double stringWidth = mc.fontRendererObj.getStringWidth(str2);
          double d3 = Math.max(stringWidth, (double)n) + (double)(b * 2);
          double d4 = (double)(fontheight + (str != null ? fontheight + 2 : 0) + b * 2);
          double d5 = d - d3 / 2.0;
@@ -286,47 +286,47 @@ public class BedPlates extends Module implements RenderListener, RenderBlockList
       IBlockState blockState = mc.theWorld.getBlockState(pos);
       if (blockState.getBlock() != Blocks.bed) {
          return new BedDefenseLayers(null);
-      } else {
-         BlockPos pos2 = pos.offset((EnumFacing)blockState.getValue(BlockBed.FACING));
-         int y = pos.getY();
-         HashSet set = new HashSet();
-         set.add(pos);
-         set.add(pos2);
-         Set<BlockPos> set2 = new HashSet<>();
-         set2.add(pos);
-         set2.add(pos2);
-         LinkedHashSet set3 = new LinkedHashSet();
+      }
 
-         for (int i = 1; i <= n; i++) {
-            LinkedHashSet set4 = new LinkedHashSet();
+      BlockPos pos2 = pos.offset((EnumFacing)blockState.getValue(BlockBed.FACING));
+      int y = pos.getY();
+      HashSet set = new HashSet();
+      set.add(pos);
+      set.add(pos2);
+      Set<BlockPos> set2 = new HashSet<>();
+      set2.add(pos);
+      set2.add(pos2);
+      LinkedHashSet set3 = new LinkedHashSet();
 
-            for (BlockPos pos3 : set2) {
-               for (EnumFacing facing : EnumFacing.values()) {
-                  if (facing != EnumFacing.DOWN || pos3.getY() > y) {
-                     BlockPos pos4 = pos3.offset(facing);
-                     if (set.add(pos4) && pos4.getY() >= y) {
-                        Block block = mc.theWorld.getBlockState(pos4).getBlock();
-                        if (block != Blocks.bed && block != Blocks.air) {
-                           set3.add(block);
-                           set4.add(pos4);
-                        }
+      for (int i = 1; i <= n; i++) {
+         LinkedHashSet set4 = new LinkedHashSet();
+
+         for (BlockPos pos3 : set2) {
+            for (EnumFacing facing : EnumFacing.values()) {
+               if (facing != EnumFacing.DOWN || pos3.getY() > y) {
+                  BlockPos pos4 = pos3.offset(facing);
+                  if (set.add(pos4) && pos4.getY() >= y) {
+                     Block block = mc.theWorld.getBlockState(pos4).getBlock();
+                     if (block != Blocks.bed && block != Blocks.air) {
+                        set3.add(block);
+                        set4.add(pos4);
                      }
                   }
                }
             }
-
-            set2 = set4;
-            if (set4.isEmpty()) {
-               break;
-            }
          }
 
-         java.util.ArrayList list = new java.util.ArrayList(set3);
-         list.sort(Comparator.comparingDouble(obj -> getBlockSortKey((Block)obj)));
-         BedDefenseLayers bedDefenseLayers = new BedDefenseLayers(null);
-         bedDefenseLayers.blocks = list;
-         return bedDefenseLayers;
+         set2 = set4;
+         if (set4.isEmpty()) {
+            break;
+         }
       }
+
+      java.util.ArrayList list = new java.util.ArrayList(set3);
+      list.sort(Comparator.comparingDouble(obj -> getBlockSortKey((Block)obj)));
+      BedDefenseLayers bedDefenseLayers = new BedDefenseLayers(null);
+      bedDefenseLayers.blocks = list;
+      return bedDefenseLayers;
    }
 
    private void clearTrackedBeds() {
@@ -340,23 +340,41 @@ public class BedPlates extends Module implements RenderListener, RenderBlockList
    private static float getBlockDefenseStrength(Block block) {
       if (block == Blocks.obsidian) {
          return 50.0F;
-      } else if (block == Blocks.end_stone) {
+      }
+
+      if (block == Blocks.end_stone) {
          return 3.0F;
-      } else if (block == Blocks.iron_block) {
+      }
+
+      if (block == Blocks.iron_block) {
          return 5.0F;
-      } else if (block == Blocks.diamond_block) {
+      }
+
+      if (block == Blocks.diamond_block) {
          return 5.0F;
-      } else if (block == Blocks.emerald_block) {
+      }
+
+      if (block == Blocks.emerald_block) {
          return 5.0F;
-      } else if (block == Blocks.stained_hardened_clay || block == Blocks.hardened_clay) {
+      }
+
+      if (block == Blocks.stained_hardened_clay || block == Blocks.hardened_clay) {
          return 1.25F;
-      } else if (block == Blocks.cobblestone || block == Blocks.stone) {
+      }
+
+      if (block == Blocks.cobblestone || block == Blocks.stone) {
          return 2.0F;
-      } else if (block == Blocks.planks) {
+      }
+
+      if (block == Blocks.planks) {
          return 2.0F;
-      } else if (block == Blocks.wool) {
+      }
+
+      if (block == Blocks.wool) {
          return 0.8F;
-      } else if (block != Blocks.glass && block != Blocks.stained_glass) {
+      }
+
+      if (block != Blocks.glass && block != Blocks.stained_glass) {
          try {
             return block.getBlockHardness(null, null);
          } catch (Exception e) {
@@ -378,5 +396,4 @@ public class BedPlates extends Module implements RenderListener, RenderBlockList
    private void renderUnprotectedBackground(double d, double d2, double d3, double d4, ShaderRenderPass shaderRenderPass) {
       RenderUtil.drawRect(d, d2, d + d3, d2 + d4, ColorUtil.resolvePassColor(shaderRenderPass, this.backgroundColor.getColorInt((byte)0)));
    }
-
 }

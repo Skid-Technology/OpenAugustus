@@ -12,7 +12,6 @@ import java.util.HashMap;
 import net.minecraft.util.Vec3;
 
 public class GenRotationsCommand extends Command {
-
    public void helpMessage() {
       ChatUtil.sendChat("§c" + this.getCommand() + "§7 (generates new aura rotations)");
    }
@@ -87,5 +86,4 @@ public class GenRotationsCommand extends Command {
          }
       }
    }
-
 }

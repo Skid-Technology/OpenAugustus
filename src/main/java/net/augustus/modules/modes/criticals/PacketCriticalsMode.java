@@ -8,7 +8,6 @@ import net.augustus.settings.SettingGroup;
 import net.minecraft.network.play.client.C03PacketPlayer;
 
 public class PacketCriticalsMode extends CriticalsMode implements AttackEntityListener {
-
    public PacketCriticalsMode(Criticals criticals, SettingGroup doubleValue) {
       super(criticals, doubleValue, "Packet");
    }
@@ -37,5 +36,4 @@ public class PacketCriticalsMode extends CriticalsMode implements AttackEntityLi
          mc.thePlayer.sendQueue.addToSendQueue(new C03PacketPlayer(false));
       }
    }
-
 }

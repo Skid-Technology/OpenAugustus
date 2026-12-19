@@ -9,7 +9,6 @@ import com.google.gson.JsonObject;
 import java.util.function.Supplier;
 
 public class ProxyConfigStorage extends AbstractIndexedFeatureConfigFile {
-
    @Override
    public boolean alwaysReserializeOnSave() {
       return true;
@@ -58,6 +57,4 @@ public class ProxyConfigStorage extends AbstractIndexedFeatureConfigFile {
    public String getName() {
       return "Proxies_New";
    }
-
-
 }

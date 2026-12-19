@@ -79,7 +79,7 @@ public class MoreKB extends Module implements LoadWorldListener, MoveInputListen
    private int minDelayTicks;
 
    public MoreKB() {
-       super("MoreKB", "MehrRückstoß", new Color(252, 73, 3), Categorys.COMBAT);
+      super("MoreKB", "MehrRückstoß", new Color(252, 73, 3), Categorys.COMBAT);
       this.modes = new MultiOptionSetting(this, "Modes", MoreKbModeOption.values());
       this.modeSettings = new SettingGroup(this, "ModeSettings", true);
       this.fov = new DoubleValue(this, "FOV", 180.0, 20.0, 180.0, 0);
@@ -89,63 +89,29 @@ public class MoreKB extends Module implements LoadWorldListener, MoveInputListen
       this.waitForDamage = new BooleanValue(this, "WaitForDamage", false);
       this.timing = new SettingGroup(this, "Timing", true);
       RandomizedRangeSettings randomizedRangeSettings = (new RandomizedRangeSettings(this, "SprintResetTime", 3.0, 5.0, 0.0, 10.0, 0, this.timing)).withMaxInARow();
-      double d = 30.0;
-      double d2 = 15.0;
-      double d3 = 10.0;
-      double d4 = 0.0;
-      double d5 = 7.0;
-      randomizedRangeSettings = randomizedRangeSettings.withOutliers(1.0, d5, d4, d3, d2, d);
-      double d7 = 5.0;
-      double d8 = 0.5;
-      this.sprintResetTime = randomizedRangeSettings.withNormalDistribution(1.0, d8, d7, false);
+      randomizedRangeSettings = randomizedRangeSettings.withOutliers(1.0, 7.0, 0.0, 10.0, 15.0, 30.0);
+      this.sprintResetTime = randomizedRangeSettings.withNormalDistribution(1.0, 0.5, 5.0, false);
       this.minimalSprintResetDelay = new RandomizedRangeSettings(this, "MinimalSprintResetDelay", 0.0, 0.0, 0.0, 20.0, 0, this.timing);
       this.duration = new SettingGroup(this, "Duration", true);
       randomizedRangeSettings = (new RandomizedRangeSettings(this, "SprintResetTicks", 1.0, 1.0, 1.0, 5.0, 0, this.duration)).withMaxInARow();
-      double d10 = 3.0;
-      double d11 = 0.0;
-      double d12 = 5.0;
-      double d13 = 1.0;
-      double d14 = 2.0;
-      randomizedRangeSettings = randomizedRangeSettings.withOutliers(2.0, d14, d13, d12, d11, d10);
+      randomizedRangeSettings = randomizedRangeSettings.withOutliers(2.0, 2.0, 1.0, 5.0, 0.0, 3.0);
       randomizedRangeSettings = (RandomizedRangeSettings)randomizedRangeSettings.withDisplayNamePrefix("SprintResetDuration");
-      double d16 = 4.0;
-      double d17 = 0.5;
-      this.sprintResetTicks = randomizedRangeSettings.withNormalDistribution(1.0, d17, d16, false);
+      this.sprintResetTicks = randomizedRangeSettings.withNormalDistribution(1.0, 0.5, 4.0, false);
       this.doubleReset = new SettingGroup(this, "DoubleReset", true);
       this.doubleSprintReset = new BooleanValue(this, "DoubleSprintReset", true, this.doubleReset);
       randomizedRangeSettings = new RandomizedRangeSettings(this, "DoubleResetTiming", 10.0, 14.0, 0.0, 20.0, 0, this.doubleReset);
-      double d19 = 5.0;
-      double d20 = 0.5;
-      randomizedRangeSettings = randomizedRangeSettings.withNormalDistribution(1.0, d20, d19, false);
-      BooleanValue doubleSprintReset2 = this.doubleSprintReset;
-      BooleanValue booleanValue = doubleSprintReset2;
-      this.doubleResetTiming = (RandomizedRangeSettings)randomizedRangeSettings.withVisibility(() -> booleanValue.getValue());
+      randomizedRangeSettings = randomizedRangeSettings.withNormalDistribution(1.0, 0.5, 5.0, false);
+      this.doubleResetTiming = (RandomizedRangeSettings)randomizedRangeSettings.withVisibility(this.doubleSprintReset::getValue);
       randomizedRangeSettings = (new RandomizedRangeSettings(this, "DoubleResetDelay", 10.0, 15.0, 0.0, 30.0, 0, this.doubleReset)).withoutNotInARow();
-      double d22 = 15.0;
-      double d23 = 10.0;
-      double d24 = 30.0;
-      double d25 = 0.0;
-      double d26 = 20.0;
-      randomizedRangeSettings = randomizedRangeSettings.withOutliers(5.0, d26, d25, d24, d23, d22);
-      doubleSprintReset2 = this.doubleSprintReset;
-      BooleanValue booleanValue2 = doubleSprintReset2;
-      this.doubleResetDelay = (RandomizedRangeSettings)randomizedRangeSettings.withVisibility(() -> booleanValue2.getValue());
+      randomizedRangeSettings = randomizedRangeSettings.withOutliers(5.0, 20.0, 0.0, 30.0, 10.0, 15.0);
+      this.doubleResetDelay = (RandomizedRangeSettings)randomizedRangeSettings.withVisibility(this.doubleSprintReset::getValue);
       this.noDoubleSprintresetWhenReducingNeeded = new BooleanValue(this, "No double sprintreset when reducing needed", false, this.doubleReset);
       this.fail = new SettingGroup(this, "Fail", true);
       this.failSprintReset = new BooleanValue(this, "FailSprintReset", true, this.fail);
-      RandomizedRangeSettings randomizedRangeSettings3 = ((RandomizedRangeSettings)new RandomizedRangeSettings(this, "FailDelay", 15.0, 18.0, 0.0, 150.0, 0, this.fail).withDisplayNamePrefix("FailInterval")).withoutNotInARow();
-      BooleanValue failSprintReset2 = this.failSprintReset;
-      this.failDelay = (RandomizedRangeSettings)randomizedRangeSettings3.withVisibility(() -> failSprintReset2.getValue());
-      RandomizedRangeSettings randomizedRangeSettings4 = new RandomizedRangeSettings(this, "FailDuration", 1.0, 2.0, 1.0, 10.0, 0, this.fail);
-      double d28 = 5.0;
-      double d29 = 0.5;
-      RandomizedRangeSettings randomizedRangeSettings5 = randomizedRangeSettings4.withNormalDistribution(1.0, d29, d28, false);
-      BooleanValue failSprintReset3 = this.failSprintReset;
-      this.failDuration = (RandomizedRangeSettings)randomizedRangeSettings5.withVisibility(() -> failSprintReset3.getValue());
+      this.failDelay = (RandomizedRangeSettings)((RandomizedRangeSettings)new RandomizedRangeSettings(this, "FailDelay", 15.0, 18.0, 0.0, 150.0, 0, this.fail).withDisplayNamePrefix("FailInterval")).withoutNotInARow().withVisibility(this.failSprintReset::getValue);
+      this.failDuration = (RandomizedRangeSettings)new RandomizedRangeSettings(this, "FailDuration", 1.0, 2.0, 1.0, 10.0, 0, this.fail).withNormalDistribution(1.0, 0.5, 5.0, false).withVisibility(this.failSprintReset::getValue);
       this.onlyWhileKBItem = new BooleanValue(this, "OnlyWhileKBItem", false);
-      BooleanValue booleanValue5 = new BooleanValue(this, "OnlyWhenNotClicking", true);
-      BooleanValue onlyAtSprinting2 = this.onlyAtSprinting;
-      this.onlyWhenNotClicking = (BooleanValue)booleanValue5.withVisibility(() -> onlyAtSprinting2.getValue());
+      this.onlyWhenNotClicking = (BooleanValue)new BooleanValue(this, "OnlyWhenNotClicking", true).withVisibility(this.onlyAtSprinting::getValue);
       this.tickCounter = new TickCounter();
       this.timeHelper = new TimeHelper();
       this.remainingFailHits = 0;
@@ -168,8 +134,7 @@ public class MoreKB extends Module implements LoadWorldListener, MoveInputListen
          }
       }
 
-      String str3 = "Only sprintresets if the player is holding an item with knockback enchantment";
-      this.onlyWhileKBItem.setDescription(str3);
+      this.onlyWhileKBItem.setDescription("Only sprintresets if the player is holding an item with knockback enchantment");
    }
 
    public static void initialize() {
@@ -262,14 +227,14 @@ public class MoreKB extends Module implements LoadWorldListener, MoveInputListen
 
       int n;
       if (this.waitForDamage.getValue()) {
-if (this.timeHelper.reached(500L)) {
-n = -1;
-} else {
-n = this.ticksSinceHit;
-}
-} else {
-n = this.ticksSinceHit;
-}
+         if (this.timeHelper.reached(500L)) {
+            n = -1;
+         } else {
+            n = this.ticksSinceHit;
+         }
+      } else {
+         n = this.ticksSinceHit;
+      }
 
       boolean isServerSprintState = mc.thePlayer.isServerSprintState();
       if (this.onlyWhenNotClicking.getValue()) {
@@ -419,5 +384,4 @@ n = this.ticksSinceHit;
 
       return MoreKbModeOption.LEGIT;
    }
-
 }

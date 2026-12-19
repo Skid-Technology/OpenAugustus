@@ -45,15 +45,12 @@ public class FovArrows extends Module {
    private final Frustum frustum;
 
    public FovArrows() {
-       super("FovArrows", "SichtfeldPfeile", new Color(124, 83, 245), Categorys.RENDER);
+      super("FovArrows", "SichtfeldPfeile", new Color(124, 83, 245), Categorys.RENDER);
       this.maxTargetDistance = new DoubleValue(this, "MaxTargetDistance", 20.0, 1.0, 30.0, 0);
       this.crossHairDistance = new DoubleValue(this, "CrossHairDistance", 30.0, 0.0, 50.0, 0);
       this.displayOnlyArrowsForTargetsThatAreNotInMyViewfrustum = new BooleanValue(this, "Display only arrows for targets that are not in my viewfrustum", true);
       this.useMinRotationDistance = new BooleanValue(this, "UseMinRotationDistance", true);
-      DoubleValue minRotationDistanceSetting = new DoubleValue(this, "MinRotationDistance", 0.0, 0.0, 180.0, 0);
-      BooleanValue useMinRotationDistance2 = this.useMinRotationDistance;
-      BooleanValue booleanValue = useMinRotationDistance2;
-      this.minRotationDistance = minRotationDistanceSetting.visibleWhen(() -> booleanValue.getValue());
+      this.minRotationDistance = new DoubleValue(this, "MinRotationDistance", 0.0, 0.0, 180.0, 0).visibleWhen(this.useMinRotationDistance::getValue);
       this.horizontalOnly = new BooleanValue(this, "Horizontal only", true);
       this.scale = new DoubleValue(this, "Scale", 2.0, 1.0, 4.0, 2);
       this.color2 = new ColorSetting(this, "Color", Color.red);
@@ -61,10 +58,7 @@ public class FovArrows extends Module {
       this.distColor = new BooleanValue(this, "DistColor", true);
       this.renderNames = new BooleanValue(this, "RenderNames", false);
       this.outline = new BooleanValue(this, "Outline", true);
-      BooleanValue booleanValue2 = new BooleanValue(this, "DifferentOutlineColor", true);
-      useMinRotationDistance2 = this.outline;
-      BooleanValue booleanValue3 = useMinRotationDistance2;
-      this.differentOutlineColor = (BooleanValue)booleanValue2.withVisibility(() -> booleanValue3.getValue());
+      this.differentOutlineColor = (BooleanValue)new BooleanValue(this, "DifferentOutlineColor", true).withVisibility(this.outline::getValue);
       this.outlineColor = (ColorSetting)new ColorSetting(this, "OutlineColor", Color.black).withVisibility(() -> this.isOutlineColorVisible());
       this.blurShadowSettings = new BlurShadowSettings(this).withCustomShadowColor(Color.black).disableBlurByDefault();
       this.targetPlayers = new java.util.ArrayList();
@@ -204,5 +198,4 @@ public class FovArrows extends Module {
    private boolean isOutlineColorVisible() {
       return this.differentOutlineColor.getValue() && this.outline.getValue();
    }
-
 }

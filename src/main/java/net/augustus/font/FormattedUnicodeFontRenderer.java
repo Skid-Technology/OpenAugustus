@@ -31,102 +31,102 @@ public class FormattedUnicodeFontRenderer implements IFontRenderer {
    public float drawFormattedString(String str, float f, float f2, int n, boolean flag, boolean flag2) {
       if (str == null) {
          return 0.0F;
-      } else {
-         GL11.glPushMatrix();
-         GL11.glScalef(1.0F / this.scaleFactor, 1.0F / this.scaleFactor, 1.0F);
-         this.glStateSaver.setBlend(true);
-         this.glStateSaver.setLighting(false);
-         this.glStateSaver.setTexture2D(true);
-         this.glStateSaver.setAlpha(false);
-         GlStateManager.enableBlend();
-         GlStateManager.blendFunc(770, 771);
-         GlStateManager.disableLighting();
-         MutableReference mutableReference = new MutableReference(false);
-         MutableReference mutableReference2 = new MutableReference(false);
-         MutableReference mutableReference3 = new MutableReference(false);
-         MutableReference mutableReference4 = new MutableReference(false);
-         MutableReference mutableReference5 = new MutableReference(false);
-         MutableReference mutableReference6 = new MutableReference(n);
-         MutableReference mutableReference7 = new MutableReference(f * this.scaleFactor);
-         if ((n >>> 24 & 0xFF) == 0) {
-            Integer num = (Integer)mutableReference6.getValue() | 0xFF000000;
-            mutableReference6.setValue(num);
-         }
-
-         FontRenderer fontRendererObj = Minecraft.getMinecraft().fontRendererObj;
-         StringBuilder sb = new StringBuilder();
-         FormattedTextSegmentRenderer renderer = new FormattedTextSegmentRenderer(this, f2, sb, mutableReference, mutableReference2, mutableReference3, mutableReference4, mutableReference5, fontRendererObj, f, mutableReference6, mutableReference7, flag2, n);
-
-         for (int i = 0; i < str.length(); i++) {
-            char ch = str.charAt(i);
-            if (ch == 167 && i + 1 < str.length()) {
-               char ch2 = Character.toLowerCase(str.charAt(i + 1));
-               renderer.flushSegment();
-               if (isColorCodeChar(ch2)) {
-                  int n2 = colorCodeToIndex(ch2);
-                  Boolean bool = false;
-                  mutableReference.setValue(bool);
-                  Boolean bool2 = false;
-                  mutableReference2.setValue(bool2);
-                  Boolean bool3 = false;
-                  mutableReference3.setValue(bool3);
-                  Boolean bool4 = false;
-                  mutableReference4.setValue(bool4);
-                  Boolean bool5 = false;
-                  mutableReference5.setValue(bool5);
-                  if (!flag2) {
-                     Integer num2 = this.resolveColorCode(n, n2, flag);
-                     mutableReference6.setValue(num2);
-                  }
-               } else if (ch2 == 'k') {
-                  Boolean bool6 = true;
-                  mutableReference.setValue(bool6);
-               } else if (ch2 == 'l') {
-                  Boolean bool7 = true;
-                  mutableReference2.setValue(bool7);
-               } else if (ch2 == 'o') {
-                  Boolean bool8 = true;
-                  mutableReference3.setValue(bool8);
-               } else if (ch2 == 'n') {
-                  Boolean bool9 = true;
-                  mutableReference4.setValue(bool9);
-               } else if (ch2 == 'm') {
-                  Boolean bool10 = true;
-                  mutableReference5.setValue(bool10);
-               } else if (ch2 == 'r') {
-                  Boolean bool11 = false;
-                  mutableReference.setValue(bool11);
-                  Boolean bool12 = false;
-                  mutableReference2.setValue(bool12);
-                  Boolean bool13 = false;
-                  mutableReference3.setValue(bool13);
-                  Boolean bool14 = false;
-                  mutableReference4.setValue(bool14);
-                  Boolean bool15 = false;
-                  mutableReference5.setValue(bool15);
-                  Integer num3 = n;
-                  mutableReference6.setValue(num3);
-               }
-
-               i++;
-            } else {
-               sb.append(ch);
-            }
-         }
-
-         renderer.flushSegment();
-         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-         OpenGlHelper.glBlendFunc(GlStateManager.getBlendSrcFactor(), GlStateManager.getBlendDstFactor(), GlStateManager.getBlendSrcFactorAlpha(), GlStateManager.getBlendDstFactorAlpha());
-         this.glStateSaver.restoreAlpha();
-         this.glStateSaver.restoreTexture2D();
-         this.glStateSaver.restoreLighting();
-         this.glStateSaver.restoreBlend();
-         GL11.glBindTexture(3553, 0);
-         GL11.glPopMatrix();
-         GlStateManager.bindTexture(0);
-         return (Float)mutableReference7.getValue() / this.scaleFactor;
       }
+
+      GL11.glPushMatrix();
+      GL11.glScalef(1.0F / this.scaleFactor, 1.0F / this.scaleFactor, 1.0F);
+      this.glStateSaver.setBlend(true);
+      this.glStateSaver.setLighting(false);
+      this.glStateSaver.setTexture2D(true);
+      this.glStateSaver.setAlpha(false);
+      GlStateManager.enableBlend();
+      GlStateManager.blendFunc(770, 771);
+      GlStateManager.disableLighting();
+      MutableReference mutableReference = new MutableReference(false);
+      MutableReference mutableReference2 = new MutableReference(false);
+      MutableReference mutableReference3 = new MutableReference(false);
+      MutableReference mutableReference4 = new MutableReference(false);
+      MutableReference mutableReference5 = new MutableReference(false);
+      MutableReference mutableReference6 = new MutableReference(n);
+      MutableReference mutableReference7 = new MutableReference(f * this.scaleFactor);
+      if ((n >>> 24 & 0xFF) == 0) {
+         Integer num = (Integer)mutableReference6.getValue() | 0xFF000000;
+         mutableReference6.setValue(num);
+      }
+
+      FontRenderer fontRendererObj = Minecraft.getMinecraft().fontRendererObj;
+      StringBuilder sb = new StringBuilder();
+      FormattedTextSegmentRenderer renderer = new FormattedTextSegmentRenderer(this, f2, sb, mutableReference, mutableReference2, mutableReference3, mutableReference4, mutableReference5, fontRendererObj, f, mutableReference6, mutableReference7, flag2, n);
+
+      for (int i = 0; i < str.length(); i++) {
+         char ch = str.charAt(i);
+         if (ch == 167 && i + 1 < str.length()) {
+            char ch2 = Character.toLowerCase(str.charAt(i + 1));
+            renderer.flushSegment();
+            if (isColorCodeChar(ch2)) {
+               int n2 = colorCodeToIndex(ch2);
+               Boolean bool = false;
+               mutableReference.setValue(bool);
+               Boolean bool2 = false;
+               mutableReference2.setValue(bool2);
+               Boolean bool3 = false;
+               mutableReference3.setValue(bool3);
+               Boolean bool4 = false;
+               mutableReference4.setValue(bool4);
+               Boolean bool5 = false;
+               mutableReference5.setValue(bool5);
+               if (!flag2) {
+                  Integer num2 = this.resolveColorCode(n, n2, flag);
+                  mutableReference6.setValue(num2);
+               }
+            } else if (ch2 == 'k') {
+               Boolean bool6 = true;
+               mutableReference.setValue(bool6);
+            } else if (ch2 == 'l') {
+               Boolean bool7 = true;
+               mutableReference2.setValue(bool7);
+            } else if (ch2 == 'o') {
+               Boolean bool8 = true;
+               mutableReference3.setValue(bool8);
+            } else if (ch2 == 'n') {
+               Boolean bool9 = true;
+               mutableReference4.setValue(bool9);
+            } else if (ch2 == 'm') {
+               Boolean bool10 = true;
+               mutableReference5.setValue(bool10);
+            } else if (ch2 == 'r') {
+               Boolean bool11 = false;
+               mutableReference.setValue(bool11);
+               Boolean bool12 = false;
+               mutableReference2.setValue(bool12);
+               Boolean bool13 = false;
+               mutableReference3.setValue(bool13);
+               Boolean bool14 = false;
+               mutableReference4.setValue(bool14);
+               Boolean bool15 = false;
+               mutableReference5.setValue(bool15);
+               Integer num3 = n;
+               mutableReference6.setValue(num3);
+            }
+
+            i++;
+         } else {
+            sb.append(ch);
+         }
+      }
+
+      renderer.flushSegment();
+      GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+      GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+      OpenGlHelper.glBlendFunc(GlStateManager.getBlendSrcFactor(), GlStateManager.getBlendDstFactor(), GlStateManager.getBlendSrcFactorAlpha(), GlStateManager.getBlendDstFactorAlpha());
+      this.glStateSaver.restoreAlpha();
+      this.glStateSaver.restoreTexture2D();
+      this.glStateSaver.restoreLighting();
+      this.glStateSaver.restoreBlend();
+      GL11.glBindTexture(3553, 0);
+      GL11.glPopMatrix();
+      GlStateManager.bindTexture(0);
+      return (Float)mutableReference7.getValue() / this.scaleFactor;
    }
 
    private UnicodeFont createUnicodeFont(Font font) {
@@ -146,7 +146,7 @@ public class FormattedUnicodeFontRenderer implements IFontRenderer {
    }
 
    public FormattedUnicodeFontRenderer(Font font, float f) {
-       super();
+      super();
       this.glStateSaver = GlStateSaver.create();
       this.colorCodeTable = new int[32];
       this.random = new Random();
@@ -207,19 +207,20 @@ public class FormattedUnicodeFontRenderer implements IFontRenderer {
    public int measureSegmentWidth(UnicodeFont unicodeFont, String str) {
       if (str == null || str.isEmpty()) {
          return 0;
-      } else if (!str.endsWith(" ")) {
-         return unicodeFont.getWidth(str);
-      } else {
-         return unicodeFont.getWidth(str + ".") - unicodeFont.getWidth(".");
       }
+
+      if (!str.endsWith(" ")) {
+         return unicodeFont.getWidth(str);
+      }
+
+      return unicodeFont.getWidth(str + ".") - unicodeFont.getWidth(".");
    }
 
    public FormattedUnicodeFontRenderer(Font font) {
-       this(font, (float)new ScaledResolution(Minecraft.getMinecraft()).getScaleFactor());
+      this(font, (float)new ScaledResolution(Minecraft.getMinecraft()).getScaleFactor());
    }
 
    private void initColorCodeTable(boolean flag) {
-
       for (int i = 0; i < 32; i++) {
          int n = (i >> 3 & 1) * 85;
          int n2 = (i >> 2 & 1) * 170 + n;
@@ -319,19 +320,21 @@ public class FormattedUnicodeFontRenderer implements IFontRenderer {
          }
 
          return f;
-      } else {
-         return 0.0F;
       }
+
+      return 0.0F;
    }
 
    private UnicodeFont getStyledFont(boolean flag, boolean flag2) {
       if (flag && flag2) {
          return this.boldItalicFont;
-      } else if (flag) {
-         return this.boldFont;
-      } else {
-         return flag2 ? this.italicFont : this.regularFont;
       }
+
+      if (flag) {
+         return this.boldFont;
+      }
+
+      return flag2 ? this.italicFont : this.regularFont;
    }
 
    public float drawString(String str, float f, float f2, int n, boolean flag) {
@@ -347,5 +350,4 @@ public class FormattedUnicodeFontRenderer implements IFontRenderer {
 
       return n4 << 24 | n3;
    }
-
 }

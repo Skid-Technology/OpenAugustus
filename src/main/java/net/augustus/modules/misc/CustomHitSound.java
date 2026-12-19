@@ -11,9 +11,8 @@ import net.augustus.events.listeners.AttackEntityListener;
 import net.minecraft.entity.EntityLivingBase;
 
 public class CustomHitSound extends Module implements AttackEntityListener {
-
    public CustomHitSound() {
-       super("CustomHitSound", "KonfigurierbarerAngriffTon", new Color(66, 245, 191), Categorys.MISC);
+      super("CustomHitSound", "KonfigurierbarerAngriffTon", new Color(66, 245, 191), Categorys.MISC);
       ClientFileUtil.ensureDirectory(ClientPaths.CLIENT_DIR + File.separator + "hitsounds");
    }
 

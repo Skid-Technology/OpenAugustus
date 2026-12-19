@@ -7,7 +7,6 @@ import net.augustus.modules.ModuleMode;
 import net.minecraft.util.Vec3;
 
 public final class NumberFormatUtil {
-
    public static long clamp(long value, long min, long max) {
       return Math.max(value, Math.min(min, max));
    }
@@ -46,9 +45,9 @@ public final class NumberFormatUtil {
    public static String formatDecimal(double d, int n) {
       if (Double.isNaN(d)) {
          return "NaN";
-      } else {
-         return Double.isInfinite(d) ? "Infinite" : new BigDecimal(d).setScale(n, RoundingMode.HALF_UP).toPlainString();
       }
+
+      return Double.isInfinite(d) ? "Infinite" : new BigDecimal(d).setScale(n, RoundingMode.HALF_UP).toPlainString();
    }
 
    public static double clamp(double value, double min, double max) {
@@ -97,5 +96,4 @@ public final class NumberFormatUtil {
    public static double length3D(double d, double d2, double d3) {
       return Math.sqrt(d * d + d2 * d2 + d3 * d3);
    }
-
 }

@@ -14,7 +14,6 @@ import java.util.Map.Entry;
 import org.apache.commons.lang3.math.NumberUtils;
 
 public class AnimationKeyframeParser {
-
    private static boolean hasEasingType(JsonElement elem) {
       return elem.getAsJsonObject().has("easing");
    }
@@ -109,5 +108,4 @@ public class AnimationKeyframeParser {
       GeoVectorKeyFrameList geoVectorKeyFrameList = convertJson(list, true, molangParser);
       return new GeoVectorKeyFrameList(geoVectorKeyFrameList.xKeyFrames, geoVectorKeyFrameList.yKeyFrames, geoVectorKeyFrameList.zKeyFrames);
    }
-
 }

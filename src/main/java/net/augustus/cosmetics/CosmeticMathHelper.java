@@ -9,7 +9,6 @@ public class CosmeticMathHelper {
    }
 
    static {
-
       for (int i = 0; i < 4096; i++) {
          SIN_TABLE[i] = (float)Math.sin((double)i * Math.PI * 2.0 / 4096.0);
       }
@@ -34,7 +33,4 @@ public class CosmeticMathHelper {
    public static float cos(float f) {
       return SIN_TABLE[(int)(f * 651.8986F + 1024.0F) & 4095];
    }
-
-
-
 }

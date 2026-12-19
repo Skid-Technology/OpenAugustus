@@ -25,13 +25,10 @@ public class Chams extends Module {
    public final ColorSetting enderChestColor;
 
    public Chams() {
-       super("Chams", "Röntgenblick", new Color(91, 152, 222), Categorys.RENDER);
+      super("Chams", "Röntgenblick", new Color(91, 152, 222), Categorys.RENDER);
       this.entities = new TargetSelectionSettings(this, TargetFilterPresets.createRenderFilter()).withTargetsDisplayName("Entities");
       this.coloredEntityChams = new BooleanValue(this, "ColoredEntityChams", true);
-      BooleanValue booleanValue = new BooleanValue(this, "OnlyThroughWallsEntities", false);
-      BooleanValue coloredEntityChams2 = this.coloredEntityChams;
-      BooleanValue booleanValue2 = coloredEntityChams2;
-      this.onlyThroughWallsEntities = (BooleanValue)booleanValue.withVisibility(() -> booleanValue2.getValue());
+      this.onlyThroughWallsEntities = (BooleanValue)new BooleanValue(this, "OnlyThroughWallsEntities", false).withVisibility(this.coloredEntityChams::getValue);
       BooleanValue booleanValue3 = new BooleanValue(this, "RenderTextureEntity", false);
       SettingVisibilityCondition condition2 = () -> {
          return this.coloredEntityChams.getValue() && !this.onlyThroughWallsEntities.getValue();
@@ -43,10 +40,7 @@ public class Chams extends Module {
       };
       this.entityColor = (ColorSetting)colorSetting.withVisibility(condition3);
       this.chests = new BooleanValue(this, "Chests", false);
-      BooleanValue booleanValue4 = new BooleanValue(this, "ColoredChestChams", true);
-      coloredEntityChams2 = this.chests;
-      BooleanValue booleanValue5 = coloredEntityChams2;
-      this.coloredChestChams = (BooleanValue)booleanValue4.withVisibility(() -> booleanValue5.getValue());
+      this.coloredChestChams = (BooleanValue)new BooleanValue(this, "ColoredChestChams", true).withVisibility(this.chests::getValue);
       this.onlyThroughWalls = (BooleanValue)new BooleanValue(this, "OnlyThroughWalls", false).withVisibility(() -> this.isChestOnlyThroughWallsVisible());
       this.renderTexture = (BooleanValue)new BooleanValue(this, "RenderTexture", false).withVisibility(() -> this.isChestRenderTextureVisible());
       ColorSetting colorSetting2 = new ColorSetting(this, "ColorChest", new Color(0, 233, 255, 100));
@@ -104,7 +98,4 @@ public class Chams extends Module {
    private boolean isChestOnlyThroughWallsVisible() {
       return this.coloredChestChams.isVisible() && this.coloredChestChams.getValue();
    }
-
-
-
 }

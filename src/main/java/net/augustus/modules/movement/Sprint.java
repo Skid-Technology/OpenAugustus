@@ -45,7 +45,7 @@ public class Sprint extends Module implements SprintListener, MoveInputListener,
    private float lastStrafeInput;
 
    public Sprint() {
-       super("Sprint", "Sprinten", new Color(170, 181, 182, 255), Categorys.MOVEMENT);
+      super("Sprint", "Sprinten", new Color(170, 181, 182, 255), Categorys.MOVEMENT);
       this.mode = (StringValue)(new StringValue(
             this, "Mode", "Legit", new String[]{"Legit", "LegitRotationAllDirection", "AllDirection", "AllDirectionMotion"}
          ))
@@ -53,15 +53,10 @@ public class Sprint extends Module implements SprintListener, MoveInputListener,
       this.ignoreCollisions = (BooleanValue)(new BooleanValue(this, "IgnoreCollisions", true)).markVisualOnly();
       this.hungerSprint = (BooleanValue)(new BooleanValue(this, "HungerSprint", true)).markVisualOnly();
       BooleanValue booleanValue = new BooleanValue(this, "HungerSprintOnlyOnGround", true);
-      BooleanValue hungerSprint2 = this.hungerSprint;
-      BooleanValue booleanValue2 = hungerSprint2;
-      this.hungerSprintOnlyOnGround = (BooleanValue)((BooleanValue)booleanValue.withVisibility(() -> booleanValue2.getValue())).markVisualOnly();
+      this.hungerSprintOnlyOnGround = (BooleanValue)((BooleanValue)booleanValue.withVisibility(this.hungerSprint::getValue)).markVisualOnly();
       this.jumpSprint = (BooleanValue)(new BooleanValue(this, "JumpSprint", false)).markVisualOnly();
       this.editMotion = (BooleanValue)(new BooleanValue(this, "EditMotion", false)).markVisualOnly();
-      SettingGroup motionMultiplierAtSprinting2 = new SettingGroup(this, "Motion multiplier at sprinting", true);
-      hungerSprint2 = this.editMotion;
-      BooleanValue booleanValue3 = hungerSprint2;
-      this.motionMultiplierAtSprinting = (SettingGroup)motionMultiplierAtSprinting2.visibleWhen(() -> booleanValue3.getValue()).markVisualOnly();
+      this.motionMultiplierAtSprinting = (SettingGroup)new SettingGroup(this, "Motion multiplier at sprinting", true).visibleWhen(this.editMotion::getValue).markVisualOnly();
       this.multiplierAirForward = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, " multiplier air forward", 1.0, 1.0, 0.1, 2.0, 2, this.motionMultiplierAtSprinting)).withoutNotInARow().markAllVisualOnly();
       this.multiplierGroundForward = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, " multiplier ground forward", 1.0, 1.0, 0.1, 2.0, 2, this.motionMultiplierAtSprinting))
          .withoutNotInARow()
@@ -213,6 +208,4 @@ public class Sprint extends Module implements SprintListener, MoveInputListener,
          && (!ClientManagers.moduleManager.antiBot.isToggled() || ClientManagers.moduleManager.aimBot.target == null)
          && (!ClientManagers.moduleManager.aimAssist.isToggled() || ClientManagers.moduleManager.aimAssist.target == null);
    }
-
-
 }

@@ -10,19 +10,19 @@ public class KBDisplacementHotkeyGroup extends SettingGroup {
    private RandomizedRangeSettings degreeRange;
 
    public KBDisplacementHotkeyGroup(Module module, String str) {
-       super(module, str);
+      super(module, str);
    }
 
    public KBDisplacementHotkeyGroup(Module module, String str, SettingGroup doubleValue) {
-       super(module, str, doubleValue);
+      super(module, str, doubleValue);
    }
 
    public KBDisplacementHotkeyGroup(Module module, String str, boolean flag) {
-       super(module, str, flag);
+      super(module, str, flag);
    }
 
    public KBDisplacementHotkeyGroup(Module module, String str, boolean flag, SettingGroup doubleValue) {
-       super(module, str, flag, doubleValue);
+      super(module, str, flag, doubleValue);
    }
 
    public void setKeybind(KeybindSetting keybindSetting) {

@@ -1,6 +1,5 @@
 package net.augustus.cosmetics;
 
-
 public class CloakData {
    private String url;
    private boolean enabled;
@@ -45,32 +44,33 @@ public class CloakData {
    public boolean equals(Object obj) {
       if (this == obj) {
          return true;
-      } else if (obj == null) {
-         return false;
-      } else if (this.getClass() != obj.getClass()) {
-         return false;
-      } else {
-         CloakData cloakData = (CloakData)obj;
-         if (this.enabled != cloakData.enabled) {
-            return false;
-         } else {
-            if (this.url == null) {
-               if (cloakData.url != null) {
-                  return false;
-               }
-            } else if (!this.url.equals(cloakData.url)) {
-               return false;
-            }
-
-            return true;
-         }
       }
+
+      if (obj == null) {
+         return false;
+      }
+
+      if (this.getClass() != obj.getClass()) {
+         return false;
+      }
+
+      CloakData cloakData = (CloakData)obj;
+      if (this.enabled != cloakData.enabled) {
+         return false;
+      }
+
+      if (this.url == null) {
+         if (cloakData.url != null) {
+            return false;
+         }
+      } else if (!this.url.equals(cloakData.url)) {
+         return false;
+      }
+
+      return true;
    }
 
    public String getUrl() {
       return this.url;
    }
-
-
-
 }

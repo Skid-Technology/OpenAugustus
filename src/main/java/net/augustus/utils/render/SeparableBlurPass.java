@@ -12,7 +12,7 @@ public class SeparableBlurPass implements BlurPass, MC {
    public void applyMaskedBlur(Framebuffer framebuffer, Framebuffer framebuffer2, int n) {
       if (this.blurShader != null) {
          this.intermediateFramebuffer.framebufferClear();
-         float f = (float)n;
+         float f = n;
          BlurPassDirection horizontal = BlurPassDirection.HORIZONTAL;
          this.renderDirectionalPass(f, this.intermediateFramebuffer, framebuffer, horizontal, framebuffer2, true);
          f = (float)n;
@@ -22,7 +22,7 @@ public class SeparableBlurPass implements BlurPass, MC {
    }
 
    public SeparableBlurPass(ShaderProgram shaderProgram) {
-       super();
+      super();
       this.outputFramebuffer = new ResizableFramebuffer(mc.displayWidth, mc.displayHeight, true);
       this.intermediateFramebuffer = new ResizableFramebuffer(mc.displayWidth, mc.displayHeight, true);
       this.blurShader = shaderProgram;
@@ -35,34 +35,22 @@ public class SeparableBlurPass implements BlurPass, MC {
    public void renderDirectionalPass(float f, Framebuffer framebuffer, Framebuffer framebuffer2, BlurPassDirection blurPassDirection, Framebuffer framebuffer3, boolean flag) {
       framebuffer.bindFramebuffer(true);
       this.blurShader.bind();
-      String str = "power";
-      this.blurShader.setUniform1f(str, f);
-      String str2 = "tex";
-      this.blurShader.bindTextureUniform(str2, framebuffer2);
-      float f2 = (float)blurPassDirection.x;
-      float f3 = (float)blurPassDirection.y;
+      this.blurShader.setUniform1f("power", f);
+      this.blurShader.bindTextureUniform("tex", framebuffer2);
+      float f2 = blurPassDirection.x;
+      float f3 = blurPassDirection.y;
       float f4 = f2;
-      String str3 = "direction";
-      this.blurShader.setUniform2f(str3, f4, f3);
+      this.blurShader.setUniform2f("direction", f4, f3);
       f2 = (float)framebuffer.framebufferTextureWidth;
-      float framebufferTextureHeight = (float)framebuffer.framebufferTextureHeight;
+      float framebufferTextureHeight = framebuffer.framebufferTextureHeight;
       float f6 = f2;
-      String str4 = "resolution";
-      this.blurShader.setUniform2f(str4, f6, framebufferTextureHeight);
-      String str5 = "mask";
-      this.blurShader.bindTextureUniform(str5, framebuffer3);
+      this.blurShader.setUniform2f("resolution", f6, framebufferTextureHeight);
+      this.blurShader.bindTextureUniform("mask", framebuffer3);
       int n = flag ? 1 : 0;
-      String str6 = "isFirstPass";
-      this.blurShader.setUniform1i(str6, n);
-      float framebufferTextureWidth = (float)framebuffer.framebufferTextureWidth;
-      float f8 = (float)framebuffer.framebufferTextureHeight;
-      float f10 = 0.0F;
-      float f11 = 0.0F;
-      this.blurShader.drawQuad(f11, f10, framebufferTextureWidth, f8);
+      this.blurShader.setUniform1i("isFirstPass", n);
+      float framebufferTextureWidth = framebuffer.framebufferTextureWidth;
+      float f8 = framebuffer.framebufferTextureHeight;
+      this.blurShader.drawQuad(0.0F, 0.0F, framebufferTextureWidth, f8);
       this.blurShader.unbind();
    }
-
-
-
-
 }

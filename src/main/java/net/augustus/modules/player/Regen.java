@@ -32,7 +32,7 @@ public class Regen extends Module implements UpdateListener, PacketListener, Tic
    private final TimeHelper timeHelper;
 
    public Regen() {
-       super("Regen", "Regeneration", new Color(224, 111, 49), Categorys.PLAYER);
+      super("Regen", "Regeneration", new Color(224, 111, 49), Categorys.PLAYER);
       this.mode = new StringValue(this, "Mode", "Default", new String[]{"Default", "Legit", "Grim-1.17", "/heal"});
       this.health = new DoubleValue(this, "Health", 20.0, 0.0, 20.0, 0);
       this.minHunger = new DoubleValue(this, "MinHunger", 5.0, 0.0, 20.0, 0).visibleWhen(() -> this.isMinHungerVisible());
@@ -155,5 +155,4 @@ public class Regen extends Module implements UpdateListener, PacketListener, Tic
    private boolean isMinHungerVisible() {
       return !this.mode.getSelectedValue().equals("/heal");
    }
-
 }

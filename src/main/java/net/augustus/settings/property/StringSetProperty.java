@@ -7,9 +7,8 @@ import java.util.Set;
 import net.augustus.modules.FeatureBase;
 
 public class StringSetProperty extends AbstractConfigProperty {
-
    public StringSetProperty(FeatureBase featureBase2, String str, Set set, Set set2) {
-       super(featureBase2, str, set, set2);
+      super(featureBase2, str, set, set2);
    }
 
    @Override
@@ -20,7 +19,7 @@ public class StringSetProperty extends AbstractConfigProperty {
    }
 
    public StringSetProperty(FeatureBase featureBase2, String str, Set set) {
-       super(featureBase2, str, set);
+      super(featureBase2, str, set);
    }
 
    public void deserialize(ConfigSerializerProvider configSerializerProvider, JsonObject json, boolean flag, UnaryFunction unaryFunction) {

@@ -12,7 +12,7 @@ import net.minecraft.entity.player.EnumPlayerModelParts;
 public class WaveSkinDerpMode extends SkinDerpMode implements TickListener {
    private final TimeHelper timeHelper = new TimeHelper();
    private int currentPartIndex = 0;
-   private List enabledParts = new ArrayList();
+   private List<EnumPlayerModelParts> enabledParts = new ArrayList<>();
 
    public WaveSkinDerpMode(SkinDerp skinDerp, SettingGroup doubleValue) {
       super(skinDerp, doubleValue, "Wave");
@@ -43,11 +43,11 @@ public class WaveSkinDerpMode extends SkinDerpMode implements TickListener {
             this.timeHelper.reset();
             this.refreshEnabledParts();
             if (!this.enabledParts.isEmpty()) {
-               for (EnumPlayerModelParts enumPlayerModelParts : (Iterable<EnumPlayerModelParts>)(this.enabledParts)) {
+               for (EnumPlayerModelParts enumPlayerModelParts : this.enabledParts) {
                   this.setModelPartEnabled(enumPlayerModelParts, false);
                }
 
-               this.setModelPartEnabled((EnumPlayerModelParts)this.enabledParts.get(this.currentPartIndex), true);
+               this.setModelPartEnabled(this.enabledParts.get(this.currentPartIndex), true);
                this.currentPartIndex = (this.currentPartIndex + 1) % this.enabledParts.size();
             }
          }
@@ -67,5 +67,4 @@ public class WaveSkinDerpMode extends SkinDerpMode implements TickListener {
    public static BiFunction factory() {
       return (obj, obj2) -> new WaveSkinDerpMode((SkinDerp)obj, (SettingGroup)obj2);
    }
-
 }

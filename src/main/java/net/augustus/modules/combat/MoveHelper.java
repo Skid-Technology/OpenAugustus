@@ -43,7 +43,7 @@ public class MoveHelper extends Module implements LoadWorldListener, MoveInputLi
    private boolean previousShouldHitSelect;
 
    public MoveHelper() {
-       super("MoveHelper", "BewegungsHelfer", new Color(50, 168, 82), Categorys.COMBAT);
+      super("MoveHelper", "BewegungsHelfer", new Color(50, 168, 82), Categorys.COMBAT);
       this.shouldHitSelect = false;
       this.modes = (MultiOptionSetting)(new MultiOptionSetting(this, "Modes", MoveHelperModeOption.values())).markVisualOnly();
       this.combos = (DoubleValue)new DoubleValue(this, "Combos", 1.0, 0.0, 4.0, 0).visibleWhen(() -> MoveHelperModeOption.isOptionSelected(MoveHelperModeOption.COMBO_BREAKER)).markVisualOnly();
@@ -209,5 +209,4 @@ public class MoveHelper extends Module implements LoadWorldListener, MoveInputLi
 
       return CombatTargetUtil.getActiveTargetOrDefault(entity);
    }
-
 }

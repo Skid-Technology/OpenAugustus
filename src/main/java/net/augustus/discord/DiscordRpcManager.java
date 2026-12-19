@@ -93,9 +93,7 @@ public class DiscordRpcManager {
       DiscordRPC.discordUpdatePresence(builder.build());
    }
 
-
    public static boolean isConnected(DiscordRpcManager discordRpcManager) {
       return discordRpcManager.connected;
    }
-
 }

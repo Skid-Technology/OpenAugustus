@@ -1,15 +1,14 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum AutoLeaveAfkConditionOption implements SelectableOption {
    ROTATIONS("Rotations"),
    MOVEMENT("Movement"),
    OTHER_KEY_INPUTS("OtherKeyInputs");
 
-private final String name;
+   private final String name;
    private boolean selected = true;
-private AutoLeaveAfkConditionOption(String str) {
+   private AutoLeaveAfkConditionOption(String str) {
       this.name = str;
    }
 

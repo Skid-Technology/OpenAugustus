@@ -39,13 +39,13 @@ public class Crafter extends Module implements TickListener, RenderListener, Cra
    private final TimeHelper clickTimer;
    private final TimeHelper openTimer;
    private int nextClickDelayMs;
-   private final List upgradeCategories;
+   private final List<CraftingUpgradeCategory> upgradeCategories;
    private int currentCategoryIndex;
    private boolean completed;
    private final CraftingStepExecutor craftingStepExecutor;
 
    public Crafter() {
-       super("Crafter", "Handwerker", new Color(123, 230, 10), Categorys.PLAYER);
+      super("Crafter", "Handwerker", new Color(123, 230, 10), Categorys.PLAYER);
       this.startDelay = new DoubleValue(this, "StartDelay", 100.0, 0.0, 1000.0, 0);
       this.delay = new RangeSetting(this, "Delay", 70.0, 120.0, 0.0, 400.0, 0);
       this.smartDelay = new BooleanValue(this, "SmartDelay", true);
@@ -115,7 +115,7 @@ public class Crafter extends Module implements TickListener, RenderListener, Cra
       } else if (!this.completed) {
          GuiCrafting currentScreen = (GuiCrafting)mc.currentScreen;
          if (this.openTimer.reached(this.startDelay.getValue())) {
-            long nextClickDelayMs2 = (long)this.nextClickDelayMs;
+            long nextClickDelayMs2 = this.nextClickDelayMs;
             if (this.clickTimer.reached(nextClickDelayMs2)) {
                boolean flag;
                if (!this.craftingStepExecutor.isFinished()) {
@@ -146,7 +146,7 @@ public class Crafter extends Module implements TickListener, RenderListener, Cra
          CraftingInventorySnapshot snapshot = CraftingInventorySnapshot.capture(guiCrafting);
 
          while (this.currentCategoryIndex < this.upgradeCategories.size()) {
-            CraftingUpgradeCategory craftingUpgradeCategory = (CraftingUpgradeCategory)this.upgradeCategories.get(this.currentCategoryIndex);
+            CraftingUpgradeCategory craftingUpgradeCategory = this.upgradeCategories.get(this.currentCategoryIndex);
             this.currentCategoryIndex++;
             double bestCurrentScore = this.getBestCurrentScore(craftingUpgradeCategory);
             double d = -1.0;
@@ -210,7 +210,6 @@ public class Crafter extends Module implements TickListener, RenderListener, Cra
 
    @Override
    public int findInventorySlot(GuiCrafting guiCrafting, Item item, int n) {
-
       for (int i = 10; i < guiCrafting.inventorySlots.inventorySlots.size(); i++) {
          ItemStack stack = ((Slot)guiCrafting.inventorySlots.inventorySlots.get(i)).getStack();
          if (item == null) {
@@ -234,80 +233,80 @@ public class Crafter extends Module implements TickListener, RenderListener, Cra
       Slot slot = (Slot)guiCrafting.inventorySlots.inventorySlots.get(n);
       if (!this.isSmartDelayElapsed(guiCrafting, slot)) {
          return false;
-      } else {
-         guiCrafting.centerPos = this.getSlotCenterPosition(guiCrafting, slot);
-         switch (this.clickMode.getSelectedValue()) {
-            case "Basic":
-               mc.playerController.windowClick(guiCrafting.inventorySlots.windowId, n, 0, 0, mc.thePlayer);
-               break;
-            case "Other":
-               break;
-            case "Exploit":
-         }
-
-         this.scheduleNextClickDelay();
-         return true;
       }
+
+      guiCrafting.centerPos = this.getSlotCenterPosition(guiCrafting, slot);
+      switch (this.clickMode.getSelectedValue()) {
+         case "Basic":
+            mc.playerController.windowClick(guiCrafting.inventorySlots.windowId, n, 0, 0, mc.thePlayer);
+            break;
+         case "Other":
+            break;
+         case "Exploit":
+      }
+
+      this.scheduleNextClickDelay();
+      return true;
    }
 
    private boolean performPlaceClick(GuiCrafting guiCrafting, int n) {
       if (!this.hasHeldCursorStack()) {
          return false;
-      } else {
-         int stackSize = mc.thePlayer.inventory.getItemStack().stackSize;
-         Slot slot = (Slot)guiCrafting.inventorySlots.inventorySlots.get(n);
-         if (!this.isSmartDelayElapsed(guiCrafting, slot)) {
-            return false;
-         } else {
-            guiCrafting.centerPos = this.getSlotCenterPosition(guiCrafting, slot);
-            switch (this.clickMode.getSelectedValue()) {
-               case "Basic":
-                  mc.playerController.windowClick(guiCrafting.inventorySlots.windowId, n, stackSize == 1 ? 0 : 1, 0, mc.thePlayer);
-                  break;
-               case "Other":
-                  break;
-               case "Exploit":
-            }
-
-            this.scheduleNextClickDelay();
-            return true;
-         }
       }
+
+      int stackSize = mc.thePlayer.inventory.getItemStack().stackSize;
+      Slot slot = (Slot)guiCrafting.inventorySlots.inventorySlots.get(n);
+      if (!this.isSmartDelayElapsed(guiCrafting, slot)) {
+         return false;
+      }
+
+      guiCrafting.centerPos = this.getSlotCenterPosition(guiCrafting, slot);
+      switch (this.clickMode.getSelectedValue()) {
+         case "Basic":
+            mc.playerController.windowClick(guiCrafting.inventorySlots.windowId, n, stackSize == 1 ? 0 : 1, 0, mc.thePlayer);
+            break;
+         case "Other":
+            break;
+         case "Exploit":
+      }
+
+      this.scheduleNextClickDelay();
+      return true;
    }
 
    private boolean performShiftClick(GuiCrafting guiCrafting, int n) {
       Slot slot = guiCrafting.inventorySlots.getSlot(n);
       if (!this.isSmartDelayElapsed(guiCrafting, slot)) {
          return false;
-      } else {
-         guiCrafting.centerPos = this.getSlotCenterPosition(guiCrafting, slot);
-         switch (this.clickMode.getSelectedValue()) {
-            case "Exploit":
-               break;
-            case "Basic":
-            case "Other":
-               mc.playerController.windowClick(guiCrafting.inventorySlots.windowId, n, 0, 1, mc.thePlayer);
-         }
-
-         this.scheduleNextClickDelay();
-         return true;
       }
+
+      guiCrafting.centerPos = this.getSlotCenterPosition(guiCrafting, slot);
+      switch (this.clickMode.getSelectedValue()) {
+         case "Exploit":
+            break;
+         case "Basic":
+         case "Other":
+            mc.playerController.windowClick(guiCrafting.inventorySlots.windowId, n, 0, 1, mc.thePlayer);
+      }
+
+      this.scheduleNextClickDelay();
+      return true;
    }
 
    private boolean isSmartDelayElapsed(GuiCrafting guiCrafting, Slot slot) {
       if (!this.smartDelay.getValue()) {
          return true;
-      } else {
-         double d = Math.abs((double)(slot.xDisplayPosition + 2 + guiCrafting.guiLeft) - guiCrafting.centerPos[0]);
-         double d2 = Math.abs((double)(slot.yDisplayPosition + 2 + guiCrafting.guiTop) - guiCrafting.centerPos[1]);
-         double d3 = Math.sqrt(d * d + d2 * d2);
-         if (d3 > 36.0) {
-            long l = (long)(((this.delay.getMinValue() + this.delay.getMaxValue()) / 2.0) * (d3 / 30.0));
-            return this.clickTimer.reached(l);
-         } else {
-            return true;
-         }
       }
+
+      double d = Math.abs((double)(slot.xDisplayPosition + 2 + guiCrafting.guiLeft) - guiCrafting.centerPos[0]);
+      double d2 = Math.abs((double)(slot.yDisplayPosition + 2 + guiCrafting.guiTop) - guiCrafting.centerPos[1]);
+      double d3 = Math.sqrt(d * d + d2 * d2);
+      if (d3 > 36.0) {
+         long l = (long)(((this.delay.getMinValue() + this.delay.getMaxValue()) / 2.0) * (d3 / 30.0));
+         return this.clickTimer.reached(l);
+      }
+
+      return true;
    }
 
    private double[] getSlotCenterPosition(GuiCrafting guiCrafting, Slot slot) {
@@ -318,5 +317,4 @@ public class Crafter extends Module implements TickListener, RenderListener, Cra
       this.clickTimer.reset();
       this.nextClickDelayMs = DefaultRandomGenerator.instance.nextInt(this.delay.getMinValue(), this.delay.getMaxValue());
    }
-
 }

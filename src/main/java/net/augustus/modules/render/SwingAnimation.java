@@ -5,9 +5,8 @@ import net.augustus.modules.Categorys;
 import net.augustus.modules.Module;
 
 public class SwingAnimation extends Module {
-
    public SwingAnimation() {
-       super("SwingAnimation", "SchlagAnimation", new Color(235, 64, 52), Categorys.RENDER);
+      super("SwingAnimation", "SchlagAnimation", new Color(235, 64, 52), Categorys.RENDER);
    }
 
    @Override

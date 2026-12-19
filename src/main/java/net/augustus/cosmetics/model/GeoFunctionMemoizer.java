@@ -14,7 +14,4 @@ public class GeoFunctionMemoizer {
    private Function doMemoize(Function function) {
       return obj -> this.cache.computeIfAbsent(obj, function);
    }
-
-
-
 }

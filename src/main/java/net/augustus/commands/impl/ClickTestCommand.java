@@ -17,7 +17,6 @@ import net.augustus.modules.legit.AutoClicker;
 import net.augustus.settings.SettingGroup;
 
 public class ClickTestCommand extends Command {
-
    private static double getPointX(DataPoint2D dataPoint2D) {
       return dataPoint2D.x;
    }
@@ -59,8 +58,8 @@ public class ClickTestCommand extends Command {
       AbstractClickPatternMode abstractSubMode = (AbstractClickPatternMode)Augustus.getInstance().getModuleManager().autoClicker.mode.getAbstractSubMode();
       if (abstractSubMode instanceof RecordedClickPatternMode) {
          Integer[] allDelays = ((RecordedClickPatternMode)abstractSubMode).getActivePattern().allDelays;
-         ArrayList list = new ArrayList();
-         ArrayList list2 = new ArrayList();
+         ArrayList<Double> list = new ArrayList<>();
+         ArrayList<Double> list2 = new ArrayList<>();
 
          for (int i = 0; i < allDelays.length - allDelays.length % 2; i += 2) {
             list.add(allDelays[i].doubleValue());
@@ -71,8 +70,7 @@ public class ClickTestCommand extends Command {
          DataPoint2D[] dataPoint2Ds = (DataPoint2D[])MathStatisticsUtil.computeKernelDensityEstimate(list, s).toArray(new DataPoint2D[0]);
          DataPoint2D[] dataPoint2Ds2 = (DataPoint2D[])MathStatisticsUtil.computeKernelDensityEstimate(list2, s).toArray(new DataPoint2D[0]);
          AutoClicker autoClicker = new AutoClicker(false);
-         String str2 = "Density";
-         DensityClickPatternMode subMode = (DensityClickPatternMode)autoClicker.mode.getSubMode(str2);
+         DensityClickPatternMode subMode = (DensityClickPatternMode)autoClicker.mode.getSubMode("Density");
          TuplePair tuplePair = null;
          TuplePair tuplePair2 = null;
 
@@ -107,8 +105,7 @@ public class ClickTestCommand extends Command {
 
          ChatUtil.sendChat((Double)tuplePair.getSecond() / (double)s * 100.0 + " " + (Double)tuplePair2.getSecond() / (double)s * 100.0);
          AutoClicker autoClicker2 = Augustus.getInstance().getModuleManager().autoClicker;
-         String str3 = "Density";
-         DensityClickPatternMode subMode2 = (DensityClickPatternMode)autoClicker2.mode.getSubMode(str3);
+         DensityClickPatternMode subMode2 = (DensityClickPatternMode)autoClicker2.mode.getSubMode("Density");
          SettingGroup pressedTimings2 = subMode2.pressedTimings;
          ClipboardConfigCodec.importSettingGroup(autoClicker2, pressedTimings2, (String)tuplePair.getFirst());
          pressedTimings2 = subMode2.unpressedTimings;
@@ -117,7 +114,7 @@ public class ClickTestCommand extends Command {
          System.out.println("unten,oben");
 
          for (int m = 0; m < dataPoint2Ds.length; m++) {
-            TuplePair tuplePair4 = new TuplePair(((Double)list.get(m)).intValue(), ((Double)list2.get(m)).intValue());
+            TuplePair tuplePair4 = new TuplePair(list.get(m).intValue(), list2.get(m).intValue());
             System.out.println(tuplePair4.getFirst() + "," + tuplePair4.getSecond());
          }
 
@@ -134,5 +131,4 @@ public class ClickTestCommand extends Command {
 
    public void helpMessage() {
    }
-
 }

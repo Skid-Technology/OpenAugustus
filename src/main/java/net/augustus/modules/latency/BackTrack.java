@@ -140,25 +140,19 @@ public class BackTrack extends Module implements LoadWorldListener, PacketDelayL
    private boolean classicBacktrackActive;
 
    public BackTrack() {
-       super("BackTrack", "Zurückverfolgung", new Color(110, 186, 9), Categorys.LATENCY);
+      super("BackTrack", "Zurückverfolgung", new Color(110, 186, 9), Categorys.LATENCY);
       this.mode = new StringValue(this, "Mode", "BackTrack", new String[]{"BackTrack", "LagTrack", "Gomme", "Ping", "ClassicBackTrack"});
-      RandomizedRangeSettings randomizedRangeSettings = new RandomizedRangeSettings(this, "MaxHitRange", 6.0, 6.0, 3.0, 10.0, 2);
-      String str = "MaxBackTrackRangeMax";
-      this.maxHitRange = randomizedRangeSettings.withRangeNames("MaxBackTrackRangeMin", str).withoutNotInARow();
+      this.maxHitRange = new RandomizedRangeSettings(this, "MaxHitRange", 6.0, 6.0, 3.0, 10.0, 2).withRangeNames("MaxBackTrackRangeMin", "MaxBackTrackRangeMax").withoutNotInARow();
       this.threshold = new DoubleValue(this, "Threshold", 0.125, 0.0, 0.2, 3);
       this.cancelHitsIfServerCancelsHit = new BooleanValue(this, "CancelHitsIfServerCancelsHit", true);
-      RandomizedRangeSettings randomizedRangeSettings2 = (new RandomizedRangeSettings(this, "ClassicBackTrackDelay", 200.0, 250.0, 0.0, 5000.0, 0)).withoutNotInARow();
-      String str3 = "MaxBackTrackDelay";
-      this.classicBackTrackDelay = (RandomizedRangeSettings)randomizedRangeSettings2.withRangeNames("MinBackTrackDelay", str3).withVisibility(() -> this.isClassicDelayVisible());
+      this.classicBackTrackDelay = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "ClassicBackTrackDelay", 200.0, 250.0, 0.0, 5000.0, 0)).withoutNotInARow().withRangeNames("MinBackTrackDelay", "MaxBackTrackDelay").withVisibility(() -> this.isClassicDelayVisible());
       BooleanValue booleanValue = new BooleanValue(this, "OnlyWhenNeed", false);
       SettingVisibilityCondition condition2 = () -> {
          return this.mode.getSelectedValue().equals("ClassicBackTrack");
       };
       this.onlyWhenNeed = (BooleanValue)booleanValue.withVisibility(condition2);
       this.dynamicClassic = (BooleanValue)((BooleanValue)new BooleanValue(this, "DynamicClassic", false).withDisplayName("Dynamic")).withVisibility(() -> this.isClassicDynamicVisible());
-      RangeSetting rangeSetting = new RangeSetting(this, "BackTrackTime", 200.0, 250.0, 0.0, 5000.0, 0);
-      String str6 = "MaxBackTrackDelay";
-      this.backTrackTime = rangeSetting.withBoundNames("MinBackTrackDelay", str6).visibleWhen(() -> this.isBackTrackTimeVisible());
+      this.backTrackTime = new RangeSetting(this, "BackTrackTime", 200.0, 250.0, 0.0, 5000.0, 0).withBoundNames("MinBackTrackDelay", "MaxBackTrackDelay").visibleWhen(() -> this.isBackTrackTimeVisible());
       this.delayBetweenBacktrack = (RandomizedRangeSettings)((RandomizedRangeSettings)(new RandomizedRangeSettings(this, "DelayBetweenBacktrack", 50.0, 150.0, 0.0, 5000.0, 0)).withoutNotInARow().withDisplayNamePrefix("DelayBetweenBacktracks")).withVisibility(() -> this.isDelayBetweenBacktracksVisible());
       this.calculateWithOwnPing = (BooleanValue)((BooleanValue)new BooleanValue(this, "CalculateWithOwnPing", false).withDisplayName("Subtract ping from Delay")).withVisibility(() -> this.isSubtractPingVisible());
       this.forceDelay = (BooleanValue)new BooleanValue(this, "ForceDelay", false).withVisibility(() -> this.isForceDelayVisible());
@@ -188,9 +182,7 @@ public class BackTrack extends Module implements LoadWorldListener, PacketDelayL
       this.fixPacketOrder = (BooleanValue)new BooleanValue(this, "FixPacketOrder", true).withVisibility(() -> this.isFixPacketOrderVisible());
       this.stopOnAttackMaxHurtTime = new DoubleValue(this, "StopOnAttackMaxHurtTime", 3.0, 2.0, 10.0, 0).visibleWhen(() -> this.isStopOnAttackMaxHurtTimeVisible());
       this.stopBackTrackAtHurtTime = (BooleanValue)new BooleanValue(this, "StopBackTrackAtHurtTime", false).withVisibility(() -> this.isStopAtHurtTimeVisible());
-      DoubleValue doubleSetting = new DoubleValue(this, "ContinueWithBackTrackAtHurtTime", 0.0, 0.0, 10.0, 0);
-      BooleanValue booleanValue18 = this.stopBackTrackAtHurtTime;
-      DoubleValue doubleSetting2 = doubleSetting.visibleWhen(() -> booleanValue18.getValue());
+      DoubleValue doubleSetting2 = new DoubleValue(this, "ContinueWithBackTrackAtHurtTime", 0.0, 0.0, 10.0, 0).visibleWhen(this.stopBackTrackAtHurtTime::getValue);
       SettingVisibilityCondition condition27 = () -> {
          return !this.mode.getSelectedValue().equals("ClassicBackTrack") && this.stopBackTrackAtHurtTime.getValue();
       };
@@ -341,8 +333,7 @@ public class BackTrack extends Module implements LoadWorldListener, PacketDelayL
       switch (this.mode.getSelectedValue()) {
          case "ClassicBackTrack":
             if (this.dynamicClassic.getValue() && this.classicBacktrackActive) {
-               double d = 3.0;
-               event.setDelayedWithTarget(true, this.currentTarget, d);
+               event.setDelayedWithTarget(true, this.currentTarget, 3.0);
             } else {
                event.setDelayed(this.classicBacktrackActive);
             }
@@ -378,7 +369,7 @@ public class BackTrack extends Module implements LoadWorldListener, PacketDelayL
                         d3 = positionEyes.distanceTo(nearestPointInBox2);
                         if (this.exceedsDistanceThreshold(d3, positionEyes.distanceTo(nearestPointInBox))) {
                            if (this.isWithinMaxHitRange(thePlayer, currentTarget3)) {
-                              long currentDelayMs2 = (long)this.currentDelayMs;
+                              long currentDelayMs2 = this.currentDelayMs;
                               if (!this.backtrackDurationTimer.reached(currentDelayMs2)) {
                                  if (this.dynamic.getValue()) {
                                     if (ClientManagers.moduleManager.packetHandler.isDelayingIncoming() || positionEyes.distanceTo(nearestPointInBox2) > 3.0) {
@@ -476,24 +467,28 @@ public class BackTrack extends Module implements LoadWorldListener, PacketDelayL
       if (flag) {
          if (this.abortCriterion.getSelectedValue().equals("None")) {
             return true;
-         } else if (this.abortCriterion.getSelectedValue().equals("OnAttack") && !this.attackedTarget) {
-            return true;
-         } else if (!this.abortCriterion.getSelectedValue().equals("OnRange")) {
-            return false;
-         } else {
-            return positionEyes.distanceTo(RotationUtil.getNearestPointFromEntity(player2, entity)) > this.stopOnAttackRange.getValue() || (double)entity.hurtTime > this.stopOnAttackMaxHurtTime.getValue();
-         }
-      } else {
-         boolean flag2 = true;
-         if (this.abortCriterion.getSelectedValue().equals("OnRange")) {
-            flag2 = positionEyes.distanceTo(RotationUtil.getNearestPointFromEntity(player2, entity)) > this.stopOnAttackRange.getValue() || (double)entity.hurtTime > this.stopOnAttackMaxHurtTime.getValue();
          }
 
-         double realPosZ = entity.realPosZ;
-         double realPosY = entity.realPosY;
-         Vec3 vec = RotationUtil.clampPointToBox(positionEyes, RotationUtil.createEntityBoxAt(entity, entity.realPosX, realPosY, realPosZ));
-         return (!this.checkStartDistance.getValue() || positionEyes.distanceTo(vec) > this.startDistance.getValue()) && flag2;
+         if (this.abortCriterion.getSelectedValue().equals("OnAttack") && !this.attackedTarget) {
+            return true;
+         }
+
+         if (!this.abortCriterion.getSelectedValue().equals("OnRange")) {
+            return false;
+         }
+
+         return positionEyes.distanceTo(RotationUtil.getNearestPointFromEntity(player2, entity)) > this.stopOnAttackRange.getValue() || (double)entity.hurtTime > this.stopOnAttackMaxHurtTime.getValue();
       }
+
+      boolean flag2 = true;
+      if (this.abortCriterion.getSelectedValue().equals("OnRange")) {
+         flag2 = positionEyes.distanceTo(RotationUtil.getNearestPointFromEntity(player2, entity)) > this.stopOnAttackRange.getValue() || (double)entity.hurtTime > this.stopOnAttackMaxHurtTime.getValue();
+      }
+
+      double realPosZ = entity.realPosZ;
+      double realPosY = entity.realPosY;
+      Vec3 vec = RotationUtil.clampPointToBox(positionEyes, RotationUtil.createEntityBoxAt(entity, entity.realPosX, realPosY, realPosZ));
+      return (!this.checkStartDistance.getValue() || positionEyes.distanceTo(vec) > this.startDistance.getValue()) && flag2;
    }
 
    private boolean isWithinMaxHitRange(EntityPlayerSP player2, EntityLivingBase entity) {
@@ -698,7 +693,7 @@ public class BackTrack extends Module implements LoadWorldListener, PacketDelayL
    public void onGameLoop(EventGameLoop event) {
       switch (this.mode.getSelectedValue()) {
          case "BackTrack":
-            long currentDelayMs2 = (long)this.currentDelayMs;
+            long currentDelayMs2 = this.currentDelayMs;
             if (this.backtrackDurationTimer.reached(currentDelayMs2) && this.forceDelay.getValue() && ClientManagers.moduleManager.packetHandler.isDelayingIncoming()) {
                mc.getNetHandler().getNetworkManager().receivePacketAsync(new PacketFlushMarker());
             }
@@ -803,18 +798,22 @@ public class BackTrack extends Module implements LoadWorldListener, PacketDelayL
          this.setWaitingForHurtTime(false);
          this.setReceivedVelocity(false);
          return true;
-      } else if (this.isReceivedVelocity() && this.isWaitingForHurtTime()) {
-         return false;
-      } else if (!this.isReceivedVelocity()) {
-         return true;
-      } else {
-         boolean flag3 = (double)player2.hurtTime <= this.continueWithBackTrackAtHurtTime.getValue();
-         if (flag3) {
-            this.setReceivedVelocity(false);
-         }
-
-         return flag3;
       }
+
+      if (this.isReceivedVelocity() && this.isWaitingForHurtTime()) {
+         return false;
+      }
+
+      if (!this.isReceivedVelocity()) {
+         return true;
+      }
+
+      boolean flag3 = (double)player2.hurtTime <= this.continueWithBackTrackAtHurtTime.getValue();
+      if (flag3) {
+         this.setReceivedVelocity(false);
+      }
+
+      return flag3;
    }
 
    private boolean isPlayerModelEspMode(StringValue booleansSetting) {
@@ -896,12 +895,12 @@ public class BackTrack extends Module implements LoadWorldListener, PacketDelayL
                : (ClientManagers.moduleManager.range.isCombatRangeActive() ? ClientManagers.moduleManager.range.getCurrentRange() : 3.0);
             Optional optional = entityTargetSelector.sortBy(targetSelection2.createTargetComparatorKey(previousRotation, d)).findBest();
             return optional.isPresent() && optional.get() instanceof EntityLivingBase ? (EntityLivingBase)optional.get() : null;
-         } else {
-            return activeTarget;
          }
-      } else {
-         return null;
+
+         return activeTarget;
       }
+
+      return null;
    }
 
    public void renderTargetModel(EventRenderEntity event, EntityLivingBase entity, RendererLivingEntity rendererLivingEntity, boolean flag) {
@@ -1078,5 +1077,4 @@ public class BackTrack extends Module implements LoadWorldListener, PacketDelayL
    private boolean isClassicDelayVisible() {
       return this.mode.getSelectedValue().equals("ClassicBackTrack");
    }
-
 }

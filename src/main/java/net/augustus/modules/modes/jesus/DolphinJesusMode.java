@@ -28,5 +28,4 @@ public class DolphinJesusMode extends AbstractJesusMode implements MoveInputList
          event.setJump(true);
       }
    }
-
 }

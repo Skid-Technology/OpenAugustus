@@ -19,7 +19,7 @@ public class CustomCamera extends Module implements OrientCameraListener, TickLi
    public final DoubleValue customThirdPersonDistance;
 
    public CustomCamera() {
-       super("CustomCamera", "EinstellbareKamera", new Color(105, 66, 245), Categorys.RENDER);
+      super("CustomCamera", "EinstellbareKamera", new Color(105, 66, 245), Categorys.RENDER);
       this.customHeight = new DoubleValue(this, "CustomHeight", 0.0, -5.0, 10.0, 2);
       this.customHeightF5 = new DoubleValue(this, "CustomHeightF5", 0.0, -5.0, 10.0, 2);
       this.customX = new DoubleValue(this, "CustomX", 0.0, -5.0, 5.0, 2);
@@ -56,5 +56,4 @@ public class CustomCamera extends Module implements OrientCameraListener, TickLi
          event.setOffset(new Vec3(this.customX.getValue(), 0.0, this.customZ.getValue()));
       }
    }
-
 }

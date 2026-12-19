@@ -60,7 +60,7 @@ public class SmartClicking extends Module implements ClickListener, SilentSlotLi
    private long lastKnockbackTimeMs;
 
    public SmartClicking() {
-       super("SmartClicking", "IntelligentesKlicken", new Color(235, 125, 52), Categorys.LEGIT);
+      super("SmartClicking", "IntelligentesKlicken", new Color(235, 125, 52), Categorys.LEGIT);
       this.smartHurttimeStart = new RandomizedRangeSettings(this, "Smart hurttime start", 2.0, 3.0, 0.0, 10.0, 0);
       this.smartHurttimeEnd = new RandomizedRangeSettings(this, "Smart hurttime end", 9.0, 10.0, 0.0, 10.0, 0);
       this.maxDuration = (new RandomizedRangeSettings(this, "MaxDuration", 10.0, 10.0, 0.0, 10.0, 0)).withoutNotInARow();
@@ -71,9 +71,7 @@ public class SmartClicking extends Module implements ClickListener, SilentSlotLi
       this.ratioBypass = (BooleanValue)new BooleanValue(this, "RatioBypass", false).withVisibility(() -> this.isRatioBypassVisible());
       this.ratioStrength = new DoubleValue(this, "RatioStrength", 1.0, 0.0, 1.0, 2).visibleWhen(() -> this.isRatioStrengthVisible());
       this.extraClicksWithKnockbackEnchantmentBool = (BooleanValue)new BooleanValue(this, "ExtraClicksWithKnockbackEnchantmentBool", false).withDisplayName("ExtraClicksWithKnockbackEnchantment");
-      SettingGroup settingGroup = new SettingGroup(this, "Extra clicks with knockback enchantment");
-      BooleanValue booleanValue3 = this.extraClicksWithKnockbackEnchantmentBool;
-      this.extraClicksWithKnockbackEnchantment = settingGroup.visibleWhen(() -> booleanValue3.getValue());
+      this.extraClicksWithKnockbackEnchantment = new SettingGroup(this, "Extra clicks with knockback enchantment").visibleWhen(this.extraClicksWithKnockbackEnchantmentBool::getValue);
       this.extraClicksWithKnockbackEnchantment2 = new RandomizedRangeSettings(this, "ExtraClicksWithKnockbackEnchantment", 1.0, 1.0, 0.0, 3.0, 0, this.extraClicksWithKnockbackEnchantment);
       this.onlyIfClickExists = new BooleanValue(this, "OnlyIfClickExists", true, this.extraClicksWithKnockbackEnchantment);
       this.onlyWhileKnockback = new BooleanValue(this, "OnlyWhileKnockback", false, this.extraClicksWithKnockbackEnchantment);
@@ -292,9 +290,4 @@ public class SmartClicking extends Module implements ClickListener, SilentSlotLi
    private boolean isRatioBypassVisible() {
       return !this.fakeAttacks.getValue();
    }
-
-
-
-
-
 }

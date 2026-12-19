@@ -23,7 +23,4 @@ public class GeoAnimationFile {
    public void putAnimation(String str, GeoAnimation geoAnimation) {
       this.animations.put(str, geoAnimation);
    }
-
-
-
 }

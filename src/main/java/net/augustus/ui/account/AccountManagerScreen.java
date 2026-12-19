@@ -59,8 +59,8 @@ import org.apache.commons.lang3.Validate;
 public class AccountManagerScreen extends ClientMenuTab {
    public static AccountManagerScreen instance;
    public static List randomNames = new ArrayList();
-   private final List savedServers;
-   public static final CopyOnWriteArrayList accounts = new CopyOnWriteArrayList();
+   private final List<ServerData> savedServers;
+   public static final CopyOnWriteArrayList<AccountEntry> accounts = new CopyOnWriteArrayList<>();
    public final BooleanProperty removeInvalidAccounts;
    private CompletableFuture activeLoginTask;
    private final StringProperty apiKey;
@@ -72,7 +72,7 @@ public class AccountManagerScreen extends ClientMenuTab {
    @Override
    public void mouseClickMove(int mouseX, int mouseY, int clickedMouseButton, long timeSinceLastClick) {
       super.mouseClickMove(mouseX, mouseY, clickedMouseButton, timeSinceLastClick);
-      double d = (double)mouseY;
+      double d = mouseY;
       scrollBar.handleMouseDrag(d);
    }
 
@@ -187,7 +187,7 @@ public class AccountManagerScreen extends ClientMenuTab {
       this.loadSavedServerList();
       HashMap map = new HashMap();
 
-      for (ServerData serverData : (Iterable<ServerData>)(this.savedServers)) {
+      for (ServerData serverData : this.savedServers) {
          ResourceLocation location = new ResourceLocation("servers/" + serverData.serverIP + "/icon");
          map.put(serverData.serverIP, this.loadServerIconTexture(serverData, location));
       }
@@ -196,7 +196,7 @@ public class AccountManagerScreen extends ClientMenuTab {
          Augustus.getInstance().getConfigManager().accountConfig.load();
       }
 
-      for (AccountEntry accountEntry : (Iterable<AccountEntry>)(accounts)) {
+      for (AccountEntry accountEntry : accounts) {
          accountEntry.refreshServerIcons(map);
       }
 
@@ -272,7 +272,6 @@ public class AccountManagerScreen extends ClientMenuTab {
    }
 
    public void loadSavedServerList() {
-
       try {
          this.savedServers.clear();
          NBTTagCompound tag = CompressedStreamTools.read(new File(this.mc.mcDataDir, "servers.dat"));
@@ -419,14 +418,14 @@ public class AccountManagerScreen extends ClientMenuTab {
       int n6 = sr.getScaledWidth() - 10 - n5;
       int clampedScrollOffset = (int)scrollBar.getClampedScrollOffset();
 
-      for (AccountEntry accountEntry : (Iterable<AccountEntry>)(accounts)) {
+      for (AccountEntry accountEntry : accounts) {
          if (accountEntry.isMarked()) {
             accountEntry.drawEntry(n6, 57 + clampedScrollOffset, n5, (byte)40, n, n2, accountEntry == this.selectedAccount, this.savedServers);
             clampedScrollOffset += 42;
          }
       }
 
-      for (AccountEntry accountEntry2 : (Iterable<AccountEntry>)(accounts)) {
+      for (AccountEntry accountEntry2 : accounts) {
          if (!accountEntry2.isMarked()) {
             accountEntry2.drawEntry(n6, 57 + clampedScrollOffset, n5, (byte)40, n, n2, accountEntry2 == this.selectedAccount, this.savedServers);
             clampedScrollOffset += 42;
@@ -484,17 +483,15 @@ public class AccountManagerScreen extends ClientMenuTab {
    public void mouseClicked(int mouseX, int mouseY, int mouseButton) throws IOException {
       super.mouseClicked(mouseX, mouseY, mouseButton);
 
-      for (AccountEntry accountEntry : (Iterable<AccountEntry>)(accounts)) {
+      for (AccountEntry accountEntry : accounts) {
          accountEntry.mouseClicked(mouseX, mouseY, mouseButton);
-         if ((mouseButton == 1 || mouseButton == 0) && RenderUtil.isHovered((float)accountEntry.getRenderX(), (float)accountEntry.getRenderY(), (float)accountEntry.getRenderWidth(), (float)accountEntry.getRenderHeight(), mouseX, mouseY)
-            )
-          {
+         if ((mouseButton == 1 || mouseButton == 0) && RenderUtil.isHovered((float)accountEntry.getRenderX(), (float)accountEntry.getRenderY(), (float)accountEntry.getRenderWidth(), (float)accountEntry.getRenderHeight(), mouseX, mouseY)) {
             this.selectedAccount = accountEntry;
          }
       }
 
-      double d = (double)mouseX;
-      double d3 = (double)mouseY;
+      double d = mouseX;
+      double d3 = mouseY;
       scrollBar.handleMouseClick(d, d3);
    }
 
@@ -550,7 +547,7 @@ public class AccountManagerScreen extends ClientMenuTab {
    }
 
    public AccountManagerScreen() {
-       super("Account Manager");
+      super("Account Manager");
       this.activeLoginTask = null;
       this.savedServers = Lists.newArrayList();
       this.apiKey = new StringProperty(ClientSettingsConfigFile.abstractFeature, "API-Key", "");
@@ -569,5 +566,4 @@ public class AccountManagerScreen extends ClientMenuTab {
          );
       return n5 + 11;
    }
-
 }

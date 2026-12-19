@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum TargetEspModuleOption implements SelectableOption {
    KILL_AURA("KillAura"),
@@ -9,9 +8,9 @@ public enum TargetEspModuleOption implements SelectableOption {
    AUTO_ROD("AutoRod"),
    LEGIT("Legit");
 
-private final String name;
+   private final String name;
    private boolean selected;
-private TargetEspModuleOption(String str) {
+   private TargetEspModuleOption(String str) {
       this.name = str;
    }
 

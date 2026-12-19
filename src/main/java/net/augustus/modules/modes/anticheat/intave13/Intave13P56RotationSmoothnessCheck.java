@@ -70,5 +70,4 @@ public class Intave13P56RotationSmoothnessCheck extends ModuleMode {
          }
       }
    }
-
 }

@@ -125,23 +125,23 @@ public class PlayerUtil implements MC {
                   : d3;
                double d6 = d2;
                double d7 = d5;
-               List list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box.addCoord(d, d5, d2));
+               List<AxisAlignedBB> list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box.addCoord(d, d5, d2));
                AxisAlignedBB box2 = box;
 
-               for (AxisAlignedBB box3 : (Iterable<AxisAlignedBB>)(list)) {
+               for (AxisAlignedBB box3 : list) {
                   d5 = box3.calculateYOffset(box, d5);
                }
 
                box = box.offset(0.0, d5, 0.0);
                boolean flag = onGround || d7 != d5 && d7 < 0.0;
 
-               for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list)) {
+               for (AxisAlignedBB box4 : list) {
                   d4 = box4.calculateXOffset(box, d4);
                }
 
                box = box.offset(d4, 0.0, 0.0);
 
-               for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list)) {
+               for (AxisAlignedBB box5 : list) {
                   d6 = box5.calculateZOffset(box, d6);
                }
 
@@ -152,25 +152,25 @@ public class PlayerUtil implements MC {
                   double d10 = d6;
                   AxisAlignedBB box6 = box;
                   d5 = (double)entity.stepHeight;
-                  List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d, d5, d2));
+                  List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d, d5, d2));
                   AxisAlignedBB box7 = box2.addCoord(d, 0.0, d2);
                   double d11 = d5;
 
-                  for (AxisAlignedBB box8 : (Iterable<AxisAlignedBB>)(list2)) {
+                  for (AxisAlignedBB box8 : list2) {
                      d11 = box8.calculateYOffset(box7, d11);
                   }
 
                   AxisAlignedBB box9 = box2.offset(0.0, d11, 0.0);
                   double d12 = d;
 
-                  for (AxisAlignedBB box10 : (Iterable<AxisAlignedBB>)(list2)) {
+                  for (AxisAlignedBB box10 : list2) {
                      d12 = box10.calculateXOffset(box9, d12);
                   }
 
                   box9 = box9.offset(d12, 0.0, 0.0);
                   double d13 = d2;
 
-                  for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list2)) {
+                  for (AxisAlignedBB box11 : list2) {
                      d13 = box11.calculateZOffset(box9, d13);
                   }
 
@@ -178,21 +178,21 @@ public class PlayerUtil implements MC {
                   AxisAlignedBB box12 = box2;
                   double d14 = d5;
 
-                  for (AxisAlignedBB box13 : (Iterable<AxisAlignedBB>)(list2)) {
+                  for (AxisAlignedBB box13 : list2) {
                      d14 = box13.calculateYOffset(box12, d14);
                   }
 
                   box12 = box12.offset(0.0, d14, 0.0);
                   double d15 = d;
 
-                  for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list2)) {
+                  for (AxisAlignedBB box14 : list2) {
                      d15 = box14.calculateXOffset(box12, d15);
                   }
 
                   box12 = box12.offset(d15, 0.0, 0.0);
                   double d16 = d2;
 
-                  for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list2)) {
+                  for (AxisAlignedBB box15 : list2) {
                      d16 = box15.calculateZOffset(box12, d16);
                   }
 
@@ -209,7 +209,7 @@ public class PlayerUtil implements MC {
                      box = box12;
                   }
 
-                  for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list2)) {
+                  for (AxisAlignedBB box16 : list2) {
                      d5 = box16.calculateYOffset(box, d5);
                   }
 
@@ -229,9 +229,7 @@ public class PlayerUtil implements MC {
                isCollidedVertically = d7 != d5;
                onGround = isCollidedVertically && d7 < 0.0;
                if (!isCollidedHorizontally && !isCollidedVertically) {
-                  boolean flag2 = false;
                } else {
-                  boolean flag3 = true;
                }
 
                int n2 = MathHelper.floor_double(realPosX);
@@ -330,23 +328,23 @@ public class PlayerUtil implements MC {
             return true;
          }
 
-         List list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box.addCoord(d, d5, d2));
+         List<AxisAlignedBB> list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box.addCoord(d, d5, d2));
          AxisAlignedBB box2 = box;
 
-         for (AxisAlignedBB box3 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box3 : list) {
             d5 = box3.calculateYOffset(box, d5);
          }
 
          box = box.offset(0.0, d5, 0.0);
          boolean flag = onGround || d7 != d5 && d7 < 0.0;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box4 : list) {
             d4 = box4.calculateXOffset(box, d4);
          }
 
          box = box.offset(d4, 0.0, 0.0);
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box5 : list) {
             d6 = box5.calculateZOffset(box, d6);
          }
 
@@ -357,25 +355,25 @@ public class PlayerUtil implements MC {
             double d10 = d6;
             AxisAlignedBB box6 = box;
             d5 = (double)entity.stepHeight;
-            List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d, d5, d2));
+            List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d, d5, d2));
             AxisAlignedBB box7 = box2.addCoord(d, 0.0, d2);
             double d11 = d5;
 
-            for (AxisAlignedBB box8 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box8 : list2) {
                d11 = box8.calculateYOffset(box7, d11);
             }
 
             AxisAlignedBB box9 = box2.offset(0.0, d11, 0.0);
             double d12 = d;
 
-            for (AxisAlignedBB box10 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box10 : list2) {
                d12 = box10.calculateXOffset(box9, d12);
             }
 
             box9 = box9.offset(d12, 0.0, 0.0);
             double d13 = d2;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box11 : list2) {
                d13 = box11.calculateZOffset(box9, d13);
             }
 
@@ -383,21 +381,21 @@ public class PlayerUtil implements MC {
             AxisAlignedBB box12 = box2;
             double d14 = d5;
 
-            for (AxisAlignedBB box13 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box13 : list2) {
                d14 = box13.calculateYOffset(box12, d14);
             }
 
             box12 = box12.offset(0.0, d14, 0.0);
             double d15 = d;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box14 : list2) {
                d15 = box14.calculateXOffset(box12, d15);
             }
 
             box12 = box12.offset(d15, 0.0, 0.0);
             double d16 = d2;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box15 : list2) {
                d16 = box15.calculateZOffset(box12, d16);
             }
 
@@ -414,7 +412,7 @@ public class PlayerUtil implements MC {
                box = box12;
             }
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box16 : list2) {
                d5 = box16.calculateYOffset(box, d5);
             }
 
@@ -435,11 +433,6 @@ public class PlayerUtil implements MC {
          onGround = isCollidedVertically && d7 < 0.0;
          if (onGround) {
             return true;
-         }
-
-         if (!isCollidedHorizontally && !isCollidedVertically) {
-            boolean flag2 = false;
-         } else {
          }
 
          int n2 = MathHelper.floor_double(newPosX);
@@ -531,12 +524,12 @@ public class PlayerUtil implements MC {
             }
 
             return stack != null && !flag && mc.thePlayer.canPlayerEdit(pos, facing, stack);
-         } else {
-            return false;
          }
-      } else {
+
          return false;
       }
+
+      return false;
    }
 
    public static double[] predictPlayerPosition(int n, EntityPlayerSP player, float f, boolean flag) {
@@ -717,23 +710,23 @@ public class PlayerUtil implements MC {
             }
          }
 
-         List list = mc.theWorld.getCollidingBoundingBoxesCapped(player, box.addCoord(d4, motionY, d6));
+         List<AxisAlignedBB> list = mc.theWorld.getCollidingBoundingBoxesCapped(player, box.addCoord(d4, motionY, d6));
          AxisAlignedBB box2 = box;
 
-         for (AxisAlignedBB box3 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box3 : list) {
             d5 = box3.calculateYOffset(box, d5);
          }
 
          box = box.offset(0.0, d5, 0.0);
          boolean flag4 = onGround || motionY != d5 && motionY < 0.0;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box4 : list) {
             d4 = box4.calculateXOffset(box, d4);
          }
 
          box = box.offset(d4, 0.0, 0.0);
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box5 : list) {
             d6 = box5.calculateZOffset(box, d6);
          }
 
@@ -745,25 +738,25 @@ public class PlayerUtil implements MC {
             double d12 = d6;
             AxisAlignedBB box6 = box;
             d5 = (double)event4.getStepHeight();
-            List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(player, box2.addCoord(d7, d5, d8));
+            List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(player, box2.addCoord(d7, d5, d8));
             AxisAlignedBB box7 = box2.addCoord(d7, 0.0, d8);
             double d13 = d5;
 
-            for (AxisAlignedBB box8 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box8 : list2) {
                d13 = box8.calculateYOffset(box7, d13);
             }
 
             AxisAlignedBB box9 = box2.offset(0.0, d13, 0.0);
             double d14 = d7;
 
-            for (AxisAlignedBB box10 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box10 : list2) {
                d14 = box10.calculateXOffset(box9, d14);
             }
 
             box9 = box9.offset(d14, 0.0, 0.0);
             double d15 = d8;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box11 : list2) {
                d15 = box11.calculateZOffset(box9, d15);
             }
 
@@ -771,21 +764,21 @@ public class PlayerUtil implements MC {
             AxisAlignedBB box12 = box2;
             double d16 = d5;
 
-            for (AxisAlignedBB box13 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box13 : list2) {
                d16 = box13.calculateYOffset(box12, d16);
             }
 
             box12 = box12.offset(0.0, d16, 0.0);
             double d17 = d7;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box14 : list2) {
                d17 = box14.calculateXOffset(box12, d17);
             }
 
             box12 = box12.offset(d17, 0.0, 0.0);
             double d18 = d8;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box15 : list2) {
                d18 = box15.calculateZOffset(box12, d18);
             }
 
@@ -802,7 +795,7 @@ public class PlayerUtil implements MC {
                box = box12;
             }
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box16 : list2) {
                d5 = box16.calculateYOffset(box, d5);
             }
 
@@ -821,10 +814,6 @@ public class PlayerUtil implements MC {
          isCollidedHorizontally = d7 != d4 || d8 != d6;
          isCollidedVertically = motionY != d5;
          onGround = isCollidedVertically && motionY < 0.0;
-         if (!isCollidedHorizontally && !isCollidedVertically) {
-            boolean flag5 = false;
-         } else {
-         }
 
          int n2 = MathHelper.floor_double(d);
          int n3 = MathHelper.floor_double(d2 - 0.20000000298023224);
@@ -1057,23 +1046,23 @@ public class PlayerUtil implements MC {
             }
          }
 
-         List list = mc.theWorld.getCollidingBoundingBoxesCapped(player, box.addCoord(d4, motionY, d6));
+         List<AxisAlignedBB> list = mc.theWorld.getCollidingBoundingBoxesCapped(player, box.addCoord(d4, motionY, d6));
          AxisAlignedBB box2 = box;
 
-         for (AxisAlignedBB box3 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box3 : list) {
             d5 = box3.calculateYOffset(box, d5);
          }
 
          box = box.offset(0.0, d5, 0.0);
          boolean flag2 = onGround || motionY != d5 && motionY < 0.0;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box4 : list) {
             d4 = box4.calculateXOffset(box, d4);
          }
 
          box = box.offset(d4, 0.0, 0.0);
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box5 : list) {
             d6 = box5.calculateZOffset(box, d6);
          }
 
@@ -1085,25 +1074,25 @@ public class PlayerUtil implements MC {
             double d12 = d6;
             AxisAlignedBB box6 = box;
             d5 = (double)event3.getStepHeight();
-            List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(player, box2.addCoord(d7, d5, d8));
+            List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(player, box2.addCoord(d7, d5, d8));
             AxisAlignedBB box7 = box2.addCoord(d7, 0.0, d8);
             double d13 = d5;
 
-            for (AxisAlignedBB box8 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box8 : list2) {
                d13 = box8.calculateYOffset(box7, d13);
             }
 
             AxisAlignedBB box9 = box2.offset(0.0, d13, 0.0);
             double d14 = d7;
 
-            for (AxisAlignedBB box10 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box10 : list2) {
                d14 = box10.calculateXOffset(box9, d14);
             }
 
             box9 = box9.offset(d14, 0.0, 0.0);
             double d15 = d8;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box11 : list2) {
                d15 = box11.calculateZOffset(box9, d15);
             }
 
@@ -1111,21 +1100,21 @@ public class PlayerUtil implements MC {
             AxisAlignedBB box12 = box2;
             double d16 = d5;
 
-            for (AxisAlignedBB box13 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box13 : list2) {
                d16 = box13.calculateYOffset(box12, d16);
             }
 
             box12 = box12.offset(0.0, d16, 0.0);
             double d17 = d7;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box14 : list2) {
                d17 = box14.calculateXOffset(box12, d17);
             }
 
             box12 = box12.offset(d17, 0.0, 0.0);
             double d18 = d8;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box15 : list2) {
                d18 = box15.calculateZOffset(box12, d18);
             }
 
@@ -1142,7 +1131,7 @@ public class PlayerUtil implements MC {
                box = box12;
             }
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box16 : list2) {
                d5 = box16.calculateYOffset(box, d5);
             }
 
@@ -1161,10 +1150,6 @@ public class PlayerUtil implements MC {
          isCollidedHorizontally = d7 != d4 || d8 != d6;
          isCollidedVertically = motionY != d5;
          onGround = isCollidedVertically && motionY < 0.0;
-         if (!isCollidedHorizontally && !isCollidedVertically) {
-            boolean flag3 = false;
-         } else {
-         }
 
          int n2 = MathHelper.floor_double(d);
          int n3 = MathHelper.floor_double(d2 - 0.20000000298023224);
@@ -1256,23 +1241,23 @@ public class PlayerUtil implements MC {
             return new double[]{newPosX, newPosY, newPosZ, d, d3, d2, onGround ? 1.0 : 0.0};
          }
 
-         List list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box.addCoord(d, d5, d2));
+         List<AxisAlignedBB> list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box.addCoord(d, d5, d2));
          AxisAlignedBB box2 = box;
 
-         for (AxisAlignedBB box3 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box3 : list) {
             d5 = box3.calculateYOffset(box, d5);
          }
 
          box = box.offset(0.0, d5, 0.0);
          boolean flag = onGround || d7 != d5 && d7 < 0.0;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box4 : list) {
             d4 = box4.calculateXOffset(box, d4);
          }
 
          box = box.offset(d4, 0.0, 0.0);
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box5 : list) {
             d6 = box5.calculateZOffset(box, d6);
          }
 
@@ -1283,25 +1268,25 @@ public class PlayerUtil implements MC {
             double d10 = d6;
             AxisAlignedBB box6 = box;
             d5 = (double)entity.stepHeight;
-            List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d, d5, d2));
+            List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d, d5, d2));
             AxisAlignedBB box7 = box2.addCoord(d, 0.0, d2);
             double d11 = d5;
 
-            for (AxisAlignedBB box8 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box8 : list2) {
                d11 = box8.calculateYOffset(box7, d11);
             }
 
             AxisAlignedBB box9 = box2.offset(0.0, d11, 0.0);
             double d12 = d;
 
-            for (AxisAlignedBB box10 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box10 : list2) {
                d12 = box10.calculateXOffset(box9, d12);
             }
 
             box9 = box9.offset(d12, 0.0, 0.0);
             double d13 = d2;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box11 : list2) {
                d13 = box11.calculateZOffset(box9, d13);
             }
 
@@ -1309,21 +1294,21 @@ public class PlayerUtil implements MC {
             AxisAlignedBB box12 = box2;
             double d14 = d5;
 
-            for (AxisAlignedBB box13 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box13 : list2) {
                d14 = box13.calculateYOffset(box12, d14);
             }
 
             box12 = box12.offset(0.0, d14, 0.0);
             double d15 = d;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box14 : list2) {
                d15 = box14.calculateXOffset(box12, d15);
             }
 
             box12 = box12.offset(d15, 0.0, 0.0);
             double d16 = d2;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box15 : list2) {
                d16 = box15.calculateZOffset(box12, d16);
             }
 
@@ -1340,7 +1325,7 @@ public class PlayerUtil implements MC {
                box = box12;
             }
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box16 : list2) {
                d5 = box16.calculateYOffset(box, d5);
             }
 
@@ -1359,10 +1344,6 @@ public class PlayerUtil implements MC {
          isCollidedHorizontally = d != d4 || d2 != d6;
          isCollidedVertically = d7 != d5;
          onGround = isCollidedVertically && d7 < 0.0;
-         if (!isCollidedHorizontally && !isCollidedVertically) {
-            boolean flag2 = false;
-         } else {
-         }
 
          int n2 = MathHelper.floor_double(newPosX);
          int n3 = MathHelper.floor_double(newPosY - 0.20000000298023224);
@@ -1598,22 +1579,22 @@ public class PlayerUtil implements MC {
          }
       }
 
-      List list = mc.theWorld.getCollidingBoundingBoxesCapped(thePlayer, box.addCoord(d2, motionY, d4));
+      List<AxisAlignedBB> list = mc.theWorld.getCollidingBoundingBoxesCapped(thePlayer, box.addCoord(d2, motionY, d4));
 
-      for (AxisAlignedBB box2 : (Iterable<AxisAlignedBB>)(list)) {
+      for (AxisAlignedBB box2 : list) {
          d3 = box2.calculateYOffset(box, d3);
       }
 
       box = box.offset(0.0, d3, 0.0);
       boolean flag8 = onGround || motionY != d3 && motionY < 0.0;
 
-      for (AxisAlignedBB box3 : (Iterable<AxisAlignedBB>)(list)) {
+      for (AxisAlignedBB box3 : list) {
          d2 = box3.calculateXOffset(box, d2);
       }
 
       box = box.offset(d2, 0.0, 0.0);
 
-      for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list)) {
+      for (AxisAlignedBB box4 : list) {
          d4 = box4.calculateZOffset(box, d4);
       }
 
@@ -1625,25 +1606,25 @@ public class PlayerUtil implements MC {
          double d10 = d4;
          AxisAlignedBB box5 = box;
          d3 = (double)event5.getStepHeight();
-         List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(thePlayer, box.addCoord(d5, d3, d6));
+         List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(thePlayer, box.addCoord(d5, d3, d6));
          AxisAlignedBB box6 = box.addCoord(d5, 0.0, d6);
          double d11 = d3;
 
-         for (AxisAlignedBB box7 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box7 : list2) {
             d11 = box7.calculateYOffset(box6, d11);
          }
 
          AxisAlignedBB box8 = box.offset(0.0, d11, 0.0);
          double d12 = d5;
 
-         for (AxisAlignedBB box9 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box9 : list2) {
             d12 = box9.calculateXOffset(box8, d12);
          }
 
          box8 = box8.offset(d12, 0.0, 0.0);
          double d13 = d6;
 
-         for (AxisAlignedBB box10 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box10 : list2) {
             d13 = box10.calculateZOffset(box8, d13);
          }
 
@@ -1651,21 +1632,21 @@ public class PlayerUtil implements MC {
          AxisAlignedBB box11 = box;
          double d14 = d3;
 
-         for (AxisAlignedBB box12 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box12 : list2) {
             d14 = box12.calculateYOffset(box11, d14);
          }
 
          box11 = box11.offset(0.0, d14, 0.0);
          double d15 = d5;
 
-         for (AxisAlignedBB box13 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box13 : list2) {
             d15 = box13.calculateXOffset(box11, d15);
          }
 
          box11 = box11.offset(d15, 0.0, 0.0);
          double d16 = d6;
 
-         for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box14 : list2) {
             d16 = box14.calculateZOffset(box11, d16);
          }
 
@@ -1682,7 +1663,7 @@ public class PlayerUtil implements MC {
             box = box11;
          }
 
-         for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box15 : list2) {
             d3 = box15.calculateYOffset(box, d3);
          }
 
@@ -2038,23 +2019,23 @@ public class PlayerUtil implements MC {
             }
          }
 
-         List list = mc.theWorld.getCollidingBoundingBoxesCapped(player, box.addCoord(d5, motionY, d7));
+         List<AxisAlignedBB> list = mc.theWorld.getCollidingBoundingBoxesCapped(player, box.addCoord(d5, motionY, d7));
          AxisAlignedBB box3 = box;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box4 : list) {
             d6 = box4.calculateYOffset(box, d6);
          }
 
          box = box.offset(0.0, d6, 0.0);
          boolean flag2 = onGround || motionY != d6 && motionY < 0.0;
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box5 : list) {
             d5 = box5.calculateXOffset(box, d5);
          }
 
          box = box.offset(d5, 0.0, 0.0);
 
-         for (AxisAlignedBB box6 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box6 : list) {
             d7 = box6.calculateZOffset(box, d7);
          }
 
@@ -2066,25 +2047,25 @@ public class PlayerUtil implements MC {
             double d13 = d7;
             AxisAlignedBB box7 = box;
             d6 = (double)event3.getStepHeight();
-            List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(player, box3.addCoord(d8, d6, d9));
+            List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(player, box3.addCoord(d8, d6, d9));
             AxisAlignedBB box8 = box3.addCoord(d8, 0.0, d9);
             double d14 = d6;
 
-            for (AxisAlignedBB box9 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box9 : list2) {
                d14 = box9.calculateYOffset(box8, d14);
             }
 
             AxisAlignedBB box10 = box3.offset(0.0, d14, 0.0);
             double d15 = d8;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box11 : list2) {
                d15 = box11.calculateXOffset(box10, d15);
             }
 
             box10 = box10.offset(d15, 0.0, 0.0);
             double d16 = d9;
 
-            for (AxisAlignedBB box12 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box12 : list2) {
                d16 = box12.calculateZOffset(box10, d16);
             }
 
@@ -2092,21 +2073,21 @@ public class PlayerUtil implements MC {
             AxisAlignedBB box13 = box3;
             double d17 = d6;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box14 : list2) {
                d17 = box14.calculateYOffset(box13, d17);
             }
 
             box13 = box13.offset(0.0, d17, 0.0);
             double d18 = d8;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box15 : list2) {
                d18 = box15.calculateXOffset(box13, d18);
             }
 
             box13 = box13.offset(d18, 0.0, 0.0);
             double d19 = d9;
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box16 : list2) {
                d19 = box16.calculateZOffset(box13, d19);
             }
 
@@ -2123,7 +2104,7 @@ public class PlayerUtil implements MC {
                box = box13;
             }
 
-            for (AxisAlignedBB box17 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box17 : list2) {
                d6 = box17.calculateYOffset(box, d6);
             }
 
@@ -2142,10 +2123,6 @@ public class PlayerUtil implements MC {
          isCollidedHorizontally = d8 != d5 || d9 != d7;
          isCollidedVertically = motionY != d6;
          onGround = isCollidedVertically && motionY < 0.0;
-         if (!isCollidedHorizontally && !isCollidedVertically) {
-            boolean flag3 = false;
-         } else {
-         }
 
          int n3 = MathHelper.floor_double(posX);
          int n4 = MathHelper.floor_double(posY - 0.20000000298023224);
@@ -2203,7 +2180,6 @@ public class PlayerUtil implements MC {
    }
 
    public static void damageSelfPacket() {
-
       for (int i = 0; i < 51; i++) {
          mc.getNetHandler().addToSendQueueUnchecked(new C03PacketPlayer.C04PacketPlayerPosition(mc.thePlayer.posX, mc.thePlayer.posY + 0.06, mc.thePlayer.posZ, false));
          mc.getNetHandler().addToSendQueueUnchecked(new C03PacketPlayer.C04PacketPlayerPosition(mc.thePlayer.posX, mc.thePlayer.posY, mc.thePlayer.posZ, false));
@@ -2249,23 +2225,23 @@ public class PlayerUtil implements MC {
             return list;
          }
 
-         List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box.addCoord(d, d5, d2));
+         List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box.addCoord(d, d5, d2));
          AxisAlignedBB box2 = box;
 
-         for (AxisAlignedBB box3 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box3 : list2) {
             d5 = box3.calculateYOffset(box, d5);
          }
 
          box = box.offset(0.0, d5, 0.0);
          boolean flag = onGround || d7 != d5 && d7 < 0.0;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box4 : list2) {
             d4 = box4.calculateXOffset(box, d4);
          }
 
          box = box.offset(d4, 0.0, 0.0);
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box5 : list2) {
             d6 = box5.calculateZOffset(box, d6);
          }
 
@@ -2276,25 +2252,25 @@ public class PlayerUtil implements MC {
             double d10 = d6;
             AxisAlignedBB box6 = box;
             d5 = (double)entity.stepHeight;
-            List list3 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d, d5, d2));
+            List<AxisAlignedBB> list3 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d, d5, d2));
             AxisAlignedBB box7 = box2.addCoord(d, 0.0, d2);
             double d11 = d5;
 
-            for (AxisAlignedBB box8 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box8 : list3) {
                d11 = box8.calculateYOffset(box7, d11);
             }
 
             AxisAlignedBB box9 = box2.offset(0.0, d11, 0.0);
             double d12 = d;
 
-            for (AxisAlignedBB box10 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box10 : list3) {
                d12 = box10.calculateXOffset(box9, d12);
             }
 
             box9 = box9.offset(d12, 0.0, 0.0);
             double d13 = d2;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box11 : list3) {
                d13 = box11.calculateZOffset(box9, d13);
             }
 
@@ -2302,21 +2278,21 @@ public class PlayerUtil implements MC {
             AxisAlignedBB box12 = box2;
             double d14 = d5;
 
-            for (AxisAlignedBB box13 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box13 : list3) {
                d14 = box13.calculateYOffset(box12, d14);
             }
 
             box12 = box12.offset(0.0, d14, 0.0);
             double d15 = d;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box14 : list3) {
                d15 = box14.calculateXOffset(box12, d15);
             }
 
             box12 = box12.offset(d15, 0.0, 0.0);
             double d16 = d2;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box15 : list3) {
                d16 = box15.calculateZOffset(box12, d16);
             }
 
@@ -2333,7 +2309,7 @@ public class PlayerUtil implements MC {
                box = box12;
             }
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box16 : list3) {
                d5 = box16.calculateYOffset(box, d5);
             }
 
@@ -2352,10 +2328,6 @@ public class PlayerUtil implements MC {
          isCollidedHorizontally = d != d4 || d2 != d6;
          isCollidedVertically = d7 != d5;
          onGround = isCollidedVertically && d7 < 0.0;
-         if (!isCollidedHorizontally && !isCollidedVertically) {
-            boolean flag2 = false;
-         } else {
-         }
 
          int n2 = MathHelper.floor_double(newPosX);
          int n3 = MathHelper.floor_double(newPosY - 0.20000000298023224);
@@ -2489,23 +2461,23 @@ public class PlayerUtil implements MC {
             return new double[]{newPosX, newPosY, newPosZ, d, d3, d2, onGround ? 1.0 : 0.0};
          }
 
-         List list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box.addCoord(d, d5, d2));
+         List<AxisAlignedBB> list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box.addCoord(d, d5, d2));
          AxisAlignedBB box2 = box;
 
-         for (AxisAlignedBB box3 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box3 : list) {
             d5 = box3.calculateYOffset(box, d5);
          }
 
          box = box.offset(0.0, d5, 0.0);
          boolean flag = onGround || d7 != d5 && d7 < 0.0;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box4 : list) {
             d4 = box4.calculateXOffset(box, d4);
          }
 
          box = box.offset(d4, 0.0, 0.0);
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box5 : list) {
             d6 = box5.calculateZOffset(box, d6);
          }
 
@@ -2516,25 +2488,25 @@ public class PlayerUtil implements MC {
             double d10 = d6;
             AxisAlignedBB box6 = box;
             d5 = (double)entity.stepHeight;
-            List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d, d5, d2));
+            List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d, d5, d2));
             AxisAlignedBB box7 = box2.addCoord(d, 0.0, d2);
             double d11 = d5;
 
-            for (AxisAlignedBB box8 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box8 : list2) {
                d11 = box8.calculateYOffset(box7, d11);
             }
 
             AxisAlignedBB box9 = box2.offset(0.0, d11, 0.0);
             double d12 = d;
 
-            for (AxisAlignedBB box10 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box10 : list2) {
                d12 = box10.calculateXOffset(box9, d12);
             }
 
             box9 = box9.offset(d12, 0.0, 0.0);
             double d13 = d2;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box11 : list2) {
                d13 = box11.calculateZOffset(box9, d13);
             }
 
@@ -2542,21 +2514,21 @@ public class PlayerUtil implements MC {
             AxisAlignedBB box12 = box2;
             double d14 = d5;
 
-            for (AxisAlignedBB box13 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box13 : list2) {
                d14 = box13.calculateYOffset(box12, d14);
             }
 
             box12 = box12.offset(0.0, d14, 0.0);
             double d15 = d;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box14 : list2) {
                d15 = box14.calculateXOffset(box12, d15);
             }
 
             box12 = box12.offset(d15, 0.0, 0.0);
             double d16 = d2;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box15 : list2) {
                d16 = box15.calculateZOffset(box12, d16);
             }
 
@@ -2573,7 +2545,7 @@ public class PlayerUtil implements MC {
                box = box12;
             }
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box16 : list2) {
                d5 = box16.calculateYOffset(box, d5);
             }
 
@@ -2592,10 +2564,6 @@ public class PlayerUtil implements MC {
          isCollidedHorizontally = d != d4 || d2 != d6;
          isCollidedVertically = d7 != d5;
          onGround = isCollidedVertically && d7 < 0.0;
-         if (!isCollidedHorizontally && !isCollidedVertically) {
-            boolean flag2 = false;
-         } else {
-         }
 
          int n2 = MathHelper.floor_double(newPosX);
          int n3 = MathHelper.floor_double(newPosY - 0.20000000298023224);
@@ -2807,23 +2775,23 @@ public class PlayerUtil implements MC {
             }
          }
 
-         List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(player, box.addCoord(d5, d4, d7));
+         List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(player, box.addCoord(d5, d4, d7));
          AxisAlignedBB box2 = box;
 
-         for (AxisAlignedBB box3 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box3 : list2) {
             d6 = box3.calculateYOffset(box, d6);
          }
 
          box = box.offset(0.0, d6, 0.0);
          boolean flag2 = onGround || d4 != d6 && d4 < 0.0;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box4 : list2) {
             d5 = box4.calculateXOffset(box, d5);
          }
 
          box = box.offset(d5, 0.0, 0.0);
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box5 : list2) {
             d7 = box5.calculateZOffset(box, d7);
          }
 
@@ -2835,25 +2803,25 @@ public class PlayerUtil implements MC {
             double d13 = d7;
             AxisAlignedBB box6 = box;
             d6 = (double)event4.getStepHeight();
-            List list3 = mc.theWorld.getCollidingBoundingBoxesCapped(player, box2.addCoord(d8, d6, d9));
+            List<AxisAlignedBB> list3 = mc.theWorld.getCollidingBoundingBoxesCapped(player, box2.addCoord(d8, d6, d9));
             AxisAlignedBB box7 = box2.addCoord(d8, 0.0, d9);
             double d14 = d6;
 
-            for (AxisAlignedBB box8 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box8 : list3) {
                d14 = box8.calculateYOffset(box7, d14);
             }
 
             AxisAlignedBB box9 = box2.offset(0.0, d14, 0.0);
             double d15 = d8;
 
-            for (AxisAlignedBB box10 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box10 : list3) {
                d15 = box10.calculateXOffset(box9, d15);
             }
 
             box9 = box9.offset(d15, 0.0, 0.0);
             double d16 = d9;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box11 : list3) {
                d16 = box11.calculateZOffset(box9, d16);
             }
 
@@ -2861,21 +2829,21 @@ public class PlayerUtil implements MC {
             AxisAlignedBB box12 = box2;
             double d17 = d6;
 
-            for (AxisAlignedBB box13 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box13 : list3) {
                d17 = box13.calculateYOffset(box12, d17);
             }
 
             box12 = box12.offset(0.0, d17, 0.0);
             double d18 = d8;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box14 : list3) {
                d18 = box14.calculateXOffset(box12, d18);
             }
 
             box12 = box12.offset(d18, 0.0, 0.0);
             double d19 = d9;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box15 : list3) {
                d19 = box15.calculateZOffset(box12, d19);
             }
 
@@ -2892,7 +2860,7 @@ public class PlayerUtil implements MC {
                box = box12;
             }
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box16 : list3) {
                d6 = box16.calculateYOffset(box, d6);
             }
 
@@ -2911,10 +2879,6 @@ public class PlayerUtil implements MC {
          isCollidedHorizontally = d8 != d5 || d9 != d7;
          isCollidedVertically = d4 != d6;
          onGround = isCollidedVertically && d4 < 0.0;
-         if (!isCollidedHorizontally && !isCollidedVertically) {
-            boolean flag3 = false;
-         } else {
-         }
 
          int n2 = MathHelper.floor_double(d);
          int n3 = MathHelper.floor_double(d2 - 0.20000000298023224);
@@ -2983,22 +2947,25 @@ public class PlayerUtil implements MC {
    public static float getPlayerHealthByMode(StringValue booleansSetting, EntityPlayer player) {
       if (mc.theWorld == null) {
          return 0.0F;
-      } else if (booleansSetting.getSelectedValue().equals("Entity")) {
-         return player.getCurrentHealth();
-      } else {
-         Scoreboard scoreboard = mc.theWorld.getScoreboard();
-         if (scoreboard == null) {
-            return 0.0F;
-         } else if (booleansSetting.getSelectedValue().equals("TabList")) {
-            ScoreObjective objectiveInDisplaySlot = scoreboard.getObjectiveInDisplaySlot(0);
-            return objectiveInDisplaySlot == null ? 0.0F : (float)scoreboard.getValueFromObjective(player.getGameProfile().getName(), objectiveInDisplaySlot).getScorePoints();
-         } else {
-            ScoreObjective objectiveInDisplaySlot2 = scoreboard.getObjectiveInDisplaySlot(2);
-            return objectiveInDisplaySlot2 == null ? 0.0F : (float)scoreboard.getValueFromObjective(player.getGameProfile().getName(), objectiveInDisplaySlot2).getScorePoints();
-         }
       }
-   }
 
+      if (booleansSetting.getSelectedValue().equals("Entity")) {
+         return player.getCurrentHealth();
+      }
+
+      Scoreboard scoreboard = mc.theWorld.getScoreboard();
+      if (scoreboard == null) {
+         return 0.0F;
+      }
+
+      if (booleansSetting.getSelectedValue().equals("TabList")) {
+         ScoreObjective objectiveInDisplaySlot = scoreboard.getObjectiveInDisplaySlot(0);
+         return objectiveInDisplaySlot == null ? 0.0F : (float)scoreboard.getValueFromObjective(player.getGameProfile().getName(), objectiveInDisplaySlot).getScorePoints();
+      }
+
+      ScoreObjective objectiveInDisplaySlot2 = scoreboard.getObjectiveInDisplaySlot(2);
+      return objectiveInDisplaySlot2 == null ? 0.0F : (float)scoreboard.getValueFromObjective(player.getGameProfile().getName(), objectiveInDisplaySlot2).getScorePoints();
+   }
 
    public static void restorePlayerState(double[] doubles) {
       mc.thePlayer.setPosition(doubles[0], doubles[1], doubles[2]);
@@ -3156,23 +3123,23 @@ public class PlayerUtil implements MC {
             : d3;
          double d6 = d2;
          double d7 = d5;
-         List list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box.addCoord(d, d5, d2));
+         List<AxisAlignedBB> list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box.addCoord(d, d5, d2));
          AxisAlignedBB box2 = box;
 
-         for (AxisAlignedBB box3 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box3 : list) {
             d5 = box3.calculateYOffset(box, d5);
          }
 
          box = box.offset(0.0, d5, 0.0);
          boolean flag2 = isLikelyOnGround || d7 != d5 && d7 < 0.0;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box4 : list) {
             d4 = box4.calculateXOffset(box, d4);
          }
 
          box = box.offset(d4, 0.0, 0.0);
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box5 : list) {
             d6 = box5.calculateZOffset(box, d6);
          }
 
@@ -3183,25 +3150,25 @@ public class PlayerUtil implements MC {
             double d10 = d6;
             AxisAlignedBB box6 = box;
             d5 = (double)entity.stepHeight;
-            List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d, d5, d2));
+            List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d, d5, d2));
             AxisAlignedBB box7 = box2.addCoord(d, 0.0, d2);
             double d11 = d5;
 
-            for (AxisAlignedBB box8 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box8 : list2) {
                d11 = box8.calculateYOffset(box7, d11);
             }
 
             AxisAlignedBB box9 = box2.offset(0.0, d11, 0.0);
             double d12 = d;
 
-            for (AxisAlignedBB box10 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box10 : list2) {
                d12 = box10.calculateXOffset(box9, d12);
             }
 
             box9 = box9.offset(d12, 0.0, 0.0);
             double d13 = d2;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box11 : list2) {
                d13 = box11.calculateZOffset(box9, d13);
             }
 
@@ -3209,21 +3176,21 @@ public class PlayerUtil implements MC {
             AxisAlignedBB box12 = box2;
             double d14 = d5;
 
-            for (AxisAlignedBB box13 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box13 : list2) {
                d14 = box13.calculateYOffset(box12, d14);
             }
 
             box12 = box12.offset(0.0, d14, 0.0);
             double d15 = d;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box14 : list2) {
                d15 = box14.calculateXOffset(box12, d15);
             }
 
             box12 = box12.offset(d15, 0.0, 0.0);
             double d16 = d2;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box15 : list2) {
                d16 = box15.calculateZOffset(box12, d16);
             }
 
@@ -3240,7 +3207,7 @@ public class PlayerUtil implements MC {
                box = box12;
             }
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box16 : list2) {
                d5 = box16.calculateYOffset(box, d5);
             }
 
@@ -3259,10 +3226,6 @@ public class PlayerUtil implements MC {
          isCollidedHorizontally = d != d4 || d2 != d6;
          isCollidedVertically = d7 != d5;
          isLikelyOnGround = isCollidedVertically && d7 < 0.0;
-         if (!isCollidedHorizontally && !isCollidedVertically) {
-            boolean flag3 = false;
-         } else {
-         }
 
          int n2 = MathHelper.floor_double(realPosX);
          int n3 = MathHelper.floor_double(realPosY - 0.20000000298023224);
@@ -3484,23 +3447,23 @@ public class PlayerUtil implements MC {
             }
          }
 
-         List list3 = mc.theWorld.getCollidingBoundingBoxesCapped(player, box.addCoord(d, yCoord2, d3));
+         List<AxisAlignedBB> list3 = mc.theWorld.getCollidingBoundingBoxesCapped(player, box.addCoord(d, yCoord2, d3));
          AxisAlignedBB box2 = box;
 
-         for (AxisAlignedBB box3 : (Iterable<AxisAlignedBB>)(list3)) {
+         for (AxisAlignedBB box3 : list3) {
             d2 = box3.calculateYOffset(box, d2);
          }
 
          box = box.offset(0.0, d2, 0.0);
          boolean flag4 = onGround || yCoord2 != d2 && yCoord2 < 0.0;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list3)) {
+         for (AxisAlignedBB box4 : list3) {
             d = box4.calculateXOffset(box, d);
          }
 
          box = box.offset(d, 0.0, 0.0);
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list3)) {
+         for (AxisAlignedBB box5 : list3) {
             d3 = box5.calculateZOffset(box, d3);
          }
 
@@ -3512,25 +3475,25 @@ public class PlayerUtil implements MC {
             double d9 = d3;
             AxisAlignedBB box6 = box;
             d2 = (double)event2.getStepHeight();
-            List list4 = mc.theWorld.getCollidingBoundingBoxesCapped(player, box2.addCoord(d4, d2, d5));
+            List<AxisAlignedBB> list4 = mc.theWorld.getCollidingBoundingBoxesCapped(player, box2.addCoord(d4, d2, d5));
             AxisAlignedBB box7 = box2.addCoord(d4, 0.0, d5);
             double d10 = d2;
 
-            for (AxisAlignedBB box8 : (Iterable<AxisAlignedBB>)(list4)) {
+            for (AxisAlignedBB box8 : list4) {
                d10 = box8.calculateYOffset(box7, d10);
             }
 
             AxisAlignedBB box9 = box2.offset(0.0, d10, 0.0);
             double d11 = d4;
 
-            for (AxisAlignedBB box10 : (Iterable<AxisAlignedBB>)(list4)) {
+            for (AxisAlignedBB box10 : list4) {
                d11 = box10.calculateXOffset(box9, d11);
             }
 
             box9 = box9.offset(d11, 0.0, 0.0);
             double d12 = d5;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list4)) {
+            for (AxisAlignedBB box11 : list4) {
                d12 = box11.calculateZOffset(box9, d12);
             }
 
@@ -3538,21 +3501,21 @@ public class PlayerUtil implements MC {
             AxisAlignedBB box12 = box2;
             double d13 = d2;
 
-            for (AxisAlignedBB box13 : (Iterable<AxisAlignedBB>)(list4)) {
+            for (AxisAlignedBB box13 : list4) {
                d13 = box13.calculateYOffset(box12, d13);
             }
 
             box12 = box12.offset(0.0, d13, 0.0);
             double d14 = d4;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list4)) {
+            for (AxisAlignedBB box14 : list4) {
                d14 = box14.calculateXOffset(box12, d14);
             }
 
             box12 = box12.offset(d14, 0.0, 0.0);
             double d15 = d5;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list4)) {
+            for (AxisAlignedBB box15 : list4) {
                d15 = box15.calculateZOffset(box12, d15);
             }
 
@@ -3569,7 +3532,7 @@ public class PlayerUtil implements MC {
                box = box12;
             }
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list4)) {
+            for (AxisAlignedBB box16 : list4) {
                d2 = box16.calculateYOffset(box, d2);
             }
 
@@ -3588,10 +3551,6 @@ public class PlayerUtil implements MC {
          isCollidedHorizontally = d4 != d || d5 != d3;
          isCollidedVertically = yCoord2 != d2;
          onGround = isCollidedVertically && yCoord2 < 0.0;
-         if (!isCollidedHorizontally && !isCollidedVertically) {
-            boolean flag5 = false;
-         } else {
-         }
 
          int n2 = MathHelper.floor_double(xCoord);
          int n3 = MathHelper.floor_double(yCoord - 0.20000000298023224);
@@ -3820,23 +3779,23 @@ public class PlayerUtil implements MC {
             }
          }
 
-         List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(player, box.addCoord(d, yCoord2, d3));
+         List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(player, box.addCoord(d, yCoord2, d3));
          AxisAlignedBB box2 = box;
 
-         for (AxisAlignedBB box3 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box3 : list2) {
             d2 = box3.calculateYOffset(box, d2);
          }
 
          box = box.offset(0.0, d2, 0.0);
          boolean flag4 = onGround || yCoord2 != d2 && yCoord2 < 0.0;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box4 : list2) {
             d = box4.calculateXOffset(box, d);
          }
 
          box = box.offset(d, 0.0, 0.0);
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box5 : list2) {
             d3 = box5.calculateZOffset(box, d3);
          }
 
@@ -3848,25 +3807,25 @@ public class PlayerUtil implements MC {
             double d9 = d3;
             AxisAlignedBB box6 = box;
             d2 = (double)event2.getStepHeight();
-            List list3 = mc.theWorld.getCollidingBoundingBoxesCapped(player, box2.addCoord(d4, d2, d5));
+            List<AxisAlignedBB> list3 = mc.theWorld.getCollidingBoundingBoxesCapped(player, box2.addCoord(d4, d2, d5));
             AxisAlignedBB box7 = box2.addCoord(d4, 0.0, d5);
             double d10 = d2;
 
-            for (AxisAlignedBB box8 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box8 : list3) {
                d10 = box8.calculateYOffset(box7, d10);
             }
 
             AxisAlignedBB box9 = box2.offset(0.0, d10, 0.0);
             double d11 = d4;
 
-            for (AxisAlignedBB box10 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box10 : list3) {
                d11 = box10.calculateXOffset(box9, d11);
             }
 
             box9 = box9.offset(d11, 0.0, 0.0);
             double d12 = d5;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box11 : list3) {
                d12 = box11.calculateZOffset(box9, d12);
             }
 
@@ -3874,21 +3833,21 @@ public class PlayerUtil implements MC {
             AxisAlignedBB box12 = box2;
             double d13 = d2;
 
-            for (AxisAlignedBB box13 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box13 : list3) {
                d13 = box13.calculateYOffset(box12, d13);
             }
 
             box12 = box12.offset(0.0, d13, 0.0);
             double d14 = d4;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box14 : list3) {
                d14 = box14.calculateXOffset(box12, d14);
             }
 
             box12 = box12.offset(d14, 0.0, 0.0);
             double d15 = d5;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box15 : list3) {
                d15 = box15.calculateZOffset(box12, d15);
             }
 
@@ -3905,7 +3864,7 @@ public class PlayerUtil implements MC {
                box = box12;
             }
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box16 : list3) {
                d2 = box16.calculateYOffset(box, d2);
             }
 
@@ -3924,10 +3883,6 @@ public class PlayerUtil implements MC {
          isCollidedHorizontally = d4 != d || d5 != d3;
          isCollidedVertically = yCoord2 != d2;
          onGround = isCollidedVertically && yCoord2 < 0.0;
-         if (!isCollidedHorizontally && !isCollidedVertically) {
-            boolean flag5 = false;
-         } else {
-         }
 
          int n2 = MathHelper.floor_double(xCoord);
          int n3 = MathHelper.floor_double(yCoord - 0.20000000298023224);
@@ -3991,5 +3946,4 @@ public class PlayerUtil implements MC {
 
       return new double[]{xCoord, yCoord, zCoord, prevPosX, prevPosY, prevPosZ, xCoord2, yCoord2, zCoord2, onGround ? 1.0 : 0.0, isCollidedHorizontally ? 1.0 : 0.0, (double)fallDistance};
    }
-
 }

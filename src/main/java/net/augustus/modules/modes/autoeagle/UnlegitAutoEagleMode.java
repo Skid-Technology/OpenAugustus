@@ -36,7 +36,7 @@ public class UnlegitAutoEagleMode extends AutoEagleMode implements MoveInputList
    private int pitchMouseDelta;
 
    public UnlegitAutoEagleMode(AutoEagle autoEagle, SettingGroup doubleValue) {
-       super(autoEagle, doubleValue, "UnLegit");
+      super(autoEagle, doubleValue, "UnLegit");
       BooleanValue booleanValue = new BooleanValue(this.parentModule, "SilentRotation", true, this.modeSetting);
       this.silentRotation = (BooleanValue)booleanValue.withVisibility(() -> this.isSelected());
       booleanValue = new BooleanValue(this.parentModule, "Intave", false, this.modeSetting);
@@ -77,7 +77,7 @@ public class UnlegitAutoEagleMode extends AutoEagleMode implements MoveInputList
       this.targetBlockRayHit = null;
       if (this.isSneakingInput && ((AutoEagle)this.parentModule).isPitchAboveMinimum()) {
          float rotationYaw = mc.thePlayer.rotationYaw;
-         ArrayList list = new ArrayList();
+         ArrayList<ScaffoldRaycastResult> list = new ArrayList<>();
          float f = 0.0F;
 
          for (float i = 72.0F; i < (float)(this.intave.getValue() ? 85 : 90); i += 0.05F) {
@@ -98,9 +98,9 @@ public class UnlegitAutoEagleMode extends AutoEagleMode implements MoveInputList
          }
 
          if (!list.isEmpty()) {
-            ScaffoldRaycastResult scaffoldRaycastResult = (ScaffoldRaycastResult)list.get(0);
+            ScaffoldRaycastResult scaffoldRaycastResult = list.get(0);
             if (this.intave.getValue()) {
-               for (ScaffoldRaycastResult scaffoldRaycastResult2 : (Iterable<ScaffoldRaycastResult>)(list)) {
+               for (ScaffoldRaycastResult scaffoldRaycastResult2 : list) {
                   if (scaffoldRaycastResult2 == null || scaffoldRaycastResult2.pitch < scaffoldRaycastResult.pitch) {
                      scaffoldRaycastResult = scaffoldRaycastResult2;
                   }
@@ -112,7 +112,7 @@ public class UnlegitAutoEagleMode extends AutoEagleMode implements MoveInputList
                   list.sort(Comparator.comparingDouble(obj2 -> (double)Math.abs(((ScaffoldRaycastResult)obj2).pitch - ClientManagers.rotationController.getPreviousRotation().pitch)));
                }
 
-               scaffoldRaycastResult = (ScaffoldRaycastResult)list.get(0);
+               scaffoldRaycastResult = list.get(0);
             }
 
             Module parentModule2 = this.parentModule;
@@ -182,9 +182,9 @@ public class UnlegitAutoEagleMode extends AutoEagleMode implements MoveInputList
       if (hit != null && hit.getBlockPos() != null && hit.hitVec != null) {
          double d = hit.hitVec.yCoord % 1.0;
          return Math.abs(0.5 - d);
-      } else {
-         return 100.0;
       }
+
+      return 100.0;
    }
 
    public static BiFunction factory() {
@@ -194,5 +194,4 @@ public class UnlegitAutoEagleMode extends AutoEagleMode implements MoveInputList
    private double evaluateRaycastCandidate(float f, ScaffoldRaycastResult scaffoldRaycastResult) {
       return this.computeHitCenterOffset(scaffoldRaycastResult, f);
    }
-
 }

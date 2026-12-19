@@ -15,7 +15,6 @@ public class BruteForceCommand extends Command {
 
    @Override
    public void commandAction(String[] args, String rawMessage) {
-
       try {
          new RotationParamBruteforcer();
       } catch (IOException e) {

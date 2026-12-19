@@ -12,7 +12,6 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 
 public class PolarBlockVelocityMode extends VelocityMode implements PacketListener {
-
    public PolarBlockVelocityMode(Velocity velocity, SettingGroup doubleValue) {
       super(velocity, doubleValue, "PolarBlock");
    }
@@ -51,5 +50,4 @@ public class PolarBlockVelocityMode extends VelocityMode implements PacketListen
          }
       }
    }
-
 }

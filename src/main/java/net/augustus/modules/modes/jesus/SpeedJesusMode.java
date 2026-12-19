@@ -12,7 +12,7 @@ public class SpeedJesusMode extends AbstractJesusMode implements TickListener {
    private final BooleanValue speedModifyMotionY;
 
    public SpeedJesusMode(Jesus jesus, SettingGroup doubleValue) {
-       super(jesus, doubleValue, "Speed");
+      super(jesus, doubleValue, "Speed");
       this.speedSpeed = new DoubleValue(this.parentModule, "SpeedSpeed", 1.0, 0.0, 20.0, 2, this.modeSetting).named("Speed").visibleWhen(() -> this.isSelected());
       this.speedModifyMotionY = (BooleanValue)((BooleanValue)new BooleanValue(this.parentModule, "SpeedModifyMotionY", true, this.modeSetting).withDisplayName("ModifyMotionY")).withVisibility(() -> this.isSelected());
    }
@@ -42,5 +42,4 @@ public class SpeedJesusMode extends AbstractJesusMode implements TickListener {
          }
       }
    }
-
 }

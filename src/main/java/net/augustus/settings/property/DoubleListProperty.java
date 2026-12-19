@@ -7,13 +7,12 @@ import java.util.List;
 import net.augustus.modules.FeatureBase;
 
 public class DoubleListProperty extends AbstractConfigProperty {
-
    public DoubleListProperty(FeatureBase featureBase2, String str, List list, List list2) {
-       super(featureBase2, str, list, list2);
+      super(featureBase2, str, list, list2);
    }
 
    public DoubleListProperty(FeatureBase featureBase2, String str, List list) {
-       super(featureBase2, str, list);
+      super(featureBase2, str, list);
    }
 
    public void deserialize(ConfigSerializerProvider configSerializerProvider, JsonObject json, boolean flag, UnaryFunction unaryFunction) {

@@ -1,6 +1,5 @@
 package net.augustus.render.cape;
 
-
 import net.augustus.render.waveycape.CapeQuaternion;
 import net.augustus.render.waveycape.CapeVector4f;
 public final class CapeVector3f {

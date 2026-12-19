@@ -7,7 +7,6 @@ import net.augustus.modules.fun.Spammer;
 import net.augustus.settings.SettingGroup;
 
 public class RandomAlphanumericSpammerMode extends SpammerRandomMode {
-
    public RandomAlphanumericSpammerMode(Spammer spammer, SettingGroup doubleValue) {
       super(spammer, doubleValue, "RandomAlphanumeric");
    }
@@ -42,5 +41,4 @@ public class RandomAlphanumericSpammerMode extends SpammerRandomMode {
    public static BiFunction factory() {
       return (obj, obj2) -> new RandomAlphanumericSpammerMode((Spammer)obj, (SettingGroup)obj2);
    }
-
 }

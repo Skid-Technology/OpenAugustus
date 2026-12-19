@@ -6,7 +6,6 @@ import net.augustus.utils.ChatUtil;
 import net.augustus.modules.misc.RotationRenderer;
 
 public class RotationRendererSetTickCommand extends Command {
-
    public void commandAction(String[] args, String rawMessage) {
       if (args.length < 2) {
          ChatUtil.sendChat(".rrsettick [tick]");
@@ -38,5 +37,4 @@ public class RotationRendererSetTickCommand extends Command {
    public RotationRendererSetTickCommand(int n, short s, short s2) {
       super(".rrsettick");
    }
-
 }

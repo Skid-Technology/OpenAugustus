@@ -117,5 +117,4 @@ public enum TargetFilterPreset {
          return (Boolean)obj2 && EntityTypeUtil.isVillager((Entity)obj);
       });
    }
-
 }

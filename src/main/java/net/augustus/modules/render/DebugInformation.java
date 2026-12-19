@@ -50,7 +50,7 @@ public class DebugInformation extends Module implements RenderListener, PacketLi
    public float blocksPerSecond;
 
    public DebugInformation() {
-       super("DebugInformation", "DebugInformation", new Color(235, 122, 52), Categorys.RENDER);
+      super("DebugInformation", "DebugInformation", new Color(235, 122, 52), Categorys.RENDER);
       this.debugInformation = new MultiOptionSetting(this, "Debug information", DebugInfoElementOption.values());
       this.scale = new DoubleValue(this, "Scale", 2.0, 0.5, 4.0, 2);
       this.posX = new DoubleValue(this, "PosX", 0.0, 0.0, 100.0, 2);
@@ -143,15 +143,13 @@ public class DebugInformation extends Module implements RenderListener, PacketLi
    private void renderDebugLines() {
       java.util.ArrayList list = new java.util.ArrayList();
       if (DebugInfoElementOption.isOptionSelected(DebugInfoElementOption.FPS)) {
-         String str = "FPS";
-         list.add(new TuplePair(this.formatLabelWithWidth(str), Minecraft.getDebugFPS()));
+         list.add(new TuplePair(this.formatLabelWithWidth("FPS"), Minecraft.getDebugFPS()));
       }
 
       if (DebugInfoElementOption.isOptionSelected(DebugInfoElementOption.PING)) {
-         String str2 = "Ping";
          list.add(
             new TuplePair(
-               this.formatLabelWithWidth(str2),
+               this.formatLabelWithWidth("Ping"),
                ClientManagers.moduleManager.hotbar.otherPingCalculation.getValue()
                   ? ServerPingUtil.getPing()
                   : (
@@ -164,15 +162,13 @@ public class DebugInformation extends Module implements RenderListener, PacketLi
       }
 
       if (DebugInfoElementOption.isOptionSelected(DebugInfoElementOption.CPS)) {
-         String str3 = "CPS";
-         list.add(new TuplePair(this.formatLabelWithWidth(str3), this.cps));
+         list.add(new TuplePair(this.formatLabelWithWidth("CPS"), this.cps));
       }
 
       if (DebugInfoElementOption.isOptionSelected(DebugInfoElementOption.POS_X)) {
-         String str4 = "X";
          list.add(
             new TuplePair(
-               this.formatLabelWithWidth(str4),
+               this.formatLabelWithWidth("X"),
                ClientManagers.moduleManager.protector.isToggled()
                   ? MathHelper.floor_double(mc.thePlayer.posX) + ClientManagers.moduleManager.protector.getRandomXOffset()
                   : MathHelper.floor_double(mc.thePlayer.posX)
@@ -181,15 +177,13 @@ public class DebugInformation extends Module implements RenderListener, PacketLi
       }
 
       if (DebugInfoElementOption.isOptionSelected(DebugInfoElementOption.POS_Y)) {
-         String str5 = "Y";
-         list.add(new TuplePair(this.formatLabelWithWidth(str5), MathHelper.floor_double(mc.thePlayer.posY)));
+         list.add(new TuplePair(this.formatLabelWithWidth("Y"), MathHelper.floor_double(mc.thePlayer.posY)));
       }
 
       if (DebugInfoElementOption.isOptionSelected(DebugInfoElementOption.POS_Z)) {
-         String str6 = "Z";
          list.add(
             new TuplePair(
-               this.formatLabelWithWidth(str6),
+               this.formatLabelWithWidth("Z"),
                ClientManagers.moduleManager.protector.isToggled()
                   ? MathHelper.floor_double(mc.thePlayer.posZ) + ClientManagers.moduleManager.protector.getRandomZOffset()
                   : MathHelper.floor_double(mc.thePlayer.posZ)
@@ -198,43 +192,36 @@ public class DebugInformation extends Module implements RenderListener, PacketLi
       }
 
       if (DebugInfoElementOption.isOptionSelected(DebugInfoElementOption.BPS)) {
-         String str7 = "BPS";
-         list.add(new TuplePair(this.formatLabelWithWidth(str7), this.blocksPerSecond));
+         list.add(new TuplePair(this.formatLabelWithWidth("BPS"), this.blocksPerSecond));
       }
 
       ChannelHandler channelHandler = mc.getNetHandler().getNetworkManager().channel.pipeline().get(NetworkStatsTrafficHandler.class);
       if (channelHandler instanceof NetworkStatsTrafficHandler) {
          NetworkStatsTrafficHandler handler = (NetworkStatsTrafficHandler)channelHandler;
          if (DebugInfoElementOption.isOptionSelected(DebugInfoElementOption.RX)) {
-            String str8 = "RX";
-            list.add(new TuplePair(this.formatLabelWithWidth(str8), Math.round(handler.getIncomingPacketsPerSecond()) + "/s"));
+            list.add(new TuplePair(this.formatLabelWithWidth("RX"), Math.round(handler.getIncomingPacketsPerSecond()) + "/s"));
          }
 
          if (DebugInfoElementOption.isOptionSelected(DebugInfoElementOption.TX)) {
-            String str9 = "TX";
-            list.add(new TuplePair(this.formatLabelWithWidth(str9), Math.round(handler.getOutgoingPacketsPerSecond()) + "/s"));
+            list.add(new TuplePair(this.formatLabelWithWidth("TX"), Math.round(handler.getOutgoingPacketsPerSecond()) + "/s"));
          }
 
          if (DebugInfoElementOption.isOptionSelected(DebugInfoElementOption.DOWNLOAD)) {
-            String str10 = "Download";
-            list.add(new TuplePair(this.formatLabelWithWidth(str10), ByteSizeFormatter.formatBytes(handler.getReadBytesPerSecond()) + "/s"));
+            list.add(new TuplePair(this.formatLabelWithWidth("Download"), ByteSizeFormatter.formatBytes(handler.getReadBytesPerSecond()) + "/s"));
          }
 
          if (DebugInfoElementOption.isOptionSelected(DebugInfoElementOption.UPLOAD)) {
-            String str11 = "Upload";
-            list.add(new TuplePair(this.formatLabelWithWidth(str11), ByteSizeFormatter.formatBytes(handler.getWriteBytesPerSecond()) + "/s"));
+            list.add(new TuplePair(this.formatLabelWithWidth("Upload"), ByteSizeFormatter.formatBytes(handler.getWriteBytesPerSecond()) + "/s"));
          }
       }
 
       Date date = null;
       if (DebugInfoElementOption.isOptionSelected(DebugInfoElementOption.DATE)) {
-         String str12 = "Date";
-         list.add(new TuplePair(this.formatLabelWithWidth(str12), DateFormat.getDateInstance(2).format(date = new Date())));
+         list.add(new TuplePair(this.formatLabelWithWidth("Date"), DateFormat.getDateInstance(2).format(date = new Date())));
       }
 
       if (DebugInfoElementOption.isOptionSelected(DebugInfoElementOption.TIME)) {
-         String str13 = "Time";
-         list.add(new TuplePair(this.formatLabelWithWidth(str13), DateFormat.getTimeInstance(3).format(date == null ? new Date() : date)));
+         list.add(new TuplePair(this.formatLabelWithWidth("Time"), DateFormat.getTimeInstance(3).format(date == null ? new Date() : date)));
       }
 
       for (int i = 0; i < list.size(); i++) {
@@ -261,5 +248,4 @@ public class DebugInformation extends Module implements RenderListener, PacketLi
          mc.fontRendererObj.drawString(str, n, n2, n3);
       }
    }
-
 }

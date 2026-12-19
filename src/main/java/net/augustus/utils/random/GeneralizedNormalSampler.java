@@ -19,7 +19,7 @@ public class GeneralizedNormalSampler {
    }
 
    public GeneralizedNormalSampler() {
-       super();
+      super();
       this.randomGenerator = new SecureRandomGeneratorAdapter();
       this.stdDev = 1.0;
       this.setBeta(1.0);
@@ -29,8 +29,7 @@ public class GeneralizedNormalSampler {
       if (this.beta != d) {
          this.beta = d;
          double d2 = 1.0 / d;
-         double d3 = 1.0;
-         this.gammaDistribution = new GammaDistribution(this.randomGenerator, d2, d3);
+         this.gammaDistribution = new GammaDistribution(this.randomGenerator, d2, 1.0);
          this.alpha = computeAlpha(this.stdDev, d);
       }
    }

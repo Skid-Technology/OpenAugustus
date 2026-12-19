@@ -9,7 +9,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.MathHelper;
 
 public interface WaveyCapeHolder {
-
    default void simulate(EntityPlayer player) {
       StickSimulation simulation = this.getSimulation();
       WaveyCapeConfig capeConfig = this.getCapeConfig();
@@ -20,7 +19,7 @@ public interface WaveyCapeHolder {
          float f = player.prevRenderYawOffset + player.renderYawOffset - player.prevRenderYawOffset;
          double d3 = Math.sin((double)(f * 0.017453292F));
          double d4 = -Math.cos((double)(f * 0.017453292F));
-         float heightMultiplier = (float)capeConfig.heightMultiplier;
+         float heightMultiplier = capeConfig.heightMultiplier;
          double d5 = MathHelper.clamp_double((double)((StickPoint)simulation.points.get(0)).position.y - player.posY * (double)heightMultiplier, 0.0, 1.0);
          CapeVector2f position2 = ((StickPoint)simulation.points.get(0)).position;
          position2.x = (float)((double)position2.x + d * d3 + d2 * d4 + d5);

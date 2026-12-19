@@ -19,7 +19,7 @@ public class BoxTargetEspMode extends AbstractColoredTargetEspMode {
    private final DoubleValue boxAdjustYPos;
 
    public BoxTargetEspMode(TargetESP targetESP, SettingGroup doubleValue) {
-       super(targetESP, doubleValue, "Box");
+      super(targetESP, doubleValue, "Box");
       this.boxLineWidth = new DoubleValue(this.parentModule, "BoxLineWidth", 0.0, 0.0, 12.0, 0, this.modeSetting).named("LineWidth").visibleWhen(() -> this.isSelected());
       this.boxAdjustWidth = new DoubleValue(this.parentModule, "BoxAdjustWidth", -0.1, -1.0, 1.0, 2, this.modeSetting).named("AdjustWidth").visibleWhen(() -> this.isSelected());
       this.boxHeight = new DoubleValue(this.parentModule, "BoxHeight", 0.08, 0.0, 0.5, 2, this.modeSetting).named("Height").visibleWhen(() -> this.isSelected());
@@ -57,5 +57,4 @@ public class BoxTargetEspMode extends AbstractColoredTargetEspMode {
          RenderUtil.drawRotatedEntityBoxOutline(entity, f, f2 + entity.height + (float)this.boxAdjustYPos.getValue(), f3, (double)entity.width + this.boxAdjustWidth.getValue(), this.boxHeight.getValue());
       }
    }
-
 }

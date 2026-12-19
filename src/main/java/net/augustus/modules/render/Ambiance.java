@@ -35,27 +35,18 @@ public class Ambiance extends Module implements PacketListener, WorldColorListen
    private float savedThunderStrength;
 
    public Ambiance() {
-       super("Ambiance", "Ambiente", new Color(224, 93, 40), Categorys.RENDER);
+      super("Ambiance", "Ambiente", new Color(224, 93, 40), Categorys.RENDER);
       this.time = new DoubleValue(this, "Time", 1900.0, 0.0, 24000.0, 0);
       this.timeSpeed = new DoubleValue(this, "TimeSpeed", 0.0, 0.0, 100.0, 1);
       this.rain = new DoubleValue(this, "Rain", 0.0, 0.0, 1.0, 2);
       this.snow = new BooleanValue(this, "Snow", false);
       this.thunder = new DoubleValue(this, "Thunder", 0.0, 0.0, 1.0, 2);
       this.customWorldColor = (BooleanValue)new BooleanValue(this, "CustomWorldColor", false).withChangeListener(() -> this.warnIfFullBrightGammaActive());
-      ColorSetting colorSetting = new ColorSetting(this, "WorldColor", Augustus.getInstance().getClientColor());
-      BooleanValue customWorldColor2 = this.customWorldColor;
-      BooleanValue booleanValue2 = customWorldColor2;
-      this.worldColor = (ColorSetting)colorSetting.withVisibility(() -> booleanValue2.getValue());
+      this.worldColor = (ColorSetting)new ColorSetting(this, "WorldColor", Augustus.getInstance().getClientColor()).withVisibility(this.customWorldColor::getValue);
       this.customFogColor = new BooleanValue(this, "CustomFogColor", false);
-      ColorSetting colorSetting2 = new ColorSetting(this, "FogColor", Augustus.getInstance().getClientColor());
-      customWorldColor2 = this.customFogColor;
-      BooleanValue booleanValue3 = customWorldColor2;
-      this.fogColor = (ColorSetting)colorSetting2.withVisibility(() -> booleanValue3.getValue());
+      this.fogColor = (ColorSetting)new ColorSetting(this, "FogColor", Augustus.getInstance().getClientColor()).withVisibility(this.customFogColor::getValue);
       this.customFogDistance = new BooleanValue(this, "CustomFogDistance", false);
-      DoubleValue fogDistanceSetting = new DoubleValue(this, "FogDistance", 192.0, 0.0, 1000.0, 0);
-      customWorldColor2 = this.customFogDistance;
-      BooleanValue booleanValue4 = customWorldColor2;
-      this.fogDistance = fogDistanceSetting.visibleWhen(() -> booleanValue4.getValue());
+      this.fogDistance = new DoubleValue(this, "FogDistance", 192.0, 0.0, 1000.0, 0).visibleWhen(this.customFogDistance::getValue);
       this.savedRainStrength = 0.0F;
       this.savedThunderStrength = 0.0F;
    }
@@ -126,5 +117,4 @@ public class Ambiance extends Module implements PacketListener, WorldColorListen
          this.sendChatMessage("Disable gamma mode in FullBright module");
       }
    }
-
 }

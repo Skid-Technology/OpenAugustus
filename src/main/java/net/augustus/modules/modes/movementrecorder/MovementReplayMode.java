@@ -64,7 +64,7 @@ public class MovementReplayMode extends AbstractMovementRecorderMode implements 
    private boolean defaultTimerApplied;
 
    public MovementReplayMode(MovementRecorder movementRecorder, SettingGroup doubleValue) {
-       super(movementRecorder, doubleValue, "Replay");
+      super(movementRecorder, doubleValue, "Replay");
       this.recordings = (StringValue)((StringValue)new StringValue(this.parentModule, "Recordings", "", new String[0], this.modeSetting).withVisibility(() -> this.isSelected())).markVisualOnly();
       this.startDelay = (DoubleValue)new DoubleValue(this.parentModule, "StartDelay", 3000.0, 0.0, 10000.0, 0, this.modeSetting).visibleWhen(() -> this.isSelected()).markVisualOnly();
       this.autoDetect = (BooleanValue)((BooleanValue)new BooleanValue(this.parentModule, "AutoDetect", true, this.modeSetting).withVisibility(() -> this.isSelected())).markVisualOnly();
@@ -281,31 +281,31 @@ public class MovementReplayMode extends AbstractMovementRecorderMode implements 
       JsonObject json = ClientFileUtil.readJsonObject(file.getParentFile().getAbsolutePath(), file.getName(), (Runnable)null);
       if (json == null) {
          return null;
-      } else {
-         JsonListPropertyCodec booleanListCodec = JsonCodecRegistryHolder.GSON_SERIALIZER_PROVIDER.getBooleanListCodec();
-         ArrayList list = new ArrayList();
-         List list2 = booleanListCodec.readList("Blocks", list, json);
-         if (list2.isEmpty()) {
-            return null;
-         } else {
-            JsonArray asJsonArray = json.get("InputObjects").getAsJsonArray();
-            if (asJsonArray == null) {
-               return null;
-            } else {
-               ArrayList list3 = new ArrayList();
+      }
 
-               for (JsonElement elem : asJsonArray) {
-                  if (elem.isJsonObject()) {
-                     RecordedMovementInput recordedMovementInput2 = new RecordedMovementInput();
-                     recordedMovementInput2.fromJson((JsonObject)elem);
-                     list3.add(recordedMovementInput2);
-                  }
-               }
+      JsonListPropertyCodec booleanListCodec = JsonCodecRegistryHolder.GSON_SERIALIZER_PROVIDER.getBooleanListCodec();
+      ArrayList list = new ArrayList();
+      List list2 = booleanListCodec.readList("Blocks", list, json);
+      if (list2.isEmpty()) {
+         return null;
+      }
 
-               return new MovementRecording(this, file.getName().substring(0, Math.max(file.getName().length() - 5, 0)), list3, list2);
-            }
+      JsonArray asJsonArray = json.get("InputObjects").getAsJsonArray();
+      if (asJsonArray == null) {
+         return null;
+      }
+
+      ArrayList list3 = new ArrayList();
+
+      for (JsonElement elem : asJsonArray) {
+         if (elem.isJsonObject()) {
+            RecordedMovementInput recordedMovementInput2 = new RecordedMovementInput();
+            recordedMovementInput2.fromJson((JsonObject)elem);
+            list3.add(recordedMovementInput2);
          }
       }
+
+      return new MovementRecording(this, file.getName().substring(0, Math.max(file.getName().length() - 5, 0)), list3, list2);
    }
 
    private MovementRecording getSelectedRecording() {
@@ -326,5 +326,4 @@ public class MovementReplayMode extends AbstractMovementRecorderMode implements 
    private boolean isDefaultTimerSpeedVisible() {
       return this.isSelected() && this.timerMode.getSelectedValue().equals("Default");
    }
-
 }

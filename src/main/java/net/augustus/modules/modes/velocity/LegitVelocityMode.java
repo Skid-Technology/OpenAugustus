@@ -46,7 +46,7 @@ public class LegitVelocityMode extends VelocityMode implements MoveInputListener
    private final TickCounter tickCounter;
 
    public LegitVelocityMode(Velocity velocity, SettingGroup doubleValue) {
-       super(velocity, doubleValue, "Legit");
+      super(velocity, doubleValue, "Legit");
       this.jumpInInv = (BooleanValue)new BooleanValue(this.parentModule, "JumpInInv", false, this.modeSetting).withVisibility(() -> this.isSelected());
       StringValue setting = new StringValue(
          this.parentModule, "LegitJumpDelayMode", "IntervalDelay", new String[]{"IntervalDelay", "Chance", "DynamicChance"}, this.modeSetting
@@ -54,33 +54,15 @@ public class LegitVelocityMode extends VelocityMode implements MoveInputListener
       setting = (StringValue)setting.withDisplayName("JumpDelayMode");
       this.legitJumpDelayMode = (StringValue)setting.withVisibility(() -> this.isSelected());
       RandomizedRangeSettings randomizedRangeSettings2 = (RandomizedRangeSettings)new RandomizedRangeSettings(this.parentModule, "JumpInterval", 0.0, 0.0, 0.0, 5.0, 0, this.modeSetting).withVisibility(() -> this.isJumpIntervalVisible());
-      double d = 30.0;
-      double d2 = 0.0;
-      double d3 = 5.0;
-      double d4 = 0.0;
-      double d5 = 3.0;
-      RandomizedRangeSettings randomizedRangeSettings3 = randomizedRangeSettings2.withOutliers(0.0, d5, d4, d3, d2, d, false);
-      double d7 = 5.0;
-      double d8 = 0.5;
-      this.jumpInterval = randomizedRangeSettings3.withNormalDistribution(1.0, d8, d7, false);
+      this.jumpInterval = randomizedRangeSettings2.withOutliers(0.0, 3.0, 0.0, 5.0, 0.0, 30.0, false).withNormalDistribution(1.0, 0.5, 5.0, false);
       this.tickDelayBetweenJumps = (RandomizedRangeSettings)(new RandomizedRangeSettings(this.parentModule, "TickDelayBetweenJumps", 10.0, 10.0, 0.0, 100.0, 0, this.modeSetting)).withoutNotInARow().withVisibility(() -> this.isTickDelayBetweenJumpsVisible());
       this.jumpChanceLegit = new DoubleValue(this.parentModule, "JumpChanceLegit", 50.0, 0.0, 100.0, 0, this.modeSetting).named("JumpChance").visibleWhen(() -> this.isJumpChanceVisible());
-      IntervalNoiseSetting intervalNoiseSetting = new IntervalNoiseSetting(this.parentModule, "Dynamic Chance", this.modeSetting, false);
-      double d10 = 69.0;
-      double d11 = 67.0;
-      double d12 = 100.0;
-      this.dynamicChance = intervalNoiseSetting.withInterval(0.0, d12, d11, d10, (byte)1).visibleWhen(() -> this.isDynamicChanceVisible());
+      this.dynamicChance = new IntervalNoiseSetting(this.parentModule, "Dynamic Chance", this.modeSetting, false).withInterval(0.0, 100.0, 67.0, 69.0, (byte)1).visibleWhen(() -> this.isDynamicChanceVisible());
       this.legitJumpFailGroup = (SettingGroup)new SettingGroup(this.parentModule, "LegitJumpFailGroup", this.modeSetting).visibleWhen(() -> this.isSelected()).withDisplayName("Fail Jump");
       this.legitFailJump = (BooleanValue)((BooleanValue)new BooleanValue(this.parentModule, "LegitFailJump", false, this.legitJumpFailGroup).withVisibility(() -> this.isSelected())).withDisplayName("Fail jump");
-      RandomizedRangeSettings randomizedRangeSettings5 = new RandomizedRangeSettings(this.parentModule, "FailJumpDelay", 10.0, 20.0, 0.0, 100.0, 0, this.legitJumpFailGroup);
-      BooleanValue legitFailJump2 = this.legitFailJump;
-      this.failJumpDelay = (RandomizedRangeSettings)randomizedRangeSettings5.withVisibility(() -> legitFailJump2.getValue());
-      RandomizedRangeSettings randomizedRangeSettings6 = (new RandomizedRangeSettings(this.parentModule, "In reach distance", 3.0, 3.0, 2.0, 4.0, 2, this.legitJumpFailGroup)).withoutNotInARow();
-      BooleanValue legitFailJump3 = this.legitFailJump;
-      this.inReachDistance = (RandomizedRangeSettings)randomizedRangeSettings6.withVisibility(() -> legitFailJump3.getValue());
-      RandomizedRangeSettings randomizedRangeSettings7 = new RandomizedRangeSettings(this.parentModule, "Target in reach tick offset", 0.0, 0.0, 0.0, 20.0, 0, this.legitJumpFailGroup);
-      BooleanValue legitFailJump4 = this.legitFailJump;
-      this.targetInReachTickOffset = (RandomizedRangeSettings)randomizedRangeSettings7.withVisibility(() -> legitFailJump4.getValue());
+      this.failJumpDelay = (RandomizedRangeSettings)new RandomizedRangeSettings(this.parentModule, "FailJumpDelay", 10.0, 20.0, 0.0, 100.0, 0, this.legitJumpFailGroup).withVisibility(this.legitFailJump::getValue);
+      this.inReachDistance = (RandomizedRangeSettings)(new RandomizedRangeSettings(this.parentModule, "In reach distance", 3.0, 3.0, 2.0, 4.0, 2, this.legitJumpFailGroup)).withoutNotInARow().withVisibility(this.legitFailJump::getValue);
+      this.targetInReachTickOffset = (RandomizedRangeSettings)new RandomizedRangeSettings(this.parentModule, "Target in reach tick offset", 0.0, 0.0, 0.0, 20.0, 0, this.legitJumpFailGroup).withVisibility(this.legitFailJump::getValue);
       this.checkFallDamageLegit = (BooleanValue)((BooleanValue)new BooleanValue(this.parentModule, "CheckFallDamageLegit", true, this.modeSetting).withDisplayName("CheckFallDamage")).withVisibility(() -> this.isSelected());
       this.fallDistanceLegit = new DoubleValue(this.parentModule, "FallDistanceLegit", 3.0, 1.0, 10.0, 2, this.modeSetting).named("FallDistance").visibleWhen(() -> this.isFallDistanceVisible());
       this.fallDistanceBufferSizeLegit = new DoubleValue(this.parentModule, "FallDistanceBufferSizeLegit", 2.0, 1.0, 5.0, 0, this.modeSetting).named("FallDistanceBufferSize").visibleWhen(() -> this.isFallDistanceBufferVisible());
@@ -125,7 +107,7 @@ public class LegitVelocityMode extends VelocityMode implements MoveInputListener
 
       this.tickCounter.increment();
       if (!this.canApplyVelocity()) {
-         double fallDistance = (double)mc.thePlayer.fallDistance;
+         double fallDistance = mc.thePlayer.fallDistance;
          this.fallDistanceHistory.add(fallDistance);
       } else {
          if (this.debug.getValue()
@@ -179,7 +161,7 @@ public class LegitVelocityMode extends VelocityMode implements MoveInputListener
             this.targetInReachTicks = 0;
          }
 
-         double fallDistance2 = (double)mc.thePlayer.fallDistance;
+         double fallDistance2 = mc.thePlayer.fallDistance;
          this.fallDistanceHistory.add(fallDistance2);
       }
    }
@@ -202,9 +184,7 @@ public class LegitVelocityMode extends VelocityMode implements MoveInputListener
          case "DynamicChance":
             this.dynamicChance.update();
             double d = this.dynamicChance.sample();
-            float f = 99.0F;
-            float f2 = 0.0F;
-            boolean flag = (double)DefaultRandomGenerator.instance.nextFloat(f2, f) < d;
+            boolean flag = (double)DefaultRandomGenerator.instance.nextFloat(0.0F, 99.0F) < d;
             if (this.debug.getValue()) {
                ChatUtil.sendChat("Chance: " + d + " jump=" + flag);
             }
@@ -249,5 +229,4 @@ public class LegitVelocityMode extends VelocityMode implements MoveInputListener
    private boolean isJumpIntervalVisible() {
       return this.isSelected() && this.legitJumpDelayMode.getSelectedValue().equals("IntervalDelay");
    }
-
 }

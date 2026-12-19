@@ -8,7 +8,4 @@ public class DataPoint2D {
       this.x = d;
       this.y = d2;
    }
-
-
-
 }

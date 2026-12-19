@@ -1,7 +1,6 @@
 package net.augustus.utils.math;
 
 public class DoubleHeapSort {
-
    public static void sort(double[] doubles) {
       int length = doubles.length;
 

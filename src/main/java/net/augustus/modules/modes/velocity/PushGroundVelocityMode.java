@@ -11,10 +11,8 @@ public class PushGroundVelocityMode extends VelocityMode implements UpdateListen
    private final RangeSetting endOnGroundPush;
 
    public PushGroundVelocityMode(Velocity velocity, SettingGroup doubleValue) {
-       super(velocity, doubleValue, "PushGround");
-      RangeSetting rangeSetting = (new RangeSetting(this.parentModule, "EndOnGroundPush", "StartOnGroundPush", 1.0, 10.0, 1.0, 10.0, 0, this.modeSetting)).withMaxFirst();
-      String str = "EndHurtTime";
-      this.endOnGroundPush = rangeSetting.withBoundNames("StartHurtTime", str).visibleWhen(() -> this.isSelected());
+      super(velocity, doubleValue, "PushGround");
+      this.endOnGroundPush = (new RangeSetting(this.parentModule, "EndOnGroundPush", "StartOnGroundPush", 1.0, 10.0, 1.0, 10.0, 0, this.modeSetting)).withMaxFirst().withBoundNames("StartHurtTime", "EndHurtTime").visibleWhen(() -> this.isSelected());
    }
 
    @Override
@@ -44,5 +42,4 @@ public class PushGroundVelocityMode extends VelocityMode implements UpdateListen
          }
       }
    }
-
 }

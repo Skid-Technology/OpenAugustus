@@ -14,7 +14,7 @@ public class MotionModifierSpeedMode extends SpeedMode {
    public final Dummy dummy;
 
    public MotionModifierSpeedMode(String str, Speed speed2) {
-       super(str, speed2);
+      super(str, speed2);
       this.dummy = new Dummy();
       this.motionModifierEngine = new MotionModifierEngine(this.dummy);
       this.motionModifierEngine.initRuleSettings();

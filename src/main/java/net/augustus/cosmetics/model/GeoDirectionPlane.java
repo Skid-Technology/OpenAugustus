@@ -9,7 +9,7 @@ public enum GeoDirectionPlane implements Iterable, Predicate {
    HORIZONTAL,
    VERTICAL;
 
-public boolean apply2(GeoDirection geoDirection) {
+   public boolean apply2(GeoDirection geoDirection) {
       return geoDirection != null && geoDirection.getAxis().getPlane() == this;
    }
 

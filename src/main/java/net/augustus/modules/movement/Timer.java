@@ -29,23 +29,14 @@ public class Timer extends Module implements MotionListener, LoadWorldListener, 
    private boolean packetDelayed;
 
    public Timer() {
-       super("Timer", "Zeitschaltuhr", new Color(180, 176, 119), Categorys.MOVEMENT);
+      super("Timer", "Zeitschaltuhr", new Color(180, 176, 119), Categorys.MOVEMENT);
       this.time = new DoubleValue(this, "Time", 1.0, 0.1, 10.0, 2);
       this.timerAfterVelocity = new BooleanValue(this, "TimerAfterVelocity", false);
-      DoubleValue timerAfterVelocityValSetting = new DoubleValue(this, "TimerAfterVelocityVal", 1.0, 0.1, 10.0, 2);
-      BooleanValue timerAfterVelocity2 = this.timerAfterVelocity;
-      BooleanValue booleanValue = timerAfterVelocity2;
-      this.timerAfterVelocityVal = timerAfterVelocityValSetting.visibleWhen(() -> booleanValue.getValue());
+      this.timerAfterVelocityVal = new DoubleValue(this, "TimerAfterVelocityVal", 1.0, 0.1, 10.0, 2).visibleWhen(this.timerAfterVelocity::getValue);
       this.timerAfterFallDamage = new BooleanValue(this, "TimerAfterFallDamage", false);
-      DoubleValue timerAfterFallDamageVal2 = new DoubleValue(this, "TimerAfterFallDamageVal", 1.0, 0.1, 10.0, 2);
-      timerAfterVelocity2 = this.timerAfterFallDamage;
-      BooleanValue booleanValue2 = timerAfterVelocity2;
-      this.timerAfterFallDamageVal = timerAfterFallDamageVal2.visibleWhen(() -> booleanValue2.getValue());
+      this.timerAfterFallDamageVal = new DoubleValue(this, "TimerAfterFallDamageVal", 1.0, 0.1, 10.0, 2).visibleWhen(this.timerAfterFallDamage::getValue);
       this.timerAtBlink = new BooleanValue(this, "TimerAtBlink", false);
-      DoubleValue timerAtBlinkValSetting = new DoubleValue(this, "TimerAtBlinkVal", 1.0, 0.1, 10.0, 2);
-      timerAfterVelocity2 = this.timerAtBlink;
-      BooleanValue booleanValue3 = timerAfterVelocity2;
-      this.timerAtBlinkVal = timerAtBlinkValSetting.visibleWhen(() -> booleanValue3.getValue());
+      this.timerAtBlinkVal = new DoubleValue(this, "TimerAtBlinkVal", 1.0, 0.1, 10.0, 2).visibleWhen(this.timerAtBlink::getValue);
       this.timeHelper = new TimeHelper();
       this.lastHurtWasFallDamage = false;
       this.packetDelayed = false;
@@ -103,14 +94,11 @@ public class Timer extends Module implements MotionListener, LoadWorldListener, 
    @Override
    public void onSound(EventSound event) {
       double x = event.getX();
-      double d = 0.01;
-      if (this.isWithinTolerance(x, mc.thePlayer.posX, d)) {
+      if (this.isWithinTolerance(x, mc.thePlayer.posX, 0.01)) {
          x = event.getY();
-         double d3 = 0.01;
-         if (this.isWithinTolerance(x, mc.thePlayer.posY, d3)) {
+         if (this.isWithinTolerance(x, mc.thePlayer.posY, 0.01)) {
             x = event.getZ();
-            double d5 = 0.01;
-            if (this.isWithinTolerance(x, mc.thePlayer.posZ, d5)) {
+            if (this.isWithinTolerance(x, mc.thePlayer.posZ, 0.01)) {
                if (event.getSoundName().equals("game.player.hurt.fall.small") || event.getSoundName().equals("game.player.hurt.fall.big")) {
                   this.timeHelper.reset();
                }
@@ -140,5 +128,4 @@ public class Timer extends Module implements MotionListener, LoadWorldListener, 
    private boolean isWithinTolerance(double d, double d2, double d3) {
       return !(Math.abs(d - d2) > d3);
    }
-
 }

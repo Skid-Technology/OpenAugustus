@@ -1,6 +1,5 @@
 package net.augustus.cosmetics;
 
-
 import net.augustus.cosmetics.ui.CosmeticsMenuTab;
 import net.augustus.cosmetics.ui.CosmeticsWidgetList;
 public interface CosmeticsMenuRenderer {

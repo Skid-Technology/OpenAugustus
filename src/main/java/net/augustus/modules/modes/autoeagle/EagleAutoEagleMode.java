@@ -17,14 +17,9 @@ public class EagleAutoEagleMode extends AutoEagleMode implements MoveInputListen
    private boolean wasSneaking;
 
    public EagleAutoEagleMode(AutoEagle autoEagle, SettingGroup doubleValue) {
-       super(autoEagle, doubleValue, "Eagle");
+      super(autoEagle, doubleValue, "Eagle");
       RandomizedRangeSettings randomizedRangeSettings = (new RandomizedRangeSettings(this.parentModule, "MinSneakTicks", 1.0, 2.0, 1.0, 5.0, 0, this.modeSetting)).withoutNotInARow();
-      double d = 25.0;
-      double d2 = 15.0;
-      double d3 = 2.0;
-      double d4 = 1.0;
-      double d5 = 3.0;
-      randomizedRangeSettings = randomizedRangeSettings.withOutliers(3.0, d5, d4, d3, d2, d);
+      randomizedRangeSettings = randomizedRangeSettings.withOutliers(3.0, 3.0, 1.0, 2.0, 15.0, 25.0);
       this.minSneakTicks = (RandomizedRangeSettings)randomizedRangeSettings.withVisibility(() -> this.isSelected());
       randomizedRangeSettings = (new RandomizedRangeSettings(this.parentModule, "StartDistToBlockEagle", 0.05, 0.2, -0.2, 0.5, 2, this.modeSetting)).withoutNotInARow();
       randomizedRangeSettings = (RandomizedRangeSettings)randomizedRangeSettings.withDisplayNamePrefix("StartDistToBlock");
@@ -105,5 +100,4 @@ public class EagleAutoEagleMode extends AutoEagleMode implements MoveInputListen
    public static BiFunction factory() {
       return (obj, obj2) -> new EagleAutoEagleMode((AutoEagle)obj, (SettingGroup)obj2);
    }
-
 }

@@ -19,7 +19,7 @@ public final class AiRotationPredictor {
    private final OnnxRotationModel model;
 
    public AiRotationPredictor(File file, File file2) {
-       super();
+      super();
       this.inputShape = new long[]{1L, 10L, 28L};
       this.frameBuffer = new FeatureFrameRingBuffer(10, 28);
       this.featureState = new AiRotationFeatureState();
@@ -44,7 +44,6 @@ public final class AiRotationPredictor {
       if (!this.model.isLoaded() && this.loadError == null) {
          this.loadError = "failed to load model: " + this.model.getLoadError();
       }
-
    }
 
    public boolean isReady() {
@@ -54,35 +53,35 @@ public final class AiRotationPredictor {
    public Rotation predict(EntityPlayerSP player, EntityLivingBase entity) {
       if (!this.isReady()) {
          return null;
-      } else {
-         float[] floats = AiRotationFeatureExtractor.extractFeatures(player, entity, this.featureState);
-         this.scaler.normalizeInPlace(floats);
-         this.frameBuffer.push(floats);
-         float[] floats2 = this.frameBuffer.toFlatArray();
-         long[] inputShape2 = this.inputShape;
-         float[] floats3 = this.model.runInference(floats2, inputShape2);
-         if (floats3 != null && floats3.length == 2) {
-            float f = floats3[0];
-            float f2 = this.scaler.denormalizeTarget((byte)0, f);
-            float f3 = floats3[1];
-            float f4 = this.scaler.denormalizeTarget((byte)1, f3);
-            if (f2 > this.maxYawDelta) {
-               f2 = this.maxYawDelta;
-            } else if (f2 < -this.maxYawDelta) {
-               f2 = -this.maxYawDelta;
-            }
-
-            if (f4 > this.maxPitchDelta) {
-               f4 = this.maxPitchDelta;
-            } else if (f4 < -this.maxPitchDelta) {
-               f4 = -this.maxPitchDelta;
-            }
-
-            return new Rotation(f2, f4);
-         } else {
-            return null;
-         }
       }
+
+      float[] floats = AiRotationFeatureExtractor.extractFeatures(player, entity, this.featureState);
+      this.scaler.normalizeInPlace(floats);
+      this.frameBuffer.push(floats);
+      float[] floats2 = this.frameBuffer.toFlatArray();
+      long[] inputShape2 = this.inputShape;
+      float[] floats3 = this.model.runInference(floats2, inputShape2);
+      if (floats3 != null && floats3.length == 2) {
+         float f = floats3[0];
+         float f2 = this.scaler.denormalizeTarget((byte)0, f);
+         float f3 = floats3[1];
+         float f4 = this.scaler.denormalizeTarget((byte)1, f3);
+         if (f2 > this.maxYawDelta) {
+            f2 = this.maxYawDelta;
+         } else if (f2 < -this.maxYawDelta) {
+            f2 = -this.maxYawDelta;
+         }
+
+         if (f4 > this.maxPitchDelta) {
+            f4 = this.maxPitchDelta;
+         } else if (f4 < -this.maxPitchDelta) {
+            f4 = -this.maxPitchDelta;
+         }
+
+         return new Rotation(f2, f4);
+      }
+
+      return null;
    }
 
    public String getLoadError() {
@@ -109,5 +108,4 @@ public final class AiRotationPredictor {
          this.featureState.syncTarget(entity);
       }
    }
-
 }

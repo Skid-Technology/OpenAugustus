@@ -44,7 +44,7 @@ public class SprintResetTimingCheck extends ModuleMode {
          if (this.targetEntity.hurtTime == 9) {
             this.ticksSinceHurt = 0;
             if (this.sprintStartCount > 0) {
-               double sprintStartCount2 = (double)this.sprintStartCount;
+               double sprintStartCount2 = this.sprintStartCount;
                this.resetCountBuffer.add(sprintStartCount2);
                if (this.resetCountBuffer.isFull()) {
                   this.logMessage("Count AVG: " + NumberFormatUtil.formatDecimal(this.resetCountBuffer.mean(), 3) + " " + NumberFormatUtil.formatDecimal(this.resetCountBuffer.stdDev(), 3));
@@ -67,14 +67,14 @@ public class SprintResetTimingCheck extends ModuleMode {
          C0BPacketEntityAction.Action action = packet.getAction();
          if (action == C0BPacketEntityAction.Action.START_SPRINTING) {
             this.sprintStartCount++;
-            double ticksSinceHurt2 = (double)this.ticksSinceHurt;
+            double ticksSinceHurt2 = this.ticksSinceHurt;
             this.startHurtTimeBuffer.add(ticksSinceHurt2);
             if (this.ticksSinceStopSprint != -1) {
                if (this.ticksSinceStopSprint == 0) {
                   this.logMessage("IMPOSSIBLE DURATION!");
                }
 
-               double ticksSinceStopSprint2 = (double)this.ticksSinceStopSprint;
+               double ticksSinceStopSprint2 = this.ticksSinceStopSprint;
                this.stopSprintDurationBuffer.add(ticksSinceStopSprint2);
             }
 
@@ -102,7 +102,7 @@ public class SprintResetTimingCheck extends ModuleMode {
                }
             }
          } else if (action == C0BPacketEntityAction.Action.STOP_SPRINTING) {
-            double ticksSinceHurt3 = (double)this.ticksSinceHurt;
+            double ticksSinceHurt3 = this.ticksSinceHurt;
             this.endHurtTimeBuffer.add(ticksSinceHurt3);
             this.ticksSinceStopSprint = 0;
          }
@@ -140,5 +140,4 @@ public class SprintResetTimingCheck extends ModuleMode {
    private void logMessage(String str) {
       ChatUtil.sendChat(str);
    }
-
 }

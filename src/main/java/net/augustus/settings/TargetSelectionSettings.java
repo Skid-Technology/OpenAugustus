@@ -16,7 +16,7 @@ public class TargetSelectionSettings extends ModuleSettingGroupBase {
    private final MultiOptionSetting targets;
 
    public TargetSelectionSettings(Module module, String str, EntityTargetFilter entityTargetFilter) {
-       this(module, str, entityTargetFilter, null);
+      this(module, str, entityTargetFilter, null);
    }
 
    public TargetSelectionSettings withSorting() {
@@ -34,7 +34,7 @@ public class TargetSelectionSettings extends ModuleSettingGroupBase {
    }
 
    public TargetSelectionSettings(Module module, EntityTargetFilter entityTargetFilter) {
-       this(module, "", entityTargetFilter);
+      this(module, "", entityTargetFilter);
    }
 
    public void setCurrentTarget(Entity entity) {
@@ -44,9 +44,9 @@ public class TargetSelectionSettings extends ModuleSettingGroupBase {
    public ToDoubleFunction createTargetComparatorKey(TargetSortMode targetSortMode, Rotation rotation, double d) {
       if (targetSortMode != null) {
          return targetSortMode.createComparatorKey(rotation, this.currentTarget, d, this.switchOnlyToTargetsInRange.getValue());
-      } else {
-         return obj -> 100000.0;
       }
+
+      return obj -> 100000.0;
    }
 
    public EntityTargetFilter getTargetFilter() {
@@ -54,7 +54,7 @@ public class TargetSelectionSettings extends ModuleSettingGroupBase {
    }
 
    public TargetSelectionSettings(Module module, String str, EntityTargetFilter entityTargetFilter, SettingGroup doubleValue) {
-       super(module, doubleValue);
+      super(module, doubleValue);
       this.targets = (MultiOptionSetting)new MultiOptionSetting(this.getParentModule(), str + "Targets", entityTargetFilter.getOptions(), doubleValue).named("Targets").markVisualOnly();
       this.namePrefix = str;
       this.targetFilter = entityTargetFilter;
@@ -68,9 +68,9 @@ public class TargetSelectionSettings extends ModuleSettingGroupBase {
    public ToDoubleFunction createTargetComparatorKey(Rotation rotation, double d) {
       if (this.targetSortingSetting == null) {
          throw new UnsupportedOperationException("Sorting not activated in the target selection");
-      } else {
-         return this.createTargetComparatorKey((TargetSortMode)this.targetSortingSetting.getSelectedOption(), rotation, d);
       }
+
+      return this.createTargetComparatorKey((TargetSortMode)this.targetSortingSetting.getSelectedOption(), rotation, d);
    }
 
    public TargetSelectionSettings withVisibility(SettingVisibilityCondition condition) {
@@ -83,8 +83,6 @@ public class TargetSelectionSettings extends ModuleSettingGroupBase {
    }
 
    public TargetSelectionSettings(Module module, EntityTargetFilter entityTargetFilter, SettingGroup doubleValue) {
-       this(module, "", entityTargetFilter, doubleValue);
+      this(module, "", entityTargetFilter, doubleValue);
    }
-
-
 }

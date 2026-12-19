@@ -30,7 +30,6 @@ public class ShaderProgram {
    }
 
    public void unbind() {
-
       for (int i = 0; i < this.savedTextureBindings.size(); i++) {
          GlStateManager.setActiveTexture(33984 + i);
          GlStateManager.bindTexture(this.savedTextureBindings.getInt(i));
@@ -55,20 +54,22 @@ public class ShaderProgram {
       GL20.glCompileShader(n2);
       if (GL20.glGetShaderi(n, 35713) != 1) {
          throw new RuntimeException("Failed to compile vertex shader: " + GL20.glGetShaderInfoLog(n, 2048));
-      } else if (GL20.glGetShaderi(n2, 35713) != 1) {
-         throw new RuntimeException("Failed to compile fragment shader: " + GL20.glGetShaderInfoLog(n2, 2048));
-      } else {
-         this.programId = GL20.glCreateProgram();
-         GL20.glAttachShader(this.programId, n);
-         GL20.glAttachShader(this.programId, n2);
-         GL20.glLinkProgram(this.programId);
-         if (GL20.glGetProgrami(this.programId, 35714) != 1) {
-            throw new RuntimeException("Failed to link shader program: " + GL20.glGetShaderInfoLog(this.programId, 2048));
-         } else {
-            GL20.glDeleteShader(n);
-            GL20.glDeleteShader(n2);
-         }
       }
+
+      if (GL20.glGetShaderi(n2, 35713) != 1) {
+         throw new RuntimeException("Failed to compile fragment shader: " + GL20.glGetShaderInfoLog(n2, 2048));
+      }
+
+      this.programId = GL20.glCreateProgram();
+      GL20.glAttachShader(this.programId, n);
+      GL20.glAttachShader(this.programId, n2);
+      GL20.glLinkProgram(this.programId);
+      if (GL20.glGetProgrami(this.programId, 35714) != 1) {
+         throw new RuntimeException("Failed to link shader program: " + GL20.glGetShaderInfoLog(this.programId, 2048));
+      }
+
+      GL20.glDeleteShader(n);
+      GL20.glDeleteShader(n2);
    }
 
    public void setUniform1i(String str, int n) {
@@ -98,9 +99,4 @@ public class ShaderProgram {
    public void setUniform2f(String str, float f, float f2) {
       GL20.glUniform2f(this.getUniformLocation(str), f, f2);
    }
-
-
-
-
-
 }

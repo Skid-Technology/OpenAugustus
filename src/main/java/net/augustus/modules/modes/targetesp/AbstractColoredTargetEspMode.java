@@ -14,7 +14,7 @@ public abstract class AbstractColoredTargetEspMode extends AbstractTargetEspMode
    private final ColorSetting hitColor;
 
    public AbstractColoredTargetEspMode(TargetESP targetESP, SettingGroup doubleValue, String str) {
-       super(targetESP, doubleValue, str);
+      super(targetESP, doubleValue, str);
       String str2 = str + "Color";
       Color color2 = new Color(41, 146, 222, 120);
       String str3 = str2;
@@ -54,5 +54,4 @@ public abstract class AbstractColoredTargetEspMode extends AbstractTargetEspMode
    private boolean isHitColorVisible() {
       return this.isSelected() && this.hitColorBoolean.getValue();
    }
-
 }

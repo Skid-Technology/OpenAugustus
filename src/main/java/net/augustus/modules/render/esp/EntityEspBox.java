@@ -31,7 +31,4 @@ public class EntityEspBox extends AbstractEspBox {
    public static EntityEspBox fromEntity(Entity entity2) {
       return new EntityEspBox(entity2);
    }
-
-
-
 }

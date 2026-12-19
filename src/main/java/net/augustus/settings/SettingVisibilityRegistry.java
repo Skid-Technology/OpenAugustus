@@ -4,7 +4,6 @@ import net.augustus.ClientManagers;
 import net.augustus.utils.interfaces.MC;
 
 public class SettingVisibilityRegistry implements MC {
-
    public static void registerAll() {
       BooleanValue intave13 = ClientManagers.moduleManager.killAura.intave13;
       intave13.setValue(!ClientManagers.moduleManager.killAura.noRotation.getValue() && ClientManagers.moduleManager.killAura.intave13.getValue());
@@ -56,8 +55,7 @@ public class SettingVisibilityRegistry implements MC {
       intave13.withVisibility(condition21);
       intave13 = ClientManagers.moduleManager.autoWalk.moveFixInRotationModule;
       intave13.withVisibility(() -> false);
-      String str = "None";
-      ClientManagers.moduleManager.autoWalk.silentMoveFix.setSelectedValue(str);
+      ClientManagers.moduleManager.autoWalk.silentMoveFix.setSelectedValue("None");
       ClientManagers.moduleManager.timerRange.timerTicksForward.setValue(Math.max(1.0, ClientManagers.moduleManager.timerRange.timerTicksForward.getValue()));
       intave13 = ClientManagers.moduleManager.aimBot.moveFixInRotationModule;
       intave13.withVisibility(() -> false);
@@ -126,8 +124,4 @@ public class SettingVisibilityRegistry implements MC {
    private static boolean isAntiFireBallInterpolationVisible() {
       return !ClientManagers.moduleManager.antiFireBall.noRotate.getValue();
    }
-
-
-
-
 }

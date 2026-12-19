@@ -69,8 +69,4 @@ public abstract class FlyMode implements MC {
 
    public void onSilentSlot() {
    }
-
-
-
-
 }

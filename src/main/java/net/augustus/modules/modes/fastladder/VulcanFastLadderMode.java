@@ -14,7 +14,7 @@ public class VulcanFastLadderMode extends FastLadderMode implements LadderListen
    public final DoubleValue vulcanMotionY;
 
    public VulcanFastLadderMode(FastLadder fastLadder, SettingGroup doubleValue) {
-       super(fastLadder, doubleValue, "Vulcan");
+      super(fastLadder, doubleValue, "Vulcan");
       this.vulcanMotionY = new DoubleValue(this.parentModule, "VulcanMotionY", 5.0, 0.2, 10.0, 3, this.modeSetting).named("MotionY").visibleWhen(() -> this.isSelected());
    }
 
@@ -52,5 +52,4 @@ public class VulcanFastLadderMode extends FastLadderMode implements LadderListen
             );
       }
    }
-
 }

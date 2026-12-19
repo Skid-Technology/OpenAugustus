@@ -22,11 +22,11 @@ public class SettingGroup extends Setting {
    private final BooleanProperty b;
    private float labelWidth;
    private static final Color TREE_LINE_COLOR = new Color(166, 136, 97);
-   private final ArrayList visibleChildren;
+   private final ArrayList<Setting> visibleChildren;
    private int renderedHeight;
    private static final Color HEADER_COLOR = new Color(217, 156, 46);
    private int visibleChildCount;
-   private final ArrayList children;
+   private final ArrayList<Setting> children;
 
    @Override
    public void mouseClickMove(int mouseX, int mouseY, int clickedMouseButton, long timeSinceLastClick) {
@@ -35,7 +35,7 @@ public class SettingGroup extends Setting {
          int n = 20;
 
          for (int i = 0; i < this.visibleChildCount && i < this.visibleChildren.size(); i++) {
-            Setting setting = (Setting)this.visibleChildren.get(i);
+            Setting setting = this.visibleChildren.get(i);
             if (setting.isVisible() && setting.isCachedVisible()) {
                if (this.renderY + n + setting.getHeight() > -20 && this.renderY + n < this.boundsHeight + 20) {
                   setting.mouseClickMove(mouseX, mouseY, clickedMouseButton, timeSinceLastClick);
@@ -48,13 +48,13 @@ public class SettingGroup extends Setting {
    }
 
    public SettingGroup(Module module, String str, SettingGroup doubleValue) {
-       super(module, doubleValue, str + "Groupygroupy");
-      this.children = new ArrayList();
+      super(module, doubleValue, str + "Groupygroupy");
+      this.children = new ArrayList<>();
       this.renderedHeight = 0;
       this.maxChildWidth = 0;
       this.b = new BooleanProperty(this, "B", false);
       this.labelWidth = -1.0F;
-      this.visibleChildren = new ArrayList();
+      this.visibleChildren = new ArrayList<>();
       this.visibleChildCount = 0;
       this.withDisplayName(str);
       if (module != null && !(module instanceof Dummy)) {
@@ -82,13 +82,13 @@ public class SettingGroup extends Setting {
    }
 
    public SettingGroup(Module module, String str, boolean flag) {
-       super(module, null, str + "Groupygroupy");
-      this.children = new ArrayList();
+      super(module, null, str + "Groupygroupy");
+      this.children = new ArrayList<>();
       this.renderedHeight = 0;
       this.maxChildWidth = 0;
       this.b = new BooleanProperty(this, "B", false);
       this.labelWidth = -1.0F;
-      this.visibleChildren = new ArrayList();
+      this.visibleChildren = new ArrayList<>();
       this.visibleChildCount = 0;
       this.withDisplayName(str);
       this.setExpanded(flag);
@@ -109,7 +109,7 @@ public class SettingGroup extends Setting {
       int n = 20;
       if (this.isExpanded() && Augustus.getInstance().getClickGui().getMainWindow().contextMenuSetting != this) {
          for (int i = 0; i < this.visibleChildCount && i < this.visibleChildren.size(); i++) {
-            Setting setting = (Setting)this.visibleChildren.get(i);
+            Setting setting = this.visibleChildren.get(i);
             if (setting.isVisible() && setting.isCachedVisible() && (setting.isVisualOnly() || !this.getParentModule().isLoadFromConfig() || Augustus.getInstance().isConfigEditingEnabled())) {
                if (this.renderY + n + setting.getHeight() > -20 && this.renderY + n < this.boundsHeight + 20) {
                   if (setting.mouseClicked(mouseX, mouseY, mouseButton)) {
@@ -151,7 +151,6 @@ public class SettingGroup extends Setting {
       return flag;
    }
 
-
    public boolean hasVisibleChildren() {
       return this.visibleChildCount != 0;
    }
@@ -163,7 +162,7 @@ public class SettingGroup extends Setting {
          int n = 20;
 
          for (int i = 0; i < this.visibleChildCount && i < this.visibleChildren.size(); i++) {
-            Setting setting = (Setting)this.visibleChildren.get(i);
+            Setting setting = this.visibleChildren.get(i);
             if (setting.isVisible() && setting.isCachedVisible()) {
                if (this.renderY + n + setting.getHeight() > -20 && this.renderY + n < this.boundsHeight + 20) {
                   setting.keyTyped(typedChar, keyCode);
@@ -187,7 +186,7 @@ public class SettingGroup extends Setting {
          int n = 20;
 
          for (int i = 0; i < this.visibleChildCount && i < this.visibleChildren.size(); i++) {
-            Setting setting = (Setting)this.visibleChildren.get(i);
+            Setting setting = this.visibleChildren.get(i);
             if (setting.isVisible() && setting.isCachedVisible()) {
                if (this.renderY + n + setting.getHeight() > -20 && this.renderY + n < this.boundsHeight + 20) {
                   setting.mouseReleased(mouseX, mouseY, state);
@@ -226,18 +225,18 @@ public class SettingGroup extends Setting {
       this.drawDescriptionTooltip((int)(this.labelWidth + 20.0F));
 
       for (int i = 0; i < this.visibleChildCount && i < this.visibleChildren.size(); i++) {
-         ((Setting)this.visibleChildren.get(i)).renderTooltip();
+         this.visibleChildren.get(i).renderTooltip();
       }
    }
 
    public SettingGroup(Module module, String str) {
-       super(module, null, str + "Groupygroupy");
-      this.children = new ArrayList();
+      super(module, null, str + "Groupygroupy");
+      this.children = new ArrayList<>();
       this.renderedHeight = 0;
       this.maxChildWidth = 0;
       this.b = new BooleanProperty(this, "B", false);
       this.labelWidth = -1.0F;
-      this.visibleChildren = new ArrayList();
+      this.visibleChildren = new ArrayList<>();
       this.visibleChildCount = 0;
       this.withDisplayName(str);
       if (module != null && !(module instanceof Dummy)) {
@@ -288,12 +287,12 @@ public class SettingGroup extends Setting {
       this.renderedHeight = 20;
       if (this.isExpanded()) {
          for (int i = 0; i < this.visibleChildCount && i < this.visibleChildren.size(); i++) {
-            Setting setting = (Setting)this.visibleChildren.get(i);
+            Setting setting = this.visibleChildren.get(i);
             if (setting.isVisible() && setting.isCachedVisible() && (setting.isVisualOnly() || !this.getParentModule().isLoadFromConfig() || Augustus.getInstance().isConfigEditingEnabled())) {
                boolean flag4 = n4 + this.renderedHeight + setting.getHeight() > -20 && n4 + this.renderedHeight < n6 + 20;
                n7 = n3 + 11;
                setting.render(n, n2, n7, n4 + this.renderedHeight, n5 - 10, n6, customFontUtil, flag4 && flag);
-               if (setting.equals((Setting)this.visibleChildren.get(this.visibleChildCount - 1))) {
+               if (setting.equals(this.visibleChildren.get(this.visibleChildCount - 1))) {
                   RenderUtil.drawRect(
                      (double)(n3 + 5),
                      (double)((float)n4 + customFontUtil.getFontHeight() / 2.0F + (float)this.renderedHeight),
@@ -341,13 +340,13 @@ public class SettingGroup extends Setting {
    }
 
    public SettingGroup(Module module, String str, boolean flag, SettingGroup doubleValue) {
-       super(module, doubleValue, str + "Groupygroupy");
-      this.children = new ArrayList();
+      super(module, doubleValue, str + "Groupygroupy");
+      this.children = new ArrayList<>();
       this.renderedHeight = 0;
       this.maxChildWidth = 0;
       this.b = new BooleanProperty(this, "B", false);
       this.labelWidth = -1.0F;
-      this.visibleChildren = new ArrayList();
+      this.visibleChildren = new ArrayList<>();
       this.visibleChildCount = 0;
       this.withDisplayName(str);
       this.setExpanded(flag);
@@ -361,7 +360,7 @@ public class SettingGroup extends Setting {
       }
    }
 
-   public ArrayList getChildren() {
+   public ArrayList<Setting> getChildren() {
       return this.children;
    }
 
@@ -379,7 +378,7 @@ public class SettingGroup extends Setting {
       super.updateVisibility();
       this.visibleChildCount = 0;
 
-      for (Setting setting : (Iterable<Setting>)(this.children)) {
+      for (Setting setting : this.children) {
          setting.setCachedVisible(setting.isVisible());
          setting.setRenderFont(this.renderFont);
          if (setting.isVisible() && setting.isCachedVisible() && (setting.isVisualOnly() || !this.getParentModule().isLoadFromConfig() || Augustus.getInstance().isConfigEditingEnabled())) {
@@ -393,9 +392,8 @@ public class SettingGroup extends Setting {
          }
       }
 
-      for (Setting setting2 : (Iterable<Setting>)(this.children)) {
+      for (Setting setting2 : this.children) {
          setting2.updateVisibility();
       }
    }
-
 }

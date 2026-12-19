@@ -61,15 +61,15 @@ public class GlStateSnapshot {
    private boolean matricesEqual(FloatBuffer floatBuffer, FloatBuffer floatBuffer2) {
       if (floatBuffer.capacity() != floatBuffer2.capacity()) {
          return false;
-      } else {
-         for (int i = 0; i < floatBuffer.capacity(); i++) {
-            if (Math.abs(floatBuffer.get(i) - floatBuffer2.get(i)) > 0.001F) {
-               return false;
-            }
-         }
-
-         return true;
       }
+
+      for (int i = 0; i < floatBuffer.capacity(); i++) {
+         if (Math.abs(floatBuffer.get(i) - floatBuffer2.get(i)) > 0.001F) {
+            return false;
+         }
+      }
+
+      return true;
    }
 
    public void printStateDiff(String str) {
@@ -725,5 +725,4 @@ public class GlStateSnapshot {
       sb.append("================================================\n");
       System.out.println(sb.toString());
    }
-
 }

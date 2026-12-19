@@ -74,7 +74,6 @@ public class ChangeLogLoader {
       ArrayList list = new ArrayList(this.sections);
 
       for (Object obj : list) {
-
          for (Object obj2 : ((ChangeLogSection)obj).getEntries()) {
             ChangelogEntry changelogEntry = (ChangelogEntry)obj2;
             String str = changelogEntry.getLines()[0];

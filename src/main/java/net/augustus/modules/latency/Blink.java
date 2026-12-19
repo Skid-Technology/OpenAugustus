@@ -59,12 +59,12 @@ public class Blink extends Module implements PacketDelayListener, PacketListener
    private final ColorSetting classicColor2;
    private final DoubleValue lineWidthMe;
    public final BlurShadowSettings player;
-   private final ArrayList renderedTargets;
+   private final ArrayList<EntityLivingBase> renderedTargets;
    private int queuedMovePackets;
    public long enableTimestampMs;
 
    public Blink() {
-       super("Blink", "Laag", new Color(75, 5, 161), Categorys.LATENCY);
+      super("Blink", "Laag", new Color(75, 5, 161), Categorys.LATENCY);
       this.packetDirection = new StringValue(this, "PacketDirection", "OnlyOutgoing", new String[]{"OnlyIncoming", "OnlyOutgoing", "Both"});
       this.autoDisable = new DoubleValue(this, "AutoDisable", 0.0, 0.0, 100.0, 0);
       this.disableOnAttack = new BooleanValue(this, "DisableOnAttack", false);
@@ -98,7 +98,7 @@ public class Blink extends Module implements PacketDelayListener, PacketListener
       this.classicColor2 = (ColorSetting)((ColorSetting)new ColorSetting(this, str, color3, targetESPs2).withDisplayName("ClassicColor")).withVisibility(() -> this.isPlayerClassicColorVisible());
       this.lineWidthMe = new DoubleValue(this, "LineWidthMe", 3.0, 0.0, 10.0, 0, this.playerESPs).named("LineWidth").visibleWhen(() -> this.isPlayerLineWidthVisible());
       this.player = ((BlurShadowSettings)new BlurShadowSettings(this, "Player", this.playerESPs).withVisibility(() -> this.isPlayerBlurShadowVisible())).disableBlurByDefault();
-      this.renderedTargets = new ArrayList();
+      this.renderedTargets = new ArrayList<>();
       this.queuedMovePackets = 0;
       this.enableTimestampMs = 0L;
    }
@@ -253,8 +253,7 @@ public class Blink extends Module implements PacketDelayListener, PacketListener
    }
 
    private void renderClassicTargetBoxes(ShaderRenderPass shaderRenderPass) {
-
-      for (EntityLivingBase entity : (Iterable<EntityLivingBase>)(this.renderedTargets)) {
+      for (EntityLivingBase entity : this.renderedTargets) {
          if (!(entity instanceof EntityPlayerSP)) {
             RenderUtil.drawEntityEspBox(entity, this.classicColor, (float)this.lineWidthTarget.getValue(), (short)255, this.smoothRendering.getValue());
             BlurShadowManager.enableOneShotPass(this.target.isBlurActive(), this.target.isShadowActive());
@@ -289,6 +288,4 @@ public class Blink extends Module implements PacketDelayListener, PacketListener
    private boolean isTargetClassicColorVisible() {
       return this.targetESP.getSelectedValue().equals("Classic");
    }
-
-
 }

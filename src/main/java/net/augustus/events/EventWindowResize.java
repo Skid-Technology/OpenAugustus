@@ -22,5 +22,4 @@ public class EventWindowResize extends AbstractEvent<WindowResizeListener> {
       int height2 = this.height;
       listener.onWindowResize(this.width, height2);
    }
-
 }

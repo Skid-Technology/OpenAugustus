@@ -15,7 +15,7 @@ public class TntBlock extends Module implements ClickListener {
    private final DoubleValue minDamageToBlock;
 
    public TntBlock() {
-       super("TntBlock", "TntBlockierung", new Color(252, 147, 91), Categorys.COMBAT);
+      super("TntBlock", "TntBlockierung", new Color(252, 147, 91), Categorys.COMBAT);
       this.minDamageToBlock = new DoubleValue(this, "MinDamageToBlock", 0.0, 0.0, 20.0, 0);
    }
 
@@ -30,7 +30,6 @@ public class TntBlock extends Module implements ClickListener {
    }
 
    public void onClick(EventClick event) {
-
       for (Entity entity : (Iterable<Entity>)(mc.theWorld.loadedEntityList)) {
          if (entity instanceof EntityTNTPrimed
             && (double)entity.getDistanceToEntity(mc.thePlayer) < 8.2
@@ -45,5 +44,4 @@ public class TntBlock extends Module implements ClickListener {
          }
       }
    }
-
 }

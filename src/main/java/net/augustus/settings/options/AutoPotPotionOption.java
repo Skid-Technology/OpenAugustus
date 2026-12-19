@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum AutoPotPotionOption implements SelectableOption {
    HEALTH("Health", true),
@@ -8,9 +7,9 @@ public enum AutoPotPotionOption implements SelectableOption {
    REGENERATION("Regeneration", true),
    ALL_POSITIVE("AllPositive", false);
 
-private final String name;
+   private final String name;
    private boolean selected;
-private AutoPotPotionOption(String str, boolean flag) {
+   private AutoPotPotionOption(String str, boolean flag) {
       this.name = str;
       this.selected = flag;
    }

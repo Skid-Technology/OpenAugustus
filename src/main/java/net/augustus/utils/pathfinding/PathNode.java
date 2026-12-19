@@ -73,8 +73,8 @@ public class PathNode implements Comparable {
    public int compareTo2(PathNode pathNode) {
       if (pathNode.fCost > this.fCost) {
          return -1;
-      } else {
-         return pathNode.fCost < this.fCost ? 1 : Double.compare(this.hCost, pathNode.hCost);
       }
+
+      return pathNode.fCost < this.fCost ? 1 : Double.compare(this.hCost, pathNode.hCost);
    }
 }

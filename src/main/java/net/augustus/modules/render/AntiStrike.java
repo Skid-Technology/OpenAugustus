@@ -29,7 +29,7 @@ public class AntiStrike extends Module implements PacketListener {
    public static final Pattern COLOR_CODE_PATTERN = Pattern.compile("(?:§(?:[0-9]|a|b|c|d|e|f|k|l|m|n|o|r|)|)*", 66);
 
    public AntiStrike() {
-       super("AntiStrike", "GegenStrike", new Color(82, 119, 222), Categorys.RENDER);
+      super("AntiStrike", "GegenStrike", new Color(82, 119, 222), Categorys.RENDER);
       this.componentsToHide = new MultiOptionSetting(this, "Components to hide", AntiStrikeComponentOption.values());
       this.replaceServerName = new BooleanValue(this, "Replace server name", true);
       this.removeColorCodes = new BooleanValue(this, "Remove color codes", false);
@@ -171,6 +171,4 @@ public class AntiStrike extends Module implements PacketListener {
    public boolean shouldHideChestNames() {
       return AntiStrikeComponentOption.CHEST_NAMES.isSelected() && this.isToggled();
    }
-
-
 }

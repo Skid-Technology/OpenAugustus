@@ -21,15 +21,15 @@ public class MinotarAvatarCache {
       ResourceLocation location = (ResourceLocation)avatarCache.get(str);
       if (location != null) {
          return location;
-      } else {
-         String str2 = "https://minotar.net/avatar/" + str + "/" + n + ".png";
-         ResourceLocation location2 = new ResourceLocation("skins/" + str);
-         ThreadDownloadImageData threadDownloadImageData = new ThreadDownloadImageData((File)null, str2, (ResourceLocation)null, (IImageBuffer)null);
-         Minecraft.getMinecraft().getTextureManager().loadTexture(location2, threadDownloadImageData);
-         avatarCache.put(str, location2);
-         AbstractClientPlayer.getDownloadImageSkin(location2, str);
-         return location2;
       }
+
+      String str2 = "https://minotar.net/avatar/" + str + "/" + n + ".png";
+      ResourceLocation location2 = new ResourceLocation("skins/" + str);
+      ThreadDownloadImageData threadDownloadImageData = new ThreadDownloadImageData((File)null, str2, (ResourceLocation)null, (IImageBuffer)null);
+      Minecraft.getMinecraft().getTextureManager().loadTexture(location2, threadDownloadImageData);
+      avatarCache.put(str, location2);
+      AbstractClientPlayer.getDownloadImageSkin(location2, str);
+      return location2;
    }
 
    public static void preloadAccountAvatars() {

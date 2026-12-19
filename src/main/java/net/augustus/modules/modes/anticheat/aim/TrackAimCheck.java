@@ -19,7 +19,7 @@ public class TrackAimCheck extends AbstractAimTrackCheck {
    private final StatisticalSampleBuffer yawDiffBuffer;
 
    public TrackAimCheck(String str, AntiCheatPlayerData antiCheatPlayerData2) {
-       super(str, antiCheatPlayerData2);
+      super(str, antiCheatPlayerData2);
       this.yawDeltaBuffer = new StatisticalSampleBuffer(40);
       this.pitchDeltaBuffer = new StatisticalSampleBuffer(40);
       this.yawAccelBuffer = new StatisticalSampleBuffer(40);

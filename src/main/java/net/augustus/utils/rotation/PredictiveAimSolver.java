@@ -39,27 +39,27 @@ public class PredictiveAimSolver implements MC {
    ) {
       if (entity == null) {
          return new Rotation(f, f2);
-      } else {
-         Vec3 positionEyes = mc.thePlayer.getPositionEyes(1.0F);
-         Vec3 interpolatedPos = entity.getInterpolatedPos(1.0F);
-         Vec3 vec3 = new Vec3(0.0, 0.0, 0.0);
-
-         for (int i = this.minPlayerResponseTicks; i <= this.maxPlayerResponseTicks; i++) {
-            vec3 = vec3.add(this.predictEntityPosition((EntityLivingBase)mc.thePlayer, i).scale(1.0 / (double)(this.maxPlayerResponseTicks - this.minPlayerResponseTicks + 1)));
-         }
-
-         vec3 = vec3.addVector(0.0, (double)mc.thePlayer.getEyeHeight(), 0.0);
-         Vec3 vec4 = new Vec3(0.0, 0.0, 0.0);
-
-         for (int j = this.minTargetResponseTicks; j <= this.maxTargetResponseTicks; j++) {
-            vec4 = vec4.add(this.predictEntityPosition(entity, j).scale(1.0 / (double)(this.maxTargetResponseTicks - this.minTargetResponseTicks + 1)));
-         }
-
-         vec4 = this.enforceMinimumHorizontalLead(interpolatedPos, positionEyes, vec4, vec3, this.minLeadDistanceScale);
-         Rotation rotation4 = this.applyAccelerationAndHoldCheck(entity, vec3, vec4, positionEyes, interpolatedPos, this.computePredictedTargetAngles(entity, vec3, vec4, positionEyes, interpolatedPos, new Rotation(f, f2)), new Rotation(f, f2));
-         this.lastTarget = entity;
-         return this.applyAntiAxisLockJitter(entity, rotation4, new Rotation(MathHelper.wrapAngleTo180_float(f), f2));
       }
+
+      Vec3 positionEyes = mc.thePlayer.getPositionEyes(1.0F);
+      Vec3 interpolatedPos = entity.getInterpolatedPos(1.0F);
+      Vec3 vec3 = new Vec3(0.0, 0.0, 0.0);
+
+      for (int i = this.minPlayerResponseTicks; i <= this.maxPlayerResponseTicks; i++) {
+         vec3 = vec3.add(this.predictEntityPosition((EntityLivingBase)mc.thePlayer, i).scale(1.0 / (double)(this.maxPlayerResponseTicks - this.minPlayerResponseTicks + 1)));
+      }
+
+      vec3 = vec3.addVector(0.0, (double)mc.thePlayer.getEyeHeight(), 0.0);
+      Vec3 vec4 = new Vec3(0.0, 0.0, 0.0);
+
+      for (int j = this.minTargetResponseTicks; j <= this.maxTargetResponseTicks; j++) {
+         vec4 = vec4.add(this.predictEntityPosition(entity, j).scale(1.0 / (double)(this.maxTargetResponseTicks - this.minTargetResponseTicks + 1)));
+      }
+
+      vec4 = this.enforceMinimumHorizontalLead(interpolatedPos, positionEyes, vec4, vec3, this.minLeadDistanceScale);
+      Rotation rotation4 = this.applyAccelerationAndHoldCheck(entity, vec3, vec4, positionEyes, interpolatedPos, this.computePredictedTargetAngles(entity, vec3, vec4, positionEyes, interpolatedPos, new Rotation(f, f2)), new Rotation(f, f2));
+      this.lastTarget = entity;
+      return this.applyAntiAxisLockJitter(entity, rotation4, new Rotation(MathHelper.wrapAngleTo180_float(f), f2));
    }
 
    public PredictiveAimSolver() {
@@ -80,86 +80,86 @@ public class PredictiveAimSolver implements MC {
    private float computeOverlapPitch(EntityPlayerSP player, EntityLivingBase entity, double d) {
       if (player.getDistanceToEntityBox(entity) > 4.0F) {
          return (float)d;
-      } else {
-         double posX = player.posX;
-         double posY = player.posY;
-         double posZ = player.posZ;
-         EventMoveInput event = new EventMoveInput(
-            player.movementInput.moveStrafe,
-            player.movementInput.moveForward,
-            player.movementInput.jump,
-            player.movementInput.sneak,
-            MoveInputStage.PRE
-         );
-         ArrayList list = PlayerUtil.predictPlayerTrajectory(5, player, posX, posY, posZ, event);
-         ArrayList list2 = EntityMovementPredictor.predictTrajectoryFromServerPos(entity, list.size());
-         list.add(player.getInterpolatedPos(1.0F));
-         list2.add(entity.getInterpolatedPos(1.0F));
-         int n = Math.min(list.size(), list2.size());
-         double[][] doublesArr = new double[n][];
-         ArrayList list3 = new ArrayList();
-
-         for (int i = 0; i < n; i++) {
-            double d5 = MathHelper.clamp_double((double)(player.getDistanceToEntityBox(entity) - 3.0F) / 3.0, 0.0, 1.0);
-            AxisAlignedBB box = EntityBoundsUtil.createPlayerBoundingBox((Vec3)list2.get(i), false).expand(d5, d5, d5);
-            double[] pitchRange = HitboxAngleUtil.getPitchRange(((Vec3)list.get(i)).addVector(0.0, (double)player.getEyeHeight(), 0.0), box);
-            doublesArr[i] = pitchRange;
-            list3.add(pitchRange[0]);
-            list3.add(pitchRange[1]);
-         }
-
-         double d6 = d;
-         double d7 = d;
-         double d8 = 0.0;
-         int n2 = -1;
-         int n3 = 0;
-
-         for (int j = 0; j < list3.size(); j++) {
-            double d9 = (Double)list3.get(j);
-            int n4 = 0;
-
-            for (double[] doubles : doublesArr) {
-               if (d9 >= doubles[0] && d9 <= doubles[1]) {
-                  n4++;
-               }
-            }
-
-            if (n4 > n2 || n4 == n2 && Math.abs(d - d9) < d8) {
-               d6 = d9;
-               d8 = Math.abs(d - d9);
-               n2 = n4;
-               n3 = j;
-            }
-         }
-
-         d8 = 0.0;
-         n2 = -1;
-
-         for (int k = 0; k < list3.size(); k++) {
-            if (k != n3) {
-               double d10 = (Double)list3.get(k);
-               if (d10 != d6) {
-                  int n5 = 0;
-
-                  for (double[] doubles2 : doublesArr) {
-                     if (d10 >= doubles2[0] && d10 <= doubles2[1]) {
-                        n5++;
-                     }
-                  }
-
-                  if (n5 > n2 || n5 == n2 && Math.abs(d6 - d10) < d8) {
-                     d7 = d10;
-                     d8 = Math.abs(d6 - d10);
-                     n2 = n5;
-                     n3 = k;
-                  }
-               }
-            }
-         }
-
-         double[] doubles3 = new double[]{Math.min(d6, d7), Math.max(d6, d7)};
-         return (float)MathHelper.clamp_double(d, doubles3[0], doubles3[1]);
       }
+
+      double posX = player.posX;
+      double posY = player.posY;
+      double posZ = player.posZ;
+      EventMoveInput event = new EventMoveInput(
+         player.movementInput.moveStrafe,
+         player.movementInput.moveForward,
+         player.movementInput.jump,
+         player.movementInput.sneak,
+         MoveInputStage.PRE
+      );
+      ArrayList<Vec3> list = PlayerUtil.predictPlayerTrajectory(5, player, posX, posY, posZ, event);
+      ArrayList<Vec3> list2 = EntityMovementPredictor.predictTrajectoryFromServerPos(entity, list.size());
+      list.add(player.getInterpolatedPos(1.0F));
+      list2.add(entity.getInterpolatedPos(1.0F));
+      int n = Math.min(list.size(), list2.size());
+      double[][] doublesArr = new double[n][];
+      ArrayList<Double> list3 = new ArrayList<>();
+
+      for (int i = 0; i < n; i++) {
+         double d5 = MathHelper.clamp_double((double)(player.getDistanceToEntityBox(entity) - 3.0F) / 3.0, 0.0, 1.0);
+         AxisAlignedBB box = EntityBoundsUtil.createPlayerBoundingBox(list2.get(i), false).expand(d5, d5, d5);
+         double[] pitchRange = HitboxAngleUtil.getPitchRange(list.get(i).addVector(0.0, (double)player.getEyeHeight(), 0.0), box);
+         doublesArr[i] = pitchRange;
+         list3.add(pitchRange[0]);
+         list3.add(pitchRange[1]);
+      }
+
+      double d6 = d;
+      double d7 = d;
+      double d8 = 0.0;
+      int n2 = -1;
+      int n3 = 0;
+
+      for (int j = 0; j < list3.size(); j++) {
+         double d9 = list3.get(j);
+         int n4 = 0;
+
+         for (double[] doubles : doublesArr) {
+            if (d9 >= doubles[0] && d9 <= doubles[1]) {
+               n4++;
+            }
+         }
+
+         if (n4 > n2 || n4 == n2 && Math.abs(d - d9) < d8) {
+            d6 = d9;
+            d8 = Math.abs(d - d9);
+            n2 = n4;
+            n3 = j;
+         }
+      }
+
+      d8 = 0.0;
+      n2 = -1;
+
+      for (int k = 0; k < list3.size(); k++) {
+         if (k != n3) {
+            double d10 = list3.get(k);
+            if (d10 != d6) {
+               int n5 = 0;
+
+               for (double[] doubles2 : doublesArr) {
+                  if (d10 >= doubles2[0] && d10 <= doubles2[1]) {
+                     n5++;
+                  }
+               }
+
+               if (n5 > n2 || n5 == n2 && Math.abs(d6 - d10) < d8) {
+                  d7 = d10;
+                  d8 = Math.abs(d6 - d10);
+                  n2 = n5;
+                  n3 = k;
+               }
+            }
+         }
+      }
+
+      double[] doubles3 = new double[]{Math.min(d6, d7), Math.max(d6, d7)};
+      return (float)MathHelper.clamp_double(d, doubles3[0], doubles3[1]);
    }
 
    private Vec3 enforceMinimumHorizontalLead(Vec3 vec, Vec3 vec2, Vec3 vec3, Vec3 vec4, double d) {
@@ -187,17 +187,13 @@ public class PredictiveAimSolver implements MC {
 
    private Rotation applyAntiAxisLockJitter(EntityLivingBase entity, Rotation rotation, Rotation rotation2) {
       double d = Math.abs(EntityBoundsUtil.getShortestSignedAngleDelta((double)rotation.yaw, (double)rotation2.yaw));
-      double d2 = (double)Math.abs(rotation.pitch - rotation2.pitch);
+      double d2 = Math.abs(rotation.pitch - rotation2.pitch);
       if (!(d2 > 0.075) && !(d > 0.075) || !(d < 0.075) && !(d2 < 0.075) && !(d / d2 < 0.1) && !(d2 / d < 0.1)) {
          return rotation;
-      } else {
-         double d3 = 0.6;
-         double d4 = -0.6;
-         float f = rotation.yaw = rotation.yaw + DefaultRandomGenerator.instance.nextFloat(d4, d3);
-         double d5 = 0.6;
-         double d6 = -0.6;
-         return new Rotation(f, rotation.pitch = rotation.pitch + DefaultRandomGenerator.instance.nextFloat(d6, d5));
       }
+
+      float f = rotation.yaw = rotation.yaw + DefaultRandomGenerator.instance.nextFloat(-0.6, 0.6);
+      return new Rotation(f, rotation.pitch = rotation.pitch + DefaultRandomGenerator.instance.nextFloat(-0.6, 0.6));
    }
 
    private void updateTargetRotationHistory(EntityLivingBase entity, float f, float f2) {
@@ -215,42 +211,39 @@ public class PredictiveAimSolver implements MC {
          BoundedHistoryList motionSnapshotHistory = entity.motionSnapshotHistory;
          if (motionSnapshotHistory.getEntries().isEmpty()) {
             return entity.getInterpolatedPos(1.0F);
-         } else {
-            EntityMotionSnapshot entityMotionSnapshot;
-            if (!motionSnapshotHistory.isFull()) {
-               entityMotionSnapshot = (EntityMotionSnapshot)motionSnapshotHistory.getEntries().get(motionSnapshotHistory.getEntries().size() - 1);
-            } else {
-               entityMotionSnapshot = (EntityMotionSnapshot)motionSnapshotHistory.get(Math.max(0, 23 - n - 1 + n2));
-            }
-
-            return EntityMovementPredictor.predictPositionFromSnapshot(entity, entityMotionSnapshot, n);
          }
-      } else {
-         int n4 = entity.tickSnapshotHistory.size() - n - 1;
-         if (n4 < entity.tickSnapshotHistory.size() && n4 >= 0) {
-            ArrayList list = new ArrayList();
 
-            for (int i = n4; i < entity.tickSnapshotHistory.size(); i++) {
-               list.add(entity.tickSnapshotHistory.get(i));
-            }
-
-            double[] doubles = PlayerUtil.simulatePlayerSnapshotsFinal((EntityPlayerSP)entity, list, n, false);
-            return new Vec3(doubles[0], doubles[1], doubles[2]);
+         EntityMotionSnapshot entityMotionSnapshot;
+         if (!motionSnapshotHistory.isFull()) {
+            entityMotionSnapshot = (EntityMotionSnapshot)motionSnapshotHistory.getEntries().get(motionSnapshotHistory.getEntries().size() - 1);
          } else {
-            return entity.getInterpolatedPos(1.0F);
+            entityMotionSnapshot = (EntityMotionSnapshot)motionSnapshotHistory.get(Math.max(0, 23 - n - 1 + n2));
          }
+
+         return EntityMovementPredictor.predictPositionFromSnapshot(entity, entityMotionSnapshot, n);
       }
+
+      int n4 = entity.tickSnapshotHistory.size() - n - 1;
+      if (n4 < entity.tickSnapshotHistory.size() && n4 >= 0) {
+         ArrayList list = new ArrayList();
+
+         for (int i = n4; i < entity.tickSnapshotHistory.size(); i++) {
+            list.add(entity.tickSnapshotHistory.get(i));
+         }
+
+         double[] doubles = PlayerUtil.simulatePlayerSnapshotsFinal((EntityPlayerSP)entity, list, n, false);
+         return new Vec3(doubles[0], doubles[1], doubles[2]);
+      }
+
+      return entity.getInterpolatedPos(1.0F);
    }
 
    private Rotation applyAccelerationAndHoldCheck(EntityLivingBase entity, Vec3 vec, Vec3 vec2, Vec3 vec3, Vec3 vec4, Rotation rotation, Rotation rotation2) {
       float yaw = rotation2.yaw;
       Vec3 bestHitVec = RotationUtil.getBestHitVec(entity, (byte)0, (byte)100);
-      float f = 180.0F;
-      float f2 = 180.0F;
-      Rotation rotation3 = new Rotation(yaw, RotationUtil.getRotationsBetweenPoints(bestHitVec, vec3, rotation2, f2, f).pitch);
+      Rotation rotation3 = new Rotation(yaw, RotationUtil.getRotationsBetweenPoints(bestHitVec, vec3, rotation2, 180.0F, 180.0F).pitch);
       double d = entity.hurtTime >= 5 && mc.thePlayer.hurtTime <= 5 ? 0.2 : -0.3;
-      double d2 = 7.0;
-      MovingObjectPosition hit = RayTraceUtil.rayTraceEntity(1.0F, rotation3, d2, d);
+      MovingObjectPosition hit = RayTraceUtil.rayTraceEntity(1.0F, rotation3, 7.0, d);
       if (hit != null && hit.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY) {
          Vec3 vec5 = EntityMovementPredictor.predictConstantHorizontalPosition(entity, (byte)1);
          double zCoord = vec5.zCoord;
@@ -261,9 +254,7 @@ public class PredictiveAimSolver implements MC {
          EntityPlayerSP thePlayer = mc.thePlayer;
          float yaw2 = rotation2.yaw;
          Vec3 vec7 = RotationUtil.getScaledNearestPointInBox(vec6, box, (byte)0, (byte)100);
-         float f3 = 180.0F;
-         float f4 = 180.0F;
-         Vec3 lookCustom2 = thePlayer.getLookCustom2(1.0F, yaw2, RotationUtil.getRotationsBetweenPoints(vec7, vec6, rotation2, f4, f3).pitch);
+         Vec3 lookCustom2 = thePlayer.getLookCustom2(1.0F, yaw2, RotationUtil.getRotationsBetweenPoints(vec7, vec6, rotation2, 180.0F, 180.0F).pitch);
          hit = box.calculateIntercept(vec6, vec6.addVector(lookCustom2.xCoord * 7.0, lookCustom2.yCoord * 7.0, lookCustom2.zCoord * 7.0));
          if (hit != null || entity.hurtTime < 5 || mc.thePlayer.hurtTime > 5) {
             rotation.yaw = MathHelper.wrapAngleTo180_float(rotation2.yaw);
@@ -328,7 +319,7 @@ public class PredictiveAimSolver implements MC {
                / 3.141592653589793
          )
       );
-      double pitch = (double)rotation.pitch;
+      double pitch = rotation.pitch;
       EntityPlayerSP thePlayer = mc.thePlayer;
       return new Rotation(f, this.computeOverlapPitch(thePlayer, entity, pitch));
    }

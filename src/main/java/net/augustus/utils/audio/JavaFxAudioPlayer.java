@@ -25,7 +25,6 @@ public class JavaFxAudioPlayer {
    }
 
    public void stop() {
-
       try {
          if (this.isPlaying()) {
             this.audioClip.stop();
@@ -59,8 +58,4 @@ public class JavaFxAudioPlayer {
          this.audioClip.setVolume(volume);
       }
    }
-
-
-
-
 }

@@ -10,7 +10,6 @@ public class EventWorldColor extends AbstractEvent<WorldColorListener> {
    public static final int ID = 44;
    private WorldColorType type;
 
-
    private void reset(float f, float f2, float f3, WorldColorType worldColorType) {
       this.red = f;
       this.green = f2;

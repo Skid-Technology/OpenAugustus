@@ -6,13 +6,12 @@ import com.google.gson.JsonObject;
 import net.augustus.modules.FeatureBase;
 
 public class DoubleArrayProperty extends AbstractConfigProperty {
-
    public DoubleArrayProperty(FeatureBase featureBase2, String str, Double[] doubles, Double[] doubles2) {
-       super(featureBase2, str, doubles, doubles2);
+      super(featureBase2, str, doubles, doubles2);
    }
 
    public DoubleArrayProperty(FeatureBase featureBase2, String str, Double[] doubles) {
-       super(featureBase2, str, doubles);
+      super(featureBase2, str, doubles);
    }
 
    @Override

@@ -45,7 +45,7 @@ public class RotationHandler extends Module implements LoadWorldListener, MoveLi
    public int framesPerTick;
 
    public RotationHandler() {
-       super("RotationHandler", "DrehungsVerwalter", true, new Color(168, 145, 50), Categorys.MISC);
+      super("RotationHandler", "DrehungsVerwalter", true, new Color(168, 145, 50), Categorys.MISC);
       this.rotationMode = new StringValue(this, "RotationMode", "Vanilla", new String[]{"Vanilla", "Tick"});
       this.mouseSensMode = new StringValue(this, "MouseSensMode", "Advanced", new String[]{"Default", "Advanced"});
       this.smoothBackRotate = new StringValue(this, "SmoothBackRotate", "None", new String[]{"None", "Default", "New"});
@@ -106,10 +106,8 @@ public class RotationHandler extends Module implements LoadWorldListener, MoveLi
          if (!this.silentMoveFix.getSelectedValue().equals("None")) {
             event.setPreventInstantReverse(this.silentMoveFixIntave.getValue());
             if (this.randomizeDirections.getValue()) {
-               float f = 30.0F;
-               float f2 = 20.0F;
                event.setYaw(Augustus.getInstance().getYawPitchHelper().realYaw
-                  + DefaultRandomGenerator.instance.nextFloat(f2, f) * (float)(ThreadLocalRandom.current().nextBoolean() ? 1 : -1));
+                  + DefaultRandomGenerator.instance.nextFloat(20.0F, 30.0F) * (float)(ThreadLocalRandom.current().nextBoolean() ? 1 : -1));
             }
          }
       }
@@ -178,5 +176,4 @@ public class RotationHandler extends Module implements LoadWorldListener, MoveLi
    private boolean isYawSpeedVisible() {
       return this.smoothBackRotate.getSelectedValue().equals("Default");
    }
-
 }

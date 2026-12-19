@@ -41,24 +41,15 @@ public class TntESP extends Module implements RenderListener, TickListener {
    private final DamageSource explosionDamageSource;
 
    public TntESP() {
-       super("TntESP", "TntESP", new Color(109, 199, 117), Categorys.RENDER);
+      super("TntESP", "TntESP", new Color(109, 199, 117), Categorys.RENDER);
       this.visibleTntEntities = new java.util.ArrayList();
       this.radiusColor = new ColorSetting(this, "Color", new Color(255, 255, 255, 40));
       this.deathCircle = new BooleanValue(this, "DeathCircle", true);
-      ColorSetting colorSetting = new ColorSetting(this, "DeathColor", new Color(255, 0, 0, 40));
-      BooleanValue deathCircle2 = this.deathCircle;
-      BooleanValue booleanValue = deathCircle2;
-      this.deathCircleColor = (ColorSetting)colorSetting.withVisibility(() -> booleanValue.getValue());
+      this.deathCircleColor = (ColorSetting)new ColorSetting(this, "DeathColor", new Color(255, 0, 0, 40)).withVisibility(this.deathCircle::getValue);
       this.smoothness = new DoubleValue(this, "Smoothness", 32.0, 8.0, 60.0, 0);
       this.displayDamage = new BooleanValue(this, "DisplayDamage", true);
-      DoubleValue xCoordSetting = new DoubleValue(this, "X-Coord", 50.0, 0.0, 100.0, 2);
-      deathCircle2 = this.displayDamage;
-      BooleanValue booleanValue2 = deathCircle2;
-      this.xCoord = xCoordSetting.visibleWhen(() -> booleanValue2.getValue());
-      DoubleValue yCoordSetting = new DoubleValue(this, "Y-Coord", 45.0, 0.0, 100.0, 2);
-      deathCircle2 = this.displayDamage;
-      BooleanValue booleanValue3 = deathCircle2;
-      this.yCoord = yCoordSetting.visibleWhen(() -> booleanValue3.getValue());
+      this.xCoord = new DoubleValue(this, "X-Coord", 50.0, 0.0, 100.0, 2).visibleWhen(this.displayDamage::getValue);
+      this.yCoord = new DoubleValue(this, "Y-Coord", 45.0, 0.0, 100.0, 2).visibleWhen(this.displayDamage::getValue);
       this.estimatedTotalDamage = 0.0;
       this.frustum = new Frustum();
       this.explosionDamageSource = new DamageSource("explosion");
@@ -180,7 +171,7 @@ public class TntESP extends Module implements RenderListener, TickListener {
             double d4 = mc.thePlayer.posY + (double)mc.thePlayer.getEyeHeight() - d;
             double d5 = mc.thePlayer.posZ - entityTNTPrimed.posZ;
             if (((double)MathHelper.sqrt_double(d3 * d3 + d4 * d4 + d5 * d5)) != 0.0) {
-               double blockDensity = (double)mc.theWorld.getBlockDensity(entityTNTPrimed.posX, d, entityTNTPrimed.posZ, mc.thePlayer.getEntityBoundingBox());
+               double blockDensity = mc.theWorld.getBlockDensity(entityTNTPrimed.posX, d, entityTNTPrimed.posZ, mc.thePlayer.getEntityBoundingBox());
                double d7 = (1.0 - d2) * blockDensity;
                return (double)this.calculateFinalDamage(this.explosionDamageSource.setDifficultyScaled().setExplosion(), (float)((int)((d7 * d7 + d7) / 2.0 * 8.0 * (double)f + 1.0)), true);
             }
@@ -203,42 +194,42 @@ public class TntESP extends Module implements RenderListener, TickListener {
    public float applyPotionAndEnchantmentReduction(DamageSource damageSource, float f, boolean flag) {
       if (damageSource.isDamageAbsolute()) {
          return f;
-      } else {
-         if (mc.thePlayer.isPotionActive(Potion.resistance) && damageSource != DamageSource.outOfWorld) {
-            f = (f * (float)(25 - ((mc.thePlayer.getActivePotionEffect(Potion.resistance).getAmplifier() + 1) * 5))) / 25.0F;
-         }
+      }
 
-         if (f <= 0.0F) {
-            return 0.0F;
-         } else {
-            int n3 = 0;
-            EnchantmentHelper.enchantmentModifierDamage.source = damageSource;
+      if (mc.thePlayer.isPotionActive(Potion.resistance) && damageSource != DamageSource.outOfWorld) {
+         f = (f * (float)(25 - ((mc.thePlayer.getActivePotionEffect(Potion.resistance).getAmplifier() + 1) * 5))) / 25.0F;
+      }
 
-            for (int i = 0; i < mc.thePlayer.inventory.armorInventory.length; i++) {
-               ItemStack stack = mc.thePlayer.inventory.armorInventory[i];
-               if (stack != null && stack.getItem() instanceof ItemArmor) {
-                  float f3 = 0.0F;
-                  if (EnchantmentHelper.getEnchantmentLevel(Enchantment.protection.effectId, stack) > 0) {
-                     int damageModifier = EnchantmentHelper.enchantmentModifierDamage
-                        .getDamageModifier(Enchantment.protection, EnchantmentHelper.getEnchantmentLevel(Enchantment.protection.effectId, stack));
-                     f3 = (float)(damageModifier + 1 >> 1) + (float)((damageModifier >> 1) + 1) / (flag ? 1.0F : 2.0F);
-                  }
+      if (f <= 0.0F) {
+         return 0.0F;
+      }
 
-                  n3 = (int)((float)n3 + f3);
-               }
+      int n3 = 0;
+      EnchantmentHelper.enchantmentModifierDamage.source = damageSource;
+
+      for (int i = 0; i < mc.thePlayer.inventory.armorInventory.length; i++) {
+         ItemStack stack = mc.thePlayer.inventory.armorInventory[i];
+         if (stack != null && stack.getItem() instanceof ItemArmor) {
+            float f3 = 0.0F;
+            if (EnchantmentHelper.getEnchantmentLevel(Enchantment.protection.effectId, stack) > 0) {
+               int damageModifier = EnchantmentHelper.enchantmentModifierDamage
+                  .getDamageModifier(Enchantment.protection, EnchantmentHelper.getEnchantmentLevel(Enchantment.protection.effectId, stack));
+               f3 = (float)(damageModifier + 1 >> 1) + (float)((damageModifier >> 1) + 1) / (flag ? 1.0F : 2.0F);
             }
 
-            if (n3 > 20) {
-               n3 = 20;
-            }
-
-            if (n3 > 0) {
-               f = (f * (float)(25 - n3)) / 25.0F;
-            }
-
-            return f;
+            n3 = (int)((float)n3 + f3);
          }
       }
+
+      if (n3 > 20) {
+         n3 = 20;
+      }
+
+      if (n3 > 0) {
+         f = (f * (float)(25 - n3)) / 25.0F;
+      }
+
+      return f;
    }
 
    private float applyArmorDamageReduction(DamageSource damageSource, float f, EntityPlayer player) {
@@ -262,5 +253,4 @@ public class TntESP extends Module implements RenderListener, TickListener {
 
       return f;
    }
-
 }

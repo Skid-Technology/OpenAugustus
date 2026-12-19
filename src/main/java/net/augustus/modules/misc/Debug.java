@@ -163,7 +163,7 @@ public class Debug extends Module implements AttackEntityListener, PacketListene
    public BooleanValue devToggleJ;
    private double lastMotionY;
    private final TimeHelper hitBugTimer;
-   private final CopyOnWriteArrayList pendingPacketLogs;
+   private final CopyOnWriteArrayList<String> pendingPacketLogs;
    private final ArrayList actualDamageHistory;
    private final ArrayList expectedDamageHistory;
    private int reducedDamageViolations;
@@ -232,20 +232,12 @@ public class Debug extends Module implements AttackEntityListener, PacketListene
    private static final String[] d = new String[0];
 
    public Debug() {
-       super("Debug", "Fehlersuche", Color.BLACK, Categorys.MISC);
+      super("Debug", "Fehlersuche", Color.BLACK, Categorys.MISC);
       this.rangeDebug = (BooleanValue)(new BooleanValue(this, "RangeDebug", false)).markVisualOnly();
       BooleanValue booleanValue = new BooleanValue(this, "IgnoreBackTrack", false);
-      BooleanValue rangeDebug2 = this.rangeDebug;
-      BooleanValue booleanValue2 = rangeDebug2;
-      this.ignoreBackTrack = (BooleanValue)((BooleanValue)booleanValue.withVisibility(() -> booleanValue2.getValue())).markVisualOnly();
-      DoubleValue minRangeSetting = new DoubleValue(this, "MinRange", 3.0, 0.0, 6.0, 2);
-      rangeDebug2 = this.rangeDebug;
-      BooleanValue booleanValue3 = rangeDebug2;
-      this.minRange = (DoubleValue)minRangeSetting.visibleWhen(() -> booleanValue3.getValue()).markVisualOnly();
-      DoubleValue decimalPlacesSetting = new DoubleValue(this, "DecimalPlaces", 4.0, 1.0, 10.0, 0);
-      rangeDebug2 = this.rangeDebug;
-      BooleanValue booleanValue4 = rangeDebug2;
-      this.decimalPlaces = (DoubleValue)decimalPlacesSetting.visibleWhen(() -> booleanValue4.getValue()).markVisualOnly();
+      this.ignoreBackTrack = (BooleanValue)((BooleanValue)booleanValue.withVisibility(this.rangeDebug::getValue)).markVisualOnly();
+      this.minRange = (DoubleValue)new DoubleValue(this, "MinRange", 3.0, 0.0, 6.0, 2).visibleWhen(this.rangeDebug::getValue).markVisualOnly();
+      this.decimalPlaces = (DoubleValue)new DoubleValue(this, "DecimalPlaces", 4.0, 1.0, 10.0, 0).visibleWhen(this.rangeDebug::getValue).markVisualOnly();
       this.timerRangeDebug = (BooleanValue)(new BooleanValue(this, "TimerRangeDebug", false)).markVisualOnly();
       this.lagRangeDebug = (BooleanValue)(new BooleanValue(this, "LagRangeDebug", false)).markVisualOnly();
       this.timeManipulation = (BooleanValue)(new BooleanValue(this, "TimeManipulation", false)).markVisualOnly();
@@ -264,9 +256,7 @@ public class Debug extends Module implements AttackEntityListener, PacketListene
       this.combatDebug = new SettingGroup(this, "Combat Debug");
       this.combatDebugEnabled = (BooleanValue)(new BooleanValue(this, "CombatDebug", false, this.combatDebug)).markVisualOnly();
       BooleanValue booleanValue5 = new BooleanValue(this, "Combat debug only when killaura", false, this.combatDebug);
-      rangeDebug2 = this.combatDebugEnabled;
-      BooleanValue booleanValue6 = rangeDebug2;
-      this.combatDebugOnlyWhenKillaura = (BooleanValue)((BooleanValue)booleanValue5.withVisibility(() -> booleanValue6.getValue())).markVisualOnly();
+      this.combatDebugOnlyWhenKillaura = (BooleanValue)((BooleanValue)booleanValue5.withVisibility(this.combatDebugEnabled::getValue)).markVisualOnly();
       this.devToggleA = null;
       this.devToggleB = null;
       this.devToggleC = null;
@@ -290,7 +280,7 @@ public class Debug extends Module implements AttackEntityListener, PacketListene
       this.devToggleJ = null;
       this.lastMotionY = Double.NaN;
       this.hitBugTimer = new TimeHelper();
-      this.pendingPacketLogs = new CopyOnWriteArrayList();
+      this.pendingPacketLogs = new CopyOnWriteArrayList<>();
       this.actualDamageHistory = new ArrayList();
       this.expectedDamageHistory = new ArrayList();
       this.reducedDamageViolations = 0;
@@ -383,7 +373,7 @@ public class Debug extends Module implements AttackEntityListener, PacketListene
    public void onEarlyTick() {
       if (this.placeDebug.getValue()) {
          this.ticksSinceLastPlace++;
-         double placesThisTick2 = (double)this.placesThisTick;
+         double placesThisTick2 = this.placesThisTick;
          this.placeRateBuffer.add(placesThisTick2);
          this.placesThisTick = 0;
       }
@@ -511,7 +501,7 @@ public class Debug extends Module implements AttackEntityListener, PacketListene
 
          for (EntityPlayer player2 : (Iterable<EntityPlayer>)(mc.theWorld.playerEntities)) {
             if (player2 != mc.thePlayer) {
-               double distanceSqToEntityFloat = (double)player2.getDistanceSqToEntityFloat(mc.thePlayer);
+               double distanceSqToEntityFloat = player2.getDistanceSqToEntityFloat(mc.thePlayer);
                if (distanceSqToEntityFloat < d2) {
                   player = player2;
                   d2 = distanceSqToEntityFloat;
@@ -564,7 +554,6 @@ public class Debug extends Module implements AttackEntityListener, PacketListene
    }
 
    public Object getAudioLine(Class clazz, String str) {
-
       for (Info info : AudioSystem.getMixerInfo()) {
          Mixer mixer = AudioSystem.getMixer(info);
          javax.sound.sampled.Line.Info info2 = new javax.sound.sampled.Line.Info(clazz);
@@ -646,14 +635,11 @@ public class Debug extends Module implements AttackEntityListener, PacketListene
       if (this.hitCritCounterHud != null && this.hitCritCounterHud.getValue() && event.getSoundName().equals("game.player.hurt")) {
          EntityPlayer player = this.findNearestPlayer();
          double x = event.getX();
-         double d2 = 0.01;
-         if (this.isWithinEpsilon(x, mc.thePlayer.posX, d2)) {
+         if (this.isWithinEpsilon(x, mc.thePlayer.posX, 0.01)) {
             double y = event.getY();
-            double d4 = 0.01;
-            if (this.isWithinEpsilon(y, mc.thePlayer.posY, d4)) {
+            if (this.isWithinEpsilon(y, mc.thePlayer.posY, 0.01)) {
                double z = event.getZ();
-               double d6 = 0.01;
-               if (this.isWithinEpsilon(z, mc.thePlayer.posZ, d6)) {
+               if (this.isWithinEpsilon(z, mc.thePlayer.posZ, 0.01)) {
                   this.opponentHitCount++;
                   return;
                }
@@ -774,7 +760,6 @@ public class Debug extends Module implements AttackEntityListener, PacketListene
       if (packet instanceof C02PacketUseEntity) {
          this.lastAttackTick = mc.thePlayer.ticksExisted;
       }
-
    }
 
    @Override
@@ -782,33 +767,33 @@ public class Debug extends Module implements AttackEntityListener, PacketListene
       Packet packet;
       packet = event.getPacket();
       if (this.autoClickerDebug.getValue()) {
-if (this.clickSampleTimer.reached(500L)) {
+         if (this.clickSampleTimer.reached(500L)) {
             this.clicksPerTickHistory.clear();
          }
-if (packet instanceof C03PacketPlayer && !this.clickSampleTimer.reached(250L)) {
-this.clicksPerTickHistory.add(this.clicksThisTick);
+         if (packet instanceof C03PacketPlayer && !this.clickSampleTimer.reached(250L)) {
+            this.clicksPerTickHistory.add(this.clicksThisTick);
 
-               while (this.clicksPerTickHistory.size() > 20) {
-                  this.clicksPerTickHistory.remove(0);
-               }
+            while (this.clicksPerTickHistory.size() > 20) {
+               this.clicksPerTickHistory.remove(0);
+            }
 
-               if (this.clicksPerTickHistory.size() > 19) {
-                  String str = new StringBuilder().append("Clicks: ").append(this.getClickCountColorCode(this.clicksThisTick))
-                     .append(this.clicksThisTick)
-                     .append("§r CPS: ")
-                     .append(NumberFormatUtil.formatDecimal(MathStatisticsUtil.averageInt(this.clicksPerTickHistory) * 20.0, 0))
-                     .toString();
-                  this.sendChatMessage(str);
-               } else {
-                  this.sendChatMessage(new StringBuilder().append("Clicks: ").append(this.getClickCountColorCode(this.clicksThisTick)).append(this.clicksThisTick).toString());
-               }
+            if (this.clicksPerTickHistory.size() > 19) {
+               String str = new StringBuilder().append("Clicks: ").append(this.getClickCountColorCode(this.clicksThisTick))
+                  .append(this.clicksThisTick)
+                  .append("§r CPS: ")
+                  .append(NumberFormatUtil.formatDecimal(MathStatisticsUtil.averageInt(this.clicksPerTickHistory) * 20.0, 0))
+                  .toString();
+               this.sendChatMessage(str);
+            } else {
+               this.sendChatMessage(new StringBuilder().append("Clicks: ").append(this.getClickCountColorCode(this.clicksThisTick)).append(this.clicksThisTick).toString());
+            }
 
-               this.clicksThisTick = 0;
-} else if (packet instanceof C0APacketAnimation && !mc.playerController.isHittingBlock) {
+            this.clicksThisTick = 0;
+         } else if (packet instanceof C0APacketAnimation && !mc.playerController.isHittingBlock) {
             this.clickSampleTimer.reset();
             this.clicksThisTick++;
          }
-}
+      }
 
       if (packet instanceof C0BPacketEntityAction && this.sprintResetDebug != null && this.sprintResetDebug.getValue() && this.sprintResetTarget != null) {
          C0BPacketEntityAction.Action action = ((C0BPacketEntityAction)packet).getAction();
@@ -862,7 +847,7 @@ this.clicksPerTickHistory.add(this.clicksThisTick);
                Item item = heldItem.getItem();
                if (item instanceof ItemSword) {
                   ItemSword itemSword = (ItemSword)item;
-                  double enchantmentLevel = (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.sharpness.effectId, heldItem);
+                  double enchantmentLevel = EnchantmentHelper.getEnchantmentLevel(Enchantment.sharpness.effectId, heldItem);
                   f2 += itemSword.getAttackDamage();
                   f3 = (float)(enchantmentLevel * 1.25);
                   if (item.hasEffect(heldItem)
@@ -873,7 +858,7 @@ this.clicksPerTickHistory.add(this.clicksThisTick);
                   }
                } else if (item instanceof ItemTool) {
                   ItemTool itemTool = (ItemTool)item;
-                  double enchantmentLevel2 = (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.sharpness.effectId, heldItem);
+                  double enchantmentLevel2 = EnchantmentHelper.getEnchantmentLevel(Enchantment.sharpness.effectId, heldItem);
                   f2 += itemTool.getDamageVsEntity();
                   f3 = (float)(enchantmentLevel2 * 1.25);
                   if (item.hasEffect(heldItem)
@@ -895,10 +880,10 @@ this.clicksPerTickHistory.add(this.clicksThisTick);
             float f9 = f4;
             float f10 = this.calculatePostDefenseDamage(DamageSource.anvil, f9, nearestPlayer2, true, false);
             if (this.pendingDamageAmount > 0.0) {
-               double d4 = (double)f8;
+               double d4 = f8;
                double d5 = 0.01F;
                boolean isWithinEpsilon = this.isWithinEpsilon(d4, this.pendingDamageAmount, d5);
-               double d7 = (double)f6;
+               double d7 = f6;
                double d8 = 0.01F;
                boolean isWithinEpsilon2 = this.isWithinEpsilon(d7, this.pendingDamageAmount, d8);
                if (!isWithinEpsilon && !isWithinEpsilon2) {
@@ -949,7 +934,6 @@ this.clicksPerTickHistory.add(this.clicksThisTick);
       }
 
       if (packet instanceof S13PacketDestroyEntities && mc.theWorld != null) {
-
          for (int n : ((S13PacketDestroyEntities)packet).getEntityIDs()) {
             if (mc.theWorld.getEntityByID(n) instanceof EntityBoat) {
                this.boatDestroyDelayTimer.reset();
@@ -1177,7 +1161,7 @@ this.clicksPerTickHistory.add(this.clicksThisTick);
             Item item = heldItem.getItem();
             if (item instanceof ItemSword) {
                ItemSword itemSword = (ItemSword)item;
-               double enchantmentLevel = (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.sharpness.effectId, heldItem);
+               double enchantmentLevel = EnchantmentHelper.getEnchantmentLevel(Enchantment.sharpness.effectId, heldItem);
                f += itemSword.getAttackDamage();
                f2 = (float)(enchantmentLevel * 1.25);
                if (item.hasEffect(heldItem) && enchantmentLevel == 0.0 && mc.getCurrentServerData() != null && mc.getCurrentServerData().serverIP.equals("gommehd.net")) {
@@ -1185,12 +1169,10 @@ this.clicksPerTickHistory.add(this.clicksThisTick);
                }
             } else if (item instanceof ItemTool) {
                ItemTool itemTool = (ItemTool)item;
-               double enchantmentLevel2 = (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.sharpness.effectId, heldItem);
+               double enchantmentLevel2 = EnchantmentHelper.getEnchantmentLevel(Enchantment.sharpness.effectId, heldItem);
                f += itemTool.getDamageVsEntity();
                f2 = (float)(enchantmentLevel2 * 1.25);
-               if (item.hasEffect(heldItem) && enchantmentLevel2 == 0.0 && mc.getCurrentServerData() != null && mc.getCurrentServerData().serverIP.equals("gommehd.net")
-                  )
-                {
+               if (item.hasEffect(heldItem) && enchantmentLevel2 == 0.0 && mc.getCurrentServerData() != null && mc.getCurrentServerData().serverIP.equals("gommehd.net")) {
                   f2 = this.getGommeCustomSharpnessBonus(heldItem);
                }
             }
@@ -1232,9 +1214,6 @@ this.clicksPerTickHistory.add(this.clicksThisTick);
                }
             }
          } else {
-            if (this.isWithinEpsilon(d4, (double)f5, 0.01F)) {
-            }
-
             if (!this.isWithinEpsilon(d4, (double)f5, 0.01F)) {
                if (!this.isWithinEpsilon(d4, (double)f7, 0.01F)) {
                   if (!this.isWithinEpsilon(d4, (double)f9, 0.01F)) {
@@ -1279,11 +1258,13 @@ this.clicksPerTickHistory.add(this.clicksThisTick);
    private String getClickCountColorCode(int n) {
       if (n == 0) {
          return "§3";
-      } else if (n == 1) {
-         return "§b";
-      } else {
-         return n >= 3 ? "§c" : "§9";
       }
+
+      if (n == 1) {
+         return "§b";
+      }
+
+      return n >= 3 ? "§c" : "§9";
    }
 
    private boolean hasProtectionArmor() {
@@ -1343,43 +1324,43 @@ this.clicksPerTickHistory.add(this.clicksThisTick);
    public float applyPotionAndEnchantReduction(DamageSource damageSource, float f, boolean flag, boolean flag2) {
       if (damageSource.isDamageAbsolute()) {
          return f;
-      } else {
-         if (mc.thePlayer.isPotionActive(Potion.resistance) && damageSource != DamageSource.outOfWorld) {
-            f = (f * (float)(25 - ((mc.thePlayer.getActivePotionEffect(Potion.resistance).getAmplifier() + 1) * 5))) / 25.0F;
-         }
+      }
 
-         if (f <= 0.0F) {
-            return 0.0F;
-         } else {
-            int n3 = 0;
-            EnchantmentHelper.enchantmentModifierDamage.source = damageSource;
-            if (!flag2) {
-               for (int i = 0; i < mc.thePlayer.inventory.armorInventory.length; i++) {
-                  ItemStack stack = mc.thePlayer.inventory.armorInventory[i];
-                  if (stack != null && stack.getItem() instanceof ItemArmor) {
-                     float f3 = 0.0F;
-                     if (EnchantmentHelper.getEnchantmentLevel(Enchantment.protection.effectId, stack) > 0) {
-                        int damageModifier = EnchantmentHelper.enchantmentModifierDamage
-                           .getDamageModifier(Enchantment.protection, EnchantmentHelper.getEnchantmentLevel(Enchantment.protection.effectId, stack));
-                        f3 = (float)(damageModifier + 1 >> 1) + (float)((damageModifier >> 1) + 1) / (flag ? 1.0F : 2.0F);
-                     }
+      if (mc.thePlayer.isPotionActive(Potion.resistance) && damageSource != DamageSource.outOfWorld) {
+         f = (f * (float)(25 - ((mc.thePlayer.getActivePotionEffect(Potion.resistance).getAmplifier() + 1) * 5))) / 25.0F;
+      }
 
-                     n3 = (int)((float)n3 + f3);
-                  }
+      if (f <= 0.0F) {
+         return 0.0F;
+      }
+
+      int n3 = 0;
+      EnchantmentHelper.enchantmentModifierDamage.source = damageSource;
+      if (!flag2) {
+         for (int i = 0; i < mc.thePlayer.inventory.armorInventory.length; i++) {
+            ItemStack stack = mc.thePlayer.inventory.armorInventory[i];
+            if (stack != null && stack.getItem() instanceof ItemArmor) {
+               float f3 = 0.0F;
+               if (EnchantmentHelper.getEnchantmentLevel(Enchantment.protection.effectId, stack) > 0) {
+                  int damageModifier = EnchantmentHelper.enchantmentModifierDamage
+                     .getDamageModifier(Enchantment.protection, EnchantmentHelper.getEnchantmentLevel(Enchantment.protection.effectId, stack));
+                  f3 = (float)(damageModifier + 1 >> 1) + (float)((damageModifier >> 1) + 1) / (flag ? 1.0F : 2.0F);
                }
-            }
 
-            if (n3 > 20) {
-               n3 = 20;
+               n3 = (int)((float)n3 + f3);
             }
-
-            if (n3 > 0) {
-               f = (f * (float)(25 - n3)) / 25.0F;
-            }
-
-            return f;
          }
       }
+
+      if (n3 > 20) {
+         n3 = 20;
+      }
+
+      if (n3 > 0) {
+         f = (f * (float)(25 - n3)) / 25.0F;
+      }
+
+      return f;
    }
 
    private float applyArmorReduction(DamageSource damageSource, float f, EntityPlayer player) {
@@ -1409,19 +1390,19 @@ this.clicksPerTickHistory.add(this.clicksThisTick);
       EntityPlayer player = null;
       if (mc.theWorld == null) {
          return null;
-      } else {
-         for (Entity entity : (Iterable<Entity>)(mc.theWorld.loadedEntityList)) {
-            if (entity instanceof EntityPlayer && entity.getEntityId() != mc.thePlayer.getEntityId()) {
-               double distanceToEntityBox = (double)mc.thePlayer.getDistanceToEntityBox(entity);
-               if (distanceToEntityBox < d2 && distanceToEntityBox < 6.0) {
-                  d2 = distanceToEntityBox;
-                  player = (EntityPlayer)entity;
-               }
+      }
+
+      for (Entity entity : (Iterable<Entity>)(mc.theWorld.loadedEntityList)) {
+         if (entity instanceof EntityPlayer && entity.getEntityId() != mc.thePlayer.getEntityId()) {
+            double distanceToEntityBox = mc.thePlayer.getDistanceToEntityBox(entity);
+            if (distanceToEntityBox < d2 && distanceToEntityBox < 6.0) {
+               d2 = distanceToEntityBox;
+               player = (EntityPlayer)entity;
             }
          }
-
-         return player;
       }
+
+      return player;
    }
 
    private boolean isWithinEpsilon(double d2, double d3, double d4) {
@@ -1432,7 +1413,7 @@ this.clicksPerTickHistory.add(this.clicksThisTick);
       if (this.pendingPacketLogs.size() > 0) {
          StringBuilder sb = new StringBuilder();
 
-         for (String str2 : (Iterable<String>)(this.pendingPacketLogs)) {
+         for (String str2 : this.pendingPacketLogs) {
             if (str2 != null) {
                sb.append(str2);
             }
@@ -1529,5 +1510,4 @@ this.clicksPerTickHistory.add(this.clicksThisTick);
    private boolean isDamagePrintVisible() {
       return this.reducedDamageCheck.getValue();
    }
-
 }

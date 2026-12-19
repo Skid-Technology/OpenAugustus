@@ -8,7 +8,7 @@ public class UNoise3BestVecAimMode extends UNoise3AimMode {
    private BooleanValue onlyifnotaimingatcorner;
 
    public UNoise3BestVecAimMode(UNoise3SettingContext uNoise3SettingContext2, boolean flag) {
-       super(uNoise3SettingContext2, "BestVec", UNoise3AimConstraintType.POINT, true, flag);
+      super(uNoise3SettingContext2, "BestVec", UNoise3AimConstraintType.POINT, true, flag);
       this.onlyifnotaimingatcorner = (BooleanValue)new BooleanValue(uNoise3SettingContext2.getModule(), this.getSettingsGroup().getName() + "_onlyifnotaimingatcorner", false, this.getSettingsGroup()).withDisplayName("Only if not aiming at a corner");
    }
 
@@ -28,18 +28,17 @@ public class UNoise3BestVecAimMode extends UNoise3AimMode {
          }
 
          return this.onlyifnotaimingatcorner.getValue() && d != 0.0 ? 0.0 / 0.0 : d;
-      } else {
-         double d2 = Math.atan2(vec.zCoord, vec.xCoord) / 3.141592653589793 * 180.0 - 90.0;
-         if (this.isSurfaceRestrictionActive()) {
-            d2 = this.clampToUnoccludedBounds(uNoise3AimContext, d2);
-         }
-
-         if (this.onlyifnotaimingatcorner.getValue()) {
-            return MathStatisticsUtil.modularDistance(d2, 90.0) > 1.0E-4 ? d2 : 0.0 / 0.0;
-         } else {
-            return d2;
-         }
       }
-   }
 
+      double d2 = Math.atan2(vec.zCoord, vec.xCoord) / 3.141592653589793 * 180.0 - 90.0;
+      if (this.isSurfaceRestrictionActive()) {
+         d2 = this.clampToUnoccludedBounds(uNoise3AimContext, d2);
+      }
+
+      if (this.onlyifnotaimingatcorner.getValue()) {
+         return MathStatisticsUtil.modularDistance(d2, 90.0) > 1.0E-4 ? d2 : 0.0 / 0.0;
+      }
+
+      return d2;
+   }
 }

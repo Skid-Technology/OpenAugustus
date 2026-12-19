@@ -74,17 +74,11 @@ public class Pathfinder extends Module implements RenderListener, TickListener, 
    private Vec3 searchOriginPos;
 
    public Pathfinder() {
-       super("Pathfinder", "Pfadfinder", Color.RED, Categorys.RENDER);
+      super("Pathfinder", "Pfadfinder", Color.RED, Categorys.RENDER);
       this.autoTarget = new SettingGroup(this, "Auto Target");
       this.autoTarget2 = new BooleanValue(this, "Auto Target", true, this.autoTarget);
-      TargetSelectionSettings targetSelectionSettings2 = new TargetSelectionSettings(this, TargetFilterPresets.createCombatFilter(), this.autoTarget);
-      BooleanValue autoTarget22 = this.autoTarget2;
-      BooleanValue booleanValue = autoTarget22;
-      this.targetSelectionSettings = targetSelectionSettings2.withVisibility(() -> booleanValue.getValue());
-      BooleanValue booleanValue2 = new BooleanValue(this, "Choose Target By Path Length", true, this.autoTarget);
-      autoTarget22 = this.autoTarget2;
-      BooleanValue booleanValue3 = autoTarget22;
-      this.chooseTargetByPathLength = (BooleanValue)booleanValue2.withVisibility(() -> booleanValue3.getValue());
+      this.targetSelectionSettings = new TargetSelectionSettings(this, TargetFilterPresets.createCombatFilter(), this.autoTarget).withVisibility(this.autoTarget2::getValue);
+      this.chooseTargetByPathLength = (BooleanValue)new BooleanValue(this, "Choose Target By Path Length", true, this.autoTarget).withVisibility(this.autoTarget2::getValue);
       DoubleValue maxConsideredTargetsSetting = new DoubleValue(this, "Max considered Targets", 2.0, 2.0, 5.0, 0, this.autoTarget);
       SettingVisibilityCondition condition3 = () -> {
          return this.autoTarget2.getValue() && this.chooseTargetByPathLength.getValue();
@@ -100,10 +94,7 @@ public class Pathfinder extends Module implements RenderListener, TickListener, 
       this.ticksBetweenSearches = new DoubleValue(this, "Ticks between searches", 4.0, 0.0, 20.0, 0);
       this.maxFallHeight = new DoubleValue(this, "Max Fall Height", 255.0, 1.0, 255.0, 0);
       this.discourageFalldamage = new BooleanValue(this, "Discourage Falldamage", false);
-      DoubleValue discourageFalldamageFactor2 = new DoubleValue(this, "Discourage Falldamage Factor", 90.0, 1.0, 100.0, 0);
-      autoTarget22 = this.discourageFalldamage;
-      BooleanValue booleanValue5 = autoTarget22;
-      this.discourageFalldamageFactor = discourageFalldamageFactor2.visibleWhen(() -> booleanValue5.getValue());
+      this.discourageFalldamageFactor = new DoubleValue(this, "Discourage Falldamage Factor", 90.0, 1.0, 100.0, 0).visibleWhen(this.discourageFalldamage::getValue);
       this.autoTargetEntity = null;
       this.currentPath = null;
       this.previousPath = null;
@@ -292,7 +283,7 @@ public class Pathfinder extends Module implements RenderListener, TickListener, 
 
    private void enqueueTopTargetPathJobs() {
       java.util.ArrayList list = new java.util.ArrayList();
-      List list2;
+      List<Entity> list2;
       if (this.murderMystery.getValue() && ClientManagers.moduleManager.murdererFinder.isToggled() && MurderWeaponSlotUtil.findMurderWeaponSlot() == -1 && MurderWeaponSlotUtil.findBowSlot() != -1) {
          list2 = mc.theWorld.playerEntities;
       } else {
@@ -301,7 +292,7 @@ public class Pathfinder extends Module implements RenderListener, TickListener, 
 
       boolean flag = this.murderMystery.getValue() && ClientManagers.moduleManager.murdererFinder.isToggled() && MurderWeaponSlotUtil.findMurderWeaponSlot() == -1;
 
-      for (Entity entity : (Iterable<Entity>)(list2)) {
+      for (Entity entity : list2) {
          if (this.isValidTargetEntity(entity, flag)) {
             list.add(entity);
          }
@@ -508,7 +499,7 @@ public class Pathfinder extends Module implements RenderListener, TickListener, 
 
       for (Entity entity2 : (Iterable<Entity>)(mc.theWorld.loadedEntityList)) {
          if (entity2 != mc.thePlayer && this.isValidTargetEntity(entity2, flag)) {
-            double distanceSqToEntityFloat = (double)mc.thePlayer.getDistanceSqToEntityFloat(entity2);
+            double distanceSqToEntityFloat = mc.thePlayer.getDistanceSqToEntityFloat(entity2);
             if (distanceSqToEntityFloat < d || entity == null) {
                entity = entity2;
                d = distanceSqToEntityFloat;
@@ -522,16 +513,22 @@ public class Pathfinder extends Module implements RenderListener, TickListener, 
    private boolean isValidTargetEntity(Entity entity, boolean flag) {
       if (entity == mc.thePlayer) {
          return false;
-      } else if (!flag) {
-         return this.targetSelectionSettings.getTargetFilter().matches(entity);
-      } else if (MurderWeaponSlotUtil.findBowSlot() != -1 && !ClientManagers.moduleManager.murdererFinder.detectedMurderers.isEmpty()) {
-         return ClientManagers.moduleManager.murdererFinder.isMurderer(entity.getName());
-      } else if (!(entity instanceof EntityItem)) {
-         return false;
-      } else {
-         EntityItem entityItem = (EntityItem)entity;
-         return entityItem.getEntityItem() != null && entityItem.getEntityItem().getItem() == Items.gold_ingot;
       }
+
+      if (!flag) {
+         return this.targetSelectionSettings.getTargetFilter().matches(entity);
+      }
+
+      if (MurderWeaponSlotUtil.findBowSlot() != -1 && !ClientManagers.moduleManager.murdererFinder.detectedMurderers.isEmpty()) {
+         return ClientManagers.moduleManager.murdererFinder.isMurderer(entity.getName());
+      }
+
+      if (!(entity instanceof EntityItem)) {
+         return false;
+      }
+
+      EntityItem entityItem = (EntityItem)entity;
+      return entityItem.getEntityItem() != null && entityItem.getEntityItem().getItem() == Items.gold_ingot;
    }
 
    @Override
@@ -595,5 +592,4 @@ public class Pathfinder extends Module implements RenderListener, TickListener, 
 
       return hit;
    }
-
 }

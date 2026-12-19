@@ -42,54 +42,25 @@ public class LegacyAdvancedClickMode extends AbstractLegacyClickMode {
    private long nextDropDelayMs;
 
    public LegacyAdvancedClickMode(Module module, SettingGroup doubleValue) {
-       super(module, doubleValue, "Advanced");
+      super(module, doubleValue, "Advanced");
       this.advancedCPS = (RandomizedRangeSettings)(new RandomizedRangeSettings(this.parentModule, "AdvancedCPS", 20.0, 20.0, 0.0, 40.0, 0, this.modeSetting)).withoutNotInARow().withDisplayNamePrefix("CPS");
       this.advancedCPSRecalculateDelay = (RandomizedRangeSettings)(new RandomizedRangeSettings(this.parentModule, "AdvancedCPSRecalculateDelay", 200.0, 600.0, 0.0, 4000.0, 0, this.modeSetting)).withoutNotInARow().withDisplayNamePrefix("CPSRecalculateDelay");
       this.advancedSpikes = (BooleanValue)new BooleanValue(this.parentModule, "AdvancedSpikes", false, this.modeSetting).withDisplayName("Spikes");
-      DoubleValue advancedSpikeDelaySetting = new DoubleValue(this.parentModule, "AdvancedSpikeDelay", 15000.0, 0.0, 20000.0, 0, this.modeSetting).named("SpikeDelay");
-      BooleanValue advancedSpikes2 = this.advancedSpikes;
-      BooleanValue booleanValue2 = advancedSpikes2;
-      this.advancedSpikeDelay = advancedSpikeDelaySetting.visibleWhen(() -> booleanValue2.getValue());
-      RandomizedRangeSettings randomizedRangeSettings4 = (RandomizedRangeSettings)(new RandomizedRangeSettings(this.parentModule, "AdvancedSpikeDuration", 500.0, 1000.0, 0.0, 2000.0, 0, this.modeSetting)).withoutNotInARow().withDisplayNamePrefix("SpikeDuration");
-      advancedSpikes2 = this.advancedSpikes;
-      BooleanValue booleanValue3 = advancedSpikes2;
-      this.advancedSpikeDuration = (RandomizedRangeSettings)randomizedRangeSettings4.withVisibility(() -> booleanValue3.getValue());
-      DoubleValue advancedSpikeMultiplier2 = new DoubleValue(this.parentModule, "AdvancedSpikeMultiplier", 1.5, 1.0, 3.0, 2, this.modeSetting).named("SpikeMultiplier");
-      advancedSpikes2 = this.advancedSpikes;
-      BooleanValue booleanValue4 = advancedSpikes2;
-      this.advancedSpikeMultiplier = advancedSpikeMultiplier2.visibleWhen(() -> booleanValue4.getValue());
+      this.advancedSpikeDelay = new DoubleValue(this.parentModule, "AdvancedSpikeDelay", 15000.0, 0.0, 20000.0, 0, this.modeSetting).named("SpikeDelay").visibleWhen(this.advancedSpikes::getValue);
+      this.advancedSpikeDuration = (RandomizedRangeSettings)(new RandomizedRangeSettings(this.parentModule, "AdvancedSpikeDuration", 500.0, 1000.0, 0.0, 2000.0, 0, this.modeSetting)).withoutNotInARow().withDisplayNamePrefix("SpikeDuration").withVisibility(this.advancedSpikes::getValue);
+      this.advancedSpikeMultiplier = new DoubleValue(this.parentModule, "AdvancedSpikeMultiplier", 1.5, 1.0, 3.0, 2, this.modeSetting).named("SpikeMultiplier").visibleWhen(this.advancedSpikes::getValue);
       this.advancedDrops = (BooleanValue)new BooleanValue(this.parentModule, "AdvancedDrops", false, this.modeSetting).withDisplayName("Drops");
-      DoubleValue advancedDropDelaySetting = new DoubleValue(this.parentModule, "AdvancedDropDelay", 7000.0, 0.0, 20000.0, 0, this.modeSetting).named("DropDelay");
-      advancedSpikes2 = this.advancedDrops;
-      BooleanValue booleanValue6 = advancedSpikes2;
-      this.advancedDropDelay = advancedDropDelaySetting.visibleWhen(() -> booleanValue6.getValue());
-      RandomizedRangeSettings randomizedRangeSettings6 = ((RandomizedRangeSettings)new RandomizedRangeSettings(this.parentModule, "AdvancedDropDuration", 500.0, 1000.0, 0.0, 2000.0, 0, this.modeSetting).withDisplayNamePrefix("DropDuration")).withoutNotInARow();
-      advancedSpikes2 = this.advancedDrops;
-      BooleanValue booleanValue7 = advancedSpikes2;
-      this.advancedDropDuration = (RandomizedRangeSettings)randomizedRangeSettings6.withVisibility(() -> booleanValue7.getValue());
-      DoubleValue advancedDropMultiplier2 = new DoubleValue(this.parentModule, "AdvancedDropMultiplier", 0.5, 0.0, 1.0, 2, this.modeSetting).named("DropMultiplier");
-      advancedSpikes2 = this.advancedDrops;
-      BooleanValue booleanValue8 = advancedSpikes2;
-      this.advancedDropMultiplier = advancedDropMultiplier2.visibleWhen(() -> booleanValue8.getValue());
+      this.advancedDropDelay = new DoubleValue(this.parentModule, "AdvancedDropDelay", 7000.0, 0.0, 20000.0, 0, this.modeSetting).named("DropDelay").visibleWhen(this.advancedDrops::getValue);
+      this.advancedDropDuration = (RandomizedRangeSettings)((RandomizedRangeSettings)new RandomizedRangeSettings(this.parentModule, "AdvancedDropDuration", 500.0, 1000.0, 0.0, 2000.0, 0, this.modeSetting).withDisplayNamePrefix("DropDuration")).withoutNotInARow().withVisibility(this.advancedDrops::getValue);
+      this.advancedDropMultiplier = new DoubleValue(this.parentModule, "AdvancedDropMultiplier", 0.5, 0.0, 1.0, 2, this.modeSetting).named("DropMultiplier").visibleWhen(this.advancedDrops::getValue);
       this.advancedReduceHitsInAir = (BooleanValue)new BooleanValue(this.parentModule, "AdvancedReduceHitsInAir", true, this.modeSetting).withDisplayName("ReduceHitsInAir");
-      RandomizedRangeSettings randomizedRangeSettings8 = (RandomizedRangeSettings)(new RandomizedRangeSettings(this.parentModule, "AdvancedReduceRecalculateDelay", 100.0, 200.0, 0.0, 1000.0, 0, this.modeSetting)).withoutNotInARow().withDisplayNamePrefix("ReduceRecalculateDelay");
-      advancedSpikes2 = this.advancedReduceHitsInAir;
-      BooleanValue booleanValue10 = advancedSpikes2;
-      this.advancedReduceRecalculateDelay = (RandomizedRangeSettings)randomizedRangeSettings8.withVisibility(() -> booleanValue10.getValue());
-      RandomizedRangeSettings randomizedRangeSettings10 = (RandomizedRangeSettings)(new RandomizedRangeSettings(this.parentModule, "AdvancedReduceMultiplier", 0.4, 0.4, 0.0, 1.0, 2, this.modeSetting)).withoutNotInARow().withDisplayNamePrefix("ReduceMultiplier");
-      advancedSpikes2 = this.advancedReduceHitsInAir;
-      BooleanValue booleanValue11 = advancedSpikes2;
-      this.advancedReduceMultiplier = (RandomizedRangeSettings)randomizedRangeSettings10.withVisibility(() -> booleanValue11.getValue());
+      this.advancedReduceRecalculateDelay = (RandomizedRangeSettings)(new RandomizedRangeSettings(this.parentModule, "AdvancedReduceRecalculateDelay", 100.0, 200.0, 0.0, 1000.0, 0, this.modeSetting)).withoutNotInARow().withDisplayNamePrefix("ReduceRecalculateDelay").withVisibility(this.advancedReduceHitsInAir::getValue);
+      this.advancedReduceMultiplier = (RandomizedRangeSettings)(new RandomizedRangeSettings(this.parentModule, "AdvancedReduceMultiplier", 0.4, 0.4, 0.0, 1.0, 2, this.modeSetting)).withoutNotInARow().withDisplayNamePrefix("ReduceMultiplier").withVisibility(this.advancedReduceHitsInAir::getValue);
       this.advancedReduceHitsOnWall = (BooleanValue)new BooleanValue(this.parentModule, "AdvancedReduceHitsOnWall", false, this.modeSetting).withDisplayName("ReduceHitsOnWall");
       RandomizedRangeSettings randomizedRangeSettings12 = (RandomizedRangeSettings)(new RandomizedRangeSettings(this.parentModule, "AdvancedReduceRecalculateDelayOnWall", 100.0, 200.0, 0.0, 1000.0, 0, this.modeSetting))
          .withoutNotInARow().withDisplayNamePrefix("ReduceRecalculateDelayOnWall");
-      BooleanValue booleanValue13 = this.advancedReduceHitsOnWall;
-      BooleanValue booleanValue14 = booleanValue13;
-      this.advancedReduceRecalculateDelayOnWall = (RandomizedRangeSettings)randomizedRangeSettings12.withVisibility(() -> booleanValue14.getValue());
-      RandomizedRangeSettings randomizedRangeSettings14 = (RandomizedRangeSettings)(new RandomizedRangeSettings(this.parentModule, "AdvancedReduceMultiplierOnWall", 0.4, 0.4, 0.0, 1.0, 2, this.modeSetting)).withoutNotInARow().withDisplayNamePrefix("ReduceMultiplierOnWall");
-      booleanValue13 = this.advancedReduceHitsOnWall;
-      BooleanValue booleanValue15 = booleanValue13;
-      this.advancedReduceMultiplierOnWall = (RandomizedRangeSettings)randomizedRangeSettings14.withVisibility(() -> booleanValue15.getValue());
+      this.advancedReduceRecalculateDelayOnWall = (RandomizedRangeSettings)randomizedRangeSettings12.withVisibility(this.advancedReduceHitsOnWall::getValue);
+      this.advancedReduceMultiplierOnWall = (RandomizedRangeSettings)(new RandomizedRangeSettings(this.parentModule, "AdvancedReduceMultiplierOnWall", 0.4, 0.4, 0.0, 1.0, 2, this.modeSetting)).withoutNotInARow().withDisplayNamePrefix("ReduceMultiplierOnWall").withVisibility(this.advancedReduceHitsOnWall::getValue);
       this.actionRateAccumulator = new ActionRateAccumulator(20, 0.0);
       this.cpsRecalcTimer = new TimeHelper();
       this.dropTimer = new TimeHelper();
@@ -197,5 +168,4 @@ public class LegacyAdvancedClickMode extends AbstractLegacyClickMode {
    public static BiFunction factory() {
       return (obj, obj2) -> new LegacyAdvancedClickMode((Module)obj, (SettingGroup)obj2);
    }
-
 }

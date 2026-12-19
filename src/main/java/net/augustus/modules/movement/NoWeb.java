@@ -45,7 +45,7 @@ public class NoWeb extends Module implements MoveEntityListener, MoveInputListen
    private final TimeHelper inWebTimer;
 
    public NoWeb() {
-       super("NoWeb", "KeineSpinnenweben", new Color(179, 252, 255), Categorys.MOVEMENT);
+      super("NoWeb", "KeineSpinnenweben", new Color(179, 252, 255), Categorys.MOVEMENT);
       BiFunction[] biFunctions = new BiFunction[9];
       biFunctions[0] = (obj, obj2) -> new Intave1477NoWebMode((NoWeb)obj, (SettingGroup)obj2);
       biFunctions[1] = (obj3, obj4) -> new Intave1473b2NoWebMode((NoWeb)obj3, (SettingGroup)obj4);
@@ -154,7 +154,4 @@ public class NoWeb extends Module implements MoveEntityListener, MoveInputListen
    private boolean isNoNoDownWhileVelocityVisible() {
       return this.noDown.isVisible() && this.noDown.getValue();
    }
-
-
-
 }

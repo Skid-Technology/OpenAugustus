@@ -22,7 +22,7 @@ public class SimpleClickPatternMode extends AbstractClickPatternMode {
    private final TickCounter tickCounter;
 
    public SimpleClickPatternMode(Module module, SettingGroup doubleValue) {
-       super(module, doubleValue, "Simple");
+      super(module, doubleValue, "Simple");
       this.simpleClickPatternSimulator = new SimpleClickPatternSimulator();
       this.tickCounter = new TickCounter();
       RandomizedRangeSettings randomizedRangeSettings = new RandomizedRangeSettings(module, "SimpleCPS", 12.0, 16.0, 0.0, 40.0, 0, doubleValue);
@@ -94,5 +94,4 @@ public class SimpleClickPatternMode extends AbstractClickPatternMode {
 
       return false;
    }
-
 }

@@ -13,7 +13,7 @@ public class AntiFire extends Module implements UpdateListener {
    public final DoubleValue maxPacketsPerTick;
 
    public AntiFire() {
-       super("AntiFire", "GegenFeuer", new Color(252, 186, 3), Categorys.PLAYER);
+      super("AntiFire", "GegenFeuer", new Color(252, 186, 3), Categorys.PLAYER);
       this.onlyOnGround = new BooleanValue(this, "OnlyOnGround", false);
       this.maxPacketsPerTick = new DoubleValue(this, "MaxPacketsPerTick", 20.0, 0.0, 100.0, 0);
    }
@@ -35,5 +35,4 @@ public class AntiFire extends Module implements UpdateListener {
          }
       }
    }
-
 }

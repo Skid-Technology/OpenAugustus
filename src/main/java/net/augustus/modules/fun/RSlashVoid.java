@@ -41,19 +41,17 @@ public class RSlashVoid extends Module implements TickListener, ClickListener, M
    private Vec3 originPos;
    private Vec3 walkTargetPos;
    private int replaceStep;
-   private List spiralCoords;
+   private List<GridCoord2I> spiralCoords;
    private final TimeHelper teleportTimer;
    private final TimeHelper walkTargetTimer;
    private final TimeHelper clickTimer;
 
    public RSlashVoid() {
-       super("RSlashVoid", "RSlashVoid", Color.black, Categorys.FUN);
+      super("RSlashVoid", "RSlashVoid", Color.black, Categorys.FUN);
       this.numberOfBlocksToReplace = new DoubleValue(this, "Number of blocks to replace", 1000.0, 0.0, 5000.0, 0);
       this.clickDelay = (new RandomizedRangeSettings(this, "ClickDelay", 1000.0, 2000.0, 0.0, 4000.0, 0)).withoutNotInARow();
       this.teleport = new BooleanValue(this, "Teleport", true);
-      RandomizedRangeSettings randomizedRangeSettings = (new RandomizedRangeSettings(this, "TPDelay", 3000.0, 4000.0, 0.0, 10000.0, 0)).withoutNotInARow();
-      BooleanValue teleport2 = this.teleport;
-      this.tpDelay = (RandomizedRangeSettings)randomizedRangeSettings.withVisibility(() -> teleport2.getValue());
+      this.tpDelay = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "TPDelay", 3000.0, 4000.0, 0.0, 10000.0, 0)).withoutNotInARow().withVisibility(this.teleport::getValue);
       this.walkingPointUpdateDelay = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "WalkingPointUpdateDelay", 3000.0, 4000.0, 0.0, 10000.0, 0)).withoutNotInARow().withVisibility(() -> this.isWalkingModeEnabled());
       this.leftClick = new BooleanValue(this, "LeftClick", true);
       this.rightClick = new BooleanValue(this, "RightClick", true);
@@ -61,7 +59,7 @@ public class RSlashVoid extends Module implements TickListener, ClickListener, M
       this.originPos = null;
       this.walkTargetPos = null;
       this.replaceStep = 0;
-      this.spiralCoords = new ArrayList();
+      this.spiralCoords = new ArrayList<>();
       this.teleportTimer = new TimeHelper();
       this.walkTargetTimer = new TimeHelper();
       this.clickTimer = new TimeHelper();
@@ -97,8 +95,7 @@ public class RSlashVoid extends Module implements TickListener, ClickListener, M
    public void onEarlyTick() {
       if (!this.isInactiveOrMissingCoalBlock()) {
          if (this.lookDown.getValue()) {
-            float f = 90.0F;
-            ClientManagers.rotationController.requestPitch(f, (byte)-19, this);
+            ClientManagers.rotationController.requestPitch(90.0F, (byte)-19, this);
          }
 
          if (this.replaceStep == 0 || !this.teleport.getValue()) {
@@ -107,7 +104,7 @@ public class RSlashVoid extends Module implements TickListener, ClickListener, M
                this.tpDelay.nextValue();
                this.teleportTimer.reset();
 
-               for (GridCoord2I gridCoord2I : (Iterable<GridCoord2I>)(this.spiralCoords)) {
+               for (GridCoord2I gridCoord2I : this.spiralCoords) {
                   if (!mc.theWorld.getBlockState((double)gridCoord2I.x, mc.thePlayer.lastGroundY - 1.0, (double)gridCoord2I.z).getBlock().equals(Blocks.coal_block)) {
                      double d = (double)gridCoord2I.x + 0.5;
                      double d2 = (double)gridCoord2I.z + 0.5;
@@ -127,26 +124,16 @@ public class RSlashVoid extends Module implements TickListener, ClickListener, M
                         double d5 = this.walkTargetPos.yCoord + (double)mc.thePlayer.getEyeHeight();
                         double zCoord = this.walkTargetPos.zCoord;
                         Rotation previousRotation = ClientManagers.rotationController.getPreviousRotation();
-                        float f2 = 30.0F;
-                        float f3 = 20.0F;
-                        float f4 = DefaultRandomGenerator.instance.nextFloat(f3, f2);
-                        float f5 = 15.0F;
-                        float f6 = 10.0F;
-                        Rotation rotationsToPos = RotationUtil.getRotationsToPos(xCoord, d5, zCoord, previousRotation, f4, DefaultRandomGenerator.instance.nextFloat(f6, f5), false);
+                        float f4 = DefaultRandomGenerator.instance.nextFloat(20.0F, 30.0F);
+                        Rotation rotationsToPos = RotationUtil.getRotationsToPos(xCoord, d5, zCoord, previousRotation, f4, DefaultRandomGenerator.instance.nextFloat(10.0F, 15.0F), false);
                         rotationsToPos = new Rotation(rotationsToPos.yaw, this.lookDown.getValue() && mc.thePlayer.getDistanceToVec(this.walkTargetPos) < 3.0 ? 90.0F : rotationsToPos.pitch);
                         if (Math.abs(rotationsToPos.yaw - ClientManagers.rotationController.getPreviousRotation().yaw) > 2.0F || Math.abs(rotationsToPos.pitch - ClientManagers.rotationController.getPreviousRotation().pitch) > 2.0F) {
-                           float f10 = 1.0F;
-                           float f11 = -1.0F;
-                           rotationsToPos.yaw = rotationsToPos.yaw + DefaultRandomGenerator.instance.nextFloat(f11, f10);
-                           float f12 = 1.0F;
-                           float f13 = -1.0F;
-                           rotationsToPos.pitch = rotationsToPos.pitch + DefaultRandomGenerator.instance.nextFloat(f13, f12);
+                           rotationsToPos.yaw = rotationsToPos.yaw + DefaultRandomGenerator.instance.nextFloat(-1.0F, 1.0F);
+                           rotationsToPos.pitch = rotationsToPos.pitch + DefaultRandomGenerator.instance.nextFloat(-1.0F, 1.0F);
                         }
 
-                        float f14 = 20.0F;
-                        float f15 = 10.0F;
                         Rotation rotation = new Rotation(
-                           rotationsToPos.yaw, RotationUtil.updatePitchWithGcd(ClientManagers.rotationController.getPreviousRotation().pitch, rotationsToPos.pitch, DefaultRandomGenerator.instance.nextFloat(f15, f14))
+                           rotationsToPos.yaw, RotationUtil.updatePitchWithGcd(ClientManagers.rotationController.getPreviousRotation().pitch, rotationsToPos.pitch, DefaultRandomGenerator.instance.nextFloat(10.0F, 20.0F))
                         );
                         rotationsToPos = RotationUtil.applyGcdFix(rotation, ClientManagers.rotationController.getPreviousRotation());
                         ClientManagers.rotationController.requestRotation(rotationsToPos, (byte)-20, this);
@@ -278,5 +265,4 @@ public class RSlashVoid extends Module implements TickListener, ClickListener, M
    private boolean isWalkingModeEnabled() {
       return !this.teleport.getValue();
    }
-
 }

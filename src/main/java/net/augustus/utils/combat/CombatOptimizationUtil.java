@@ -13,7 +13,6 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 
 public class CombatOptimizationUtil implements MC {
-
    public static Vec3 getPredictedEntityPosition(Entity entity) {
       if (entity instanceof EntityLivingBase) {
          EntityLivingBase entity2 = (EntityLivingBase)entity;
@@ -24,9 +23,9 @@ public class CombatOptimizationUtil implements MC {
                entity2.posZ + (entity2.newPosZ - entity2.posZ) / (double)entity2.newPosRotationIncrements
             )
             : entity.getInterpolatedPos(1.0F);
-      } else {
-         return entity.getInterpolatedPos(1.0F);
       }
+
+      return entity.getInterpolatedPos(1.0F);
    }
 
    private static int computeMaxZeroTicks(int n, double d, double d2) {
@@ -108,7 +107,7 @@ public class CombatOptimizationUtil implements MC {
 
       d5 = Math.sqrt(d5 / (double)list.size());
       n3++;
-      ArrayList list2 = new ArrayList();
+      ArrayList<Integer> list2 = new ArrayList<>();
       HashMap map = new HashMap();
 
       for (int i = 0; i < 3; i++) {
@@ -188,34 +187,32 @@ public class CombatOptimizationUtil implements MC {
          }
 
          return n11;
-      } else {
-         ArrayList list3 = new ArrayList();
-         if (list2.size() > 1) {
-            for (int j = 0; j < list2.size(); j++) {
-               int n13 = (Integer)list2.get(j);
-               if (n13 == 0) {
-                  list2.remove(j);
-               }
-            }
-         }
-
-         for (int n14 : (Iterable<Integer>)(list2)) {
-            if (n14 != 0 || list2.size() == 1) {
-               list3.add(n14);
-            }
-         }
-
-         if (list3.size() > 1) {
-            for (int n15 : (Iterable<Integer>)(list3)) {
-               if (n2 != n15) {
-                  return n15;
-               }
-            }
-         }
-
-         return (Integer)list3.get(0);
       }
+
+      ArrayList<Integer> list3 = new ArrayList<>();
+      if (list2.size() > 1) {
+         for (int j = 0; j < list2.size(); j++) {
+            int n13 = list2.get(j);
+            if (n13 == 0) {
+               list2.remove(j);
+            }
+         }
+      }
+
+      for (int n14 : list2) {
+         if (n14 != 0 || list2.size() == 1) {
+            list3.add(n14);
+         }
+      }
+
+      if (list3.size() > 1) {
+         for (int n15 : list3) {
+            if (n2 != n15) {
+               return n15;
+            }
+         }
+      }
+
+      return list3.get(0);
    }
-
-
 }

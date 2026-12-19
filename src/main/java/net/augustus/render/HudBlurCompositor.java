@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.client.shader.Framebuffer;
 
 public final class HudBlurCompositor implements MC {
-
    public static void beginHudCapture() {
       if (BlurShadowManager.isShadersCompatible()) {
          BlurShadowManager.beginHudComposition();

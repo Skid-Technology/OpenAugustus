@@ -58,7 +58,6 @@ public enum GeoDirection {
    }
 
    public static GeoDirection getFacingFromAxis(GeoAxisDirection geoAxisDirection, GeoAxis geoAxis) {
-
       for (GeoDirection geoDirection : values()) {
          if (geoDirection.getAxisDirection() == geoAxisDirection && geoDirection.getAxis() == geoAxis) {
             return geoDirection;
@@ -191,7 +190,6 @@ public enum GeoDirection {
    }
 
    static {
-
       for (GeoDirection geoDirection : values()) {
          VALUES[geoDirection.index] = geoDirection;
          if (geoDirection.getAxis().isHorizontal()) {
@@ -228,5 +226,4 @@ public enum GeoDirection {
    public String getName2() {
       return this.name;
    }
-
 }

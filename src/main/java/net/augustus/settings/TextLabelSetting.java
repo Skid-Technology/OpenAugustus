@@ -9,7 +9,7 @@ public class TextLabelSetting extends Setting {
    private String text;
 
    public TextLabelSetting(Module module, SettingGroup doubleValue, String str) {
-       super(module, doubleValue, str);
+      super(module, doubleValue, str);
       this.renderedHeight = 27;
    }
 
@@ -17,8 +17,8 @@ public class TextLabelSetting extends Setting {
    public void render(int n, int n2, int n3, int n4, int n5, int n6, CustomFontUtil customFontUtil, boolean flag) {
       if (flag) {
          int colorInt = ClientManagers.moduleManager.clickGui.textColor.getColorInt((byte)0);
-         double d = (double)n3;
-         double d2 = (double)n4;
+         double d = n3;
+         double d2 = n4;
          customFontUtil.drawString(this.text, d, d2, colorInt);
       }
    }

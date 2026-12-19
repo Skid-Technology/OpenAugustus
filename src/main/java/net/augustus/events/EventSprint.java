@@ -115,5 +115,4 @@ public class EventSprint extends AbstractEvent<SprintListener> {
    public void setMotionSprint(boolean flag) {
       this.motionSprint = flag;
    }
-
 }

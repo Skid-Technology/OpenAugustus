@@ -31,7 +31,7 @@ public class KillMessage extends Module implements PacketListener, TickListener 
    private final TimeHelper timeHelper;
 
    public KillMessage() {
-       super("KillMessage", "Tötungsnachricht", new Color(46, 77, 66), Categorys.FUN);
+      super("KillMessage", "Tötungsnachricht", new Color(46, 77, 66), Categorys.FUN);
       this.sequence = new StringValue(this, "Sequence", "YourFirst", new String[]{"Irrelevant", "YourFirst", "OpponentFirst"});
       this.killMessageMode = new StringValue(
          this, "KillMessageMode", "Augustus", new String[]{"Augustus", "L", "GG", "GG AC", "Hahaha", "Spectate", "Random", "Custom"}
@@ -169,5 +169,4 @@ public class KillMessage extends Module implements PacketListener, TickListener 
    private TextInputSetting createCustomMessageSetting(int n) {
       return new TextInputSetting(this, "Message_" + n, "killed by Augustus" + Augustus.getInstance().getVersion() + "!");
    }
-
 }

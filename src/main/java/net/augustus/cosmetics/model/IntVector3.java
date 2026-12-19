@@ -1,6 +1,5 @@
 package net.augustus.cosmetics.model;
 
-
 import net.augustus.cosmetics.CosmeticMathHelper;
 public class IntVector3 implements Comparable {
    private final int z;
@@ -21,13 +20,13 @@ public class IntVector3 implements Comparable {
    }
 
    public double distanceSq(IntVector3 intVector3) {
-      double x2 = (double)intVector3.getX();
-      double z2 = (double)intVector3.getZ();
+      double x2 = intVector3.getX();
+      double z2 = intVector3.getZ();
       return this.distanceSq(x2, (double)intVector3.getY(), z2);
    }
 
    public IntVector3(double d, double d2, double d3) {
-       this(CosmeticMathHelper.floorDouble(d), CosmeticMathHelper.floorDouble(d2), CosmeticMathHelper.floorDouble(d3));
+      this(CosmeticMathHelper.floorDouble(d), CosmeticMathHelper.floorDouble(d2), CosmeticMathHelper.floorDouble(d3));
    }
 
    public int compareTo2(IntVector3 intVector3) {
@@ -72,12 +71,14 @@ public class IntVector3 implements Comparable {
    public boolean equals(Object obj) {
       if (this == obj) {
          return true;
-      } else if (!(obj instanceof IntVector3)) {
-         return false;
-      } else {
-         IntVector3 intVector3 = (IntVector3)obj;
-         return this.getX() != intVector3.getX() ? false : (this.getY() != intVector3.getY() ? false : this.getZ() == intVector3.getZ());
       }
+
+      if (!(obj instanceof IntVector3)) {
+         return false;
+      }
+
+      IntVector3 intVector3 = (IntVector3)obj;
+      return this.getX() != intVector3.getX() ? false : (this.getY() != intVector3.getY() ? false : this.getZ() == intVector3.getZ());
    }
 
    public int getX() {

@@ -21,7 +21,7 @@ public class EntityColor extends Module implements EntityColorListener, EntityHu
    private final ColorSetting color2;
 
    public EntityColor() {
-       super("EntityColor", "EntitätFarbe", new Color(12, 171, 152), Categorys.RENDER);
+      super("EntityColor", "EntitätFarbe", new Color(12, 171, 152), Categorys.RENDER);
       this.hitColor = new ColorSetting(this, "HitColor", new Color(0, 255, 0, 36));
       this.hitColorAnimation = new StringValue(this, "HitColorAnimation", "easeInSine", AnimationUtil.getEasingNames(true));
       this.reverseAnimation = (BooleanValue)new BooleanValue(this, "ReverseAnimation", false).withVisibility(() -> this.isReverseAnimationVisible());
@@ -71,5 +71,4 @@ public class EntityColor extends Module implements EntityColorListener, EntityHu
    private boolean isReverseAnimationVisible() {
       return !this.hitColorAnimation.getSelectedValue().equals("None");
    }
-
 }

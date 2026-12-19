@@ -176,7 +176,7 @@ public class InvManager extends Module implements InventoryCloseListener, MoveIn
    private boolean craftingActive;
    private boolean holdingSwappedArmor;
    private final ArrayList detectedHotbarArmorSlots;
-   private final ArrayList pendingHotbarArmorSlots;
+   private final ArrayList<Integer> pendingHotbarArmorSlots;
    private int activeHotbarArmorSlot;
    private int previousHotbarArmorSlot;
    private int hotbarArmorDetectTick;
@@ -188,7 +188,7 @@ public class InvManager extends Module implements InventoryCloseListener, MoveIn
    private final ItemFilterSetting items;
 
    public InvManager() {
-       super("InvManager", "InventarManager", new Color(32, 94, 103), Categorys.PLAYER);
+      super("InvManager", "InventarManager", new Color(32, 94, 103), Categorys.PLAYER);
       this.slotCategories = new String[]{
          "None",
          "Sword",
@@ -348,7 +348,7 @@ public class InvManager extends Module implements InventoryCloseListener, MoveIn
       this.craftingActive = false;
       this.holdingSwappedArmor = false;
       this.detectedHotbarArmorSlots = new ArrayList();
-      this.pendingHotbarArmorSlots = new ArrayList();
+      this.pendingHotbarArmorSlots = new ArrayList<>();
       this.activeHotbarArmorSlot = -1;
       this.previousHotbarArmorSlot = -1;
       this.hotbarArmorDetectTick = 0;
@@ -446,10 +446,10 @@ public class InvManager extends Module implements InventoryCloseListener, MoveIn
 
    private int findHotbarArmorSlot() {
       Container inventoryContainer = mc.thePlayer.inventoryContainer;
-      ArrayList list = InventoryUtil.findBestArmorSetExcludingEquipped(inventoryContainer, (byte)36, this.ignoreDurability.getValue());
+      ArrayList<Integer> list = InventoryUtil.findBestArmorSetExcludingEquipped(inventoryContainer, (byte)36, this.ignoreDurability.getValue());
       ArrayList list2 = new ArrayList();
 
-      for (int n : (Iterable<Integer>)(list)) {
+      for (int n : list) {
          if (n >= 36) {
             if (inventoryContainer.getSlot(((ItemArmor)inventoryContainer.getSlot(n).getStack().getItem()).armorType + 5).getStack() == null || this.qsg.getValue()) {
                list2.add(n - 36);
@@ -469,7 +469,7 @@ public class InvManager extends Module implements InventoryCloseListener, MoveIn
          this.hotbarArmorTicks = 0;
       }
 
-      return this.pendingHotbarArmorSlots.isEmpty() ? -1 : (Integer)this.pendingHotbarArmorSlots.get(0);
+      return this.pendingHotbarArmorSlots.isEmpty() ? -1 : this.pendingHotbarArmorSlots.get(0);
    }
 
    private boolean isHotbarSwitchDelayElapsed() {
@@ -532,88 +532,32 @@ public class InvManager extends Module implements InventoryCloseListener, MoveIn
          this.inventorySessionActive = false;
          this.managedActionsPerformed = false;
          return false;
-      } else {
-         if (!this.inventorySessionActive) {
-            this.startDelay.nextValue();
+      }
+
+      if (!this.inventorySessionActive) {
+         this.startDelay.nextValue();
+      }
+
+      this.inventorySessionActive = true;
+      if (this.startDelayTimer.reached((long)this.startDelay.getLastIntValue()) && (mc.currentScreen == null || !mc.currentScreen.isAllowNativeMouseClick())) {
+         if (mc.thePlayer.inventory.getItemStack() != null && !this.craftingActive && !this.holdingSwappedArmor) {
+            return false;
          }
 
-         this.inventorySessionActive = true;
-         if (this.startDelayTimer.reached((long)this.startDelay.getLastIntValue()) && (mc.currentScreen == null || !mc.currentScreen.isAllowNativeMouseClick())) {
-            if (mc.thePlayer.inventory.getItemStack() != null && !this.craftingActive && !this.holdingSwappedArmor) {
+         if (this.isSpoofInvMode()) {
+            if (mc.currentScreen != null) {
+               this.spoofInvIdle = false;
                return false;
-            } else if (this.isSpoofInvMode()) {
-               if (mc.currentScreen != null) {
-                  this.spoofInvIdle = false;
-                  return false;
-               } else if (mc.thePlayer.getSpoofedScreen() == null) {
-                  if (this.processSortAction(true, true)) {
-                     if (this.processArmorAction(true)) {
-                        if (this.processSortAction(true, false)) {
-                           if (this.processMergeAction(true)) {
-                              if (this.processCleanAction(true)) {
-                                 if (this.processCraftAction(true)) {
-                                    return false;
-                                 }
-                              }
-                           }
-                        }
-                     }
-                  }
+            }
 
-                  return true;
-               } else if (mc.thePlayer.getSpoofedScreen() == null) {
-                  this.spoofInvIdle = false;
-                  return true;
-               } else {
-                  if (this.processSortAction(false, true)) {
-if (this.processArmorAction(false)) {
-if (this.processSortAction(false, false)) {
-if (this.processMergeAction(false)) {
-if (this.processCleanAction(false)) {
-if (this.processCraftAction(false)) {
-if (this.mode.getSelectedValue().equals("SpoofInvOther") && this.spoofInvIdle) {
-                                          this.closeSpoofedInventory(mc.thePlayer.inventoryContainer);
-                                       }
-
-                                       this.spoofInvIdle = true;
-} else {
-this.spoofInvIdle = false;
-}
-} else {
-this.spoofInvIdle = false;
-}
-} else {
-this.spoofInvIdle = false;
-}
-} else {
-this.spoofInvIdle = false;
-}
-} else {
-this.spoofInvIdle = false;
-}
-} else {
-this.spoofInvIdle = false;
-}
-
-                  if (this.mode.getSelectedValue().equals("SpoofInv")) {
-                     this.closeSpoofedInventory(mc.thePlayer.inventoryContainer);
-                     this.resetActionTickCounters();
-                  }
-
-                  this.nextTargetSlot = -1;
-                  return true;
-               }
-            } else {
-               if (true) {
-                  if (this.processSortAction(false, true)) {
-                     if (this.processArmorAction(false)) {
-                        if (this.processSortAction(false, false)) {
-                           if (this.processMergeAction(false)) {
-                              if (this.processCleanAction(false)) {
-                                 if (this.processCraftAction(false)) {
-                                    this.nextTargetSlot = -1;
-                                    return false;
-                                 }
+            if (mc.thePlayer.getSpoofedScreen() == null) {
+               if (this.processSortAction(true, true)) {
+                  if (this.processArmorAction(true)) {
+                     if (this.processSortAction(true, false)) {
+                        if (this.processMergeAction(true)) {
+                           if (this.processCleanAction(true)) {
+                              if (this.processCraftAction(true)) {
+                                 return false;
                               }
                            }
                         }
@@ -621,15 +565,77 @@ this.spoofInvIdle = false;
                   }
                }
 
-               this.managedActionsPerformed = true;
-               this.updateCpsRecalculation();
                return true;
             }
-         } else {
-            this.resetActionTickCounters();
+
+            if (mc.thePlayer.getSpoofedScreen() == null) {
+               this.spoofInvIdle = false;
+               return true;
+            }
+
+            if (this.processSortAction(false, true)) {
+               if (this.processArmorAction(false)) {
+                  if (this.processSortAction(false, false)) {
+                     if (this.processMergeAction(false)) {
+                        if (this.processCleanAction(false)) {
+                           if (this.processCraftAction(false)) {
+                              if (this.mode.getSelectedValue().equals("SpoofInvOther") && this.spoofInvIdle) {
+                                 this.closeSpoofedInventory(mc.thePlayer.inventoryContainer);
+                              }
+
+                              this.spoofInvIdle = true;
+                           } else {
+                              this.spoofInvIdle = false;
+                           }
+                        } else {
+                           this.spoofInvIdle = false;
+                        }
+                     } else {
+                        this.spoofInvIdle = false;
+                     }
+                  } else {
+                     this.spoofInvIdle = false;
+                  }
+               } else {
+                  this.spoofInvIdle = false;
+               }
+            } else {
+               this.spoofInvIdle = false;
+            }
+
+            if (this.mode.getSelectedValue().equals("SpoofInv")) {
+               this.closeSpoofedInventory(mc.thePlayer.inventoryContainer);
+               this.resetActionTickCounters();
+            }
+
+            this.nextTargetSlot = -1;
             return true;
          }
+
+         if (true) {
+            if (this.processSortAction(false, true)) {
+               if (this.processArmorAction(false)) {
+                  if (this.processSortAction(false, false)) {
+                     if (this.processMergeAction(false)) {
+                        if (this.processCleanAction(false)) {
+                           if (this.processCraftAction(false)) {
+                              this.nextTargetSlot = -1;
+                              return false;
+                           }
+                        }
+                     }
+                  }
+               }
+            }
+         }
+
+         this.managedActionsPerformed = true;
+         this.updateCpsRecalculation();
+         return true;
       }
+
+      this.resetActionTickCounters();
+      return true;
    }
 
    private boolean processCleanAction(boolean flag) {
@@ -639,47 +645,49 @@ this.spoofInvIdle = false;
          ArrayList list = this.collectSlotsToDrop(inventoryContainer);
          if (list.isEmpty()) {
             return true;
-         } else {
-            ArrayList<Runnable> list2 = new ArrayList<>();
-            ArrayList list3 = new ArrayList();
+         }
 
-            for (int n : (Iterable<Integer>)(InventoryUtil.sortSlotsByMode(inventoryContainer, list, this.cleanerSequence.getSelectedValue()))) {
-               ItemStack stack = inventoryContainer.getSlot(n).getStack();
-               if (stack != null) {
-                  if (this.keepAllArmor.getValue()) {
-                     if (stack.getItem() instanceof ItemArmor) {
-                        continue;
-                     }
+         ArrayList<Runnable> list2 = new ArrayList<>();
+         ArrayList list3 = new ArrayList();
+
+         for (int n : (Iterable<Integer>)(InventoryUtil.sortSlotsByMode(inventoryContainer, list, this.cleanerSequence.getSelectedValue()))) {
+            ItemStack stack = inventoryContainer.getSlot(n).getStack();
+            if (stack != null) {
+               if (this.keepAllArmor.getValue()) {
+                  if (stack.getItem() instanceof ItemArmor) {
+                     continue;
                   }
-
-                  stack.setSlotIndex(n);
-                  list3.add(stack);
-                  list2.add(() -> {
-                     this.dropItemStack(stack, inventoryContainer);
-                  });
                }
-            }
 
-            if (list2.isEmpty()) {
-               return true;
-            } else if (flag) {
-               this.openSpoofedInventory();
-               return this.cleanInstant.getValue();
-            } else {
-               ActionRateAccumulator cleanCpsAccumulator2 = this.cleanCpsAccumulator;
-               RandomizedRangeSettings cleanFailRate2 = this.cleanFailRate;
-               RandomizedRangeSettings cleanMissClickRate2 = this.cleanMissClickRate;
-               RandomizedRangeSettings cleanMouseMoveRandom2 = this.cleanMouseMoveRandom;
-               boolean value = this.cleanInstant.getValue();
-               int lastIntValue = this.cleanCPS.getLastIntValue();
-               int cleanTicksSinceClick2 = this.cleanTicksSinceClick;
-               int value2 = (int)this.cleanMaxMouseMoveSpeed.getValue(true);
-               return this.executeActionBatch(list2, list3, cleanCpsAccumulator2, (RandomizedRangeSettings)null, cleanFailRate2, cleanMissClickRate2, cleanMouseMoveRandom2, inventoryContainer, value, lastIntValue, cleanTicksSinceClick2, value2);
+               stack.setSlotIndex(n);
+               list3.add(stack);
+               list2.add(() -> {
+                  this.dropItemStack(stack, inventoryContainer);
+               });
             }
          }
-      } else {
-         return true;
+
+         if (list2.isEmpty()) {
+            return true;
+         }
+
+         if (flag) {
+            this.openSpoofedInventory();
+            return this.cleanInstant.getValue();
+         }
+
+         ActionRateAccumulator cleanCpsAccumulator2 = this.cleanCpsAccumulator;
+         RandomizedRangeSettings cleanFailRate2 = this.cleanFailRate;
+         RandomizedRangeSettings cleanMissClickRate2 = this.cleanMissClickRate;
+         RandomizedRangeSettings cleanMouseMoveRandom2 = this.cleanMouseMoveRandom;
+         boolean value = this.cleanInstant.getValue();
+         int lastIntValue = this.cleanCPS.getLastIntValue();
+         int cleanTicksSinceClick2 = this.cleanTicksSinceClick;
+         int value2 = (int)this.cleanMaxMouseMoveSpeed.getValue(true);
+         return this.executeActionBatch(list2, list3, cleanCpsAccumulator2, (RandomizedRangeSettings)null, cleanFailRate2, cleanMissClickRate2, cleanMouseMoveRandom2, inventoryContainer, value, lastIntValue, cleanTicksSinceClick2, value2);
       }
+
+      return true;
    }
 
    private int[] countSoupCraftingItems(Container container) {
@@ -711,7 +719,9 @@ this.spoofInvIdle = false;
    private boolean processCraftAction(boolean flag) {
       if (!InvManagerActionOption.CRAFT.isSelected() || this.isActionPaused()) {
          return true;
-      } else if (this.mode.getSelectedValue().equals("OpenInv") && !flag) {
+      }
+
+      if (this.mode.getSelectedValue().equals("OpenInv") && !flag) {
          this.craftTicksSinceClick++;
          int[] ints = this.countSoupCraftingItems(mc.thePlayer.inventoryContainer);
          if (ints[1] != 0 && ints[2] != 0 && ints[3] != 0) {
@@ -720,127 +730,125 @@ this.spoofInvIdle = false;
             if (n <= 0) {
                this.craftingActive = false;
                return true;
-            } else {
-               int n3 = n > n2 ? 1 : 0;
-               Item[] items2 = new Item[]{Items.bowl, Item.getItemById(40), Item.getItemById(39)};
-               boolean[] flags = new boolean[]{false, false, false};
+            }
 
-               for (int i = 1; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
-                  if (i == 1) {
-                     flags = new boolean[]{false, false, false};
-                     n2 = this.countSoupCraftingItems(mc.thePlayer.inventoryContainer)[0];
+            int n3 = n > n2 ? 1 : 0;
+            Item[] items2 = new Item[]{Items.bowl, Item.getItemById(40), Item.getItemById(39)};
+            boolean[] flags = new boolean[]{false, false, false};
+
+            for (int i = 1; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
+               if (i == 1) {
+                  flags = new boolean[]{false, false, false};
+                  n2 = this.countSoupCraftingItems(mc.thePlayer.inventoryContainer)[0];
+               }
+
+               ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
+               if (stack != null) {
+                  Item item = stack.getItem();
+                  if (i < 5) {
+                     for (int j = 0; j < items2.length; j++) {
+                        if (items2[j].equals(item)) {
+                           this.craftingActive = true;
+                           flags[j] = true;
+                        }
+                     }
                   }
 
-                  ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
-                  if (stack != null) {
-                     Item item = stack.getItem();
-                     if (i < 5) {
-                        for (int j = 0; j < items2.length; j++) {
-                           if (items2[j].equals(item)) {
-                              this.craftingActive = true;
-                              flags[j] = true;
+                  if (n2 > 0 && (double)ints[4] <= this.reCraftIfSoupsLowerThan.getValue()) {
+                     if (mc.thePlayer.inventory.getItemStack() == null) {
+                        if (i > 8 && (item.equals(items2[0]) && !flags[0] || item.equals(items2[1]) && !flags[1] || item.equals(items2[2]) && !flags[2])) {
+                           if (this.isCraftClickBlocked(i)) {
+                              return false;
+                           }
+
+                           this.craftingActive = true;
+                           this.clickSlot(i, n3, mc.thePlayer.inventoryContainer);
+                           i = 0;
+                        }
+
+                        if (i > 4 && flags[0] && flags[1] && flags[2]) {
+                           if (this.isCraftClickBlocked((byte)0)) {
+                              return false;
+                           }
+
+                           this.shiftClickSlot((byte)0, (byte)-1, mc.thePlayer.inventoryContainer);
+                           i = 0;
+                        }
+                     } else {
+                        Item item2 = mc.thePlayer.inventory.getItemStack().getItem();
+
+                        for (int k = 0; k < 3; k++) {
+                           if (item2.equals(items2[k]) && !flags[k]) {
+                              if (this.isCraftClickBlocked(k + 1)) {
+                                 return false;
+                              }
+
+                              this.craftingActive = false;
+                              this.clickSlot(k + 1, (byte)0, mc.thePlayer.inventoryContainer);
+                              i = 0;
                            }
                         }
                      }
+                  } else if (i > 5) {
+                     for (int m = 0; m < items2.length; m++) {
+                        if (flags[m]) {
+                           ItemStack stack2 = null;
+                           int n8 = -1;
 
-                     if (n2 > 0 && (double)ints[4] <= this.reCraftIfSoupsLowerThan.getValue()) {
-                        if (mc.thePlayer.inventory.getItemStack() == null) {
-                           if (i > 8 && (item.equals(items2[0]) && !flags[0] || item.equals(items2[1]) && !flags[1] || item.equals(items2[2]) && !flags[2])
-                              )
-                            {
-                              if (this.isCraftClickBlocked(i)) {
-                                 return false;
+                           for (int idx = 0; idx < 5; idx++) {
+                              ItemStack stack3 = mc.thePlayer.inventoryContainer.getSlot(idx).getStack();
+                              if (stack3 != null && stack3.getItem().equals(items2[m])) {
+                                 stack2 = stack3;
+                                 n8 = idx;
+                                 break;
                               }
-
-                              this.craftingActive = true;
-                              this.clickSlot(i, n3, mc.thePlayer.inventoryContainer);
-                              i = 0;
                            }
 
-                           if (i > 4 && flags[0] && flags[1] && flags[2]) {
-                              if (this.isCraftClickBlocked((byte)0)) {
-                                 return false;
-                              }
-
-                              this.shiftClickSlot((byte)0, (byte)-1, mc.thePlayer.inventoryContainer);
-                              i = 0;
+                           if (this.isCraftClickBlocked(n8 != 0 ? n8 : i)) {
+                              return false;
                            }
-                        } else {
-                           Item item2 = mc.thePlayer.inventory.getItemStack().getItem();
 
-                           for (int k = 0; k < 3; k++) {
-                              if (item2.equals(items2[k]) && !flags[k]) {
-                                 if (this.isCraftClickBlocked(k + 1)) {
-                                    return false;
-                                 }
-
+                           for (int index = 9; index < mc.thePlayer.inventoryContainer.inventorySlots.size(); index++) {
+                              ItemStack stack4 = mc.thePlayer.inventoryContainer.getSlot(index).getStack();
+                              if (stack2 != null && (stack4 == null || stack4.getItem().equals(stack2.getItem()) && stack4.stackSize < stack2.getMaxStackSize())) {
+                                 this.shiftClickSlot(n8, (byte)-1, mc.thePlayer.inventoryContainer);
                                  this.craftingActive = false;
-                                 this.clickSlot(k + 1, (byte)0, mc.thePlayer.inventoryContainer);
                                  i = 0;
-                              }
-                           }
-                        }
-                     } else if (i > 5) {
-                        for (int m = 0; m < items2.length; m++) {
-                           if (flags[m]) {
-                              ItemStack stack2 = null;
-                              int n8 = -1;
-
-                              for (int idx = 0; idx < 5; idx++) {
-                                 ItemStack stack3 = mc.thePlayer.inventoryContainer.getSlot(idx).getStack();
-                                 if (stack3 != null && stack3.getItem().equals(items2[m])) {
-                                    stack2 = stack3;
-                                    n8 = idx;
-                                    break;
-                                 }
-                              }
-
-                              if (this.isCraftClickBlocked(n8 != 0 ? n8 : i)) {
-                                 return false;
-                              }
-
-                              for (int index = 9; index < mc.thePlayer.inventoryContainer.inventorySlots.size(); index++) {
-                                 ItemStack stack4 = mc.thePlayer.inventoryContainer.getSlot(index).getStack();
-                                 if (stack2 != null && (stack4 == null || stack4.getItem().equals(stack2.getItem()) && stack4.stackSize < stack2.getMaxStackSize())) {
-                                    this.shiftClickSlot(n8, (byte)-1, mc.thePlayer.inventoryContainer);
-                                    this.craftingActive = false;
-                                    i = 0;
-                                    break;
-                                 }
+                                 break;
                               }
                            }
                         }
                      }
                   }
                }
-
-               return true;
             }
-         } else {
-            this.craftingActive = false;
+
             return true;
          }
-      } else {
+
          this.craftingActive = false;
          return true;
       }
+
+      this.craftingActive = false;
+      return true;
    }
 
    private boolean isCraftClickBlocked(int n) {
       if (this.craftInstant.getValue()) {
          return false;
-      } else {
-         int n2 = this.craftCpsAccumulator.accumulate(this.craftCPS.getLastIntValue());
-         if (n2 <= 0) {
-            return true;
-         } else {
-            int craftTicksSinceClick2 = this.craftTicksSinceClick;
-            int value = (int)this.craftMaxMouseMoveSpeed.getValue(true);
-            RandomizedRangeSettings craftMouseMoveRandom2 = this.craftMouseMoveRandom;
-            n2 = this.filterClicksByMouseSpeed(craftTicksSinceClick2, value, mc.thePlayer.inventoryContainer, n, n2, craftMouseMoveRandom2);
-            return n2 <= 0;
-         }
       }
+
+      int n2 = this.craftCpsAccumulator.accumulate(this.craftCPS.getLastIntValue());
+      if (n2 <= 0) {
+         return true;
+      }
+
+      int craftTicksSinceClick2 = this.craftTicksSinceClick;
+      int value = (int)this.craftMaxMouseMoveSpeed.getValue(true);
+      RandomizedRangeSettings craftMouseMoveRandom2 = this.craftMouseMoveRandom;
+      n2 = this.filterClicksByMouseSpeed(craftTicksSinceClick2, value, mc.thePlayer.inventoryContainer, n, n2, craftMouseMoveRandom2);
+      return n2 <= 0;
    }
 
    private boolean processSortAction(boolean flag, boolean flag2) {
@@ -855,21 +863,21 @@ this.spoofInvIdle = false;
 
          for (String str : this.slotCategories) {
             if (flag2 ? str.equals("Sword") : !str.equals("None") && !str.equals("Sword")) {
-               ArrayList hotbarSlotsForCategory = this.getHotbarSlotsForCategory(str);
+               ArrayList<Integer> hotbarSlotsForCategory = this.getHotbarSlotsForCategory(str);
 
-               for (int n : (Iterable<Integer>)(hotbarSlotsForCategory)) {
+               for (int n : hotbarSlotsForCategory) {
                   if (n != -1) {
                      boolean flag3 = map.containsKey(str);
-                     List list4 = flag3 ? (List)map.get(str) : this.getRankedSlotsForCategory(inventoryContainer, str);
+                     List<TuplePair> list4 = flag3 ? (List)map.get(str) : this.getRankedSlotsForCategory(inventoryContainer, str);
                      if (!flag3) {
                         map.put(str, list4);
                      }
 
                      if (!list4.isEmpty()) {
-                        TuplePair tuplePair = (TuplePair)list4.get(0);
-                        ArrayList list5 = new ArrayList();
+                        TuplePair tuplePair = list4.get(0);
+                        ArrayList<TuplePair> list5 = new ArrayList<>();
 
-                        for (TuplePair tuplePair2 : (Iterable<TuplePair>)(list4)) {
+                        for (TuplePair tuplePair2 : list4) {
                            if ((Double)tuplePair2.getFirst() >= (Double)tuplePair.getFirst()) {
                               list5.add(tuplePair2);
                            }
@@ -877,8 +885,8 @@ this.spoofInvIdle = false;
 
                         if (list5.size() > 1) {
                            for (int i = 0; i < list5.size(); i++) {
-                              if (!hotbarSlotsForCategory.contains((Integer)((TuplePair)list5.get(i)).getSecond() - 36)) {
-                                 tuplePair = (TuplePair)list5.get(i);
+                              if (!hotbarSlotsForCategory.contains((Integer)(list5.get(i)).getSecond() - 36)) {
+                                 tuplePair = list5.get(i);
                                  break;
                               }
                            }
@@ -888,7 +896,7 @@ this.spoofInvIdle = false;
                            int n2 = 0;
 
                            for (int j = 0; j < list4.size(); j++) {
-                              TuplePair tuplePair3 = (TuplePair)list4.get(j);
+                              TuplePair tuplePair3 = list4.get(j);
                               if (((Double)tuplePair3.getFirst()).equals(tuplePair.getFirst()) && ((Integer)tuplePair3.getSecond()).equals(tuplePair.getSecond())) {
                                  n2 = j;
                                  break;
@@ -900,9 +908,7 @@ this.spoofInvIdle = false;
                            double first = (Double)tuplePair.getFirst();
                            if (second != n + 36 && !hotbarSlotsForCategory.contains(second + 36)) {
                               ItemStack stack = inventoryContainer.getSlot(n + 36).getStack();
-                              if (!(first <= InventoryUtil.getItemScore(stack, !flag2)) || InventoryUtil.getItemCategoryPriority(stack, flag2) != InventoryUtil.getItemCategoryPriority(inventoryContainer.getSlot(second).getStack(), flag2)
-                                 )
-                               {
+                              if (!(first <= InventoryUtil.getItemScore(stack, !flag2)) || InventoryUtil.getItemCategoryPriority(stack, flag2) != InventoryUtil.getItemCategoryPriority(inventoryContainer.getSlot(second).getStack(), flag2)) {
                                  list3.add(second);
                                  map2.put(second, n);
                               }
@@ -916,35 +922,36 @@ this.spoofInvIdle = false;
 
          if (list3.isEmpty()) {
             return true;
-         } else {
-
-            for (int n3 : (Iterable<Integer>)(InventoryUtil.sortSlotsByMode(inventoryContainer, list3, this.sortSequence.getSelectedValue()))) {
-               ItemStack stack2 = inventoryContainer.getSlot(n3).getStack();
-               stack2.setSlotIndex(n3);
-               int n4 = (Integer)map2.get(n3);
-               list.add(() -> this.executeSortSwap(n4, stack2, inventoryContainer));
-               list2.add(stack2);
-            }
-
-            if (list.isEmpty()) {
-               return true;
-            } else if (flag) {
-               this.openSpoofedInventory();
-               return this.sortInstant.getValue();
-            } else {
-               ActionRateAccumulator sortCpsAccumulator2 = this.sortCpsAccumulator;
-               RandomizedRangeSettings sortFailRate2 = this.sortFailRate;
-               RandomizedRangeSettings sortMouseMoveRandom2 = this.sortMouseMoveRandom;
-               boolean value = this.sortInstant.getValue();
-               int lastIntValue = this.sortCPS.getLastIntValue();
-               int sortTicksSinceClick2 = this.sortTicksSinceClick;
-               int value2 = (int)this.sortMaxMouseMoveSpeed.getValue(true);
-               return this.executeActionBatch(list, list2, sortCpsAccumulator2, (RandomizedRangeSettings)null, sortFailRate2, (RandomizedRangeSettings)null, sortMouseMoveRandom2, inventoryContainer, value, lastIntValue, sortTicksSinceClick2, value2);
-            }
          }
-      } else {
-         return true;
+
+         for (int n3 : (Iterable<Integer>)(InventoryUtil.sortSlotsByMode(inventoryContainer, list3, this.sortSequence.getSelectedValue()))) {
+            ItemStack stack2 = inventoryContainer.getSlot(n3).getStack();
+            stack2.setSlotIndex(n3);
+            int n4 = (Integer)map2.get(n3);
+            list.add(() -> this.executeSortSwap(n4, stack2, inventoryContainer));
+            list2.add(stack2);
+         }
+
+         if (list.isEmpty()) {
+            return true;
+         }
+
+         if (flag) {
+            this.openSpoofedInventory();
+            return this.sortInstant.getValue();
+         }
+
+         ActionRateAccumulator sortCpsAccumulator2 = this.sortCpsAccumulator;
+         RandomizedRangeSettings sortFailRate2 = this.sortFailRate;
+         RandomizedRangeSettings sortMouseMoveRandom2 = this.sortMouseMoveRandom;
+         boolean value = this.sortInstant.getValue();
+         int lastIntValue = this.sortCPS.getLastIntValue();
+         int sortTicksSinceClick2 = this.sortTicksSinceClick;
+         int value2 = (int)this.sortMaxMouseMoveSpeed.getValue(true);
+         return this.executeActionBatch(list, list2, sortCpsAccumulator2, (RandomizedRangeSettings)null, sortFailRate2, (RandomizedRangeSettings)null, sortMouseMoveRandom2, inventoryContainer, value, lastIntValue, sortTicksSinceClick2, value2);
       }
+
+      return true;
    }
 
    private boolean processMergeAction(boolean flag) {
@@ -954,33 +961,35 @@ this.spoofInvIdle = false;
          List list = this.findMergeableSlots(inventoryContainer, (byte)8);
          if (list.isEmpty()) {
             return true;
-         } else {
-            ArrayList<Runnable> list2 = new ArrayList<>();
-            ArrayList list3 = new ArrayList();
+         }
 
-            for (int n : (Iterable<Integer>)(InventoryUtil.sortSlotsByMode(inventoryContainer, list, this.mergeSequence.getSelectedValue()))) {
-               ItemStack stack = inventoryContainer.getSlot(n).getStack();
-               if (stack != null) {
-                  stack.setSlotIndex(n);
-                  list3.add(stack);
-                  list2.add(() -> this.shiftClickMergeSlot(n, inventoryContainer));
-               }
-            }
+         ArrayList<Runnable> list2 = new ArrayList<>();
+         ArrayList list3 = new ArrayList();
 
-            if (list2.isEmpty()) {
-               return true;
-            } else if (flag) {
-               this.openSpoofedInventory();
-               return this.cleanInstant.getValue();
-            } else {
-               ActionRateAccumulator mergeCpsAccumulator2 = this.mergeCpsAccumulator;
-               RandomizedRangeSettings mergeDoubleClickRate2 = this.mergeDoubleClickRate;
-               return this.executeActionBatch(list2, list3, mergeCpsAccumulator2, mergeDoubleClickRate2, this.mergeFailRate, this.mergeMissClickRate, this.mergeMouseMoveRandom, inventoryContainer, this.mergeInstant.getValue(), this.mergeCPS.getLastIntValue(), this.mergeTicksSinceClick, (int)this.mergeMaxMouseMoveSpeed.getValue(true));
+         for (int n : (Iterable<Integer>)(InventoryUtil.sortSlotsByMode(inventoryContainer, list, this.mergeSequence.getSelectedValue()))) {
+            ItemStack stack = inventoryContainer.getSlot(n).getStack();
+            if (stack != null) {
+               stack.setSlotIndex(n);
+               list3.add(stack);
+               list2.add(() -> this.shiftClickMergeSlot(n, inventoryContainer));
             }
          }
-      } else {
-         return true;
+
+         if (list2.isEmpty()) {
+            return true;
+         }
+
+         if (flag) {
+            this.openSpoofedInventory();
+            return this.cleanInstant.getValue();
+         }
+
+         ActionRateAccumulator mergeCpsAccumulator2 = this.mergeCpsAccumulator;
+         RandomizedRangeSettings mergeDoubleClickRate2 = this.mergeDoubleClickRate;
+         return this.executeActionBatch(list2, list3, mergeCpsAccumulator2, mergeDoubleClickRate2, this.mergeFailRate, this.mergeMissClickRate, this.mergeMouseMoveRandom, inventoryContainer, this.mergeInstant.getValue(), this.mergeCPS.getLastIntValue(), this.mergeTicksSinceClick, (int)this.mergeMaxMouseMoveSpeed.getValue(true));
       }
+
+      return true;
    }
 
    private List findMergeableSlots(Container container, int n) {
@@ -1005,7 +1014,6 @@ this.spoofInvIdle = false;
    }
 
    private void collectMergeCandidates(Container container, int n, Map map, List list, boolean flag) {
-
       for (int i = n; i < 36; i++) {
          ItemStack stack = container.getSlot(i).getStack();
          if (stack != null && stack.getMaxStackSize() > 1 && !list.contains(i)) {
@@ -1016,21 +1024,23 @@ this.spoofInvIdle = false;
             BiPredicate biPredicate = (obj, obj2) -> {
                if (atomicInteger.get() <= 0) {
                   return false;
-               } else if (obj != null && obj != stack && !list.contains(obj2)) {
+               }
+
+               if (obj != null && obj != stack && !list.contains(obj2)) {
                   if (((ItemStack)obj).getItem().equals(item) && ((ItemStack)obj).getDisplayName().equals(stack.getDisplayName())) {
                      int n2 = (Integer)map.get(obj2);
                      atomicInteger.addAndGet(-n2);
                      return true;
-                  } else {
-                     return false;
                   }
-               } else {
+
                   return false;
                }
+
+               return false;
             };
-            List list2 = containerSlotQuery.filterStackAndSlot(biPredicate).toSlotIndexList();
+            List<Integer> list2 = containerSlotQuery.filterStackAndSlot(biPredicate).toSlotIndexList();
             if ((flag ? atomicInteger.get() != stack.stackSize : atomicInteger.get() <= 0) && !list2.isEmpty()) {
-               int n3 = (Integer)list2.get(list2.size() - 1);
+               int n3 = list2.get(list2.size() - 1);
                map.put(n3, atomicInteger.get() <= 0 ? -atomicInteger.get() : 0);
 
                for (int j = 0; j < list2.size() - 1; j++) {
@@ -1047,12 +1057,12 @@ this.spoofInvIdle = false;
       if (InvManagerActionOption.PUT_ON_ARMOR.isSelected() && !this.isActionPaused()) {
          this.armorTicksSinceClick++;
          Container inventoryContainer = mc.thePlayer.inventoryContainer;
-         List list3 = InventoryUtil.sortSlotsByMode(inventoryContainer, InventoryUtil.findBestArmorSetIncludingEquipped(inventoryContainer, this.onlyInHotbar.getValue() ? 36 : 9, this.ignoreDurability.getValue()), this.armorSequence.getSelectedValue());
+         List<Integer> list3 = InventoryUtil.sortSlotsByMode(inventoryContainer, InventoryUtil.findBestArmorSetIncludingEquipped(inventoryContainer, this.onlyInHotbar.getValue() ? 36 : 9, this.ignoreDurability.getValue()), this.armorSequence.getSelectedValue());
          boolean flag2 = this.armorSequence.getSelectedValue().equals("Nearest");
          ArrayList<Runnable> list4 = new ArrayList<>();
          ArrayList list5 = new ArrayList();
          if (this.noArmorDrop.getValue()) {
-            for (int n3 : (Iterable<Integer>)(list3)) {
+            for (int n3 : list3) {
                if (n3 >= 9) {
                   ItemStack stack = inventoryContainer.getSlot(n3).getStack();
                   int n4 = ((ItemArmor)stack.getItem()).armorType + 5;
@@ -1087,7 +1097,7 @@ this.spoofInvIdle = false;
             }
 
             if (!flag3) {
-               for (int n8 : (Iterable<Integer>)(list3)) {
+               for (int n8 : list3) {
                   if (n8 >= 9) {
                      ItemStack stack4 = inventoryContainer.getSlot(n8).getStack();
                      int n9 = ((ItemArmor)stack4.getItem()).armorType + 5;
@@ -1104,7 +1114,7 @@ this.spoofInvIdle = false;
                   }
                }
             } else {
-               for (int n12 : (Iterable<Integer>)(list3)) {
+               for (int n12 : list3) {
                   if (n12 >= 9) {
                      int n13 = ((ItemArmor)inventoryContainer.getSlot(n12).getStack().getItem()).armorType + 5;
                      ItemStack stack7 = inventoryContainer.getSlot(n13).getStack();
@@ -1115,7 +1125,7 @@ this.spoofInvIdle = false;
                   }
                }
 
-               for (int n15 : (Iterable<Integer>)(list3)) {
+               for (int n15 : list3) {
                   if (n15 >= 9) {
                      ItemStack stack8 = inventoryContainer.getSlot(n15).getStack();
                      int n16 = ((ItemArmor)stack8.getItem()).armorType + 5;
@@ -1137,7 +1147,7 @@ this.spoofInvIdle = false;
          } else {
             this.holdingSwappedArmor = false;
 
-            for (int n19 : (Iterable<Integer>)(list3)) {
+            for (int n19 : list3) {
                if (n19 >= 9) {
                   ItemStack stack10 = inventoryContainer.getSlot(n19).getStack();
                   int n20 = ((ItemArmor)stack10.getItem()).armorType + 5;
@@ -1158,7 +1168,7 @@ this.spoofInvIdle = false;
             }
 
             if (flag2) {
-               for (int n22 : (Iterable<Integer>)(list3)) {
+               for (int n22 : list3) {
                   if (n22 >= 9) {
                      ItemStack stack12 = inventoryContainer.getSlot(n22).getStack();
                      int n23 = ((ItemArmor)stack12.getItem()).armorType + 5;
@@ -1192,14 +1202,14 @@ this.spoofInvIdle = false;
          if (flag) {
             this.openSpoofedInventory();
             return this.armorInstant.getValue();
-         } else {
-            ActionRateAccumulator armorCpsAccumulator2 = this.armorCpsAccumulator;
-            RandomizedRangeSettings armorDoubleClickRate2 = this.armorDoubleClickRate;
-            return this.executeActionBatch(list4, list5, armorCpsAccumulator2, armorDoubleClickRate2, this.armorFailRate, this.armorMissClickRate, this.armorMouseMoveRandom, inventoryContainer, this.armorInstant.getValue(), this.armorCPS.getLastIntValue(), this.armorTicksSinceClick, (int)this.armorMaxMouseMoveSpeed.getValue(true));
          }
-      } else {
-         return true;
+
+         ActionRateAccumulator armorCpsAccumulator2 = this.armorCpsAccumulator;
+         RandomizedRangeSettings armorDoubleClickRate2 = this.armorDoubleClickRate;
+         return this.executeActionBatch(list4, list5, armorCpsAccumulator2, armorDoubleClickRate2, this.armorFailRate, this.armorMissClickRate, this.armorMouseMoveRandom, inventoryContainer, this.armorInstant.getValue(), this.armorCPS.getLastIntValue(), this.armorTicksSinceClick, (int)this.armorMaxMouseMoveSpeed.getValue(true));
       }
+
+      return true;
    }
 
    private boolean executeActionBatch(
@@ -1219,43 +1229,43 @@ this.spoofInvIdle = false;
       if (flag) {
          list.forEach(obj -> ((Runnable)obj).run());
          return true;
-      } else {
-         if (!list2.isEmpty()) {
-            ItemStack stack = (ItemStack)list2.get(list2.size() > 1 ? 1 : 0);
-            if (stack != null) {
-               this.nextTargetSlot = stack.getSlotIndex();
-            }
-         }
+      }
 
-         if (this.rollAccumulator(this.failRateAccumulator, randomizedRangeSettings2)) {
-            return false;
-         } else {
-            int n4 = this.mode.getSelectedValue().equals("SpoofInv") ? 1 : actionRateAccumulator.accumulate(n);
-
-            while (n4 > 0 && !list.isEmpty()) {
-               if (this.tryMissClick(randomizedRangeSettings3, container)) {
-                  n4--;
-               } else {
-                  n4 = this.filterClicksByMouseSpeed(n2, n3, container, ((ItemStack)list2.get(0)).getSlotIndex(), n4, randomizedRangeSettings4);
-                  if (n4 <= 0) {
-                     break;
-                  }
-
-                  Runnable runnable = (Runnable)list.get(0);
-                  runnable.run();
-                  if (this.rollAccumulator(this.doubleClickAccumulator, randomizedRangeSettings)) {
-                     runnable.run();
-                  }
-
-                  list.remove(0);
-                  list2.remove(0);
-                  n4--;
-               }
-            }
-
-            return false;
+      if (!list2.isEmpty()) {
+         ItemStack stack = (ItemStack)list2.get(list2.size() > 1 ? 1 : 0);
+         if (stack != null) {
+            this.nextTargetSlot = stack.getSlotIndex();
          }
       }
+
+      if (this.rollAccumulator(this.failRateAccumulator, randomizedRangeSettings2)) {
+         return false;
+      }
+
+      int n4 = this.mode.getSelectedValue().equals("SpoofInv") ? 1 : actionRateAccumulator.accumulate(n);
+
+      while (n4 > 0 && !list.isEmpty()) {
+         if (this.tryMissClick(randomizedRangeSettings3, container)) {
+            n4--;
+         } else {
+            n4 = this.filterClicksByMouseSpeed(n2, n3, container, ((ItemStack)list2.get(0)).getSlotIndex(), n4, randomizedRangeSettings4);
+            if (n4 <= 0) {
+               break;
+            }
+
+            Runnable runnable = (Runnable)list.get(0);
+            runnable.run();
+            if (this.rollAccumulator(this.doubleClickAccumulator, randomizedRangeSettings)) {
+               runnable.run();
+            }
+
+            list.remove(0);
+            list2.remove(0);
+            n4--;
+         }
+      }
+
+      return false;
    }
 
    private boolean tryMissClick(RandomizedRangeSettings randomizedRangeSettings, Container container) {
@@ -1293,50 +1303,50 @@ this.spoofInvIdle = false;
    private int filterClicksByMouseSpeed(int n, int n2, Container container, int n3, int n4, RandomizedRangeSettings randomizedRangeSettings) {
       if (this.mode.getSelectedValue().equals("SpoofInv")) {
          return n4;
-      } else {
-         Slot slot = container.getSlot(n3);
-         ScaledResolution sr = new ScaledResolution(mc);
-         int n5 = (sr.getScaledWidth() - 176) / 2;
-         int n6 = (sr.getScaledHeight() - 166) / 2;
-         double d = Math.abs((double)(slot.xDisplayPosition + 2 + n5) - InventoryUtil.getLastCursorPos().x);
-         double d2 = Math.abs((double)(slot.yDisplayPosition + 2 + n6) - InventoryUtil.getLastCursorPos().y);
-         double d3 = Math.sqrt(d * d + d2 * d2);
-         int n7 = (int)(d3 / (double)n2);
-         if (n7 > 0) {
-            n7 += randomizedRangeSettings.getLastIntValue();
-         }
-
-         if (n > n7) {
-            if (d3 > 19.0) {
-               randomizedRangeSettings.nextValue();
-            }
-
-            return n4;
-         } else {
-            return 0;
-         }
       }
+
+      Slot slot = container.getSlot(n3);
+      ScaledResolution sr = new ScaledResolution(mc);
+      int n5 = (sr.getScaledWidth() - 176) / 2;
+      int n6 = (sr.getScaledHeight() - 166) / 2;
+      double d = Math.abs((double)(slot.xDisplayPosition + 2 + n5) - InventoryUtil.getLastCursorPos().x);
+      double d2 = Math.abs((double)(slot.yDisplayPosition + 2 + n6) - InventoryUtil.getLastCursorPos().y);
+      double d3 = Math.sqrt(d * d + d2 * d2);
+      int n7 = (int)(d3 / (double)n2);
+      if (n7 > 0) {
+         n7 += randomizedRangeSettings.getLastIntValue();
+      }
+
+      if (n > n7) {
+         if (d3 > 19.0) {
+            randomizedRangeSettings.nextValue();
+         }
+
+         return n4;
+      }
+
+      return 0;
    }
 
    private boolean rollAccumulator(ActionRateAccumulator actionRateAccumulator, RandomizedRangeSettings randomizedRangeSettings) {
       if (randomizedRangeSettings == null) {
          return false;
-      } else {
-         boolean shouldTrigger = actionRateAccumulator.shouldTrigger(randomizedRangeSettings.getLastIntValue());
-         if (shouldTrigger) {
-            randomizedRangeSettings.nextValue();
-         }
-
-         return shouldTrigger;
       }
+
+      boolean shouldTrigger = actionRateAccumulator.shouldTrigger(randomizedRangeSettings.getLastIntValue());
+      if (shouldTrigger) {
+         randomizedRangeSettings.nextValue();
+      }
+
+      return shouldTrigger;
    }
 
    private void markBestCategorySlotsToKeep(String str, Set set, Supplier supplier, UnaryFunction unaryFunction) {
       ArrayList hotbarSlotsForCategory = this.getHotbarSlotsForCategory(str);
-      List list = hotbarSlotsForCategory.isEmpty() ? (List)supplier.get() : (List)unaryFunction.apply(hotbarSlotsForCategory);
+      List<TuplePair> list = hotbarSlotsForCategory.isEmpty() ? (List)supplier.get() : (List)unaryFunction.apply(hotbarSlotsForCategory);
 
       for (int i = 0; i < Math.max(1, hotbarSlotsForCategory.size()) && i < list.size(); i++) {
-         set.add(((TuplePair)list.get(i)).getSecond());
+         set.add(list.get(i).getSecond());
       }
    }
 
@@ -1352,7 +1362,7 @@ this.spoofInvIdle = false;
          }
       }
 
-      return (List)list;
+      return list;
    }
 
    private ArrayList collectSlotsToDrop(Container container) {
@@ -1402,19 +1412,19 @@ this.spoofInvIdle = false;
          obj8 = this.markBestArmorSlotToKeep("Trousers", container, (byte)2, set, (List)obj8);
          obj8 = this.markBestArmorSlotToKeep("Boots", container, (byte)3, set, (List)obj8);
       } else {
-         ArrayList sortedWeapons = InventoryUtil.getSortedWeapons(container, (byte)5);
+         ArrayList<TuplePair> sortedWeapons = InventoryUtil.getSortedWeapons(container, (byte)5);
          if (!sortedWeapons.isEmpty()) {
-            set.add(((TuplePair)sortedWeapons.get(0)).getSecond());
+            set.add(sortedWeapons.get(0).getSecond());
          }
 
-         ArrayList sortedBows = InventoryUtil.getSortedBows(container, (byte)5);
+         ArrayList<TuplePair> sortedBows = InventoryUtil.getSortedBows(container, (byte)5);
          if (!sortedBows.isEmpty()) {
-            set.add(((TuplePair)sortedBows.get(0)).getSecond());
+            set.add(sortedBows.get(0).getSecond());
          }
 
-         ArrayList sortedFishingRods = InventoryUtil.getSortedFishingRods(container, (byte)5);
+         ArrayList<TuplePair> sortedFishingRods = InventoryUtil.getSortedFishingRods(container, (byte)5);
          if (!sortedFishingRods.isEmpty()) {
-            set.add(((TuplePair)sortedFishingRods.get(0)).getSecond());
+            set.add(sortedFishingRods.get(0).getSecond());
          }
       }
 
@@ -1454,30 +1464,30 @@ this.spoofInvIdle = false;
          n2 = (int)this.foodStackLimit.getValue();
       }
 
-      ArrayList sortedBlocks = InventoryUtil.getSortedBlocks(container, (byte)9);
+      ArrayList<TuplePair> sortedBlocks = InventoryUtil.getSortedBlocks(container, (byte)9);
       if (sortedBlocks.size() > n) {
          for (int j = n; j < sortedBlocks.size(); j++) {
-            int second = (Integer)((TuplePair)sortedBlocks.get(j)).getSecond();
+            int second = (Integer)(sortedBlocks.get(j)).getSecond();
             if (!set.contains(second)) {
                list.add(second);
             }
          }
       }
 
-      ArrayList sortedFood = InventoryUtil.getSortedFood(container, (byte)9);
+      ArrayList<TuplePair> sortedFood = InventoryUtil.getSortedFood(container, (byte)9);
       if (sortedFood.size() > n2) {
          for (int k = n2; k < sortedFood.size(); k++) {
-            int second2 = (Integer)((TuplePair)sortedFood.get(k)).getSecond();
+            int second2 = (Integer)(sortedFood.get(k)).getSecond();
             if (!set.contains(second2)) {
                list.add(second2);
             }
          }
       }
 
-      ArrayList sortedThrowables = InventoryUtil.getSortedThrowables(container, (byte)9);
+      ArrayList<TuplePair> sortedThrowables = InventoryUtil.getSortedThrowables(container, (byte)9);
       if (sortedThrowables.size() > n5) {
          for (int m = n5; m < sortedThrowables.size(); m++) {
-            int second3 = (Integer)((TuplePair)sortedThrowables.get(m)).getSecond();
+            int second3 = (Integer)(sortedThrowables.get(m)).getSecond();
             if (!set.contains(second3)) {
                list.add(second3);
             }
@@ -1486,10 +1496,10 @@ this.spoofInvIdle = false;
 
       ContainerSlotQuery containerSlotQuery = ContainerSlotQuery.of(container);
       containerSlotQuery = containerSlotQuery.fromSlot((byte)9);
-      List list2 = containerSlotQuery.filterItemExact(Items.lava_bucket).toSlotIndexList();
+      List<Integer> list2 = containerSlotQuery.filterItemExact(Items.lava_bucket).toSlotIndexList();
       if (list2.size() > n3) {
          for (int idx = n3; idx < list2.size(); idx++) {
-            int n6 = (Integer)list2.get(idx);
+            int n6 = list2.get(idx);
             if (!set.contains(n6)) {
                list.add(n6);
             }
@@ -1498,10 +1508,10 @@ this.spoofInvIdle = false;
 
       containerSlotQuery = ContainerSlotQuery.of(container);
       containerSlotQuery = containerSlotQuery.fromSlot((byte)9);
-      List list3 = containerSlotQuery.filterItemExact(Items.water_bucket).toSlotIndexList();
+      List<Integer> list3 = containerSlotQuery.filterItemExact(Items.water_bucket).toSlotIndexList();
       if (list3.size() > n4) {
          for (int index = n4; index < list3.size(); index++) {
-            int n7 = (Integer)list3.get(index);
+            int n7 = list3.get(index);
             if (!set.contains(n7)) {
                list.add(n7);
             }
@@ -1866,15 +1876,15 @@ this.spoofInvIdle = false;
       int n2 = this.countHotbarSlotsForCategory("Sword");
       int n3 = this.countHotbarSlotsForCategory("Axe");
       if (n2 > 0 && n3 > 0) {
-         ArrayList sortedAxes = InventoryUtil.getSortedAxes(container, n, list);
-         ArrayList sortedWeapons = InventoryUtil.getSortedWeapons(container, n, this.getHotbarSlotsForCategory("Sword"));
+         ArrayList<TuplePair> sortedAxes = InventoryUtil.getSortedAxes(container, n, list);
+         ArrayList<TuplePair> sortedWeapons = InventoryUtil.getSortedWeapons(container, n, this.getHotbarSlotsForCategory("Sword"));
 
          for (int i = 0; i < n2 && i < sortedWeapons.size(); i++) {
-            TuplePair tuplePair = (TuplePair)sortedWeapons.get(i);
+            TuplePair tuplePair = sortedWeapons.get(i);
             ItemStack stack = mc.thePlayer.inventoryContainer.getSlot((Integer)tuplePair.getSecond()).getStack();
             if (stack != null && stack.getItem() instanceof ItemAxe) {
                for (int j = sortedAxes.size() - 1; j >= 0; j--) {
-                  if (Objects.equals(((TuplePair)sortedAxes.get(j)).getSecond(), tuplePair.getSecond())) {
+                  if (Objects.equals(sortedAxes.get(j).getSecond(), tuplePair.getSecond())) {
                      sortedAxes.remove(j);
                   }
                }
@@ -1882,24 +1892,24 @@ this.spoofInvIdle = false;
          }
 
          return sortedAxes;
-      } else {
-         return InventoryUtil.getSortedAxes(container, (byte)5, list);
       }
+
+      return InventoryUtil.getSortedAxes(container, (byte)5, list);
    }
 
    private List getRankedAxes(Container container, int n) {
       int n2 = this.countHotbarSlotsForCategory("Sword");
       int n3 = this.countHotbarSlotsForCategory("Axe");
       if (n2 > 0 && n3 > 0) {
-         ArrayList sortedAxes = InventoryUtil.getSortedAxes(container, n);
-         ArrayList sortedWeapons = InventoryUtil.getSortedWeapons(container, n);
+         ArrayList<TuplePair> sortedAxes = InventoryUtil.getSortedAxes(container, n);
+         ArrayList<TuplePair> sortedWeapons = InventoryUtil.getSortedWeapons(container, n);
 
          for (int i = 0; i < n2 && i < sortedWeapons.size(); i++) {
-            TuplePair tuplePair = (TuplePair)sortedWeapons.get(i);
+            TuplePair tuplePair = sortedWeapons.get(i);
             ItemStack stack = mc.thePlayer.inventoryContainer.getSlot((Integer)tuplePair.getSecond()).getStack();
             if (stack != null && stack.getItem() instanceof ItemAxe) {
                for (int j = sortedAxes.size() - 1; j >= 0; j--) {
-                  if (Objects.equals(((TuplePair)sortedAxes.get(j)).getSecond(), tuplePair.getSecond())) {
+                  if (Objects.equals(sortedAxes.get(j).getSecond(), tuplePair.getSecond())) {
                      sortedAxes.remove(j);
                   }
                }
@@ -1907,9 +1917,9 @@ this.spoofInvIdle = false;
          }
 
          return sortedAxes;
-      } else {
-         return InventoryUtil.getSortedAxes(container, (byte)5);
       }
+
+      return InventoryUtil.getSortedAxes(container, (byte)5);
    }
 
    private ArrayList getBestArmorEntry(Container container, List list, int n) {
@@ -1918,7 +1928,6 @@ this.spoofInvIdle = false;
    }
 
    private int findArmorSlotByType(Container container, List list, int n) {
-
       for (int i = 0; i < list.size(); i++) {
          int n2 = (Integer)list.get(i);
          ItemStack stack = container.getSlot(n2).getStack();
@@ -2140,6 +2149,4 @@ this.spoofInvIdle = false;
    private boolean isAutoCloseInvVisible() {
       return !this.isSpoofInvMode();
    }
-
-
 }

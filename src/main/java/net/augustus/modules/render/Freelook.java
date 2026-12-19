@@ -25,7 +25,7 @@ public class Freelook extends Module implements OrientCameraListener, MouseMoveL
    private int savedThirdPersonView;
 
    public Freelook() {
-       super("Freelook", "FreiesSchauen", new Color(152, 245, 167), Categorys.RENDER);
+      super("Freelook", "FreiesSchauen", new Color(152, 245, 167), Categorys.RENDER);
       this.thirdPerson = new BooleanValue(this, "ThirdPerson", true);
       this.disableItInFistPerson = new BooleanValue(this, "DisableItInFistPerson", true);
       this.rotateNametags = new BooleanValue(this, "RotateNametags", true);
@@ -98,6 +98,4 @@ public class Freelook extends Module implements OrientCameraListener, MouseMoveL
       this.cameraYaw = this.prevCameraYaw = Augustus.getInstance().getYawPitchHelper().realYaw;
       this.cameraPitch = this.prevCameraPitch = Augustus.getInstance().getYawPitchHelper().realPitch;
    }
-
-
 }

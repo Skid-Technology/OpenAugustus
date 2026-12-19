@@ -30,8 +30,8 @@ public class AutoClickerP1Check extends AbstractHurtTimeClickCheck {
          if (list.size() >= 30) {
             double d = MathStatisticsUtil.stdDevInt(list);
             double d2 = MathStatisticsUtil.averageInt(list);
-            double d3 = (double)MathStatisticsUtil.minInt(list);
-            double d4 = (double)MathStatisticsUtil.maxInt(list);
+            double d3 = MathStatisticsUtil.minInt(list);
+            double d4 = MathStatisticsUtil.maxInt(list);
             if (mc.thePlayer.ticksExisted % 100 == 0) {
                System.out
                   .println(
@@ -67,6 +67,4 @@ public class AutoClickerP1Check extends AbstractHurtTimeClickCheck {
          ChatUtil.sendChat("Banned I think! Reset Violations");
       }
    }
-
-
 }

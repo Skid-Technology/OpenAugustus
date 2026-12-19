@@ -73,12 +73,11 @@ public class CombatRotationTracker extends Module implements TickListener, Rende
    private String jumpPhase;
 
    public CombatRotationTracker() {
-       super("CombatRotationTracker", "KampfRotationsAufzeichner", new Color(80, 160, 220), Categorys.MISC);
+      super("CombatRotationTracker", "KampfRotationsAufzeichner", new Color(80, 160, 220), Categorys.MISC);
       this.radius = new DoubleValue(this, "Radius", 6.0, 3.0, 10.0, 1);
       this.consoleDebug = new BooleanValue(this, "ConsoleDebug", false);
       this.chatDebug = new BooleanValue(this, "ChatDebug", false);
       this.openFolder = new ActionSetting(this, "OpenFolder", () -> {
-
          try {
             Desktop.getDesktop().open(new File(ClientPaths.CLIENT_DIR + File.separator + "rotationdata"));
          } catch (Exception e) {
@@ -92,9 +91,7 @@ public class CombatRotationTracker extends Module implements TickListener, Rende
          }
       });
       this.showAimPoints = new BooleanValue(this, "ShowAimPoints", false);
-      SettingGroup visualizationGroup = new SettingGroup(this, "Visualization");
-      BooleanValue showAimPoints2 = this.showAimPoints;
-      this.visualization = visualizationGroup.visibleWhen(() -> showAimPoints2.getValue());
+      this.visualization = new SettingGroup(this, "Visualization").visibleWhen(this.showAimPoints::getValue);
       Color color2 = new Color(0, 255, 0);
       SettingGroup visualization2 = this.visualization;
       Color color3 = color2;
@@ -136,7 +133,7 @@ public class CombatRotationTracker extends Module implements TickListener, Rende
                this.endAndSaveSession();
             }
          } else {
-            ArrayList list = new ArrayList();
+            ArrayList<String> list = new ArrayList<>();
             if (!this.sessionActive) {
                this.startSession(player);
                list.add("TARGET_SWITCH");
@@ -214,8 +211,7 @@ public class CombatRotationTracker extends Module implements TickListener, Rende
                this.ticksSinceTargetHurt = 0;
                this.totalHits++;
                list.add("TARGET_HIT");
-               String str10 = "targetHurtTime: 10";
-               this.logEvent("TARGET_HIT", str10);
+               this.logEvent("TARGET_HIT", "targetHurtTime: 10");
             }
 
             double d5 = posY + (double)mc.thePlayer.getEyeHeight();
@@ -383,7 +379,7 @@ public class CombatRotationTracker extends Module implements TickListener, Rende
             json.add("context", json8);
             JsonArray array = new JsonArray();
 
-            for (String str12 : (Iterable<String>)(list)) {
+            for (String str12 : list) {
                array.add(str12);
             }
 
@@ -445,7 +441,7 @@ public class CombatRotationTracker extends Module implements TickListener, Rende
 
       for (EntityPlayer player2 : (Iterable<EntityPlayer>)(mc.theWorld.playerEntities)) {
          if (player2 != mc.thePlayer) {
-            double distanceToEntity = (double)mc.thePlayer.getDistanceToEntity(player2);
+            double distanceToEntity = mc.thePlayer.getDistanceToEntity(player2);
             if (distanceToEntity <= value && distanceToEntity < maxvalue) {
                maxvalue = distanceToEntity;
                player = player2;
@@ -520,7 +516,6 @@ public class CombatRotationTracker extends Module implements TickListener, Rende
          this.recordedTicks = null;
          this.currentTarget = null;
          CompletableFuture.runAsync(() -> {
-
             try (FileWriter fileWriter = new FileWriter(file)) {
                new GsonBuilder().setPrettyPrinting().create().toJson(json, fileWriter);
                String str3 = "Session saved: " + str2 + " (" + sessionTickCount2 + " ticks, " + totalHits2 + " hits)";
@@ -621,5 +616,4 @@ public class CombatRotationTracker extends Module implements TickListener, Rende
    private static void sendInfoChat(String str) {
       ChatUtil.sendChat(str);
    }
-
 }

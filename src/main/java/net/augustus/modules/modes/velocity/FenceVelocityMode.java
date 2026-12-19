@@ -28,15 +28,15 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.util.Vec3;
 
 public class FenceVelocityMode extends VelocityMode implements BlockBoundingBoxListener, PacketListener, RenderListener {
-   private List virtualFencePositions;
+   private List<BlockPos> virtualFencePositions;
    private Map virtualFenceBoxes;
    private final DoubleValue fenceExtraStrength;
    private final BooleanValue fenceOnlyWhileMoving;
    private final BooleanValue fenceVertical;
 
    public FenceVelocityMode(Velocity velocity, SettingGroup doubleValue) {
-       super(velocity, doubleValue, "Fence");
-      this.virtualFencePositions = new ArrayList();
+      super(velocity, doubleValue, "Fence");
+      this.virtualFencePositions = new ArrayList<>();
       this.virtualFenceBoxes = new HashMap();
       this.fenceExtraStrength = new DoubleValue(this.parentModule, "FenceExtraStrength", 0.075, 0.0, 0.075, 3, this.modeSetting).named("Extra Strength").visibleWhen(() -> this.isSelected());
       this.fenceOnlyWhileMoving = (BooleanValue)((BooleanValue)new BooleanValue(this.parentModule, "FenceOnlyWhileMoving", false, this.modeSetting).withDisplayName("Only While Moving")).withVisibility(() -> this.isSelected());
@@ -100,7 +100,7 @@ public class FenceVelocityMode extends VelocityMode implements BlockBoundingBoxL
                this.virtualFencePositions = this.computeFencePositions(pos, vec);
                this.virtualFenceBoxes.clear();
 
-               for (BlockPos pos2 : (Iterable<BlockPos>)(this.virtualFencePositions)) {
+               for (BlockPos pos2 : this.virtualFencePositions) {
                   this.buildFenceBoundingBox(pos2);
                }
             }
@@ -162,12 +162,11 @@ public class FenceVelocityMode extends VelocityMode implements BlockBoundingBoxL
       }
 
       if (hasFenceAt || flag2) {
-         double d = (double)f;
-         double d2 = (double)f3;
-         double d3 = (double)f2;
-         double d4 = (double)f4;
-         double d5 = 1.5;
-         this.putFenceBoundingBox(pos, d, 0.0, d2, d3, d5, d4);
+         double d = f;
+         double d2 = f3;
+         double d3 = f2;
+         double d4 = f4;
+         this.putFenceBoundingBox(pos, d, 0.0, d2, d3, 1.5, d4);
       }
 
       f3 = 0.375F;
@@ -181,12 +180,11 @@ public class FenceVelocityMode extends VelocityMode implements BlockBoundingBoxL
       }
 
       if (flag3 || flag4 || !hasFenceAt && !flag2) {
-         double d10 = (double)f;
-         double d11 = (double)f3;
-         double d12 = (double)f2;
-         double d13 = (double)f4;
-         double d14 = 1.5;
-         this.putFenceBoundingBox(pos, d10, 0.0, d11, d12, d14, d13);
+         double d10 = f;
+         double d11 = f3;
+         double d12 = f2;
+         double d13 = f4;
+         this.putFenceBoundingBox(pos, d10, 0.0, d11, d12, 1.5, d13);
       }
 
       if (hasFenceAt) {
@@ -241,34 +239,33 @@ public class FenceVelocityMode extends VelocityMode implements BlockBoundingBoxL
 
       if (b == 0 && b2 == 0) {
          return list;
-      } else {
-         boolean flag = b != 0;
-         boolean flag2 = b2 != 0;
-         if (flag && flag2) {
-            this.addAirColumn(b, b2, pos, list);
-         }
-
-         if (flag) {
-            this.addAirColumn(b, (byte)0, pos, list);
-         }
-
-         if (flag2) {
-            this.addAirColumn((byte)0, b2, pos, list);
-         }
-
-         if (this.fenceVertical.getValue()) {
-            BlockPos pos2 = new BlockPos((double)pos.getX(), mc.thePlayer.posY + 2.0, (double)pos.getZ());
-            if (this.isAirBlock(pos2)) {
-               list.add(pos2);
-            }
-         }
-
-         return list;
       }
+
+      boolean flag = b != 0;
+      boolean flag2 = b2 != 0;
+      if (flag && flag2) {
+         this.addAirColumn(b, b2, pos, list);
+      }
+
+      if (flag) {
+         this.addAirColumn(b, (byte)0, pos, list);
+      }
+
+      if (flag2) {
+         this.addAirColumn((byte)0, b2, pos, list);
+      }
+
+      if (this.fenceVertical.getValue()) {
+         BlockPos pos2 = new BlockPos((double)pos.getX(), mc.thePlayer.posY + 2.0, (double)pos.getZ());
+         if (this.isAirBlock(pos2)) {
+            list.add(pos2);
+         }
+      }
+
+      return list;
    }
 
    private void addAirColumn(int n, int n2, BlockPos pos, List list) {
-
       for (int i = 0; i < 3; i++) {
          BlockPos pos2 = pos.add(n, i, n2);
          if (this.isAirBlock(pos2)) {
@@ -276,5 +273,4 @@ public class FenceVelocityMode extends VelocityMode implements BlockBoundingBoxL
          }
       }
    }
-
 }

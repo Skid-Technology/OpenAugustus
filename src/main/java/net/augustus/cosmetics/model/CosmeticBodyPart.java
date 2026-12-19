@@ -11,9 +11,9 @@ public enum CosmeticBodyPart {
    RIGHT_LEG(6, 1),
    LEFT_LEG(7, 1);
 
-public static final CosmeticBodyPart[] VALUES;
+   public static final CosmeticBodyPart[] VALUES;
    private int armorSlot;
-private int id;
+   private int id;
 
    private CosmeticBodyPart(int n) {
       this(n, -1);
@@ -29,7 +29,6 @@ private int id;
    }
 
    public static CosmeticBodyPart byId(int n) {
-
       for (CosmeticBodyPart cosmeticBodyPart : VALUES) {
          if (cosmeticBodyPart.getId() == n) {
             return cosmeticBodyPart;
@@ -48,12 +47,7 @@ private int id;
       VALUES = values();
    }
 
-
-
    public int getArmorSlot() {
       return this.armorSlot;
    }
-
-
-
 }

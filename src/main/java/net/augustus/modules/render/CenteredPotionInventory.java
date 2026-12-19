@@ -5,9 +5,8 @@ import net.augustus.modules.Categorys;
 import net.augustus.modules.Module;
 
 public class CenteredPotionInventory extends Module {
-
    public CenteredPotionInventory() {
-       super("CenteredPotionInventory", "ZentralesGetränkeInventar", new Color(77, 90, 112), Categorys.RENDER);
+      super("CenteredPotionInventory", "ZentralesGetränkeInventar", new Color(77, 90, 112), Categorys.RENDER);
    }
 
    @Override

@@ -89,10 +89,10 @@ public class EventClick extends CancellableEvent<ClickListener> {
          tickCounter.reset();
          pendingBlockBreakDelay = false;
          return minecraft.currentScreen == null && minecraft.inGameHasFocus;
-      } else {
-         tickCounter.reset();
-         return false;
       }
+
+      tickCounter.reset();
+      return false;
    }
 
    public boolean isLeftMouseDown() {
@@ -102,7 +102,6 @@ public class EventClick extends CancellableEvent<ClickListener> {
    public void setLeftClickAction(Runnable runnable) {
       this.leftClickAction = runnable;
    }
-
 
    public boolean isRightMouseDown() {
       return this.rightMouseDown;

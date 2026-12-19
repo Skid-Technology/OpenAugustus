@@ -1,7 +1,5 @@
 package net.augustus.cosmetics.molang.functions;
 
-
-
 import net.augustus.cosmetics.molang.ast.MolangValue;
 public abstract class MolangFunction implements MolangValue {
    public MolangValue[] args;
@@ -15,10 +13,10 @@ public abstract class MolangFunction implements MolangValue {
       if (molangValues.length < this.getRequiredArguments()) {
          String str2 = String.format("Function '%s' requires at least %s arguments. %s are given!", this.getName(), this.getRequiredArguments(), molangValues.length);
          throw new Exception(str2);
-      } else {
-         this.args = molangValues;
-         this.name = str;
       }
+
+      this.args = molangValues;
+      this.name = str;
    }
 
    public int getRequiredArguments() {
@@ -42,9 +40,4 @@ public abstract class MolangFunction implements MolangValue {
 
       return this.getName() + "(" + str + ")";
    }
-
-
-
-
-
 }

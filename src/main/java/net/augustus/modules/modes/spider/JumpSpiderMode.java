@@ -16,7 +16,7 @@ public class JumpSpiderMode extends AbstractSpiderMode implements TickListener {
    public final BooleanValue groundPacket;
 
    public JumpSpiderMode(Spider spider, SettingGroup doubleValue) {
-       super(spider, doubleValue, "Jump");
+      super(spider, doubleValue, "Jump");
       this.motionToJump = new DoubleValue(this.parentModule, "MotionToJump", -0.2, -0.42, 0.42, 2, this.modeSetting).visibleWhen(() -> this.isSelected());
       this.customMotionAtJump = (BooleanValue)new BooleanValue(this.parentModule, "CustomMotionAtJump", false, this.modeSetting).withVisibility(() -> this.isSelected());
       this.jumpMotion = new DoubleValue(this.parentModule, "JumpMotion", 0.42, 0.0, 2.0, 3, this.modeSetting).visibleWhen(() -> this.isJumpMotionVisible());
@@ -62,5 +62,4 @@ public class JumpSpiderMode extends AbstractSpiderMode implements TickListener {
    private boolean isJumpMotionVisible() {
       return this.isSelected() && this.customMotionAtJump.getValue();
    }
-
 }

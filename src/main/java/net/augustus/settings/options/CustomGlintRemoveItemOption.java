@@ -43,7 +43,6 @@ public enum CustomGlintRemoveItemOption implements SelectableOption {
    }
 
    public static boolean shouldRemoveGlint(ItemStack stack) {
-
       for (int i = values().length - 1; i >= 0; i--) {
          CustomGlintRemoveItemOption option = values()[i];
          if (option.matchesItem(stack)) {
@@ -69,6 +68,4 @@ public enum CustomGlintRemoveItemOption implements SelectableOption {
    private static Boolean isSwordItem(Item item) {
       return item instanceof ItemSword;
    }
-
-
 }

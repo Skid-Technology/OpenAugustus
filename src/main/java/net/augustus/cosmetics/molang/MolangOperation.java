@@ -90,7 +90,7 @@ public enum MolangOperation {
    };
 
    public final String sign;
-public static final Set OPERATORS = new HashSet();
+   public static final Set OPERATORS = new HashSet();
    public final int value;
 
    static {
@@ -105,7 +105,7 @@ public static final Set OPERATORS = new HashSet();
 
    public abstract double calculate(double d, double d2);
 
-private MolangOperation(String str, int n) {
+   private MolangOperation(String str, int n) {
       this.sign = str;
       this.value = n;
    }

@@ -7,7 +7,6 @@ import java.awt.Color;
 import net.minecraft.util.MathHelper;
 
 public class ColorBrightnessSliderComponent extends SliderComponent {
-
    public double drawBrightnessSlider(
       int n,
       int n2,

@@ -40,7 +40,7 @@ public class Teleport extends Module implements UpdateListener, PacketListener, 
    private boolean vulcanNewTeleported;
 
    public Teleport() {
-       super("Teleport", "Raumreise", new Color(141, 232, 5), Categorys.PLAYER);
+      super("Teleport", "Raumreise", new Color(141, 232, 5), Categorys.PLAYER);
       this.mode = new StringValue(this, "Mode", "Vulcan", new String[]{"OldKarhu", "OldVulcan", "Vulcan", "VulcanNew", "Vanilla"});
       this.autoDisable = new BooleanValue(this, "AutoDisable", true);
       this.oldVulcanTimer = new TimeHelper();
@@ -241,12 +241,12 @@ public class Teleport extends Module implements UpdateListener, PacketListener, 
 
    public void onPreMoveInput(EventMoveInput event) {
       if (this.mode.getSelectedValue().equals("Vulcan") && !this.vulcanAirWalkTimer.reached(1500L)) {
-event.setMoveForward(1.0F);
-} else if (this.delayingPackets && !this.vulcanPostJumpPhase) {
-            this.delayingPackets = false;
-            this.teleportCompleted = true;
-            this.targetPos = new double[]{1.0 / 0.0, 1.0 / 0.0, 1.0 / 0.0};
-         }
+         event.setMoveForward(1.0F);
+      } else if (this.delayingPackets && !this.vulcanPostJumpPhase) {
+         this.delayingPackets = false;
+         this.teleportCompleted = true;
+         this.targetPos = new double[]{1.0 / 0.0, 1.0 / 0.0, 1.0 / 0.0};
+      }
 
       if (this.mode.getSelectedValue().equals("VulcanNew") && this.vulcanNewActive) {
          if (!this.vulcanNewTeleported || this.vulcanPostJumpPhase) {
@@ -268,5 +268,4 @@ event.setMoveForward(1.0F);
          }
       }
    }
-
 }

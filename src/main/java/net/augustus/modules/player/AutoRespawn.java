@@ -17,7 +17,7 @@ public class AutoRespawn extends Module implements TickListener {
    public final RangeSetting delay;
 
    public AutoRespawn() {
-       super("AutoRespawn", "AutomatischerRespawn", new Color(82, 222, 124), Categorys.PLAYER);
+      super("AutoRespawn", "AutomatischerRespawn", new Color(82, 222, 124), Categorys.PLAYER);
       this.deathScreenTimer = new TimeHelper();
       this.respawnCooldownTimer = new TimeHelper();
       this.delay = new RangeSetting(this, "Delay", 1000.0, 2000.0, 0.0, 5000.0, 0);
@@ -39,7 +39,7 @@ public class AutoRespawn extends Module implements TickListener {
             if (this.deathScreenTimer.reached((long)DefaultRandomGenerator.instance.nextInt(this.delay.getMinValue(), this.delay.getMaxValue()))) {
                if (this.respawnCooldownTimer.reached(10000L)) {
                   mc.thePlayer.respawnPlayer();
-                  GuiScreen screen = (GuiScreen)null;
+                  GuiScreen screen = null;
                   mc.displayGuiScreen(screen);
                   this.deathScreenTimer.reset();
                   this.respawnCooldownTimer.reset();
@@ -50,5 +50,4 @@ public class AutoRespawn extends Module implements TickListener {
          this.deathScreenTimer.reset();
       }
    }
-
 }

@@ -86,18 +86,18 @@ public class LegitFastStopMode extends FastStopMode {
          if (d3 != 1.7976931348623157E308 && !this.stopCompleted) {
             boolean flag;
             double posX = mc.thePlayer.posX;
-               double stopOriginX2 = this.stopOriginX;
-if (!this.wouldOvershootOrigin(this.initialMotionX, d, stopOriginX2, posX)) {
-double posZ = mc.thePlayer.posZ;
-                  double stopOriginZ2 = this.stopOriginZ;
-if (!this.wouldOvershootOrigin(this.initialMotionZ, d2, stopOriginZ2, posZ)) {
-flag = false;
-} else {
-flag = true;
-}
-} else {
-flag = true;
-}
+            double stopOriginX2 = this.stopOriginX;
+            if (!this.wouldOvershootOrigin(this.initialMotionX, d, stopOriginX2, posX)) {
+               double posZ = mc.thePlayer.posZ;
+               double stopOriginZ2 = this.stopOriginZ;
+               if (!this.wouldOvershootOrigin(this.initialMotionZ, d2, stopOriginZ2, posZ)) {
+                  flag = false;
+               } else {
+                  flag = true;
+               }
+            } else {
+               flag = true;
+            }
 
             if (!flag) {
                event.setMoveForward((float)n);
@@ -139,9 +139,8 @@ flag = true;
    public static boolean hasSameSign(double d, double d2) {
       if (Double.isNaN(d) || Double.isNaN(d2)) {
          return false;
-      } else {
-         return d != 0.0 && d2 != 0.0 ? d > 0.0 == d2 > 0.0 : d == 0.0 && d2 == 0.0;
       }
-   }
 
+      return d != 0.0 && d2 != 0.0 ? d > 0.0 == d2 > 0.0 : d == 0.0 && d2 == 0.0;
+   }
 }

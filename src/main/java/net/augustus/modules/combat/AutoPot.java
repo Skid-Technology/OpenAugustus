@@ -68,7 +68,7 @@ public class AutoPot extends Module implements TickListener, MotionListener, Sil
    private boolean hasThrownInSequence;
 
    public AutoPot() {
-       super("AutoPot", "AutoTrank", new Color(227, 66, 101), Categorys.COMBAT);
+      super("AutoPot", "AutoTrank", new Color(227, 66, 101), Categorys.COMBAT);
       this.pitchSpeed = new RangeSetting(this, "PitchSpeed", 30.0, 50.0, 0.0, 180.0, 0);
       this.healHearts = new DoubleValue(this, "HealHearts", 14.0, 2.0, 20.0, 0);
       this.instant = new BooleanValue(this, "Instant", true);
@@ -171,9 +171,7 @@ public class AutoPot extends Module implements TickListener, MotionListener, Sil
 
             ItemStack currentEquippedItem = mc.thePlayer.getCurrentEquippedItem();
             if (currentEquippedItem != null && currentEquippedItem.getItem() instanceof ItemPotion && n == mc.thePlayer.inventory.currentItem) {
-               if (((ItemPotion)currentEquippedItem.getItem()).equals(this.selectedPotion) && ClientManagers.rotationController.getPreviousRotation().pitch > 85.0F && this.ticksSinceSlotSwitch > this.delayBeforeClick && (this.ticksSinceLastClick > this.tickDelayBetweenClick.getLastIntValue() || !this.hasThrownInSequence)
-                  )
-                {
+               if (((ItemPotion)currentEquippedItem.getItem()).equals(this.selectedPotion) && ClientManagers.rotationController.getPreviousRotation().pitch > 85.0F && this.ticksSinceSlotSwitch > this.delayBeforeClick && (this.ticksSinceLastClick > this.tickDelayBetweenClick.getLastIntValue() || !this.hasThrownInSequence)) {
                   this.tickDelayBetweenClick.nextValue();
                   event.addRightClicks((byte)1);
                   event.setRightMouseDown(true);
@@ -268,22 +266,23 @@ public class AutoPot extends Module implements TickListener, MotionListener, Sil
    private int resolveHotbarSlot(int n) {
       if (n < 0 || n > mc.thePlayer.inventoryContainer.inventorySlots.size()) {
          return n;
-      } else if (n >= 36) {
-         return n - 36;
-      } else {
-         for (int i = 36; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
-            ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
-            if (stack == null || stack.getItem() instanceof ItemPotion) {
-               return i - 36;
-            }
-         }
-
-         return 6;
       }
+
+      if (n >= 36) {
+         return n - 36;
+      }
+
+      for (int i = 36; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
+         ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
+         if (stack == null || stack.getItem() instanceof ItemPotion) {
+            return i - 36;
+         }
+      }
+
+      return 6;
    }
 
    private TuplePair findBestPotionSlot(boolean flag) {
-
       for (int i = flag ? 36 : 9; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
          ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
          if (stack != null && stack.getItem() instanceof ItemPotion) {
@@ -327,7 +326,6 @@ public class AutoPot extends Module implements TickListener, MotionListener, Sil
    }
 
    private boolean lacksPotionEffect(int n) {
-
       for (PotionEffect potionEffect : (Iterable<PotionEffect>)(mc.thePlayer.getActivePotionEffects())) {
          if (potionEffect.getPotionID() == n) {
             return false;
@@ -338,7 +336,6 @@ public class AutoPot extends Module implements TickListener, MotionListener, Sil
    }
 
    private boolean isBestPotionOfType(ItemPotion itemPotion, PotionEffect potionEffect, boolean flag) {
-
       for (int i = flag ? 36 : 9; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
          ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
          if (stack != null && stack.getItem() instanceof ItemPotion) {
@@ -391,6 +388,4 @@ public class AutoPot extends Module implements TickListener, MotionListener, Sil
    private boolean isDelayBeforeClickVisible() {
       return !this.instant.getValue();
    }
-
-
 }

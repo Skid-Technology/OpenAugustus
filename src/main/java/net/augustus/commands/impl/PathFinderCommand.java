@@ -30,7 +30,7 @@ public class PathFinderCommand extends Command implements RenderListener, Update
    private float colorGreen;
    private float colorBlue;
    public AStarPathFinder pathFinder;
-   private ArrayList pathNodes;
+   private ArrayList<PathNode> pathNodes;
    private int currentNodeIndex;
    private boolean renderingEnabled;
    private float colorRed;
@@ -66,13 +66,13 @@ public class PathFinderCommand extends Command implements RenderListener, Update
          if (this.pathNodes != null) {
             GL11.glBegin(3);
 
-            for (PathNode pathNode : (Iterable<PathNode>)(this.pathNodes)) {
+            for (PathNode pathNode : this.pathNodes) {
                GL11.glVertex3d((double)pathNode.getPos().x + 0.5, (double)pathNode.getPos().y + 0.01, (double)pathNode.getPos().z + 0.5);
             }
 
             GL11.glEnd();
 
-            for (PathNode pathNode2 : (Iterable<PathNode>)(this.pathNodes)) {
+            for (PathNode pathNode2 : this.pathNodes) {
                RenderUtil.drawFilledBox(AxisAlignedBB.fromCenter(pathNode2.getPos().toVec3().addVector(0.5, 0.01, 0.5), 0.1));
             }
          }
@@ -175,7 +175,7 @@ public class PathFinderCommand extends Command implements RenderListener, Update
                   boolean flag = isToggled && Augustus.getInstance().getModuleManager().jesus.mode.getSelectedValue().equalsIgnoreCase("dolphin");
                   AStarPathFinder aStarPathFinder = new AStarPathFinder(pathBlockPos, pathBlockPos2, isToggled && !flag, flag, false);
                   aStarPathFinder.smoothPath = true;
-                  ArrayList list = aStarPathFinder.computePath(true, 10000L);
+                  ArrayList<PathNode> list = aStarPathFinder.computePath(true, 10000L);
                   long l3 = System.currentTimeMillis() - currentTimeMs;
                   if (list == null) {
                      this.sendChat("Exceeded timelimit");
@@ -192,7 +192,7 @@ public class PathFinderCommand extends Command implements RenderListener, Update
                   double d = 0.0;
                   PathBlockPos pathBlockPos3 = null;
 
-                  for (PathNode pathNode : (Iterable<PathNode>)(list)) {
+                  for (PathNode pathNode : list) {
                      if (pathBlockPos3 != null) {
                         double distance = pathBlockPos3.distanceTo(pathNode.getPos());
                         d += distance;
@@ -204,7 +204,7 @@ public class PathFinderCommand extends Command implements RenderListener, Update
                   String str11 = "Found a "
                      + MathStatisticsUtil.formatRounded(d, 2)
                      + " blocks long path! (cost="
-                     + ((PathNode)list.get(list.size() - 1)).getGCost()
+                     + list.get(list.size() - 1).getGCost()
                      + ") (took "
                      + MathStatisticsUtil.formatRounded((double)l3 / 1000.0, 2)
                      + "s ("
@@ -235,7 +235,7 @@ public class PathFinderCommand extends Command implements RenderListener, Update
             int n = 0;
 
             for (int i = 0; i < this.pathNodes.size(); i++) {
-               double distance = ((PathNode)this.pathNodes.get(i)).getPos().toVec3().distanceTo(vec);
+               double distance = this.pathNodes.get(i).getPos().toVec3().distanceTo(vec);
                if (d > distance) {
                   d = distance;
                   n = i;
@@ -263,7 +263,7 @@ public class PathFinderCommand extends Command implements RenderListener, Update
          int n = 0;
 
          for (int i = this.currentNodeIndex; i < this.pathNodes.size(); i++) {
-            PathNode pathNode = (PathNode)this.pathNodes.get(i);
+            PathNode pathNode = this.pathNodes.get(i);
             Vec3 vec3 = pathNode.getPos().toVec3().addVector(0.5, 0.0, 0.5);
             if (mc.theWorld.getBlockState(pathNode.getPos().toBlockPos()).getBlock() instanceof BlockStairs) {
                vec3 = vec3.addVector(0.0, 1.0, 0.0);
@@ -315,5 +315,4 @@ public class PathFinderCommand extends Command implements RenderListener, Update
    public void helpMessage() {
       this.sendChat("§c" + this.getCommand() + " §7(calculates a path to a specified location)");
    }
-
 }

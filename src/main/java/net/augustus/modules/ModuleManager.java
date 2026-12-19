@@ -767,10 +767,10 @@ public class ModuleManager {
       this.deathCommand = new DeathCommand();
       this.hotkeys = new Hotkeys();
       this.skinDerp = new SkinDerp();
-      Iterator it = this.getModules().iterator();
+      Iterator<Module> it = this.getModules().iterator();
 
       while (it.hasNext()) {
-         Module module = (Module)it.next();
+         Module module = it.next();
          java.util.ArrayList list = new java.util.ArrayList();
 
          for (Object obj : module.getSettings()) {
@@ -788,7 +788,6 @@ public class ModuleManager {
    }
 
    public void initModules() {
-
       for (Object obj : this.getModules()) {
          ((Module)obj).onClientInit();
       }
@@ -803,7 +802,6 @@ public class ModuleManager {
    }
 
    public Module getModuleByName(String str) {
-
       for (Object obj : ClientManagers.moduleRegistry.getModules()) {
          Module module = (Module)obj;
          if (module.getName().equalsIgnoreCase(str)) {
@@ -830,7 +828,6 @@ public class ModuleManager {
       if (!Minecraft.getMinecraft().isCallingFromMinecraftThread()) {
          PacketThreadUtil.runOnMainThreadImmediate(() -> sortModulesOnMainThread());
       } else {
-
          for (Object obj : ClientManagers.moduleRegistry.getSortedModules()) {
             ((Module)obj).updateDisplayDimensions();
          }
@@ -840,10 +837,10 @@ public class ModuleManager {
    }
 
    private static void sortModulesOnMainThread() {
-      Iterator it = ClientManagers.moduleRegistry.getSortedModules().iterator();
+      Iterator<Module> it = ClientManagers.moduleRegistry.getSortedModules().iterator();
 
       while (it.hasNext()) {
-         ((Module)it.next()).updateDisplayDimensions();
+         it.next().updateDisplayDimensions();
       }
 
       ClientManagers.moduleRegistry.getSortedModules().sort((obj, obj2) -> ((Module)obj).compareDisplayOrder((Module)obj2));

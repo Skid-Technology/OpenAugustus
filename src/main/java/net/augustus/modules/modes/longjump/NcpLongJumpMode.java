@@ -13,7 +13,7 @@ public class NcpLongJumpMode extends AbstractLongJumpMode implements UpdateListe
    public final DoubleValue ncpSpeed;
 
    public NcpLongJumpMode(LongJump longJump, SettingGroup doubleValue) {
-       super(longJump, doubleValue, "NCP");
+      super(longJump, doubleValue, "NCP");
       this.ncpSpeed = new DoubleValue(this.parentModule, "NCPSpeed", 4.0, 1.0, 10.0, 2, this.modeSetting).visibleWhen(() -> this.isSelected());
    }
 
@@ -46,5 +46,4 @@ public class NcpLongJumpMode extends AbstractLongJumpMode implements UpdateListe
          MoveUtil.setSpeed((float)MoveUtil.getSpeed());
       }
    }
-
 }

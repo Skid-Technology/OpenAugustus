@@ -42,9 +42,7 @@ public class FastBreakDedicatedItemOption implements SelectableOption {
       this.modeSetting = (StringValue)((StringValue)new StringValue(this.parentModule, this.name + "Mode", "Simple", new String[]{"Simple", "Expert"}, settingGroup).withDisplayName("Mode")).withVisibility(() -> this.selected);
       this.simpleSettingsGroup = ((SettingGroup)new SettingGroup(this.parentModule, this.name + "SimpleSettings", true, settingGroup).withDisplayName("SimpleSettings")).visibleWhen(() -> this.isSimpleModeVisible());
       this.customInAirMultiplierSetting = (BooleanValue)new BooleanValue(this.parentModule, this.name + "CustomInAirMultiplier", false, this.simpleSettingsGroup).withDisplayName("CustomInAirMultiplier");
-      DoubleValue doubleSetting = new DoubleValue(this.parentModule, this.name + "InAirMultiplier", 0.2, 0.0, 1.0, 2, this.simpleSettingsGroup).named("InAirMultiplier");
-      BooleanValue booleanValue2 = this.customInAirMultiplierSetting;
-      this.inAirMultiplierSetting = doubleSetting.visibleWhen(() -> booleanValue2.getValue());
+      this.inAirMultiplierSetting = new DoubleValue(this.parentModule, this.name + "InAirMultiplier", 0.2, 0.0, 1.0, 2, this.simpleSettingsGroup).named("InAirMultiplier").visibleWhen(this.customInAirMultiplierSetting::getValue);
       this.multiplierSetting = new DoubleValue(this.parentModule, this.name + "Multiplier", 2.0, 1.0, 2.0, 2, this.simpleSettingsGroup).named("Multiplier");
       this.artificialHasteSetting = new DoubleValue(this.parentModule, this.name + "ArtificialMiningSpeedEffect", 0.0, 0.0, 3.0, 0, this.simpleSettingsGroup).named("ArtificialMiningSpeedEffect");
       this.instantBreakSetting = (BooleanValue)new BooleanValue(this.parentModule, this.name + "Instant", false, this.simpleSettingsGroup).withDisplayName("Instant");
@@ -120,5 +118,4 @@ public class FastBreakDedicatedItemOption implements SelectableOption {
    public static boolean isOptionSelected(FastBreakDedicatedItemOption option) {
       return option.selected;
    }
-
 }

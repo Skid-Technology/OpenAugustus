@@ -58,7 +58,7 @@ public class ChinaHat extends Module implements RenderListener, OrientCameraList
    private float prevSpinAngle;
 
    public ChinaHat() {
-       super("ChinaHat", "ChinaHut", new Color(50, 168, 139), Categorys.RENDER);
+      super("ChinaHat", "ChinaHut", new Color(50, 168, 139), Categorys.RENDER);
       this.colorMode = new StringValue(this, "ColorMode", "Fade", new String[]{"Fade", "Rainbow", "Astolfo"});
       this.primaryColor = (ColorSetting)new ColorSetting(this, "Color1", new Color(255, 0, 0)).withVisibility(() -> this.isPrimaryColorVisible());
       this.secondaryColor = (ColorSetting)new ColorSetting(this, "Color2", new Color(0, 0, 255)).withVisibility(() -> this.isSecondaryColorVisible());
@@ -72,18 +72,9 @@ public class ChinaHat extends Module implements RenderListener, OrientCameraList
       this.rotationOffset = new DoubleValue(this, "RotationOffset", 1.0, 0.0, 360.0, 0);
       this.inFirstPerson = new BooleanValue(this, "InFirstPerson", true);
       this.rotateWithPlayer = new BooleanValue(this, "Rotate with player", true);
-      BooleanValue booleanValue = new BooleanValue(this, "Rotate with spoof rotations", true);
-      BooleanValue rotateWithPlayer2 = this.rotateWithPlayer;
-      BooleanValue booleanValue2 = rotateWithPlayer2;
-      this.rotateWithSpoofRotations = (BooleanValue)booleanValue.withVisibility(() -> booleanValue2.getValue());
-      BooleanValue booleanValue3 = new BooleanValue(this, "Rotate vertical", false);
-      rotateWithPlayer2 = this.rotateWithPlayer;
-      BooleanValue booleanValue4 = rotateWithPlayer2;
-      this.rotateVertical = (BooleanValue)booleanValue3.withVisibility(() -> booleanValue4.getValue());
-      BooleanValue booleanValue5 = new BooleanValue(this, "Only while module rotation", true);
-      rotateWithPlayer2 = this.rotateVertical;
-      BooleanValue booleanValue6 = rotateWithPlayer2;
-      this.onlyWhileModuleRotation = (BooleanValue)booleanValue5.withVisibility(() -> booleanValue6.getValue());
+      this.rotateWithSpoofRotations = (BooleanValue)new BooleanValue(this, "Rotate with spoof rotations", true).withVisibility(this.rotateWithPlayer::getValue);
+      this.rotateVertical = (BooleanValue)new BooleanValue(this, "Rotate vertical", false).withVisibility(this.rotateWithPlayer::getValue);
+      this.onlyWhileModuleRotation = (BooleanValue)new BooleanValue(this, "Only while module rotation", true).withVisibility(this.rotateVertical::getValue);
       this.outline = new SettingGroup(this, "Outline", false);
       this.enabled = new BooleanValue(this, "Enabled", true, this.outline);
       this.lineWidth = new DoubleValue(this, "Line-width", 2.0, 0.01, 4.0, 2, this.outline);
@@ -398,5 +389,4 @@ public class ChinaHat extends Module implements RenderListener, OrientCameraList
    private boolean isPrimaryColorVisible() {
       return this.colorMode.getSelectedValue().equalsIgnoreCase("fade");
    }
-
 }

@@ -5,7 +5,7 @@ public enum BlurPassDirection {
 
    VERTICAL(0, 1);
 
-public final int x;
+   public final int x;
    public final int y;
 
    private BlurPassDirection(int n, int n2) {

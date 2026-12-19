@@ -56,8 +56,4 @@ public class AbstractNotification implements MC {
          this.currentX = this.targetX;
       }
    }
-
-
-
-
 }

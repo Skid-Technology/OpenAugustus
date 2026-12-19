@@ -11,9 +11,9 @@ public abstract class MolangExpression implements MolangValue {
    public static boolean isConstant(MolangExpression molangExpression) {
       if (molangExpression instanceof MolangValueExpression) {
          return ((MolangValueExpression)molangExpression).value instanceof ConstantExpression;
-      } else {
-         return false;
       }
+
+      return false;
    }
 
    public MolangExpression(MolangParser molangParser) {
@@ -27,10 +27,10 @@ public abstract class MolangExpression implements MolangValue {
    public static boolean isExpressionConstant(MolangExpression molangExpression, double d) {
       if (!(molangExpression instanceof MolangValueExpression)) {
          return false;
-      } else {
-         MolangValueExpression molangValueExpression = (MolangValueExpression)molangExpression;
-         return molangValueExpression.value instanceof ConstantExpression && MolangOperation.equals(molangValueExpression.value.get(), d);
       }
+
+      MolangValueExpression molangValueExpression = (MolangValueExpression)molangExpression;
+      return molangValueExpression.value instanceof ConstantExpression && MolangOperation.equals(molangValueExpression.value.get(), d);
    }
 
    public JsonElement toJson() {
@@ -40,7 +40,4 @@ public abstract class MolangExpression implements MolangValue {
    public static boolean isZero(MolangExpression molangExpression) {
       return isExpressionConstant(molangExpression, 0.0);
    }
-
-
-
 }

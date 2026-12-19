@@ -26,11 +26,11 @@ public class TooltipRenderer implements MC {
          if (str != null && !str.isEmpty()) {
             int width = Display.getWidth();
             int height = Display.getHeight();
-            List list = TextWrapper.wrapText(str, n3, customFontUtil);
+            List<String> list = TextWrapper.wrapText(str, n3, customFontUtil);
             if (!list.isEmpty()) {
                int n4 = 0;
 
-               for (String str2 : (Iterable<String>)(list)) {
+               for (String str2 : list) {
                   int stringWidth = (int)customFontUtil.getStringWidth(str2);
                   if (stringWidth > n4) {
                      n4 = stringWidth;
@@ -60,7 +60,7 @@ public class TooltipRenderer implements MC {
                RenderUtil.drawRectOutline((double)n7, (double)n8, (double)(n7 + n5), (double)(n8 + n6), 1.0F, BORDER_COLOR);
                int n9 = n8 + 5;
 
-               for (String str3 : (Iterable<String>)(list)) {
+               for (String str3 : list) {
                   customFontUtil.drawString(str3, (double)(n7 + 5), (double)n9, Color.WHITE.getRGB());
                   n9 += fontHeight + 2;
                }

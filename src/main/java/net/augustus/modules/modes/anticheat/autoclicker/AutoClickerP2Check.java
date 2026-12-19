@@ -56,6 +56,4 @@ public class AutoClickerP2Check extends AbstractHurtTimeClickCheck {
          ChatUtil.sendChat("Banned I think! Reset Violations");
       }
    }
-
-
 }

@@ -31,32 +31,38 @@ public class ModuleSettingsConfigSection extends AbstractFeatureConfigFile {
    private static Boolean isAllowedInReadOnlyConfig(ConfigProperty configProperty) {
       if (configProperty instanceof Module) {
          return true;
-      } else if (configProperty instanceof Setting) {
+      }
+
+      if (configProperty instanceof Setting) {
          Setting setting = (Setting)configProperty;
          Module parentModule = setting.getParentModule();
          if (parentModule != null && !parentModule.isLoadFromConfig()) {
             return true;
-         } else if (setting.isVisualOnly()) {
-            return true;
-         } else {
-            return setting instanceof SettingGroup ? true : false;
          }
-      } else {
-         FeatureBase featureBase = configProperty.getFeatureBase();
-         if (featureBase instanceof Module) {
-            return !((Module)featureBase).isLoadFromConfig();
-         } else if (featureBase instanceof Setting) {
-            Setting setting2 = (Setting)featureBase;
-            Module parentModule2 = setting2.getParentModule();
-            if (parentModule2 != null && !parentModule2.isLoadFromConfig()) {
-               return true;
-            } else {
-               return setting2.isVisualOnly() ? true : false;
-            }
-         } else {
+
+         if (setting.isVisualOnly()) {
             return true;
          }
+
+         return setting instanceof SettingGroup ? true : false;
       }
+
+      FeatureBase featureBase = configProperty.getFeatureBase();
+      if (featureBase instanceof Module) {
+         return !((Module)featureBase).isLoadFromConfig();
+      }
+
+      if (featureBase instanceof Setting) {
+         Setting setting2 = (Setting)featureBase;
+         Module parentModule2 = setting2.getParentModule();
+         if (parentModule2 != null && !parentModule2.isLoadFromConfig()) {
+            return true;
+         }
+
+         return setting2.isVisualOnly() ? true : false;
+      }
+
+      return true;
    }
 
    @Override
@@ -121,5 +127,4 @@ public class ModuleSettingsConfigSection extends AbstractFeatureConfigFile {
    private UnaryFunction getReadOnlySaveFilter() {
       return obj -> isAllowedInReadOnlyConfig((ConfigProperty)obj);
    }
-
 }

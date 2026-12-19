@@ -29,8 +29,7 @@ public class AimP2YawCheck extends ModuleMode {
          if ((double)NumberFormatUtil.angleDistance(ClientManagers.rotationController.getPreviousRotation().yaw, this.lastYaw) > 0.5) {
             if (this.isMotionAboveThreshold(0.04)) {
                if (this.antiCheatPlayerData.getTargetEntity() != null) {
-                  double d2 = 0.04;
-                  if (this.isPlayerMovingFasterThan(this.antiCheatPlayerData, d2)) {
+                  if (this.isPlayerMovingFasterThan(this.antiCheatPlayerData, 0.04)) {
                      float f = NumberFormatUtil.angleDistance(this.antiCheatPlayerData.getYawToTarget(), ClientManagers.rotationController.getPreviousRotation().yaw);
                      this.yawDiffHistory.add(f);
 
@@ -63,6 +62,4 @@ public class AimP2YawCheck extends ModuleMode {
          this.lastYaw = ClientManagers.rotationController.getPreviousRotation().yaw;
       }
    }
-
-
 }

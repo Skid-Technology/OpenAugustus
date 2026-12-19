@@ -51,6 +51,4 @@ public enum CustomGlintFakeEnchantOption implements SelectableOption {
    private static Boolean isSwordsVisible() {
       return !CustomGlintRemoveItemOption.SWORDS.isSelected();
    }
-
-
 }

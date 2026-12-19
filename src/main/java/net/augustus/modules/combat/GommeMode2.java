@@ -45,7 +45,7 @@ public class GommeMode2 extends Module implements TickListener, MoveInputListene
    private int pendingWindowId;
 
    public GommeMode2() {
-       super("GommeMode", "GommeModus", Color.RED, Categorys.COMBAT);
+      super("GommeMode", "GommeModus", Color.RED, Categorys.COMBAT);
       this.activationDelayTimer = new TimeHelper();
       this.windowListenTimer = new TimeHelper();
       this.mode = new StringValue(this, "Mode", "New", new String[]{"NewNew", "New", "Old"});
@@ -179,5 +179,4 @@ public class GommeMode2 extends Module implements TickListener, MoveInputListene
          }
       }
    }
-
 }

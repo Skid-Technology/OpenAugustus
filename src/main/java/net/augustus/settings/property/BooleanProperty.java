@@ -6,9 +6,8 @@ import com.google.gson.JsonObject;
 import net.augustus.modules.FeatureBase;
 
 public class BooleanProperty extends AbstractConfigProperty {
-
    public BooleanProperty(FeatureBase featureBase2, String str, Boolean bool) {
-       super(featureBase2, str, bool);
+      super(featureBase2, str, bool);
    }
 
    public void deserialize(ConfigSerializerProvider configSerializerProvider, JsonObject json, boolean flag, UnaryFunction unaryFunction) {
@@ -23,6 +22,6 @@ public class BooleanProperty extends AbstractConfigProperty {
    }
 
    public BooleanProperty(FeatureBase featureBase2, String str, Boolean bool, Boolean bool2) {
-       super(featureBase2, str, bool, bool2);
+      super(featureBase2, str, bool, bool2);
    }
 }

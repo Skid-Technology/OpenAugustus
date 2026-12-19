@@ -22,7 +22,7 @@ public class PartySpammer extends Module implements PacketListener, TickListener
    private Collection pendingPlayerInfos;
 
    public PartySpammer() {
-       super("PartySpammer", "FeierNachrichtenÜberschütter", new Color(204, 230, 122), Categorys.FUN);
+      super("PartySpammer", "FeierNachrichtenÜberschütter", new Color(204, 230, 122), Categorys.FUN);
       this.inviteDelay = new DoubleValue(this, "InviteDelay", 1000.0, 0.0, 4000.0, 0);
       this.hidePartyMessage = new BooleanValue(this, "HidePartyMessage", true);
       this.pendingPlayerInfos = new LinkedList();
@@ -50,10 +50,10 @@ public class PartySpammer extends Module implements PacketListener, TickListener
                this.pendingPlayerInfos = mc.getNetHandler().getPlayerInfoMap2().values();
             }
 
-            Iterator it = this.pendingPlayerInfos.iterator();
+            Iterator<NetworkPlayerInfo> it = this.pendingPlayerInfos.iterator();
 
             while (it.hasNext()) {
-               NetworkPlayerInfo networkPlayerInfo = (NetworkPlayerInfo)it.next();
+               NetworkPlayerInfo networkPlayerInfo = it.next();
                if (networkPlayerInfo != null && networkPlayerInfo.getGameProfile() != null) {
                   String name2 = networkPlayerInfo.getGameProfile().getName();
                   if (name2 != null && name2.length() >= 3 && !name2.contains("§") && !name2.contains("#") && !name2.contains(" ") && name2.length() < 17) {
@@ -84,5 +84,4 @@ public class PartySpammer extends Module implements PacketListener, TickListener
          }
       }
    }
-
 }

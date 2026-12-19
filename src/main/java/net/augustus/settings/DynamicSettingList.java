@@ -81,30 +81,32 @@ public class DynamicSettingList extends Setting {
       if (mouseButton == 0 && this.addButtonHovered && this.canAddEntry()) {
          this.addEntry();
          return true;
-      } else if (mouseButton == 0 && this.hoveredRemoveIndex >= 0 && this.canRemoveEntry()) {
+      }
+
+      if (mouseButton == 0 && this.hoveredRemoveIndex >= 0 && this.canRemoveEntry()) {
          this.removeEntry(this.hoveredRemoveIndex);
          return true;
-      } else {
-         int n = (int)(this.renderFont.getFontHeight() + 5.0F);
-         List value = (List)this.entriesProperty.getValue();
-
-         for (int i = 0; i < value.size(); i++) {
-            Setting setting = (Setting)value.get(i);
-            if (setting.isVisible()) {
-               if (setting.mouseClicked(mouseX, mouseY, mouseButton)) {
-                  return true;
-               }
-
-               n += setting.getHeight();
-            }
-         }
-
-         return false;
       }
+
+      int n = (int)(this.renderFont.getFontHeight() + 5.0F);
+      List<Setting> value = (List)this.entriesProperty.getValue();
+
+      for (int i = 0; i < value.size(); i++) {
+         Setting setting = value.get(i);
+         if (setting.isVisible()) {
+            if (setting.mouseClicked(mouseX, mouseY, mouseButton)) {
+               return true;
+            }
+
+            n += setting.getHeight();
+         }
+      }
+
+      return false;
    }
 
    public DynamicSettingList(Module module, String str, IndexedSettingFactory indexedSettingFactory, int n, int n2) {
-       super(module, null, str);
+      super(module, null, str);
       this.renderedHeight = 0;
       this.labelWidth = -1;
       this.hoveredRemoveIndex = -1;
@@ -113,8 +115,6 @@ public class DynamicSettingList extends Setting {
       this.cycleIndex = 0;
       this.entryFactory = n3 -> {
          Setting setting = indexedSettingFactory.createSetting(n3);
-         if (!setting.getName().contains("_")) {
-         }
 
          ClientManagers.settingManager.getSettings().removeIf(obj -> obj == setting);
          if (module != null && !(module instanceof Dummy)) {
@@ -159,8 +159,7 @@ public class DynamicSettingList extends Setting {
    }
 
    private void unregisterGroupChildren(SettingGroup doubleValue) {
-
-      for (Setting setting : (Iterable<Setting>)(doubleValue.getChildren())) {
+      for (Setting setting : doubleValue.getChildren()) {
          ClientManagers.settingManager.getSettings().removeIf(obj -> obj == setting);
          if (this.getParentModule() != null && this.getParentModule().getProperties() != null) {
             this.getParentModule().getProperties().removeIf(obj2 -> obj2 == setting);
@@ -187,7 +186,7 @@ public class DynamicSettingList extends Setting {
       }
 
       if (setting instanceof SettingGroup) {
-         for (Setting setting2 : (Iterable<Setting>)(((SettingGroup)setting).getChildren())) {
+         for (Setting setting2 : ((SettingGroup)setting).getChildren()) {
             this.updateEntryIndexLabel(setting2, n);
          }
       }
@@ -214,7 +213,7 @@ public class DynamicSettingList extends Setting {
 
       if (flag) {
          int colorInt = ClientManagers.moduleManager.clickGui.textColor.getColorInt((byte)0);
-         double d = (double)n3;
+         double d = n3;
          customFontUtil.drawString(str, d, (double)n4, colorInt);
          this.addButtonHovered = false;
          if (this.canAddEntry()) {
@@ -239,10 +238,10 @@ public class DynamicSettingList extends Setting {
 
          this.renderedHeight = (int)(customFontUtil.getFontHeight() + 5.0F);
          this.hoveredRemoveIndex = -1;
-         List value = (List)this.entriesProperty.getValue();
+         List<Setting> value = (List)this.entriesProperty.getValue();
 
          for (int i = 0; i < value.size(); i++) {
-            Setting setting = (Setting)value.get(i);
+            Setting setting = value.get(i);
             if (setting.isVisible()) {
                int n9 = n4 + this.renderedHeight;
                n7 = n3 + 20;
@@ -278,7 +277,7 @@ public class DynamicSettingList extends Setting {
             }
          }
 
-         for (Setting setting2 : (Iterable<Setting>)(value)) {
+         for (Setting setting2 : value) {
             if (setting2.isVisible()) {
                setting2.renderTooltip();
             }
@@ -309,10 +308,10 @@ public class DynamicSettingList extends Setting {
    }
 
    public void reindexEntryLabels() {
-      List value = (List)this.entriesProperty.getValue();
+      List<Setting> value = (List)this.entriesProperty.getValue();
 
       for (int i = 0; i < value.size(); i++) {
-         Setting setting = (Setting)value.get(i);
+         Setting setting = value.get(i);
          if (setting != null) {
             this.updateEntryIndexLabel(setting, i);
          }
@@ -331,8 +330,8 @@ public class DynamicSettingList extends Setting {
    }
 
    public Setting getEntry(int n) {
-      List value = (List)this.entriesProperty.getValue();
-      return n >= 0 && n < value.size() ? (Setting)value.get(n) : null;
+      List<Setting> value = (List)this.entriesProperty.getValue();
+      return n >= 0 && n < value.size() ? value.get(n) : null;
    }
 
    private void addEntry() {
@@ -358,5 +357,4 @@ public class DynamicSettingList extends Setting {
    public void renderTooltip() {
       this.drawDescriptionTooltip(this.labelWidth);
    }
-
 }

@@ -15,7 +15,7 @@ public enum DisablerDiggingActionOption implements SelectableOption {
    DROP_ITEM("DropItem", C07PacketPlayerDigging.Action.DROP_ITEM),
    RELEASE_USE_ITEM("ReleaseUseItem", C07PacketPlayerDigging.Action.RELEASE_USE_ITEM);
 
-private String name;
+   private String name;
    private C07PacketPlayerDigging.Action action;
    private boolean selected;
    private DoubleValue intervalSetting;
@@ -24,7 +24,7 @@ private String name;
    private StringValue cancelConditionSetting;
    private RangeSetting tickRangeSetting;
    private int packetCount = 0;
-private DisablerDiggingActionOption(String str, C07PacketPlayerDigging.Action action2) {
+   private DisablerDiggingActionOption(String str, C07PacketPlayerDigging.Action action2) {
       this.name = str;
       this.action = action2;
    }

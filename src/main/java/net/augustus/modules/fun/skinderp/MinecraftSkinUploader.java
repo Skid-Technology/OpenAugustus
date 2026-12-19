@@ -23,7 +23,6 @@ public class MinecraftSkinUploader implements MC {
    private static int uploadsInCurrentWindow = 0;
 
    private static String readErrorResponse(HttpURLConnection conn) {
-
       try (InputStream errorStream = conn.getErrorStream()) {
          if (errorStream != null) {
             BufferedReader reader = new BufferedReader(new InputStreamReader(errorStream, StandardCharsets.UTF_8));
@@ -64,92 +63,96 @@ public class MinecraftSkinUploader implements MC {
       if (!checkRateLimit()) {
          System.err.println("[SkinUpload] Rate limit exceeded! Maximum 20 uploads per minute.");
          return false;
-      } else {
-         try {
-            String token = mc.getSession().getToken();
-            if (token != null && !token.isEmpty()) {
-               if (file.exists() && file.getName().toLowerCase().endsWith(".png")) {
-                  BufferedImage image = ImageIO.read(file);
-                  if (image != null && image.getWidth() == 64 && (image.getHeight() == 64 || image.getHeight() == 32)) {
-                     String str2;
-                     if (str != null) {
-if (str.equals("slim")) {
-str2 = "slim";
-} else {
-str2 = "classic";
-}
-} else {
-str2 = "classic";
-}
+      }
 
-                     String str3 = str2;
-                     String str4 = "----WebKitFormBoundary" + System.currentTimeMillis();
-                     HttpURLConnection conn = (HttpURLConnection)new URL("https://api.minecraftservices.com/minecraft/profile/skins").openConnection();
-                     conn.setRequestMethod("POST");
-                     conn.setDoOutput(true);
-                     conn.setRequestProperty("Authorization", "Bearer " + token);
-                     conn.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + str4);
-                     conn.setConnectTimeout(10000);
-                     conn.setReadTimeout(10000);
-
-                     try (
-                        OutputStream outputStream = conn.getOutputStream();
-                        DataOutputStream out = new DataOutputStream(outputStream);
-                     ) {
-                        out.writeBytes("--" + str4 + "\r\n");
-                        out.writeBytes("Content-Disposition: form-data; name=\"variant\"\r\n\r\n");
-                        out.writeBytes(str3 + "\r\n");
-                        out.writeBytes("--" + str4 + "\r\n");
-                        out.writeBytes("Content-Disposition: form-data; name=\"file\"; filename=\"" + file.getName() + "\"\r\n");
-                        out.writeBytes("Content-Type: image/png\r\n\r\n");
-
-                        try (FileInputStream fileInputStream = new FileInputStream(file)) {
-                           byte[] bytes = new byte[4096];
-
-                           int n;
-                           while ((n = fileInputStream.read(bytes)) != -1) {
-                              out.write(bytes, 0, n);
-                           }
-                        }
-
-                        out.writeBytes("\r\n");
-                        out.writeBytes("--" + str4 + "--\r\n");
-                        out.flush();
-                     }
-
-                     int responseCode = conn.getResponseCode();
-                     if (responseCode == 200) {
-                        System.out.println("[SkinUpload] Skin uploaded successfully!");
-                        recordSuccessfulUpload();
-                        return true;
-                     } else if (responseCode == 429) {
-                        System.err.println("[SkinUpload] Rate limit exceeded by server!");
-                        return false;
-                     } else if (responseCode == 401) {
-                        System.err.println("[SkinUpload] Authentication failed! Invalid access token.");
-                        return false;
+      try {
+         String token = mc.getSession().getToken();
+         if (token != null && !token.isEmpty()) {
+            if (file.exists() && file.getName().toLowerCase().endsWith(".png")) {
+               BufferedImage image = ImageIO.read(file);
+               if (image != null && image.getWidth() == 64 && (image.getHeight() == 64 || image.getHeight() == 32)) {
+                  String str2;
+                  if (str != null) {
+                     if (str.equals("slim")) {
+                        str2 = "slim";
                      } else {
-                        String str5 = readErrorResponse(conn);
-                        System.err.println("[SkinUpload] Upload failed with code " + responseCode + ": " + str5);
-                        return false;
+                        str2 = "classic";
                      }
                   } else {
-                     System.err.println("[SkinUpload] Invalid skin dimensions. Must be 64x64 or 64x32.");
+                     str2 = "classic";
+                  }
+
+                  String str3 = str2;
+                  String str4 = "----WebKitFormBoundary" + System.currentTimeMillis();
+                  HttpURLConnection conn = (HttpURLConnection)new URL("https://api.minecraftservices.com/minecraft/profile/skins").openConnection();
+                  conn.setRequestMethod("POST");
+                  conn.setDoOutput(true);
+                  conn.setRequestProperty("Authorization", "Bearer " + token);
+                  conn.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + str4);
+                  conn.setConnectTimeout(10000);
+                  conn.setReadTimeout(10000);
+
+                  try (
+                     OutputStream outputStream = conn.getOutputStream();
+                  DataOutputStream out = new DataOutputStream(outputStream);
+                  ) {
+                     out.writeBytes("--" + str4 + "\r\n");
+                     out.writeBytes("Content-Disposition: form-data; name=\"variant\"\r\n\r\n");
+                     out.writeBytes(str3 + "\r\n");
+                     out.writeBytes("--" + str4 + "\r\n");
+                     out.writeBytes("Content-Disposition: form-data; name=\"file\"; filename=\"" + file.getName() + "\"\r\n");
+                     out.writeBytes("Content-Type: image/png\r\n\r\n");
+
+                     try (FileInputStream fileInputStream = new FileInputStream(file)) {
+                        byte[] bytes = new byte[4096];
+
+                        int n;
+                        while ((n = fileInputStream.read(bytes)) != -1) {
+                           out.write(bytes, 0, n);
+                        }
+                     }
+
+                     out.writeBytes("\r\n");
+                     out.writeBytes("--" + str4 + "--\r\n");
+                     out.flush();
+                  }
+
+                  int responseCode = conn.getResponseCode();
+                  if (responseCode == 200) {
+                     System.out.println("[SkinUpload] Skin uploaded successfully!");
+                     recordSuccessfulUpload();
+                     return true;
+                  }
+
+                  if (responseCode == 429) {
+                     System.err.println("[SkinUpload] Rate limit exceeded by server!");
                      return false;
                   }
-               } else {
-                  System.err.println("[SkinUpload] Invalid skin file: " + file.getPath());
+
+                  if (responseCode == 401) {
+                     System.err.println("[SkinUpload] Authentication failed! Invalid access token.");
+                     return false;
+                  }
+
+                  String str5 = readErrorResponse(conn);
+                  System.err.println("[SkinUpload] Upload failed with code " + responseCode + ": " + str5);
                   return false;
                }
-            } else {
-               System.err.println("[SkinUpload] No access token available!");
+
+               System.err.println("[SkinUpload] Invalid skin dimensions. Must be 64x64 or 64x32.");
                return false;
             }
-         } catch (IOException e) {
-            System.err.println("[SkinUpload] Error uploading skin: " + e.getMessage());
-            e.printStackTrace();
+
+            System.err.println("[SkinUpload] Invalid skin file: " + file.getPath());
             return false;
          }
+
+         System.err.println("[SkinUpload] No access token available!");
+         return false;
+      } catch (IOException e) {
+         System.err.println("[SkinUpload] Error uploading skin: " + e.getMessage());
+         e.printStackTrace();
+         return false;
       }
    }
 
@@ -157,5 +160,4 @@ str2 = "classic";
       long l2 = System.currentTimeMillis() - rateLimitWindowStartMs;
       return l2 >= 60000L ? 0L : 60000L - l2;
    }
-
 }

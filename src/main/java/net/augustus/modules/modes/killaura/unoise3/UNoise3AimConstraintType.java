@@ -5,5 +5,4 @@ public enum UNoise3AimConstraintType {
 
    NONE,
    SURFACE_LIMITER;
-
 }

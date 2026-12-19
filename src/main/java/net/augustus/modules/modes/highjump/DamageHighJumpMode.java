@@ -48,5 +48,4 @@ public class DamageHighJumpMode extends HighJumpMode implements MotionListener {
          this.groundTicks = 0;
       }
    }
-
 }

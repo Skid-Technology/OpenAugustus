@@ -24,7 +24,7 @@ public class GraphSetting extends Setting {
    private double minX;
    private double maxX;
    private final List defaultCoordinates;
-   private final List points;
+   private final List<GraphPoint> points;
    private final GraphPointListProperty p;
 
    @Override
@@ -51,7 +51,7 @@ public class GraphSetting extends Setting {
       }
    }
 
-   public List getPoints() {
+   public List<GraphPoint> getPoints() {
       return this.points;
    }
 
@@ -61,7 +61,7 @@ public class GraphSetting extends Setting {
    }
 
    public GraphSetting(Module module, String str, List list, double d, double d2, double d3, double d4) {
-       this(module, str, list, d, d2, d3, d4, null, null);
+      this(module, str, list, d, d2, d3, d4, null, null);
    }
 
    @Override
@@ -103,13 +103,13 @@ public class GraphSetting extends Setting {
    }
 
    public GraphSetting(Module module, String str, List list, double d, double d2, double d3, double d4, SettingGroup doubleValue, GraphPointBuilder graphPointBuilder) {
-       super(module, doubleValue, str);
+      super(module, doubleValue, str);
       this.editorComponent = new GraphEditorComponent();
       this.renderedHeight = 25;
       this.points = (List)(list != null ? list : new ArrayList());
       this.defaultCoordinates = new ArrayList(this.points.size());
 
-      for (GraphPoint graphPoint : (Iterable<GraphPoint>)(this.points)) {
+      for (GraphPoint graphPoint : this.points) {
          this.defaultCoordinates.add(new double[]{graphPoint.getX(), graphPoint.getY()});
       }
 
@@ -140,7 +140,7 @@ public class GraphSetting extends Setting {
    }
 
    public GraphSetting(Module module, String str, List list, double d, double d2, double d3, double d4, SettingGroup doubleValue) {
-       this(module, str, list, d, d2, d3, d4, doubleValue, null);
+      this(module, str, list, d, d2, d3, d4, doubleValue, null);
    }
 
    public double getMaxX() {
@@ -162,7 +162,7 @@ public class GraphSetting extends Setting {
    }
 
    public GraphSetting(Module module, String str, List list, double d, double d2, double d3, double d4, GraphPointBuilder graphPointBuilder) {
-       this(module, str, list, d, d2, d3, d4, null, graphPointBuilder);
+      this(module, str, list, d, d2, d3, d4, null, graphPointBuilder);
    }
 
    @Override

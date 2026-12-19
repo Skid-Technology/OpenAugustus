@@ -65,7 +65,7 @@ public final class SideMainMenuScreen extends AbstractMainMenuScreen {
    }
 
    public SideMainMenuScreen() {
-       super();
+      super();
    }
 
    @Override

@@ -34,5 +34,4 @@ public enum EasingType {
    easeInExpo,
    easeOutBounce,
    easeInOutBounce;
-
 }

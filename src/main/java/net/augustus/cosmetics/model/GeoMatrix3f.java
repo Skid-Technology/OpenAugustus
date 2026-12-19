@@ -1,6 +1,5 @@
 package net.augustus.cosmetics.model;
 
-
 import net.augustus.cosmetics.CosmeticMathHelper;
 public class GeoMatrix3f {
    public float m00;

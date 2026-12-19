@@ -12,7 +12,7 @@ public class VanillaHighJumpMode extends HighJumpMode implements MotionListener 
    public final DoubleValue vanillaHeight;
 
    public VanillaHighJumpMode(HighJump highJump, SettingGroup doubleValue) {
-       super(highJump, doubleValue, "Vanilla");
+      super(highJump, doubleValue, "Vanilla");
       this.vanillaHeight = new DoubleValue(this.parentModule, "VanillaHeight", 1.0, 0.42, 5.0, 2, this.modeSetting).named("Height").visibleWhen(() -> this.isSelected());
    }
 
@@ -36,5 +36,4 @@ public class VanillaHighJumpMode extends HighJumpMode implements MotionListener 
          mc.thePlayer.motionY = this.vanillaHeight.getValue();
       }
    }
-
 }

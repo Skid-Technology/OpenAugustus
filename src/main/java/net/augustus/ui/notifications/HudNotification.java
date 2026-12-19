@@ -72,7 +72,7 @@ public class HudNotification implements MC {
    }
 
    public HudNotification(String str, String str2, NotificationLevel notificationLevel) {
-       super();
+      super();
       this.title = str;
       this.description = str2;
       this.level = notificationLevel;

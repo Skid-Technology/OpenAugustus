@@ -14,9 +14,9 @@ import net.minecraft.client.gui.ScaledResolution;
 import org.lwjgl.opengl.GL11;
 
 public class AugustusGuiScreen extends GuiScreen {
-   private final List passwordFields;
+   private final List<GuiPasswordField> passwordFields;
    private boolean renderDefaultBackground;
-   private final List textFields;
+   private final List<GuiTextField> textFields;
    private GuiScreen parentScreen;
    private int nextControlId;
    private final Map buttonClickHandlers = new HashMap();
@@ -47,16 +47,16 @@ public class AugustusGuiScreen extends GuiScreen {
    }
 
    public AugustusGuiScreen() {
-      this.textFields = new ArrayList();
-      this.passwordFields = new ArrayList();
+      this.textFields = new ArrayList<>();
+      this.passwordFields = new ArrayList<>();
       this.nextControlId = 0;
       this.renderDefaultBackground = true;
    }
 
    public AugustusGuiScreen(GuiScreen screen) {
       super(screen);
-      this.textFields = new ArrayList();
-      this.passwordFields = new ArrayList();
+      this.textFields = new ArrayList<>();
+      this.passwordFields = new ArrayList<>();
       this.nextControlId = 0;
       this.renderDefaultBackground = true;
    }
@@ -101,11 +101,11 @@ public class AugustusGuiScreen extends GuiScreen {
       } else {
          super.keyTyped(typedChar, keyCode);
 
-         for (GuiTextField guiTextField : (Iterable<GuiTextField>)(this.textFields)) {
+         for (GuiTextField guiTextField : this.textFields) {
             guiTextField.textboxKeyTyped(typedChar, keyCode);
          }
 
-         for (GuiPasswordField guiPasswordField : (Iterable<GuiPasswordField>)(this.passwordFields)) {
+         for (GuiPasswordField guiPasswordField : this.passwordFields) {
             guiPasswordField.textboxKeyTyped(typedChar, keyCode);
          }
       }
@@ -135,11 +135,11 @@ public class AugustusGuiScreen extends GuiScreen {
    public void mouseClicked(int mouseX, int mouseY, int mouseButton) throws IOException {
       super.mouseClicked(mouseX, mouseY, mouseButton);
 
-      for (GuiTextField guiTextField : (Iterable<GuiTextField>)(this.textFields)) {
+      for (GuiTextField guiTextField : this.textFields) {
          guiTextField.mouseClicked(mouseX, mouseY, mouseButton);
       }
 
-      for (GuiPasswordField guiPasswordField : (Iterable<GuiPasswordField>)(this.passwordFields)) {
+      for (GuiPasswordField guiPasswordField : this.passwordFields) {
          guiPasswordField.mouseClicked(mouseX, mouseY, mouseButton);
       }
    }
@@ -166,11 +166,11 @@ public class AugustusGuiScreen extends GuiScreen {
    public void updateScreen() {
       super.updateScreen();
 
-      for (GuiTextField guiTextField : (Iterable<GuiTextField>)(this.textFields)) {
+      for (GuiTextField guiTextField : this.textFields) {
          guiTextField.updateCursorCounter();
       }
 
-      for (GuiPasswordField guiPasswordField : (Iterable<GuiPasswordField>)(this.passwordFields)) {
+      for (GuiPasswordField guiPasswordField : this.passwordFields) {
          guiPasswordField.updateCursorCounter();
       }
    }
@@ -182,11 +182,11 @@ public class AugustusGuiScreen extends GuiScreen {
          BlurShadowManager.flushRenderQueues(new ScaledResolution(this.mc), true);
       }
 
-      for (GuiTextField guiTextField : (Iterable<GuiTextField>)(this.textFields)) {
+      for (GuiTextField guiTextField : this.textFields) {
          guiTextField.drawTextBox();
       }
 
-      for (GuiPasswordField guiPasswordField : (Iterable<GuiPasswordField>)(this.passwordFields)) {
+      for (GuiPasswordField guiPasswordField : this.passwordFields) {
          guiPasswordField.drawTextBox();
       }
 
@@ -245,5 +245,4 @@ public class AugustusGuiScreen extends GuiScreen {
       } catch (Exception e) {
       }
    }
-
 }

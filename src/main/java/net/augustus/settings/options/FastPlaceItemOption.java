@@ -57,5 +57,4 @@ public enum FastPlaceItemOption implements SelectableOption {
    public boolean matchesItem(ItemStack stack) {
       return (Boolean)this.itemMatcher.apply(stack, stack.getItem());
    }
-
 }

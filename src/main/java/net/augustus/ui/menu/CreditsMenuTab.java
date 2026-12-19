@@ -13,7 +13,7 @@ import net.minecraft.util.EnumChatFormatting;
 
 public class CreditsMenuTab extends ClientMenuTab {
    public final ScrollBar scrollBar;
-   private static final List CREDIT_SECTIONS;
+   private static final List<CreditsSection> CREDIT_SECTIONS;
 
    static {
       CREDIT_SECTIONS = Arrays.asList(new DeveloperCreditsSection(), new ContributorCreditsSection());
@@ -21,7 +21,7 @@ public class CreditsMenuTab extends ClientMenuTab {
 
    public void mouseClickMove(int mouseX, int mouseY, int clickedMouseButton, long timeSinceLastClick) {
       super.mouseClickMove(mouseX, mouseY, clickedMouseButton, timeSinceLastClick);
-      double d = (double)mouseY;
+      double d = mouseY;
       this.scrollBar.handleMouseDrag(d);
    }
 
@@ -31,14 +31,14 @@ public class CreditsMenuTab extends ClientMenuTab {
    }
 
    public CreditsMenuTab() {
-       super("Credits");
+      super("Credits");
       this.scrollBar = new ScrollBar(Minecraft.getMinecraft().fontRendererObj.FONT_HEIGHT + 1);
    }
 
    public void mouseClicked(int mouseX, int mouseY, int mouseButton) throws IOException {
       super.mouseClicked(mouseX, mouseY, mouseButton);
-      double d = (double)mouseX;
-      double d3 = (double)mouseY;
+      double d = mouseX;
+      double d3 = mouseY;
       this.scrollBar.handleMouseClick(d, d3);
    }
 
@@ -46,7 +46,7 @@ public class CreditsMenuTab extends ClientMenuTab {
       super.initContent();
       int n = 0;
 
-      for (CreditsSection creditsSection : (Iterable<CreditsSection>)(CREDIT_SECTIONS)) {
+      for (CreditsSection creditsSection : CREDIT_SECTIONS) {
          n = (int)((double)n + (double)creditsSection.calculateHeight() / this.scrollBar.itemHeight);
       }
 
@@ -63,7 +63,7 @@ public class CreditsMenuTab extends ClientMenuTab {
       this.scrollBar.updateAndDraw();
       int n3 = 52;
 
-      for (CreditsSection creditsSection : (Iterable<CreditsSection>)(CREDIT_SECTIONS)) {
+      for (CreditsSection creditsSection : CREDIT_SECTIONS) {
          int n4 = (int)((double)n3 + this.scrollBar.getClampedScrollOffset());
          GlStateManager.pushMatrix();
          GlStateManager.translate((float)(this.width + 102) / 2.0F - 150.0F, (float)n4, 0.0F);
@@ -82,24 +82,19 @@ public class CreditsMenuTab extends ClientMenuTab {
          }
 
          String sectionTitle = creditsSection.getSectionTitle();
-         float f2 = 2.0F;
-         float f3 = 2.0F;
-         float f4 = 75.0F;
-         ((AugustusGuiScreen)this).drawCenteredScaledString(sectionTitle, f4, f3, f2);
+         ((AugustusGuiScreen)this).drawCenteredScaledString(sectionTitle, 75.0F, 2.0F, 2.0F);
          int n5 = 0;
 
          for (String str2 : (Iterable<String>)(creditsSection.getMemberLines())) {
             float f5 = (float)(29 + n5);
-            float f6 = 3.0F;
-            ((AugustusGuiScreen)this).drawString(str2, f6, f5);
+            ((AugustusGuiScreen)this).drawString(str2, 3.0F, f5);
             n5 += this.fontRendererObj.FONT_HEIGHT + 1;
          }
 
          int n6 = 39 + n5;
          String str3 = EnumChatFormatting.GOLD + "Social Media ";
-         float f7 = (float)n6;
-         float f8 = 3.0F;
-         ((AugustusGuiScreen)this).drawString(str3, f8, f7);
+         float f7 = n6;
+         ((AugustusGuiScreen)this).drawString(str3, 3.0F, f7);
          int n7 = 0;
 
          for (String str5 : (Iterable<String>)(creditsSection.getSocialLinks())) {
@@ -116,8 +111,7 @@ public class CreditsMenuTab extends ClientMenuTab {
             }
 
             float f9 = (float)(10 + n6 + n7);
-            float f10 = 3.0F;
-            ((AugustusGuiScreen)this).drawString((String)str5, f10, f9);
+            ((AugustusGuiScreen)this).drawString((String)str5, 3.0F, f9);
             n7 += this.fontRendererObj.FONT_HEIGHT + 1;
          }
 
@@ -125,5 +119,4 @@ public class CreditsMenuTab extends ClientMenuTab {
          n3 += creditsSection.calculateHeight();
       }
    }
-
 }

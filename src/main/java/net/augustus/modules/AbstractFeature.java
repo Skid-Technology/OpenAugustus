@@ -25,9 +25,9 @@ public class AbstractFeature extends FeatureBase implements ConfigProperty {
       if (this.getName() != null && json != null) {
          json.add(this.getName(), json2);
          return json;
-      } else {
-         return json2;
       }
+
+      return json2;
    }
 
    public void onAfterDeserialize() {

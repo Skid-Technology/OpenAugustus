@@ -1,12 +1,10 @@
 package net.augustus.cosmetics.molang.functions;
 
-
 import net.augustus.cosmetics.molang.MolangInterpolations;
 import net.augustus.cosmetics.molang.ast.MolangValue;
 public class LerpFunction extends MolangFunction {
-
    public LerpFunction(MolangValue[] molangValues, String str) throws Exception {
-       super(molangValues, str);
+      super(molangValues, str);
    }
 
    @Override

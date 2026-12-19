@@ -23,12 +23,9 @@ public class BoatTeleportFlyMode extends FlyMode {
       this.attachedToBoat = false;
       this.teleportTicks = 0;
       if (this.fly.helpMessage.getValue()) {
-         String str = "1. Toggle Fly";
-         this.fly.sendChatMessage(str);
-         String str2 = "2. Look at boat (in hit reach)";
-         this.fly.sendChatMessage(str2);
-         String str3 = "3. Enjoy flying";
-         this.fly.sendChatMessage(str3);
+         this.fly.sendChatMessage("1. Toggle Fly");
+         this.fly.sendChatMessage("2. Look at boat (in hit reach)");
+         this.fly.sendChatMessage("3. Enjoy flying");
       }
    }
 
@@ -74,6 +71,4 @@ public class BoatTeleportFlyMode extends FlyMode {
          this.teleportTicks = 2;
       }
    }
-
-
 }

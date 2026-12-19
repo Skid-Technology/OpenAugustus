@@ -71,5 +71,4 @@ public enum TargetSortMode implements EnumSettingOption {
    private static double scoreSingleTarget(Entity entity, Entity entity2) {
       return TargetPriorityMetrics.singleTargetScore(entity2, entity);
    }
-
 }

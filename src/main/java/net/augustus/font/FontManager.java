@@ -97,7 +97,6 @@ public class FontManager {
    }
 
    public static Font loadFontResource(String str, int n) {
-
       try {
          return deriveFontSize(loadRawFontResource(str), n);
       } catch (Exception e) {
@@ -107,7 +106,6 @@ public class FontManager {
    }
 
    public static void reloadCustomFonts() {
-
       try {
          File file = new File(CLIENT_DATA_DIR, "fonts");
          if (!file.exists()) {
@@ -163,7 +161,6 @@ public class FontManager {
    }
 
    public static Font loadFontFile(File file, int n) {
-
       try {
          return deriveFontSize(loadRawFontFile(file), n);
       } catch (Exception e) {
@@ -175,8 +172,6 @@ public class FontManager {
    private static DynamicFontUtil createCustomDynamicFont(File file, String str) {
       return new DynamicFontUtil(str, file, 32, 1);
    }
-
-
 
    static {
       customDynamicFonts = new HashMap();

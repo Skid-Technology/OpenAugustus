@@ -19,7 +19,6 @@ public class SystemTrayNotifier {
    }
 
    public static void init() {
-
       try {
          trayIcon = new TrayIcon(
             ImageIO.read(

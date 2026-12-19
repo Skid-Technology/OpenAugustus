@@ -31,7 +31,7 @@ public class EntityTargetFilter {
    }
 
    public EntityTargetFilter(EntityTargetFilterOption[] entityTargetFilterOptions) {
-       super();
+      super();
       this.options = entityTargetFilterOptions;
 
       for (EntityTargetFilterOption entityTargetFilterOption : entityTargetFilterOptions) {

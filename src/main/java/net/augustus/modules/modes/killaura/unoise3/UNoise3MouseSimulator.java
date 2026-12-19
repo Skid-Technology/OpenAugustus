@@ -183,7 +183,7 @@ public class UNoise3MouseSimulator {
    }
 
    public UNoise3MouseSimulator(UNoise3SettingContext uNoise3SettingContext) {
-       super();
+      super();
       this.currentVelocity = new Vec2d(0.0, 0.0);
       this.baseAcceleration = 3.0;
       this.preDecelerationFactor = 1.0;
@@ -200,9 +200,7 @@ public class UNoise3MouseSimulator {
       this.verticalDisturbanceOffset = (float)ThreadLocalRandom.current().nextDouble(-200.0, 200.0);
       this.degreesPerStep = 0.15;
       VarianceNoiseSetting varianceNoiseSetting = new VarianceNoiseSetting(uNoise3SettingContext, "disturbance", false);
-      double d = 0.5;
-      double d2 = 0.0;
-      varianceNoiseSetting = varianceNoiseSetting.withStrength(0.2, d2, d, (byte)2);
+      varianceNoiseSetting = varianceNoiseSetting.withStrength(0.2, 0.0, 0.5, (byte)2);
       this.disturbance = varianceNoiseSetting.named("Disturbance");
       this.disturbance.addLayer(this.disturbance.newLayerBuilder().withStepDeltaMs(16.6F).build());
       this.disturbance.addLayer(this.disturbance.newLayerBuilder().withStepDeltaMs(16.6F).build());
@@ -218,11 +216,9 @@ public class UNoise3MouseSimulator {
       SettingGroup settingGroup2 = ((SettingGroup)new SettingGroup(uNoise3SettingContext.getModule(), "UNoise3AdditionalSmoothingGroup", uNoise3SettingContext.getParentGroup()).withDisplayName("Additional Smoothing")).visibleWhen(uNoise3SettingContext.getVisibilityCondition());
       this.uNoise3AdditionalSmoothing = (BooleanValue)new BooleanValue(uNoise3SettingContext.getModule(), "UNoise3AdditionalSmoothing", false, settingGroup2).withDisplayName("Additional Smoothing");
       RandomizedRangeSettings randomizedRangeSettings2 = new RandomizedRangeSettings(uNoise3SettingContext.getModule(), "UNoise3HorizontalSmoothingValue", 50.0, 50.0, 0.0, 100.0, 0, settingGroup2);
-      BooleanValue booleanValue2 = this.uNoise3AdditionalSmoothing;
-      this.uNoise3HorizontalSmoothingValue = (RandomizedRangeSettings)((RandomizedRangeSettings)randomizedRangeSettings2.withVisibility(() -> booleanValue2.getValue())).withDisplayNamePrefix("Horizontal smoothing");
+      this.uNoise3HorizontalSmoothingValue = (RandomizedRangeSettings)((RandomizedRangeSettings)randomizedRangeSettings2.withVisibility(this.uNoise3AdditionalSmoothing::getValue)).withDisplayNamePrefix("Horizontal smoothing");
       RandomizedRangeSettings randomizedRangeSettings4 = new RandomizedRangeSettings(uNoise3SettingContext.getModule(), "UNoise3VerticalSmoothingValue", 50.0, 50.0, 0.0, 100.0, 0, settingGroup2);
-      BooleanValue booleanValue4 = this.uNoise3AdditionalSmoothing;
-      this.uNoise3VerticalSmoothingValue = (RandomizedRangeSettings)((RandomizedRangeSettings)randomizedRangeSettings4.withVisibility(() -> booleanValue4.getValue())).withDisplayNamePrefix("Vertical smoothing");
+      this.uNoise3VerticalSmoothingValue = (RandomizedRangeSettings)((RandomizedRangeSettings)randomizedRangeSettings4.withVisibility(this.uNoise3AdditionalSmoothing::getValue)).withDisplayNamePrefix("Vertical smoothing");
    }
 
    public void setAcceleration(double d, boolean flag) {
@@ -298,15 +294,16 @@ public class UNoise3MouseSimulator {
    private MouseSimulationStep getStepOrFallback(ArrayList list, int n, MouseSimulationStep mouseSimulationStep) {
       if (list.isEmpty()) {
          return mouseSimulationStep;
-      } else if (n >= list.size()) {
-         return (MouseSimulationStep)list.get(list.size() - 1);
-      } else {
-         return n < 0 ? mouseSimulationStep : (MouseSimulationStep)list.get(n);
       }
+
+      if (n >= list.size()) {
+         return (MouseSimulationStep)list.get(list.size() - 1);
+      }
+
+      return n < 0 ? mouseSimulationStep : (MouseSimulationStep)list.get(n);
    }
 
    public boolean isAccelerationCapped() {
       return this.accelerationCapped;
    }
-
 }

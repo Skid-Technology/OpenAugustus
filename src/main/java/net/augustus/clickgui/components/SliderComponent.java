@@ -78,10 +78,10 @@ public class SliderComponent extends GuiComponent {
    private double roundToDecimalPlaces(double d, int n) {
       if (n == 0) {
          return (double)((int)d);
-      } else {
-         double d2 = Math.pow(10.0, (double)n);
-         return (double)Math.round(d * d2) / d2;
       }
+
+      double d2 = Math.pow(10.0, (double)n);
+      return (double)Math.round(d * d2) / d2;
    }
 
    public void mouseReleased(int mouseX2, int mouseY2, int state) {
@@ -109,7 +109,4 @@ public class SliderComponent extends GuiComponent {
    public int getClickY() {
       return this.clickY;
    }
-
-
-
 }

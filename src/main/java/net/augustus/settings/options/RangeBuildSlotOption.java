@@ -15,7 +15,7 @@ public enum RangeBuildSlotOption implements SelectableOption {
    SLOT8("Slot8"),
    SLOT9("Slot9");
 
-private final String name;
+   private final String name;
    private boolean selected;
 
    private RangeBuildSlotOption(String str) {

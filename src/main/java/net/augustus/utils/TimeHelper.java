@@ -22,8 +22,4 @@ public class TimeHelper {
    public long getTime() {
       return Math.max(0L, System.currentTimeMillis() - this.lastTime);
    }
-
-
-
-
 }

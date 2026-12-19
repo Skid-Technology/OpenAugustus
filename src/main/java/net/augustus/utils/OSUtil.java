@@ -17,16 +17,12 @@ public enum OSUtil {
       this.minecraftPathSuffix = File.separator + str + File.separator;
    }
 
-
    public static final OSUtil detectOS() {
       String str = System.getProperty("os.name").toLowerCase();
       if (str.startsWith("windows")) {
          return WINDOWS;
-      } else {
-         return str.startsWith("mac") ? MAC : LINUX;
       }
+
+      return str.startsWith("mac") ? MAC : LINUX;
    }
-
-
-
 }

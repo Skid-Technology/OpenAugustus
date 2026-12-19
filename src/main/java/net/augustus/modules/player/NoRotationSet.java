@@ -12,7 +12,7 @@ public class NoRotationSet extends Module {
    public final StringValue mode;
 
    public NoRotationSet() {
-       super("NoRotationSet", "KeineRotationssetzung", new Color(26, 108, 135), Categorys.PLAYER);
+      super("NoRotationSet", "KeineRotationssetzung", new Color(26, 108, 135), Categorys.PLAYER);
       this.mode = new StringValue(this, "Mode", "Default", new String[]{"Default", "Test"});
    }
 
@@ -38,9 +38,8 @@ public class NoRotationSet extends Module {
             && flags.contains(S08PacketPlayerPosLook.EnumFlags.Z)
             && flags.contains(S08PacketPlayerPosLook.EnumFlags.Y_ROT)
             && flags.contains(S08PacketPlayerPosLook.EnumFlags.X_ROT);
-      } else {
-         return false;
       }
-   }
 
+      return false;
+   }
 }

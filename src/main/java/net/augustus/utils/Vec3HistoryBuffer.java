@@ -5,15 +5,15 @@ import net.minecraft.util.Vec3;
 
 public class Vec3HistoryBuffer {
    private int maxSize;
-   private ArrayList positions;
+   private ArrayList<Vec3> positions;
 
    public Vec3HistoryBuffer(int n) {
-      this.positions = new ArrayList(n);
+      this.positions = new ArrayList<>(n);
       this.maxSize = n;
    }
 
    public Vec3 getOldest() {
-      return (Vec3)this.positions.get(0);
+      return this.positions.get(0);
    }
 
    public void clear() {

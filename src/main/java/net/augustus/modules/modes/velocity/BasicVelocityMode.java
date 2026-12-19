@@ -36,7 +36,7 @@ public class BasicVelocityMode extends VelocityMode implements PacketListener {
    private int explosionPacketCount;
 
    public BasicVelocityMode(Velocity velocity, SettingGroup doubleValue) {
-       super(velocity, doubleValue, "Basic");
+      super(velocity, doubleValue, "Basic");
       this.velocityPacket = new SettingGroup(this.parentModule, "VelocityPacket", true, this.modeSetting).visibleWhen(() -> this.isSelected());
       this.xzVelocityInAir = new DoubleValue(this.parentModule, "XZVelocityInAir", 0.0, -100.0, 100.0, 0, this.velocityPacket);
       this.yVelocityInAir = new DoubleValue(this.parentModule, "YVelocityInAir", 0.0, -100.0, 100.0, 0, this.velocityPacket);
@@ -46,30 +46,15 @@ public class BasicVelocityMode extends VelocityMode implements PacketListener {
       this.cancelGround = (BooleanValue)new BooleanValue(this.parentModule, "CancelGround", true, this.velocityPacket).withVisibility(() -> this.isCancelGroundVisible());
       this.explosionPacket = new SettingGroup(this.parentModule, "ExplosionPacket", true, this.modeSetting).visibleWhen(() -> this.isSelected());
       this.explosion = new BooleanValue(this.parentModule, "Explosion", true, this.explosionPacket);
-      DoubleValue xZVelocityInAirExplosion = new DoubleValue(this.parentModule, "XZVelocityInAirExplosion", 0.0, -100.0, 100.0, 0, this.explosionPacket);
-      BooleanValue explosion2 = this.explosion;
-      BooleanValue booleanValue3 = explosion2;
-      this.xzVelocityInAirExplosion = xZVelocityInAirExplosion.visibleWhen(() -> booleanValue3.getValue());
-      DoubleValue yVelocityInAirExplosion2 = new DoubleValue(this.parentModule, "YVelocityInAirExplosion", 0.0, -100.0, 100.0, 0, this.explosionPacket);
-      explosion2 = this.explosion;
-      BooleanValue booleanValue4 = explosion2;
-      this.yVelocityInAirExplosion = yVelocityInAirExplosion2.visibleWhen(() -> booleanValue4.getValue());
+      this.xzVelocityInAirExplosion = new DoubleValue(this.parentModule, "XZVelocityInAirExplosion", 0.0, -100.0, 100.0, 0, this.explosionPacket).visibleWhen(this.explosion::getValue);
+      this.yVelocityInAirExplosion = new DoubleValue(this.parentModule, "YVelocityInAirExplosion", 0.0, -100.0, 100.0, 0, this.explosionPacket).visibleWhen(this.explosion::getValue);
       this.cancelAirExplosion = (BooleanValue)new BooleanValue(this.parentModule, "CancelAirExplosion", true, this.explosionPacket).withVisibility(() -> this.isCancelAirExplosionVisible());
-      DoubleValue xZVelocityOnGroundExplosion = new DoubleValue(this.parentModule, "XZVelocityOnGroundExplosion", 0.0, -100.0, 100.0, 0, this.explosionPacket);
-      explosion2 = this.explosion;
-      BooleanValue booleanValue6 = explosion2;
-      this.xzVelocityOnGroundExplosion = xZVelocityOnGroundExplosion.visibleWhen(() -> booleanValue6.getValue());
-      DoubleValue yVelocityOnGroundExplosion2 = new DoubleValue(this.parentModule, "YVelocityOnGroundExplosion", 0.0, -100.0, 100.0, 0, this.explosionPacket);
-      explosion2 = this.explosion;
-      BooleanValue booleanValue7 = explosion2;
-      this.yVelocityOnGroundExplosion = yVelocityOnGroundExplosion2.visibleWhen(() -> booleanValue7.getValue());
+      this.xzVelocityOnGroundExplosion = new DoubleValue(this.parentModule, "XZVelocityOnGroundExplosion", 0.0, -100.0, 100.0, 0, this.explosionPacket).visibleWhen(this.explosion::getValue);
+      this.yVelocityOnGroundExplosion = new DoubleValue(this.parentModule, "YVelocityOnGroundExplosion", 0.0, -100.0, 100.0, 0, this.explosionPacket).visibleWhen(this.explosion::getValue);
       this.cancelGroundExplosion = (BooleanValue)new BooleanValue(this.parentModule, "CancelGroundExplosion", true, this.explosionPacket).withVisibility(() -> this.isCancelGroundExplosionVisible());
       this.intervalOptions = new SettingGroup(this.parentModule, "IntervalOptions", true, this.modeSetting).visibleWhen(() -> this.isSelected());
       this.intervals = new BooleanValue(this.parentModule, "Intervals", false, this.intervalOptions);
-      DoubleValue intervalVelocitySetting = new DoubleValue(this.parentModule, "IntervalVelocity", 1.0, 1.0, 10.0, 0, this.intervalOptions);
-      explosion2 = this.intervals;
-      BooleanValue booleanValue9 = explosion2;
-      this.intervalVelocity = intervalVelocitySetting.visibleWhen(() -> booleanValue9.getValue());
+      this.intervalVelocity = new DoubleValue(this.parentModule, "IntervalVelocity", 1.0, 1.0, 10.0, 0, this.intervalOptions).visibleWhen(this.intervals::getValue);
       this.intervalExplosion = new DoubleValue(this.parentModule, "IntervalExplosion", 1.0, 1.0, 10.0, 0, this.intervalOptions).visibleWhen(() -> this.isExplosionIntervalVisible());
       this.velocityPacketCount = 0;
       this.explosionPacketCount = 0;
@@ -191,5 +176,4 @@ public class BasicVelocityMode extends VelocityMode implements PacketListener {
    private boolean isCancelAirVisible() {
       return this.xzVelocityInAir.getValue() == 0.0 || this.yVelocityInAir.getValue() == 0.0;
    }
-
 }

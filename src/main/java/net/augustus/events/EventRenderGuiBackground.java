@@ -12,7 +12,6 @@ public class EventRenderGuiBackground extends CancellableEvent<RenderGuiBackgrou
       return this.guiScreen;
    }
 
-
    @Override
    public void call(RenderGuiBackgroundListener listener) {
       listener.onRenderGuiBackground(this);

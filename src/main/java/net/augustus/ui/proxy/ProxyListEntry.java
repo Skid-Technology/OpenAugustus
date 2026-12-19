@@ -47,25 +47,25 @@ public class ProxyListEntry implements MC {
       String str;
       StringBuilder sb;
       float f5 = (float)(1.0 - this.hoverAnimation.getEasedProgress() * 0.019999999552965164);
-         GL11.glScaled((double)f5, (double)f5, 0.0);
-         f3 /= f5;
-         f4 /= f5;
-         this.hovered = isHovered;
-         RenderUtil.drawRect((double)(f3 - f), (double)(f4 - f2), (double)(f3 + f), (double)(f4 + f2), new Color(0, 0, 0, flag ? 200 : 100).getRGB());
-         GL11.glScaled((double)(1.0F / f5), (double)(1.0F / f5), 0.0);
-         ProxyEntry proxy = Augustus.getInstance().getProxy();
-         StringBuilder sb2 = new StringBuilder();
-         short s = 923;
-         sb = sb2.append("§7IP: ");
-if (proxy != null) {
-if (proxy.matches(this.proxyEntry)) {
-str = "§a";
-} else {
-str = this.isFavorite() ? "§6" : "§f";
-}
-} else {
-str = this.isFavorite() ? "§6" : "§f";
-}
+      GL11.glScaled((double)f5, (double)f5, 0.0);
+      f3 /= f5;
+      f4 /= f5;
+      this.hovered = isHovered;
+      RenderUtil.drawRect((double)(f3 - f), (double)(f4 - f2), (double)(f3 + f), (double)(f4 + f2), new Color(0, 0, 0, flag ? 200 : 100).getRGB());
+      GL11.glScaled((double)(1.0F / f5), (double)(1.0F / f5), 0.0);
+      ProxyEntry proxy = Augustus.getInstance().getProxy();
+      StringBuilder sb2 = new StringBuilder();
+      short s = 923;
+      sb = sb2.append("§7IP: ");
+      if (proxy != null) {
+         if (proxy.matches(this.proxyEntry)) {
+            str = "§a";
+         } else {
+            str = this.isFavorite() ? "§6" : "§f";
+         }
+      } else {
+         str = this.isFavorite() ? "§6" : "§f";
+      }
 
       fontRendererObj.drawString(sb.append(str).append(this.proxyEntry.getHost()).toString(), (float)n3 + 5.5F, (float)n4 + 3.5F, Color.white.getRGB());
       StringBuilder sb3 = new StringBuilder();
@@ -163,5 +163,4 @@ str = this.isFavorite() ? "§6" : "§f";
    public AnimationUtil getHoverAnimation() {
       return this.hoverAnimation;
    }
-
 }

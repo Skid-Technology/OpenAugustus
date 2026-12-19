@@ -36,12 +36,9 @@ public class IntaveBoatFlyMode extends FlyMode {
       this.verticalSetbackCount = 0;
       this.blinkTicks = 0;
       if (this.fly.helpMessage.getValue()) {
-         String str = "1. Toggle Fly";
-         this.fly.sendChatMessage(str);
-         String str2 = "2. Right click boat";
-         this.fly.sendChatMessage(str2);
-         String str3 = "3. Enjoy flying (if you fail, press Sneak to tp back)";
-         this.fly.sendChatMessage(str3);
+         this.fly.sendChatMessage("1. Toggle Fly");
+         this.fly.sendChatMessage("2. Right click boat");
+         this.fly.sendChatMessage("3. Enjoy flying (if you fail, press Sneak to tp back)");
       }
    }
 
@@ -111,6 +108,4 @@ public class IntaveBoatFlyMode extends FlyMode {
          this.lastSetbackZ = packet3.getZ();
       }
    }
-
-
 }

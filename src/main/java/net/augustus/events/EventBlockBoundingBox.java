@@ -34,7 +34,6 @@ public class EventBlockBoundingBox extends AbstractEvent<BlockBoundingBoxListene
       return this.blockPos;
    }
 
-
    private void reset(AxisAlignedBB box, Block block2, BlockPos pos) {
       this.boundingBox = box;
       this.block = block2;

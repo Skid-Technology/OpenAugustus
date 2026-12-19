@@ -59,5 +59,4 @@ public class OldCubeCraftLongJumpMode extends AbstractLongJumpMode implements Up
 
       this.airTicks++;
    }
-
 }

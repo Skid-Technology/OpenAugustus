@@ -42,8 +42,4 @@ public abstract class FastStopMode extends AbstractSubMode {
    public boolean isPlayerMoving() {
       return MoveUtil.hasHorizontalMotion();
    }
-
-
-
-
 }

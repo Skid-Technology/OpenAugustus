@@ -7,7 +7,6 @@ public class EventWorldTime extends AbstractEvent<WorldTimeListener> {
    public static final int ID = 45;
    private long worldTime;
 
-
    public long getWorldTime() {
       return this.worldTime;
    }
@@ -24,5 +23,4 @@ public class EventWorldTime extends AbstractEvent<WorldTimeListener> {
    public static void reset(EventWorldTime event, long l) {
       event.setWorldTime(l);
    }
-
 }

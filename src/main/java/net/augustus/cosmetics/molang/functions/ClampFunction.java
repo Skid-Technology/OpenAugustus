@@ -1,12 +1,10 @@
 package net.augustus.cosmetics.molang.functions;
 
-
 import net.augustus.cosmetics.molang.MolangMathUtil;
 import net.augustus.cosmetics.molang.ast.MolangValue;
 public class ClampFunction extends MolangFunction {
-
    public ClampFunction(MolangValue[] molangValues, String str) throws Exception {
-       super(molangValues, str);
+      super(molangValues, str);
    }
 
    public double get() {

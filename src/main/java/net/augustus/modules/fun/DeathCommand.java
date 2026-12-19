@@ -17,7 +17,7 @@ public class DeathCommand extends Module implements TickListener {
    private boolean wasDead;
 
    public DeathCommand() {
-       super("DeathCommand", "Tötungsbefehl", new Color(156, 194, 255), Categorys.FUN);
+      super("DeathCommand", "Tötungsbefehl", new Color(156, 194, 255), Categorys.FUN);
       this.delay = (new RandomizedRangeSettings(this, "Delay", 0.0, 0.0, 0.0, 2000.0, 0)).withoutNotInARow();
       this.messageAtDeath = new DynamicSettingList(this, "Message at death", n -> {
          return new TextInputSetting(this, "Message_" + n, "/warp ffa");
@@ -67,5 +67,4 @@ public class DeathCommand extends Module implements TickListener {
          }
       }
    }
-
 }

@@ -1,6 +1,5 @@
 package net.augustus.render.waveycape;
 
-
 public class CapeVector2f {
    public float x;
    public float y;

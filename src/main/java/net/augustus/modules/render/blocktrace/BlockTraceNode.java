@@ -51,7 +51,7 @@ public class BlockTraceNode implements Comparable, MC {
    }
 
    public BlockTraceNode(TraceBlockPos traceBlockPos2, float f, float f2, BlockTraceNode blockTraceNode2, int n) {
-       super();
+      super();
       this.neighbors = new ArrayList();
       this.hCost = f2;
       this.traceBlockPos = traceBlockPos2;
@@ -83,12 +83,12 @@ public class BlockTraceNode implements Comparable, MC {
       if (other instanceof BlockTraceNode) {
          if (((BlockTraceNode)other).getGCost() > this.getGCost()) {
             return -2;
-         } else {
-            return ((BlockTraceNode)other).getGCost() < this.getGCost() ? 2 : Double.compare((double)this.getHCost(), (double)((BlockTraceNode)other).getHCost());
          }
-      } else {
-         return 0;
+
+         return ((BlockTraceNode)other).getGCost() < this.getGCost() ? 2 : Double.compare((double)this.getHCost(), (double)((BlockTraceNode)other).getHCost());
       }
+
+      return 0;
    }
 
    public List getNeighbors() {

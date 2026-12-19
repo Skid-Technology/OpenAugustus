@@ -8,9 +8,8 @@ import net.augustus.events.listeners.PacketListener;
 import net.minecraft.network.play.client.C0DPacketCloseWindow;
 
 public class Xcarry extends Module implements PacketListener {
-
    public Xcarry() {
-       super("Xcarry", "Behalten des X Förmigen Inventares", Color.WHITE, Categorys.PLAYER);
+      super("Xcarry", "Behalten des X Förmigen Inventares", Color.WHITE, Categorys.PLAYER);
    }
 
    @Override

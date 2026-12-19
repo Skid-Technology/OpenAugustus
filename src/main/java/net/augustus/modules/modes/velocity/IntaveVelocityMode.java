@@ -50,7 +50,7 @@ public class IntaveVelocityMode extends VelocityMode implements PacketListener, 
    private boolean doubleHitTriggered;
 
    public IntaveVelocityMode(Velocity velocity, SettingGroup doubleValue) {
-       super(velocity, doubleValue, "Intave");
+      super(velocity, doubleValue, "Intave");
       this.xzOnHit = new DoubleValue(this.parentModule, "XZOnHit", 0.6, -1.0, 1.0, 2, this.modeSetting).visibleWhen(() -> this.isSelected());
       this.xzonhitknockbackitem2 = new DoubleValue(this.parentModule, "XZOnHitKnockbackItem_2", 0.6, -1.0, 1.0, 2, this.modeSetting).visibleWhen(() -> this.isSelected()).named("XZOnHitKnockbackItem");
       this.xzOnHitSprint = new DoubleValue(this.parentModule, "XZOnHitSprint", 0.6, -1.0, 1.0, 2, this.modeSetting).visibleWhen(() -> this.isSelected());
@@ -254,5 +254,4 @@ public class IntaveVelocityMode extends VelocityMode implements PacketListener, 
    private boolean isForceDoubleHitVisible() {
       return this.isSelected() && this.xzOnHitAtDoubleHit.getValue() != 1.0;
    }
-
 }

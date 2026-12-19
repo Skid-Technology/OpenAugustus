@@ -41,11 +41,11 @@ public class BlockTraceESP extends Module implements RenderListener, TickListene
    public final DoubleValue pathSearchRange;
    private BlockTraceNode blockTraceNode;
    private final java.util.ArrayList pathBlockPositions;
-   private static final Set TRACKED_BLOCK_POSITIONS = Sets.newConcurrentHashSet();
+   private static final Set<BlockPos> TRACKED_BLOCK_POSITIONS = Sets.newConcurrentHashSet();
    private Block currentTargetBlock;
 
    public BlockTraceESP() {
-       super("BlockTraceESP", "BlockSpurESP", new Color(50, 168, 82), Categorys.RENDER);
+      super("BlockTraceESP", "BlockSpurESP", new Color(50, 168, 82), Categorys.RENDER);
       this.block = new StringValue(this, "Block", "Bed", new String[]{"Bed", "Cake", "Custom"});
       this.customID = new DoubleValue(this, "CustomID", 26.0, 0.0, 400.0, 0).visibleWhen(() -> this.isCustomBlockIdVisible());
       this.blockColor = new ColorSetting(this, "BlockColor", new Color(21, 121, 230, 65));
@@ -87,9 +87,9 @@ public class BlockTraceESP extends Module implements RenderListener, TickListene
          if (obj != null && this.currentTargetBlock != null) {
             IBlockState blockState2 = mc.theWorld.getBlockState2(((BlockPos)obj).getX(), ((BlockPos)obj).getY(), ((BlockPos)obj).getZ());
             return blockState2 != null && !blockState2.getBlock().equals(this.currentTargetBlock);
-         } else {
-            return true;
          }
+
+         return true;
       });
       this.findNearestTargetAndPath();
    }
@@ -156,33 +156,33 @@ public class BlockTraceESP extends Module implements RenderListener, TickListene
       if (pos == null) {
          this.blockTraceNode = null;
          return null;
-      } else {
-         BlockTraceNode blockTraceNode2 = BlockTracePathFinder.findPath(new TraceBlockPos(pos), new TraceBlockPos(new BlockPos(mc.thePlayer.getPositionEyes(1.0F))), pos.getY());
-         if (blockTraceNode2 != null) {
-            this.blockTraceNode = blockTraceNode2;
+      }
+
+      BlockTraceNode blockTraceNode2 = BlockTracePathFinder.findPath(new TraceBlockPos(pos), new TraceBlockPos(new BlockPos(mc.thePlayer.getPositionEyes(1.0F))), pos.getY());
+      if (blockTraceNode2 != null) {
+         this.blockTraceNode = blockTraceNode2;
+      }
+
+      if (this.blockTraceNode == null) {
+         return pos;
+      }
+
+      BlockTraceNode blockTraceNode3 = this.blockTraceNode;
+      this.pathBlockPositions.clear();
+
+      for (int m = 0; blockTraceNode3 != null && blockTraceNode3.getBlockTraceNode() != null; m++) {
+         BlockPos blockPos = blockTraceNode3.getTraceBlockPos().getBlockPos();
+         if (mc.theWorld.getBlockState(blockPos).getBlock().isFullBlock() && !this.pathBlockPositions.contains(blockPos)) {
+            this.pathBlockPositions.add(blockTraceNode3.getTraceBlockPos().getBlockPos());
          }
 
-         if (this.blockTraceNode == null) {
-            return pos;
-         } else {
-            BlockTraceNode blockTraceNode3 = this.blockTraceNode;
-            this.pathBlockPositions.clear();
-
-            for (int m = 0; blockTraceNode3 != null && blockTraceNode3.getBlockTraceNode() != null; m++) {
-               BlockPos blockPos = blockTraceNode3.getTraceBlockPos().getBlockPos();
-               if (mc.theWorld.getBlockState(blockPos).getBlock().isFullBlock() && !this.pathBlockPositions.contains(blockPos)) {
-                  this.pathBlockPositions.add(blockTraceNode3.getTraceBlockPos().getBlockPos());
-               }
-
-               blockTraceNode3 = blockTraceNode3.getBlockTraceNode();
-               if (m > 300) {
-                  break;
-               }
-            }
-
-            return this.pathBlockPositions.isEmpty() ? pos : (BlockPos)this.pathBlockPositions.get(this.pathBlockPositions.size() - 1);
+         blockTraceNode3 = blockTraceNode3.getBlockTraceNode();
+         if (m > 300) {
+            break;
          }
       }
+
+      return this.pathBlockPositions.isEmpty() ? pos : (BlockPos)this.pathBlockPositions.get(this.pathBlockPositions.size() - 1);
    }
 
    private int getTargetBlockId() {
@@ -197,7 +197,6 @@ public class BlockTraceESP extends Module implements RenderListener, TickListene
    }
 
    private void renderPathBlocksPass(ShaderRenderPass shaderRenderPass) {
-
       for (BlockPos pos : (Iterable<BlockPos>)(this.pathBlockPositions)) {
          if (pos != null) {
             int colorInt = this.pathColor.getColorInt((byte)0);
@@ -219,7 +218,7 @@ public class BlockTraceESP extends Module implements RenderListener, TickListene
    private void renderTrackedBlocksPass(ShaderRenderPass shaderRenderPass) {
       int n = 0;
 
-      for (BlockPos pos : (Iterable<BlockPos>)(TRACKED_BLOCK_POSITIONS)) {
+      for (BlockPos pos : TRACKED_BLOCK_POSITIONS) {
          if (pos != null) {
             float f = (float)(this.blockLineWidth.getValue() / 2.0);
             int n2 = n++;
@@ -241,5 +240,4 @@ public class BlockTraceESP extends Module implements RenderListener, TickListene
    private boolean isCustomBlockIdVisible() {
       return this.block.getSelectedValue().equals("Custom");
    }
-
 }

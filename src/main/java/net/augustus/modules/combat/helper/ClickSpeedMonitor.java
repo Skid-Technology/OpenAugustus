@@ -27,7 +27,7 @@ public class ClickSpeedMonitor implements MC {
    private boolean placedBlockThisTick;
    private final ArrayList recentSwingDelays;
    private final ArrayList delayHistory;
-   private final ArrayList pendingSwingPairs;
+   private final ArrayList<SwingDelayPair> pendingSwingPairs;
    private boolean digging;
    private int ticksSinceAttack;
    private final boolean monitoringEnabled = true;
@@ -39,9 +39,9 @@ public class ClickSpeedMonitor implements MC {
          list2.remove(0);
          list2.add(1);
          return list2.stream().mapToDouble(obj -> ((Number)obj).doubleValue()).average().orElse(0.0);
-      } else {
-         return 0.0;
       }
+
+      return 0.0;
    }
 
    private static void accumulateSquaredDeviation(AtomicDouble atomicDouble, double d, Integer num) {
@@ -54,7 +54,7 @@ public class ClickSpeedMonitor implements MC {
 
    public ClickSpeedMonitor(int n) {
       this.strictCheck = false;
-      this.pendingSwingPairs = new ArrayList();
+      this.pendingSwingPairs = new ArrayList<>();
       this.ticksSinceAttack = 0;
       this.zeroDelaySwingCount = 0;
       this.delayHistory = new ArrayList();
@@ -81,7 +81,7 @@ public class ClickSpeedMonitor implements MC {
       if (packet instanceof C03PacketPlayer) {
          this.exceedsCpsLimit = false;
 
-         for (SwingDelayPair swingDelayPair : (Iterable<SwingDelayPair>)(this.pendingSwingPairs)) {
+         for (SwingDelayPair swingDelayPair : this.pendingSwingPairs) {
             if (this.ticksSinceAttack <= 0 || this.isPointingAtLivingEntity()) {
                if (swingDelayPair.currentDelay == 0) {
                   this.zeroDelaySwingCount++;

@@ -169,25 +169,25 @@ public class InventoryUtil implements MC {
    private static float getArmorExtraScore(Int2IntOpenHashMap int2IntOpenHashMap, ItemStack stack, boolean flag, boolean flag2) {
       if (stack == null) {
          return 0.0F;
-      } else {
-         float f = 0.0F;
-         if (flag2) {
-            int cachedEnchantmentLevel = getCachedEnchantmentLevel(Enchantment.protection.effectId, stack, int2IntOpenHashMap);
-            f += (float)(6 + cachedEnchantmentLevel * cachedEnchantmentLevel) / 3.0F;
-         }
-
-         f += (float)getCachedEnchantmentLevel(Enchantment.blastProtection.effectId, stack, int2IntOpenHashMap) / 50.0F;
-         f += (float)getCachedEnchantmentLevel(Enchantment.projectileProtection.effectId, stack, int2IntOpenHashMap) / 50.0F;
-         f += (float)getCachedEnchantmentLevel(Enchantment.fireProtection.effectId, stack, int2IntOpenHashMap) / 50.0F;
-         f += (float)getCachedEnchantmentLevel(Enchantment.unbreaking.effectId, stack, int2IntOpenHashMap) / 69.0F;
-         f += (float)getCachedEnchantmentLevel(Enchantment.thorns.effectId, stack, int2IntOpenHashMap) / 50.0F;
-         f += (float)getCachedEnchantmentLevel(Enchantment.featherFalling.effectId, stack, int2IntOpenHashMap) / 50.0F;
-         if (!flag) {
-            f += (float)(stack.getMaxDamage() - stack.getItemDamage()) / 10000.0F;
-         }
-
-         return f;
       }
+
+      float f = 0.0F;
+      if (flag2) {
+         int cachedEnchantmentLevel = getCachedEnchantmentLevel(Enchantment.protection.effectId, stack, int2IntOpenHashMap);
+         f += (float)(6 + cachedEnchantmentLevel * cachedEnchantmentLevel) / 3.0F;
+      }
+
+      f += (float)getCachedEnchantmentLevel(Enchantment.blastProtection.effectId, stack, int2IntOpenHashMap) / 50.0F;
+      f += (float)getCachedEnchantmentLevel(Enchantment.projectileProtection.effectId, stack, int2IntOpenHashMap) / 50.0F;
+      f += (float)getCachedEnchantmentLevel(Enchantment.fireProtection.effectId, stack, int2IntOpenHashMap) / 50.0F;
+      f += (float)getCachedEnchantmentLevel(Enchantment.unbreaking.effectId, stack, int2IntOpenHashMap) / 69.0F;
+      f += (float)getCachedEnchantmentLevel(Enchantment.thorns.effectId, stack, int2IntOpenHashMap) / 50.0F;
+      f += (float)getCachedEnchantmentLevel(Enchantment.featherFalling.effectId, stack, int2IntOpenHashMap) / 50.0F;
+      if (!flag) {
+         f += (float)(stack.getMaxDamage() - stack.getItemDamage()) / 10000.0F;
+      }
+
+      return f;
    }
 
    public static ArrayList getSortedShovels(Container container, int n, ArrayList list) {
@@ -293,50 +293,50 @@ public class InventoryUtil implements MC {
    public static List sortSlotsByNearest(Container container, List list, int n) {
       if (list.isEmpty()) {
          return list;
-      } else {
-         ScaledResolution sr = new ScaledResolution(mc);
-         int n2 = (sr.getScaledWidth() - 176) / 2;
-         int n3 = (sr.getScaledHeight() - n) / 2;
-         ArrayList list2 = new ArrayList();
-         HashMap map = new HashMap();
-
-         for (int n4 : (Iterable<Integer>)(list)) {
-            Slot slot = (Slot)container.inventorySlots.get(n4);
-            InventorySlotPoint inventorySlotPoint = new InventorySlotPoint((double)(slot.xDisplayPosition + 2 + n2), (double)(slot.yDisplayPosition + 2 + n3));
-            map.put(inventorySlotPoint, n4);
-            list2.add(inventorySlotPoint);
-         }
-
-         if (list2.size() > 1) {
-            InventorySlotPoint inventorySlotPoint2 = new InventorySlotPoint(lastCursorPos.x, lastCursorPos.y);
-            InventorySlotPoint inventorySlotPoint3 = null;
-            double maxvalue = Double.MAX_VALUE;
-
-            for (InventorySlotPoint inventorySlotPoint4 : (Iterable<InventorySlotPoint>)(list2)) {
-               double distance = inventorySlotPoint4.distanceTo(inventorySlotPoint2);
-               if (distance < maxvalue) {
-                  inventorySlotPoint3 = inventorySlotPoint4;
-                  maxvalue = distance;
-               }
-            }
-
-            int n5 = list2.indexOf(inventorySlotPoint3);
-            ArrayList list3 = new ArrayList(list2.subList(0, n5));
-            ArrayList list4 = new ArrayList(list2.subList(n5, list2.size()));
-            list2.clear();
-            list2.addAll(list4);
-            list2.addAll(list3);
-         }
-
-         ArrayList list5 = NearestSlotPathSorter.sortByNearestNeighbor(list2);
-         ArrayList list6 = new ArrayList();
-
-         for (InventorySlotPoint inventorySlotPoint5 : (Iterable<InventorySlotPoint>)(list5)) {
-            list6.add(map.get(inventorySlotPoint5));
-         }
-
-         return list6;
       }
+
+      ScaledResolution sr = new ScaledResolution(mc);
+      int n2 = (sr.getScaledWidth() - 176) / 2;
+      int n3 = (sr.getScaledHeight() - n) / 2;
+      ArrayList<InventorySlotPoint> list2 = new ArrayList<>();
+      HashMap map = new HashMap();
+
+      for (int n4 : (Iterable<Integer>)(list)) {
+         Slot slot = (Slot)container.inventorySlots.get(n4);
+         InventorySlotPoint inventorySlotPoint = new InventorySlotPoint((double)(slot.xDisplayPosition + 2 + n2), (double)(slot.yDisplayPosition + 2 + n3));
+         map.put(inventorySlotPoint, n4);
+         list2.add(inventorySlotPoint);
+      }
+
+      if (list2.size() > 1) {
+         InventorySlotPoint inventorySlotPoint2 = new InventorySlotPoint(lastCursorPos.x, lastCursorPos.y);
+         InventorySlotPoint inventorySlotPoint3 = null;
+         double maxvalue = Double.MAX_VALUE;
+
+         for (InventorySlotPoint inventorySlotPoint4 : list2) {
+            double distance = inventorySlotPoint4.distanceTo(inventorySlotPoint2);
+            if (distance < maxvalue) {
+               inventorySlotPoint3 = inventorySlotPoint4;
+               maxvalue = distance;
+            }
+         }
+
+         int n5 = list2.indexOf(inventorySlotPoint3);
+         ArrayList list3 = new ArrayList(list2.subList(0, n5));
+         ArrayList list4 = new ArrayList(list2.subList(n5, list2.size()));
+         list2.clear();
+         list2.addAll(list4);
+         list2.addAll(list3);
+      }
+
+      ArrayList<InventorySlotPoint> list5 = NearestSlotPathSorter.sortByNearestNeighbor(list2);
+      ArrayList list6 = new ArrayList();
+
+      for (InventorySlotPoint inventorySlotPoint5 : list5) {
+         list6.add(map.get(inventorySlotPoint5));
+      }
+
+      return list6;
    }
 
    public static int getCachedEnchantmentLevel(int n, ItemStack stack, Int2IntOpenHashMap int2IntOpenHashMap) {
@@ -361,26 +361,26 @@ public class InventoryUtil implements MC {
    private static ArrayList sortItemTuplesWithPreferredHotbar(ArrayList list, ArrayList list2) {
       if (list.isEmpty()) {
          return list;
-      } else {
-         list.sort(Comparator.comparingDouble(obj -> ((Number)((TuplePair)obj).getFirst()).doubleValue()));
-         Collections.reverse(list);
-         if (list2 != null && !list.isEmpty() && list.size() >= 2) {
-            double first = (Double)((TuplePair)list.get(0)).getFirst();
-
-            for (int i = 0; i < list.size(); i++) {
-               TuplePair tuplePair = (TuplePair)list.get(i);
-               if ((Double)tuplePair.getFirst() == first && list2.contains((Integer)tuplePair.getSecond() - 36)) {
-                  list.set(i, new TuplePair((Double)tuplePair.getFirst() + 1.0, tuplePair.getSecond()));
-               }
-            }
-
-            list.sort(Comparator.comparingDouble(obj2 -> ((Number)((TuplePair)obj2).getFirst()).doubleValue()));
-            Collections.reverse(list);
-            return list;
-         } else {
-            return list;
-         }
       }
+
+      list.sort(Comparator.comparingDouble(obj -> ((Number)((TuplePair)obj).getFirst()).doubleValue()));
+      Collections.reverse(list);
+      if (list2 != null && !list.isEmpty() && list.size() >= 2) {
+         double first = (Double)((TuplePair)list.get(0)).getFirst();
+
+         for (int i = 0; i < list.size(); i++) {
+            TuplePair tuplePair = (TuplePair)list.get(i);
+            if ((Double)tuplePair.getFirst() == first && list2.contains((Integer)tuplePair.getSecond() - 36)) {
+               list.set(i, new TuplePair((Double)tuplePair.getFirst() + 1.0, tuplePair.getSecond()));
+            }
+         }
+
+         list.sort(Comparator.comparingDouble(obj2 -> ((Number)((TuplePair)obj2).getFirst()).doubleValue()));
+         Collections.reverse(list);
+         return list;
+      }
+
+      return list;
    }
 
    private static float applyArmorSetDamageReduction(float f, ItemStack stack, ItemStack stack2, ItemStack stack3, ItemStack stack4) {
@@ -418,8 +418,8 @@ public class InventoryUtil implements MC {
       return sortSlotsByMode(container, list, str, (short)166);
    }
 
-public static ArrayList findBestArmorSet(Set set, Container container, int n, int n2, boolean flag, boolean flag2) {
-      ArrayList list = new ArrayList();
+   public static ArrayList findBestArmorSet(Set set, Container container, int n, int n2, boolean flag, boolean flag2) {
+      ArrayList<ArrayList> list = new ArrayList<>();
       list.add(new ArrayList());
       list.add(new ArrayList());
       list.add(new ArrayList());
@@ -431,7 +431,7 @@ public static ArrayList findBestArmorSet(Set set, Container container, int n, in
             if (stack != null) {
                Item item = stack.getItem();
                if (item instanceof ItemArmor) {
-                  ((ArrayList)list.get(((ItemArmor)item).armorType)).add(stack);
+                  list.get(((ItemArmor)item).armorType).add(stack);
                }
             }
          }
@@ -444,33 +444,33 @@ public static ArrayList findBestArmorSet(Set set, Container container, int n, in
                if (stack2 != null) {
                   Item item2 = stack2.getItem();
                   if (item2 instanceof ItemArmor) {
-                     ((ArrayList)list.get(((ItemArmor)item2).armorType)).add(stack2);
+                     list.get(((ItemArmor)item2).armorType).add(stack2);
                   }
                }
             }
          }
       }
 
-      for (ArrayList list2 : (Iterable<ArrayList>)(list)) {
+      for (ArrayList list2 : list) {
          if (list2.isEmpty()) {
             list2.add(null);
          }
       }
 
       float maxvalue = Float.MAX_VALUE;
-      ArrayList list3 = new ArrayList();
+      ArrayList<ArrayList> list3 = new ArrayList<>();
       HashMap map = new HashMap();
 
-      for (ItemStack stack3 : (Iterable<ItemStack>)((ArrayList)list.get(0))) {
+      for (ItemStack stack3 : (Iterable<ItemStack>)(list.get(0))) {
          int protectionModifier = getProtectionModifier(map, stack3);
 
-         for (ItemStack stack4 : (Iterable<ItemStack>)((ArrayList)list.get(1))) {
+         for (ItemStack stack4 : (Iterable<ItemStack>)(list.get(1))) {
             int n3 = protectionModifier + (protectionModifier > 20 ? 0 : getProtectionModifier(map, stack4));
 
-            for (ItemStack stack5 : (Iterable<ItemStack>)((ArrayList)list.get(2))) {
+            for (ItemStack stack5 : (Iterable<ItemStack>)(list.get(2))) {
                int n4 = n3 + (n3 > 20 ? 0 : getProtectionModifier(map, stack5));
 
-               for (ItemStack stack6 : (Iterable<ItemStack>)((ArrayList)list.get(3))) {
+               for (ItemStack stack6 : (Iterable<ItemStack>)(list.get(3))) {
                   int n5 = n4 + (n4 > 20 ? 0 : getProtectionModifier(map, stack6));
                   float f = applyArmorSetDamageReduction(100.0F, stack3, stack4, stack5, stack6);
                   f = applyProtectionCapReduction(f, n5);
@@ -498,83 +498,83 @@ public static ArrayList findBestArmorSet(Set set, Container container, int n, in
 
       if (list3.isEmpty()) {
          return new ArrayList();
-      } else {
-         ArrayList list6 = Lists.newArrayList(
-            new ItemStack[]{
-               mc.thePlayer.inventoryContainer.getSlot(5).getStack(),
-               mc.thePlayer.inventoryContainer.getSlot(6).getStack(),
-               mc.thePlayer.inventoryContainer.getSlot(7).getStack(),
-               mc.thePlayer.inventoryContainer.getSlot(8).getStack()
-            }
-         );
-         ArrayList list7 = (ArrayList)list3.get(0);
-         float f2 = -2000000.0F;
-         if (list3.size() > 1) {
-            for (ArrayList list8 : (Iterable<ArrayList>)(list3)) {
-               float f3 = 0.0F;
-
-               for (ItemStack stack7 : (Iterable<ItemStack>)(list8)) {
-                  boolean flag3 = false;
-                  if (flag && stack7 != null && stack7.getItem() instanceof ItemArmor) {
-                     if (((ItemStack)list6.get(((ItemArmor)stack7.getItem()).armorType)) != null) {
-                        flag3 = true;
-                     }
-                  }
-
-                  Int2IntOpenHashMap int2IntOpenHashMap = (Int2IntOpenHashMap)(map.computeIfAbsent(stack7, obj -> new Int2IntOpenHashMap()));
-                  f3 += getArmorExtraScore(int2IntOpenHashMap, stack7, flag3, false);
-               }
-
-               if (f3 > f2) {
-                  f2 = f3;
-                  list7 = list8;
-               }
-            }
-         }
-
-         ArrayList list9 = new ArrayList();
-
-         for (ItemStack stack9 : (Iterable<ItemStack>)(list6)) {
-            if (stack9 != null && stack9.getItem() instanceof ItemArmor) {
-               Int2IntOpenHashMap int2IntOpenHashMap2 = (Int2IntOpenHashMap)(map.computeIfAbsent(stack9, obj2 -> new Int2IntOpenHashMap()));
-
-               for (ItemStack stack10 : (Iterable<ItemStack>)(list7)) {
-                  if (stack10 != null && stack10.getItem() instanceof ItemArmor) {
-                     ItemArmor item4 = (ItemArmor)stack10.getItem();
-                     ItemArmor item5 = (ItemArmor)stack9.getItem();
-                     if (item4.armorType == item5.armorType
-                        && (
-                           item4.getArmorMaterial().getName().equals(item5.getArmorMaterial().getName())
-                              || item4.armorType == 0
-                                 && (item4.getArmorMaterial().equals(ItemArmor.ArmorMaterial.GOLD) || item4.getArmorMaterial().equals(ItemArmor.ArmorMaterial.IRON))
-                                 && (item5.getArmorMaterial().equals(ItemArmor.ArmorMaterial.GOLD) || item5.getArmorMaterial().equals(ItemArmor.ArmorMaterial.IRON))
-                        )) {
-                        Int2IntOpenHashMap int2IntOpenHashMap3 = (Int2IntOpenHashMap)(map.computeIfAbsent(stack10, obj3 -> new Int2IntOpenHashMap()));
-                        if (getArmorExtraScore(int2IntOpenHashMap2, stack9, flag, true) == getArmorExtraScore(int2IntOpenHashMap3, stack10, flag, true)) {
-                           list9.add(stack10);
-                        }
-                     }
-                  }
-               }
-
-               list7.removeAll(list9);
-               list9.clear();
-            }
-         }
-
-         ArrayList list10 = new ArrayList();
-
-         for (int k = n; k < n2; k++) {
-            ItemStack stack11 = container.getSlot(k).getStack();
-            if (stack11 != null) {
-               if (stack11.getItem() instanceof ItemArmor && list7.contains(stack11)) {
-                  list10.add(k);
-               }
-            }
-         }
-
-         return list10;
       }
+
+      ArrayList<ItemStack> list6 = Lists.newArrayList(
+         new ItemStack[]{
+            mc.thePlayer.inventoryContainer.getSlot(5).getStack(),
+            mc.thePlayer.inventoryContainer.getSlot(6).getStack(),
+            mc.thePlayer.inventoryContainer.getSlot(7).getStack(),
+            mc.thePlayer.inventoryContainer.getSlot(8).getStack()
+         }
+      );
+      ArrayList<ItemStack> list7 = list3.get(0);
+      float f2 = -2000000.0F;
+      if (list3.size() > 1) {
+         for (ArrayList list8 : list3) {
+            float f3 = 0.0F;
+
+            for (ItemStack stack7 : (Iterable<ItemStack>)(list8)) {
+               boolean flag3 = false;
+               if (flag && stack7 != null && stack7.getItem() instanceof ItemArmor) {
+                  if ((list6.get(((ItemArmor)stack7.getItem()).armorType)) != null) {
+                     flag3 = true;
+                  }
+               }
+
+               Int2IntOpenHashMap int2IntOpenHashMap = (Int2IntOpenHashMap)(map.computeIfAbsent(stack7, obj -> new Int2IntOpenHashMap()));
+               f3 += getArmorExtraScore(int2IntOpenHashMap, stack7, flag3, false);
+            }
+
+            if (f3 > f2) {
+               f2 = f3;
+               list7 = list8;
+            }
+         }
+      }
+
+      ArrayList list9 = new ArrayList();
+
+      for (ItemStack stack9 : list6) {
+         if (stack9 != null && stack9.getItem() instanceof ItemArmor) {
+            Int2IntOpenHashMap int2IntOpenHashMap2 = (Int2IntOpenHashMap)(map.computeIfAbsent(stack9, obj2 -> new Int2IntOpenHashMap()));
+
+            for (ItemStack stack10 : list7) {
+               if (stack10 != null && stack10.getItem() instanceof ItemArmor) {
+                  ItemArmor item4 = (ItemArmor)stack10.getItem();
+                  ItemArmor item5 = (ItemArmor)stack9.getItem();
+                  if (item4.armorType == item5.armorType
+                     && (
+                        item4.getArmorMaterial().getName().equals(item5.getArmorMaterial().getName())
+                           || item4.armorType == 0
+                              && (item4.getArmorMaterial().equals(ItemArmor.ArmorMaterial.GOLD) || item4.getArmorMaterial().equals(ItemArmor.ArmorMaterial.IRON))
+                              && (item5.getArmorMaterial().equals(ItemArmor.ArmorMaterial.GOLD) || item5.getArmorMaterial().equals(ItemArmor.ArmorMaterial.IRON))
+                     )) {
+                     Int2IntOpenHashMap int2IntOpenHashMap3 = (Int2IntOpenHashMap)(map.computeIfAbsent(stack10, obj3 -> new Int2IntOpenHashMap()));
+                     if (getArmorExtraScore(int2IntOpenHashMap2, stack9, flag, true) == getArmorExtraScore(int2IntOpenHashMap3, stack10, flag, true)) {
+                        list9.add(stack10);
+                     }
+                  }
+               }
+            }
+
+            list7.removeAll(list9);
+            list9.clear();
+         }
+      }
+
+      ArrayList list10 = new ArrayList();
+
+      for (int k = n; k < n2; k++) {
+         ItemStack stack11 = container.getSlot(k).getStack();
+         if (stack11 != null) {
+            if (stack11.getItem() instanceof ItemArmor && list7.contains(stack11)) {
+               list10.add(k);
+            }
+         }
+      }
+
+      return list10;
    }
 
    public static ArrayList getSortedMushroomStews(Container container, int n) {
@@ -596,12 +596,12 @@ public static ArrayList findBestArmorSet(Set set, Container container, int n, in
 
    private static List getSortedBuckets(Container container, int n, Item item) {
       ArrayList list = new ArrayList();
-      List list2 = ContainerSlotQuery.of(container).fromSlot(n).filterItemExact(item).toSlotIndexList();
+      List<Integer> list2 = ContainerSlotQuery.of(container).fromSlot(n).filterItemExact(item).toSlotIndexList();
       if (list2.isEmpty()) {
          list2 = ContainerSlotQuery.of(container).fromSlot(n).filterItemExact(Items.bucket).toSlotIndexList();
       }
 
-      for (int n2 : (Iterable<Integer>)(list2)) {
+      for (int n2 : list2) {
          ItemStack stack = container.getSlot(n2).getStack();
          list.add(new TuplePair(getItemScore(stack), n2));
       }
@@ -639,7 +639,7 @@ public static ArrayList findBestArmorSet(Set set, Container container, int n, in
    }
 
    public static ArrayList findBestArmorSetFromList(List list, boolean flag) {
-      ArrayList list2 = new ArrayList();
+      ArrayList<ArrayList> list2 = new ArrayList<>();
       list2.add(new ArrayList());
       list2.add(new ArrayList());
       list2.add(new ArrayList());
@@ -649,31 +649,31 @@ public static ArrayList findBestArmorSet(Set set, Container container, int n, in
          if (stack != null) {
             Item item = stack.getItem();
             if (item instanceof ItemArmor) {
-               ((ArrayList)list2.get(((ItemArmor)item).armorType)).add(stack);
+               list2.get(((ItemArmor)item).armorType).add(stack);
             }
          }
       }
 
-      for (ArrayList list3 : (Iterable<ArrayList>)(list2)) {
+      for (ArrayList list3 : list2) {
          if (list3.isEmpty()) {
             list3.add(null);
          }
       }
 
       float maxvalue = Float.MAX_VALUE;
-      ArrayList list4 = new ArrayList();
+      ArrayList<ArrayList> list4 = new ArrayList<>();
       HashMap map = new HashMap();
 
-      for (ItemStack stack2 : (Iterable<ItemStack>)((ArrayList)list2.get(0))) {
+      for (ItemStack stack2 : (Iterable<ItemStack>)(list2.get(0))) {
          int protectionModifier = getProtectionModifier(map, stack2);
 
-         for (ItemStack stack3 : (Iterable<ItemStack>)((ArrayList)list2.get(1))) {
+         for (ItemStack stack3 : (Iterable<ItemStack>)(list2.get(1))) {
             int n = protectionModifier + (protectionModifier > 20 ? 0 : getProtectionModifier(map, stack3));
 
-            for (ItemStack stack4 : (Iterable<ItemStack>)((ArrayList)list2.get(2))) {
+            for (ItemStack stack4 : (Iterable<ItemStack>)(list2.get(2))) {
                int n2 = n + (n > 20 ? 0 : getProtectionModifier(map, stack4));
 
-               for (ItemStack stack5 : (Iterable<ItemStack>)((ArrayList)list2.get(3))) {
+               for (ItemStack stack5 : (Iterable<ItemStack>)(list2.get(3))) {
                   int n3 = n2 + (n2 > 20 ? 0 : getProtectionModifier(map, stack5));
                   float f = applyArmorSetDamageReduction(100.0F, stack2, stack3, stack4, stack5);
                   f = applyProtectionCapReduction(f, n3);
@@ -701,73 +701,73 @@ public static ArrayList findBestArmorSet(Set set, Container container, int n, in
 
       if (list4.isEmpty()) {
          return new ArrayList();
-      } else {
-         ArrayList list7 = Lists.newArrayList(
-            new ItemStack[]{
-               mc.thePlayer.inventoryContainer.getSlot(8).getStack(),
-               mc.thePlayer.inventoryContainer.getSlot(7).getStack(),
-               mc.thePlayer.inventoryContainer.getSlot(6).getStack(),
-               mc.thePlayer.inventoryContainer.getSlot(5).getStack()
-            }
-         );
-         ArrayList list8 = (ArrayList)list4.get(0);
-         if (list4.size() > 1) {
-            float f2 = -2000000.0F;
-
-            for (ArrayList list9 : (Iterable<ArrayList>)(list4)) {
-               float f3 = 0.0F;
-
-               for (ItemStack stack6 : (Iterable<ItemStack>)(list9)) {
-                  boolean flag2 = false;
-                  if (flag && stack6 != null && stack6.getItem() instanceof ItemArmor) {
-                     if (((ItemStack)list7.get(((ItemArmor)stack6.getItem()).armorType)) != null) {
-                        flag2 = true;
-                     }
-                  }
-
-                  Int2IntOpenHashMap int2IntOpenHashMap = (Int2IntOpenHashMap)(map.computeIfAbsent(stack6, obj -> new Int2IntOpenHashMap()));
-                  f3 += getArmorExtraScore(int2IntOpenHashMap, stack6, flag2, false);
-               }
-
-               if (f3 > f2) {
-                  f2 = f3;
-                  list8 = list9;
-               }
-            }
-         }
-
-         ArrayList list10 = new ArrayList();
-
-         for (ItemStack stack8 : (Iterable<ItemStack>)(list7)) {
-            if (stack8 != null && stack8.getItem() instanceof ItemArmor) {
-               Int2IntOpenHashMap int2IntOpenHashMap2 = (Int2IntOpenHashMap)(map.computeIfAbsent(stack8, obj2 -> new Int2IntOpenHashMap()));
-
-               for (ItemStack stack9 : (Iterable<ItemStack>)(list8)) {
-                  if (stack9 != null && stack9.getItem() instanceof ItemArmor) {
-                     ItemArmor item3 = (ItemArmor)stack9.getItem();
-                     ItemArmor item4 = (ItemArmor)stack8.getItem();
-                     if (item3.armorType == item4.armorType
-                        && (
-                           item3.getArmorMaterial().getName().equals(item4.getArmorMaterial().getName())
-                              || item3.armorType == 0
-                                 && (item3.getArmorMaterial().equals(ItemArmor.ArmorMaterial.GOLD) || item3.getArmorMaterial().equals(ItemArmor.ArmorMaterial.IRON))
-                                 && (item4.getArmorMaterial().equals(ItemArmor.ArmorMaterial.GOLD) || item4.getArmorMaterial().equals(ItemArmor.ArmorMaterial.IRON))
-                        )) {
-                        Int2IntOpenHashMap int2IntOpenHashMap3 = (Int2IntOpenHashMap)(map.computeIfAbsent(stack9, obj3 -> new Int2IntOpenHashMap()));
-                        if (getArmorExtraScore(int2IntOpenHashMap2, stack8, flag, true) == getArmorExtraScore(int2IntOpenHashMap3, stack9, flag, true)) {
-                           list10.add(stack9);
-                        }
-                     }
-                  }
-               }
-
-               list8.removeAll(list10);
-               list10.clear();
-            }
-         }
-
-         return list8;
       }
+
+      ArrayList<ItemStack> list7 = Lists.newArrayList(
+         new ItemStack[]{
+            mc.thePlayer.inventoryContainer.getSlot(8).getStack(),
+            mc.thePlayer.inventoryContainer.getSlot(7).getStack(),
+            mc.thePlayer.inventoryContainer.getSlot(6).getStack(),
+            mc.thePlayer.inventoryContainer.getSlot(5).getStack()
+         }
+      );
+      ArrayList<ItemStack> list8 = list4.get(0);
+      if (list4.size() > 1) {
+         float f2 = -2000000.0F;
+
+         for (ArrayList list9 : list4) {
+            float f3 = 0.0F;
+
+            for (ItemStack stack6 : (Iterable<ItemStack>)(list9)) {
+               boolean flag2 = false;
+               if (flag && stack6 != null && stack6.getItem() instanceof ItemArmor) {
+                  if ((list7.get(((ItemArmor)stack6.getItem()).armorType)) != null) {
+                     flag2 = true;
+                  }
+               }
+
+               Int2IntOpenHashMap int2IntOpenHashMap = (Int2IntOpenHashMap)(map.computeIfAbsent(stack6, obj -> new Int2IntOpenHashMap()));
+               f3 += getArmorExtraScore(int2IntOpenHashMap, stack6, flag2, false);
+            }
+
+            if (f3 > f2) {
+               f2 = f3;
+               list8 = list9;
+            }
+         }
+      }
+
+      ArrayList list10 = new ArrayList();
+
+      for (ItemStack stack8 : list7) {
+         if (stack8 != null && stack8.getItem() instanceof ItemArmor) {
+            Int2IntOpenHashMap int2IntOpenHashMap2 = (Int2IntOpenHashMap)(map.computeIfAbsent(stack8, obj2 -> new Int2IntOpenHashMap()));
+
+            for (ItemStack stack9 : list8) {
+               if (stack9 != null && stack9.getItem() instanceof ItemArmor) {
+                  ItemArmor item3 = (ItemArmor)stack9.getItem();
+                  ItemArmor item4 = (ItemArmor)stack8.getItem();
+                  if (item3.armorType == item4.armorType
+                     && (
+                        item3.getArmorMaterial().getName().equals(item4.getArmorMaterial().getName())
+                           || item3.armorType == 0
+                              && (item3.getArmorMaterial().equals(ItemArmor.ArmorMaterial.GOLD) || item3.getArmorMaterial().equals(ItemArmor.ArmorMaterial.IRON))
+                              && (item4.getArmorMaterial().equals(ItemArmor.ArmorMaterial.GOLD) || item4.getArmorMaterial().equals(ItemArmor.ArmorMaterial.IRON))
+                     )) {
+                     Int2IntOpenHashMap int2IntOpenHashMap3 = (Int2IntOpenHashMap)(map.computeIfAbsent(stack9, obj3 -> new Int2IntOpenHashMap()));
+                     if (getArmorExtraScore(int2IntOpenHashMap2, stack8, flag, true) == getArmorExtraScore(int2IntOpenHashMap3, stack9, flag, true)) {
+                        list10.add(stack9);
+                     }
+                  }
+               }
+            }
+
+            list8.removeAll(list10);
+            list10.clear();
+         }
+      }
+
+      return list8;
    }
 
    public static ArrayList getSortedPickaxes(Container container, int n, ArrayList list) {
@@ -810,16 +810,16 @@ public static ArrayList findBestArmorSet(Set set, Container container, int n, in
             Item item;
             item = stack5.getItem();
             if (item instanceof ItemHoe) {
-if (stack4 != null) {
-if (getItemScore(stack5, true) > getItemScore(stack4, true)) {
-stack4 = stack5;
-               n5 = i;
-}
-} else {
-stack4 = stack5;
-               n5 = i;
-}
-}
+               if (stack4 != null) {
+                  if (getItemScore(stack5, true) > getItemScore(stack4, true)) {
+                     stack4 = stack5;
+                     n5 = i;
+                  }
+               } else {
+                  stack4 = stack5;
+                  n5 = i;
+               }
+            }
 
             if (item instanceof ItemTool) {
                if (item instanceof ItemAxe) {
@@ -986,9 +986,9 @@ stack4 = stack5;
       if (cachedEnchantmentLevel > 0) {
          int damageModifier = EnchantmentHelper.enchantmentModifierDamage.getDamageModifier(Enchantment.protection, cachedEnchantmentLevel);
          return (int)((float)(damageModifier + 1 >> 1) + (float)((damageModifier >> 1) + 1) / 2.0F);
-      } else {
-         return 0;
       }
+
+      return 0;
    }
 
    public static ArrayList getSortedBows(Container container, int n, ArrayList list) {
@@ -1020,110 +1020,110 @@ stack4 = stack5;
    public static double getItemScore(ItemStack stack, boolean flag) {
       if (stack == null) {
          return -1.0E7;
-      } else {
-         Item item = stack.getItem();
-         double d = 0.0;
-         if (item instanceof ItemHoe) {
-            d += (double)((ItemHoe)item).getTheToolMaterial().getHarvestLevel();
-            d += (double)((float)EnchantmentHelper.getEnchantmentLevel(Enchantment.sharpness.effectId, stack) * 3.0F);
-            d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.fireAspect.effectId, stack) / 2.0;
-            d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.knockback.effectId, stack) / 2.0;
-            d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.unbreaking.effectId, stack) / 2.0;
-         }
+      }
 
-         if (item instanceof ItemTool) {
-            if (flag) {
-               if (item instanceof ItemAxe) {
-                  d += (double)item.getStrVsBlock(stack, new Block(Material.wood, MapColor.woodColor));
-               } else if (item instanceof ItemPickaxe) {
-                  d += (double)item.getStrVsBlock(stack, new Block(Material.rock, MapColor.stoneColor));
-               } else if (item instanceof ItemSpade) {
-                  d += (double)item.getStrVsBlock(stack, new Block(Material.sand, MapColor.sandColor));
-               }
+      Item item = stack.getItem();
+      double d = 0.0;
+      if (item instanceof ItemHoe) {
+         d += (double)((ItemHoe)item).getTheToolMaterial().getHarvestLevel();
+         d += (double)((float)EnchantmentHelper.getEnchantmentLevel(Enchantment.sharpness.effectId, stack) * 3.0F);
+         d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.fireAspect.effectId, stack) / 2.0;
+         d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.knockback.effectId, stack) / 2.0;
+         d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.unbreaking.effectId, stack) / 2.0;
+      }
 
-               d += (double)(d > 1.0 ? EnchantmentHelper.getEnchantmentLevel(Enchantment.efficiency.effectId, stack) : 0);
-               if (((ItemTool)item).getToolMaterial() == Item.ToolMaterial.GOLD) {
-                  d -= 7.0;
-               }
-
-               d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.unbreaking.effectId, stack) / 33.0;
-               d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.silkTouch.effectId, stack) / 33.0;
-               d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.sharpness.effectId, stack) / 33.0;
-            } else {
-               ItemTool itemTool2 = (ItemTool)item;
-               d += (double)(itemTool2.getDamageVsEntity() + (float)EnchantmentHelper.getEnchantmentLevel(Enchantment.sharpness.effectId, stack) * 1.25F)
-                  * (!ClientManagers.moduleManager.killAura.blockMode.getSelectedValue().equals("None") && !ClientManagers.moduleManager.killAura.onlyRightClickBlock.getValue() ? 0.65 : 1.0);
-               d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.fireAspect.effectId, stack) / 33.0;
-               d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.knockback.effectId, stack) / 33.0;
-               d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.unbreaking.effectId, stack) / 33.0;
+      if (item instanceof ItemTool) {
+         if (flag) {
+            if (item instanceof ItemAxe) {
+               d += (double)item.getStrVsBlock(stack, new Block(Material.wood, MapColor.woodColor));
+            } else if (item instanceof ItemPickaxe) {
+               d += (double)item.getStrVsBlock(stack, new Block(Material.rock, MapColor.stoneColor));
+            } else if (item instanceof ItemSpade) {
+               d += (double)item.getStrVsBlock(stack, new Block(Material.sand, MapColor.sandColor));
             }
-         } else if (item instanceof ItemSword) {
-            d += (double)(((ItemSword)item).getAttackDamage() + (float)EnchantmentHelper.getEnchantmentLevel(Enchantment.sharpness.effectId, stack) * 1.25F);
+
+            d += (double)(d > 1.0 ? EnchantmentHelper.getEnchantmentLevel(Enchantment.efficiency.effectId, stack) : 0);
+            if (((ItemTool)item).getToolMaterial() == Item.ToolMaterial.GOLD) {
+               d -= 7.0;
+            }
+
+            d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.unbreaking.effectId, stack) / 33.0;
+            d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.silkTouch.effectId, stack) / 33.0;
+            d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.sharpness.effectId, stack) / 33.0;
+         } else {
+            ItemTool itemTool2 = (ItemTool)item;
+            d += (double)(itemTool2.getDamageVsEntity() + (float)EnchantmentHelper.getEnchantmentLevel(Enchantment.sharpness.effectId, stack) * 1.25F)
+               * (!ClientManagers.moduleManager.killAura.blockMode.getSelectedValue().equals("None") && !ClientManagers.moduleManager.killAura.onlyRightClickBlock.getValue() ? 0.65 : 1.0);
             d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.fireAspect.effectId, stack) / 33.0;
             d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.knockback.effectId, stack) / 33.0;
             d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.unbreaking.effectId, stack) / 33.0;
-         } else if (item instanceof ItemBow) {
-            d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.power.effectId, stack) / 5.0;
-            d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.punch.effectId, stack) / 33.0;
-            d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.infinity.effectId, stack) / 5.0;
-            d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.flame.effectId, stack) / 33.0;
-         } else if (item instanceof ItemArmor) {
-            d += (double)(
-               (
-                     (float)((ItemArmor)item).damageReduceAmount
-                        + (float)(
-                              6
-                                 + EnchantmentHelper.getEnchantmentLevel(Enchantment.protection.effectId, stack)
-                                    * EnchantmentHelper.getEnchantmentLevel(Enchantment.protection.effectId, stack)
-                           )
-                           / 3.0F
-                  )
-                  * 2.0F
-            );
-            d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.blastProtection.effectId, stack) / 50.0;
-            d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.projectileProtection.effectId, stack) / 50.0;
-            d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.fireProtection.effectId, stack) / 50.0;
-            d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.unbreaking.effectId, stack) / 69.0;
-            d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.thorns.effectId, stack) / 50.0;
-            d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.featherFalling.effectId, stack) / 50.0;
-            if (((ItemArmor)stack.getItem()).armorType == 0 && ((ItemArmor)stack.getItem()).getArmorMaterial() == ItemArmor.ArmorMaterial.GOLD) {
-               d -= 0.01;
-            }
-         } else {
-            if (item instanceof ItemEgg || item instanceof ItemSnowball) {
-               return d + (double)stack.stackSize;
-            }
-
-            if (item instanceof ItemBlock) {
-               if (BlockUtil.isValidScaffoldBlock(stack, true)) {
-                  return d + (double)stack.stackSize;
-               }
-            }
-
-            if (item instanceof ItemEnderPearl) {
-               return d + (double)stack.stackSize;
-            }
-
-            if (item instanceof ItemFood) {
-               if (item == Item.getByNameOrId("golden_apple")) {
-                  d += (double)stack.stackSize;
-               } else {
-                  ItemFood itemFood = (ItemFood)item;
-                  d += (double)((float)itemFood.getHealAmount(stack) + itemFood.getSaturationModifier(stack) * 10.0F);
-               }
-
-               return d;
-            }
-
-            if (item.equals(Items.mushroom_stew)) {
-               return 1.0;
-            }
-
-            d -= 100000.0;
+         }
+      } else if (item instanceof ItemSword) {
+         d += (double)(((ItemSword)item).getAttackDamage() + (float)EnchantmentHelper.getEnchantmentLevel(Enchantment.sharpness.effectId, stack) * 1.25F);
+         d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.fireAspect.effectId, stack) / 33.0;
+         d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.knockback.effectId, stack) / 33.0;
+         d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.unbreaking.effectId, stack) / 33.0;
+      } else if (item instanceof ItemBow) {
+         d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.power.effectId, stack) / 5.0;
+         d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.punch.effectId, stack) / 33.0;
+         d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.infinity.effectId, stack) / 5.0;
+         d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.flame.effectId, stack) / 33.0;
+      } else if (item instanceof ItemArmor) {
+         d += (double)(
+            (
+                  (float)((ItemArmor)item).damageReduceAmount
+                     + (float)(
+                           6
+                              + EnchantmentHelper.getEnchantmentLevel(Enchantment.protection.effectId, stack)
+                                 * EnchantmentHelper.getEnchantmentLevel(Enchantment.protection.effectId, stack)
+                        )
+                        / 3.0F
+               )
+               * 2.0F
+         );
+         d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.blastProtection.effectId, stack) / 50.0;
+         d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.projectileProtection.effectId, stack) / 50.0;
+         d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.fireProtection.effectId, stack) / 50.0;
+         d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.unbreaking.effectId, stack) / 69.0;
+         d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.thorns.effectId, stack) / 50.0;
+         d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.featherFalling.effectId, stack) / 50.0;
+         if (((ItemArmor)stack.getItem()).armorType == 0 && ((ItemArmor)stack.getItem()).getArmorMaterial() == ItemArmor.ArmorMaterial.GOLD) {
+            d -= 0.01;
+         }
+      } else {
+         if (item instanceof ItemEgg || item instanceof ItemSnowball) {
+            return d + (double)stack.stackSize;
          }
 
-         return d - (double)stack.getItemDamage() / 10000.0;
+         if (item instanceof ItemBlock) {
+            if (BlockUtil.isValidScaffoldBlock(stack, true)) {
+               return d + (double)stack.stackSize;
+            }
+         }
+
+         if (item instanceof ItemEnderPearl) {
+            return d + (double)stack.stackSize;
+         }
+
+         if (item instanceof ItemFood) {
+            if (item == Item.getByNameOrId("golden_apple")) {
+               d += (double)stack.stackSize;
+            } else {
+               ItemFood itemFood = (ItemFood)item;
+               d += (double)((float)itemFood.getHealAmount(stack) + itemFood.getSaturationModifier(stack) * 10.0F);
+            }
+
+            return d;
+         }
+
+         if (item.equals(Items.mushroom_stew)) {
+            return 1.0;
+         }
+
+         d -= 100000.0;
       }
+
+      return d - (double)stack.getItemDamage() / 10000.0;
    }
 
    public static ArrayList createSlotIndexRange(int n, int n2) {
@@ -1147,32 +1147,44 @@ stack4 = stack5;
    public static String getItemCategoryName(ItemStack stack) {
       if (stack == null) {
          return "";
-      } else {
-         Item item = stack.getItem();
-         if (item instanceof ItemSword) {
-            return "Sword";
-         } else if (item instanceof ItemBow) {
-            return "Bow";
-         } else if (item instanceof ItemFishingRod) {
-            return "Rod";
-         } else if (item instanceof ItemSnowball || item instanceof ItemEgg) {
-            return "Throwables";
-         } else if (item instanceof ItemAppleGold) {
-            return "Gapple";
-         } else if (item instanceof ItemEnderPearl) {
-            return "EnderPearls";
-         } else if (item instanceof ItemFood) {
-            return "Food";
-         } else {
-            if (item instanceof ItemBlock) {
-               if (BlockUtil.isValidScaffoldBlock(stack, true)) {
-                  return "Blocks";
-               }
-            }
+      }
 
-            return "";
+      Item item = stack.getItem();
+      if (item instanceof ItemSword) {
+         return "Sword";
+      }
+
+      if (item instanceof ItemBow) {
+         return "Bow";
+      }
+
+      if (item instanceof ItemFishingRod) {
+         return "Rod";
+      }
+
+      if (item instanceof ItemSnowball || item instanceof ItemEgg) {
+         return "Throwables";
+      }
+
+      if (item instanceof ItemAppleGold) {
+         return "Gapple";
+      }
+
+      if (item instanceof ItemEnderPearl) {
+         return "EnderPearls";
+      }
+
+      if (item instanceof ItemFood) {
+         return "Food";
+      }
+
+      if (item instanceof ItemBlock) {
+         if (BlockUtil.isValidScaffoldBlock(stack, true)) {
+            return "Blocks";
          }
       }
+
+      return "";
    }
 
    public static ArrayList getSortedEnderPearls(Container container, int n) {
@@ -1200,9 +1212,9 @@ stack4 = stack5;
          if (stack != null) {
             Item item = stack.getItem();
             if (item instanceof ItemPotion) {
-               List effects = ((ItemPotion)item).getEffects(stack);
+               List<PotionEffect> effects = ((ItemPotion)item).getEffects(stack);
                if (effects != null && !effects.isEmpty()) {
-                  PotionEffect potionEffect = (PotionEffect)effects.get(0);
+                  PotionEffect potionEffect = effects.get(0);
                   if (!Potion.potionTypes[potionEffect.getPotionID()].isBadEffect()) {
                      list.add(i);
                   }
@@ -1217,18 +1229,20 @@ stack4 = stack5;
    public static boolean isCleanableItem(Item item) {
       if (item instanceof ItemPotion) {
          return true;
-      } else if (!isNotSoupCraftIngredient(item)) {
-         return false;
-      } else {
-         return !(item instanceof ItemArmor)
-               && !(item instanceof ItemSword)
-               && !(item instanceof ItemTool)
-               && !(item instanceof ItemFishingRod)
-               && !(item instanceof ItemBow)
-            ? Arrays.stream(TRASH_ITEM_IDS).anyMatch(n -> item.equals(Item.getItemById(n)))
-               || Arrays.stream(TRASH_ITEM_NAMES).anyMatch(str -> item.equals(Item.getByNameOrId(str)))
-            : true;
       }
+
+      if (!isNotSoupCraftIngredient(item)) {
+         return false;
+      }
+
+      return !(item instanceof ItemArmor)
+            && !(item instanceof ItemSword)
+            && !(item instanceof ItemTool)
+            && !(item instanceof ItemFishingRod)
+            && !(item instanceof ItemBow)
+         ? Arrays.stream(TRASH_ITEM_IDS).anyMatch(n -> item.equals(Item.getItemById(n)))
+            || Arrays.stream(TRASH_ITEM_NAMES).anyMatch(str -> item.equals(Item.getByNameOrId(str)))
+         : true;
    }
 
    public static ArrayList getSortedBows(Container container, int n) {
@@ -1287,34 +1301,50 @@ stack4 = stack5;
    public static int getItemCategoryPriority(ItemStack stack, boolean flag) {
       if (stack == null) {
          return 0;
-      } else {
-         Item item = stack.getItem();
-         if (!(item instanceof ItemSword) && (!flag || !(item instanceof ItemTool))) {
-            if (item instanceof ItemAxe) {
-               return 2;
-            } else if (item instanceof ItemPickaxe) {
-               return 3;
-            } else if (item instanceof ItemSpade) {
-               return 4;
-            } else if (item instanceof ItemBow) {
-               return 5;
-            } else if (item instanceof ItemFishingRod) {
-               return 6;
-            } else if (item instanceof ItemSnowball || item instanceof ItemEgg) {
-               return 7;
-            } else if (item instanceof ItemArmor) {
-               return ((ItemArmor)item).armorType + 8;
-            } else if (item instanceof ItemFood) {
-               return item.equals(Items.golden_apple) ? 12 : 13;
-            } else if (item instanceof ItemEnderPearl) {
-               return 14;
-            } else {
-               return item instanceof ItemShears ? 15 : 16;
-            }
-         } else {
-            return 1;
-         }
       }
+
+      Item item = stack.getItem();
+      if (!(item instanceof ItemSword) && (!flag || !(item instanceof ItemTool))) {
+         if (item instanceof ItemAxe) {
+            return 2;
+         }
+
+         if (item instanceof ItemPickaxe) {
+            return 3;
+         }
+
+         if (item instanceof ItemSpade) {
+            return 4;
+         }
+
+         if (item instanceof ItemBow) {
+            return 5;
+         }
+
+         if (item instanceof ItemFishingRod) {
+            return 6;
+         }
+
+         if (item instanceof ItemSnowball || item instanceof ItemEgg) {
+            return 7;
+         }
+
+         if (item instanceof ItemArmor) {
+            return ((ItemArmor)item).armorType + 8;
+         }
+
+         if (item instanceof ItemFood) {
+            return item.equals(Items.golden_apple) ? 12 : 13;
+         }
+
+         if (item instanceof ItemEnderPearl) {
+            return 14;
+         }
+
+         return item instanceof ItemShears ? 15 : 16;
+      }
+
+      return 1;
    }
 
    public static ArrayList getSortedFishingRods(Container container, int n) {
@@ -1375,5 +1405,4 @@ stack4 = stack5;
 
       return f;
    }
-
 }

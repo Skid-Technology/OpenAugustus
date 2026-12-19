@@ -27,11 +27,11 @@ public abstract class AbstractTargetHudMode extends AbstractSubMode {
    public final DoubleValue scale;
 
    public AbstractTargetHudMode(TargetHud targetHud, SettingGroup doubleValue, String str) {
-       this(targetHud, doubleValue, str, true);
+      this(targetHud, doubleValue, str, true);
    }
 
    public AbstractTargetHudMode(TargetHud targetHud, SettingGroup doubleValue, String str, boolean flag) {
-       super(targetHud, doubleValue, str);
+      super(targetHud, doubleValue, str);
       this.lastTargetEntityId = -1;
       this.toggleAnimation = new AnimationUtil(0.0F, 0.0F, 0.0F, 0.0F);
       this.healthAnimation = new AnimationUtil(0.0F, 0.0F, 0.0F, 0.0F);
@@ -143,17 +143,13 @@ public abstract class AbstractTargetHudMode extends AbstractSubMode {
    public boolean isUpsideDownPlayer(AbstractClientPlayer clientPlayer) {
       if (clientPlayer == null) {
          return false;
-      } else {
-         GameProfile gameProfile = clientPlayer.getGameProfile();
-         return clientPlayer.isWearing(EnumPlayerModelParts.CAPE) && (gameProfile.getName().equals("Dinnerbone") || gameProfile.getName().equals("Grumm"));
       }
+
+      GameProfile gameProfile = clientPlayer.getGameProfile();
+      return clientPlayer.isWearing(EnumPlayerModelParts.CAPE) && (gameProfile.getName().equals("Dinnerbone") || gameProfile.getName().equals("Grumm"));
    }
 
    public float getPlayerHealth(AbstractClientPlayer clientPlayer) {
       return PlayerUtil.getPlayerHealthByMode(((TargetHud)this.parentModule).healthMode, clientPlayer);
    }
-
-
-
-
 }

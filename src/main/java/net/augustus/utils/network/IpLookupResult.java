@@ -44,7 +44,4 @@ public class IpLookupResult {
       this.location = ipLocationInfo;
       this.elapsed_ms = d;
    }
-
-
-
 }

@@ -17,7 +17,7 @@ public class BlurShaderRenderer {
    private final ShaderProgram cutoutShader;
 
    public BlurShaderRenderer() {
-       super();
+      super();
       this.glStateSaver = GlStateSaver.create();
       this.mc = Minecraft.getMinecraft();
       this.guiMaskFramebuffer = new ResizableFramebuffer(this.mc.displayWidth, this.mc.displayHeight, true);
@@ -43,7 +43,6 @@ public class BlurShaderRenderer {
       } else {
          this.hudMaskFramebuffer.bindFramebuffer(flag);
       }
-
    }
 
    public void renderBlurPass(boolean flag, int n) {
@@ -58,19 +57,14 @@ public class BlurShaderRenderer {
             Framebuffer framebuffer4 = blurMode.applyBlurToFramebuffer(this.mc.getFramebuffer(), n);
             this.mc.getFramebuffer().bindFramebuffer(Minecraft.isRunningOnMac);
             this.cutoutShader.bind();
-            String str = "shapes";
-            this.cutoutShader.bindTextureUniform(str, framebuffer);
-            String str2 = "tex";
-            this.cutoutShader.bindTextureUniform(str2, framebuffer4);
-            float framebufferTextureWidth = (float)framebuffer.framebufferTextureWidth;
-            float framebufferTextureHeight = (float)framebuffer.framebufferTextureHeight;
-            String str3 = "resolution";
-            this.cutoutShader.setUniform2f(str3, framebufferTextureWidth, framebufferTextureHeight);
-            float f4 = (float)framebuffer.framebufferTextureWidth;
-            float f5 = (float)framebuffer.framebufferTextureHeight;
-            float f7 = 0.0F;
-            float f8 = 0.0F;
-            this.cutoutShader.drawQuad(f8, f7, f4, f5);
+            this.cutoutShader.bindTextureUniform("shapes", framebuffer);
+            this.cutoutShader.bindTextureUniform("tex", framebuffer4);
+            float framebufferTextureWidth = framebuffer.framebufferTextureWidth;
+            float framebufferTextureHeight = framebuffer.framebufferTextureHeight;
+            this.cutoutShader.setUniform2f("resolution", framebufferTextureWidth, framebufferTextureHeight);
+            float f4 = framebuffer.framebufferTextureWidth;
+            float f5 = framebuffer.framebufferTextureHeight;
+            this.cutoutShader.drawQuad(0.0F, 0.0F, f4, f5);
             this.cutoutShader.unbind();
          } else {
             blurMode.applyMaskedBlur(this.mc.getFramebuffer(), framebuffer, n);
@@ -85,8 +79,4 @@ public class BlurShaderRenderer {
          GL11.glPopMatrix();
       }
    }
-
-
-
-
 }

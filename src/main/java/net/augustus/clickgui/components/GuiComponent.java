@@ -72,7 +72,4 @@ public class GuiComponent {
    public int getMouseY() {
       return this.mouseY;
    }
-
-
-
 }

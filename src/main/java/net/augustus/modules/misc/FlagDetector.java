@@ -38,21 +38,15 @@ public class FlagDetector extends Module implements ClickListener, PacketListene
    private final TimeHelper windowClickTimer;
 
    public FlagDetector() {
-       super("FlagDetector", "Flaggendetektor", new Color(232, 180, 135), Categorys.MISC);
+      super("FlagDetector", "Flaggendetektor", new Color(232, 180, 135), Categorys.MISC);
       this.teleportFix = (BooleanValue)(new BooleanValue(this, "TeleportFix", true)).markVisualOnly();
       this.flagCounter = (BooleanValue)(new BooleanValue(this, "FlagCounter", true)).markVisualOnly();
       this.sendChatMessage = (BooleanValue)(new BooleanValue(this, "SendChatMessage", true)).markVisualOnly();
       this.showOverHotbar = (BooleanValue)(new BooleanValue(this, "ShowOverHotbar", false)).markVisualOnly();
       this.inventoryFlags = (BooleanValue)(new BooleanValue(this, "InventoryFlags", false)).markVisualOnly();
       this.textShadow = (BooleanValue)(new BooleanValue(this, "TextShadow", false)).markVisualOnly();
-      DoubleValue xCoordSetting = new DoubleValue(this, "X-Coord", 50.0, 0.0, 100.0, 2);
-      BooleanValue showOverHotbar2 = this.showOverHotbar;
-      BooleanValue booleanValue = showOverHotbar2;
-      this.xCoord = (DoubleValue)xCoordSetting.visibleWhen(() -> booleanValue.getValue()).markVisualOnly();
-      DoubleValue yCoordSetting = new DoubleValue(this, "Y-Coord", 0.0, 0.0, 100.0, 2);
-      showOverHotbar2 = this.showOverHotbar;
-      BooleanValue booleanValue2 = showOverHotbar2;
-      this.yCoord = (DoubleValue)yCoordSetting.visibleWhen(() -> booleanValue2.getValue()).markVisualOnly();
+      this.xCoord = (DoubleValue)new DoubleValue(this, "X-Coord", 50.0, 0.0, 100.0, 2).visibleWhen(this.showOverHotbar::getValue).markVisualOnly();
+      this.yCoord = (DoubleValue)new DoubleValue(this, "Y-Coord", 0.0, 0.0, 100.0, 2).visibleWhen(this.showOverHotbar::getValue).markVisualOnly();
       this.lastSentPosition = new Vec3(0.0, 0.0, 0.0);
       this.enderPearlTimer = new TimeHelper();
       this.flagCount = 0L;
@@ -143,5 +137,4 @@ public class FlagDetector extends Module implements ClickListener, PacketListene
          this.windowClickTimer.reset();
       }
    }
-
 }

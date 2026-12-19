@@ -13,7 +13,7 @@ public enum ConnectionStatus {
    STARTING_NETTY_CONNECTION("Starting Netty Connection..."),
    SUCCESS("Success!");
 
-private final String message;
+   private final String message;
 
    private ConnectionStatus(String str) {
       this.message = str;

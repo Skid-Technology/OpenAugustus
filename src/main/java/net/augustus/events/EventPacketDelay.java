@@ -136,7 +136,6 @@ public class EventPacketDelay extends AbstractEvent<PacketDelayListener> {
       this.netHandler = netHandler2;
    }
 
-
    public EnumPacketDirection getPacketDirection() {
       return this.packetDirection;
    }

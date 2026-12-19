@@ -12,7 +12,7 @@ public class CustomFireHeight extends Module {
    public final DoubleValue fireHeight;
 
    public CustomFireHeight() {
-       super("CustomFireHeight", "EinstellbareFeureHöhe", new Color(235, 229, 52), Categorys.RENDER);
+      super("CustomFireHeight", "EinstellbareFeureHöhe", new Color(235, 229, 52), Categorys.RENDER);
       this.removeFire = new BooleanValue(this, "RemoveFire", false);
       this.fireHeight = new DoubleValue(this, "FireHeight", -0.3, -0.7, 0.0, 2).visibleWhen(() -> this.isFireHeightVisible());
    }
@@ -32,5 +32,4 @@ public class CustomFireHeight extends Module {
    private boolean isFireHeightVisible() {
       return !this.removeFire.getValue();
    }
-
 }

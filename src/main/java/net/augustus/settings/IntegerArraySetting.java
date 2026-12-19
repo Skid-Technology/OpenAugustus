@@ -12,7 +12,7 @@ public class IntegerArraySetting extends AbstractArraySetting {
    }
 
    public IntegerArraySetting(Module module, String str, Integer[] nums) {
-       super(module, str);
+      super(module, str);
       this.a = new IntegerArrayProperty(this, "A", new Integer[0]);
       this.setIntegerValues(nums);
       this.a.setDefaultValue(nums);
@@ -23,7 +23,7 @@ public class IntegerArraySetting extends AbstractArraySetting {
    }
 
    public IntegerArraySetting(Module module, String str) {
-       super(module, str);
+      super(module, str);
       this.a = new IntegerArrayProperty(this, "A", new Integer[0]);
    }
 

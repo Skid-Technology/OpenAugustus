@@ -27,5 +27,4 @@ public class EventUpdate extends CancellableEvent<UpdateListener> {
    public static void reset(EventUpdate event, StateTypes stateTypes) {
       event.reset(stateTypes);
    }
-
 }

@@ -53,7 +53,7 @@ public class AutoBlock extends Module implements ClickListener, PacketDelayListe
    private boolean delayingPackets;
 
    public AutoBlock() {
-       super("AutoBlock", "AutomatisiertesBlockieren", Color.green, Categorys.LEGIT);
+      super("AutoBlock", "AutomatisiertesBlockieren", Color.green, Categorys.LEGIT);
       this.mode = new StringValue(this, "Mode", "Default", new String[]{"Default", "Lag"});
       this.startBlockingAdditionalRange = new DoubleValue(this, "StartBlockingAdditionalRange", 0.5, 0.0, 2.0, 2);
       this.maximumPlayerHurtTime = new DoubleValue(this, "MaximumPlayerHurtTime", 4.0, 3.0, 10.0, 0);
@@ -245,9 +245,7 @@ public class AutoBlock extends Module implements ClickListener, PacketDelayListe
 
       if (this.target == null) {
          Rotation previousRotation = ClientManagers.rotationController.getPreviousRotation();
-         double d = 1.0;
-         double d2 = 6.0;
-         MovingObjectPosition hit = RayTraceUtil.rayTraceEntity(1.0F, previousRotation, d2, d);
+         MovingObjectPosition hit = RayTraceUtil.rayTraceEntity(1.0F, previousRotation, 6.0, 1.0);
          if (hit != null && hit.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && hit.entityHit instanceof EntityLivingBase) {
             this.target = (EntityLivingBase)hit.entityHit;
          }
@@ -279,5 +277,4 @@ public class AutoBlock extends Module implements ClickListener, PacketDelayListe
          }
       }
    }
-
 }

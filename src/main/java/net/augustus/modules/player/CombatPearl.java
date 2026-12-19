@@ -45,7 +45,7 @@ public class CombatPearl extends Module implements TickListener, AttackEntityLis
    private EntityEnderPearl trackedEnemyPearl;
 
    public CombatPearl() {
-       super("CombatPearl", "CombatPearl", new Color(238, 255, 194), Categorys.PLAYER);
+      super("CombatPearl", "CombatPearl", new Color(238, 255, 194), Categorys.PLAYER);
       this.minDistance = new DoubleValue(this, "MinDistance", 10.0, 0.0, 20.0, 0);
       this.minHealth = new DoubleValue(this, "MinHealth", 4.0, 0.0, 20.0, 0);
       this.silentSlotSwitching = new BooleanValue(this, "SilentSlotSwitching", true);
@@ -221,5 +221,4 @@ public class CombatPearl extends Module implements TickListener, AttackEntityLis
 
       return new Rotation(f, f2);
    }
-
 }

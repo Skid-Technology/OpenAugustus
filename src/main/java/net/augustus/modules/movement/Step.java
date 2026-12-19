@@ -46,7 +46,7 @@ public class Step extends Module implements TickListener, MoveEntityListener, Up
    private boolean hypixelStepping;
 
    public Step() {
-       super("Step", "Schritt", new Color(129, 147, 164), Categorys.MOVEMENT);
+      super("Step", "Schritt", new Color(129, 147, 164), Categorys.MOVEMENT);
       this.modes = new StringValue(
          this, "Modes", "Vanilla", new String[]{"Vanilla", "NCPPacket", "Verus", "Vulcan", "Intave", "IntaveTest", "Legit", "Hypixel"}
       );
@@ -303,45 +303,45 @@ public class Step extends Module implements TickListener, MoveEntityListener, Up
 
          if (pos == null) {
             return false;
-         } else {
-            float f = (float)Math.toDegrees(MoveUtil.getDirection());
-            EnumFacing horizontalFacing = mc.thePlayer.getHorizontalFacing(f);
-            BlockPos pos2 = pos.offset(horizontalFacing);
-            double d2 = 0.0;
+         }
 
-            for (int j = 0; (double)j <= d + 3.0; j++) {
-               if (StepBlockCollisionUtil.isSolidBlock(pos2)) {
-                  Block block = mc.theWorld.getBlockState(pos2).getBlock();
-                  d2 += block.getBlockBoundsMaxY();
-                  if (d2 > d) {
-                     return false;
-                  }
+         float f = (float)Math.toDegrees(MoveUtil.getDirection());
+         EnumFacing horizontalFacing = mc.thePlayer.getHorizontalFacing(f);
+         BlockPos pos2 = pos.offset(horizontalFacing);
+         double d2 = 0.0;
 
-                  if (j > 0 && !StepBlockCollisionUtil.isSolidBlock(pos2.down())) {
-                     return false;
-                  }
-               } else {
-                  if (!StepBlockCollisionUtil.isSolidBlock(pos2.down())
-                     && ((double)pos2.down().getY() >= mc.thePlayer.posY || !mc.thePlayer.onGround)
-                     && !StepBlockCollisionUtil.isSolidBlock(pos2)) {
-                     BlockPos pos3 = pos.offset(horizontalFacing);
-                     Block block2 = mc.theWorld.getBlockState(pos3).getBlock();
-                     if (block2.isFullBlock()) {
-                        return mc.thePlayer.posY + d > (double)pos3.getY() + block2.getBlockBoundsMaxY() - 1.0;
-                     }
-                  }
-
-                  d2++;
+         for (int j = 0; (double)j <= d + 3.0; j++) {
+            if (StepBlockCollisionUtil.isSolidBlock(pos2)) {
+               Block block = mc.theWorld.getBlockState(pos2).getBlock();
+               d2 += block.getBlockBoundsMaxY();
+               if (d2 > d) {
+                  return false;
                }
 
-               pos2 = pos2.up();
+               if (j > 0 && !StepBlockCollisionUtil.isSolidBlock(pos2.down())) {
+                  return false;
+               }
+            } else {
+               if (!StepBlockCollisionUtil.isSolidBlock(pos2.down())
+                  && ((double)pos2.down().getY() >= mc.thePlayer.posY || !mc.thePlayer.onGround)
+                  && !StepBlockCollisionUtil.isSolidBlock(pos2)) {
+                  BlockPos pos3 = pos.offset(horizontalFacing);
+                  Block block2 = mc.theWorld.getBlockState(pos3).getBlock();
+                  if (block2.isFullBlock()) {
+                     return mc.thePlayer.posY + d > (double)pos3.getY() + block2.getBlockBoundsMaxY() - 1.0;
+                  }
+               }
+
+               d2++;
             }
 
-            return true;
+            pos2 = pos2.up();
          }
-      } else {
-         return false;
+
+         return true;
       }
+
+      return false;
    }
 
    @Override
@@ -366,6 +366,4 @@ public class Step extends Module implements TickListener, MoveEntityListener, Up
    private boolean isHeightVisible() {
       return !this.modes.getSelectedValue().equals("Verus") && !this.modes.getSelectedValue().equals("Vulcan");
    }
-
-
 }

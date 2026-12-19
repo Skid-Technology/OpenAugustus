@@ -68,7 +68,4 @@ public final class Slf4jJulLoggerAdapter extends Logger {
    public void log(Level level, String str, Object[] array) {
       this.log(level, MessageFormat.format(str, array));
    }
-
-
-
 }

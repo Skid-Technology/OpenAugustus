@@ -39,7 +39,7 @@ public class PotionHUD extends Module implements RenderListener {
    private final Map potionOptionMap;
 
    public PotionHUD() {
-       super("PotionHUD", "Tränke-ÜberlagerungsElemente", new Color(123, 252, 3), Categorys.RENDER);
+      super("PotionHUD", "Tränke-ÜberlagerungsElemente", new Color(123, 252, 3), Categorys.RENDER);
       this.xCoord = new DoubleValue(this, "X-Coord", 0.0, 0.0, 100.0, 2);
       this.yCoord = new DoubleValue(this, "Y-Coord", 0.0, 0.0, 100.0, 2);
       this.scale = new DoubleValue(this, "Scale", 2.0, 0.5, 4.0, 2);
@@ -48,10 +48,10 @@ public class PotionHUD extends Module implements RenderListener {
       this.potionIcon = new BooleanValue(this, "PotionIcon", true);
       this.blurShadowSettings = new BlurShadowSettings(this).withCustomShadowColor(Color.black);
       this.potionOptionMap = new HashMap();
-      List list = PotionHudEffectOption.createAllOptions();
+      List<PotionHudEffectOption> list = PotionHudEffectOption.createAllOptions();
       this.potionsToDisplay = new MultiOptionSetting(this, "PotionsToDisplay", (SelectableOption[])list.toArray(new PotionHudEffectOption[0]));
 
-      for (PotionHudEffectOption potionHudEffectOption : (Iterable<PotionHudEffectOption>)(list)) {
+      for (PotionHudEffectOption potionHudEffectOption : list) {
          this.potionOptionMap.put(potionHudEffectOption.getPotion(), potionHudEffectOption);
       }
    }
@@ -131,5 +131,4 @@ public class PotionHUD extends Module implements RenderListener {
    private void renderEntryBackgroundPass(int n, int n2, int n3, int n4, int n5, int n6, ShaderRenderPass shaderRenderPass) {
       RenderUtil.drawRect(n, n2, n + n3, n4 + n5, this.blurShadowSettings.resolvePassColor(shaderRenderPass, ColorUtil.resolvePassColor(shaderRenderPass, n6)));
    }
-
 }

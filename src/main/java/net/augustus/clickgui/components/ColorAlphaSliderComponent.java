@@ -6,7 +6,6 @@ import java.awt.Color;
 import net.minecraft.util.MathHelper;
 
 public class ColorAlphaSliderComponent extends SliderComponent {
-
    public double drawAlphaSlider(
       int n,
       int n2,

@@ -42,9 +42,9 @@ public final class OnnxRotationModel {
 
       if (obj2 instanceof float[]) {
          return (float[])obj2;
-      } else {
-         throw new IllegalStateException("Unexpected ONNX output type: " + (obj2 == null ? "null" : obj2.getClass().getName()));
       }
+
+      throw new IllegalStateException("Unexpected ONNX output type: " + (obj2 == null ? "null" : obj2.getClass().getName()));
    }
 
    public String getLoadError() {
@@ -65,30 +65,30 @@ public final class OnnxRotationModel {
    public float[] runInference(float[] floats, long[] longs) {
       if (this.session == null) {
          return null;
-      } else {
-         OnnxTensor onnxTensor = null;
-         Result result = null;
+      }
 
-         Object obj;
-         try {
-            onnxTensor = OnnxTensor.createTensor(this.environment, FloatBuffer.wrap(floats), longs);
-            result = this.session.run(Collections.singletonMap("features", onnxTensor));
-            return unwrapFloatArray(result.get(0).getValue());
-         } catch (OrtException e) {
-            System.err.println("[AiModel] Inference error: " + e.getMessage());
-            obj = null;
-         } finally {
-            if (result != null) {
-               result.close();
-            }
+      OnnxTensor onnxTensor = null;
+      Result result = null;
 
-            if (onnxTensor != null) {
-               onnxTensor.close();
-            }
+      Object obj;
+      try {
+         onnxTensor = OnnxTensor.createTensor(this.environment, FloatBuffer.wrap(floats), longs);
+         result = this.session.run(Collections.singletonMap("features", onnxTensor));
+         return unwrapFloatArray(result.get(0).getValue());
+      } catch (OrtException e) {
+         System.err.println("[AiModel] Inference error: " + e.getMessage());
+         obj = null;
+      } finally {
+         if (result != null) {
+            result.close();
          }
 
-         return (float[])obj;
+         if (onnxTensor != null) {
+            onnxTensor.close();
+         }
       }
+
+      return (float[])obj;
    }
 
    public OnnxRotationModel(File file) {

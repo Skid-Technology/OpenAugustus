@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum InvManagerActionOption implements SelectableOption {
    SORT("Sort"),
@@ -10,9 +9,9 @@ public enum InvManagerActionOption implements SelectableOption {
    CRAFT("Craft", false),
    PUT_ON_ARMOR_HOT_BAR("HotbarArmor");
 
-private final String name;
+   private final String name;
    private boolean selected = true;
-private InvManagerActionOption(String str) {
+   private InvManagerActionOption(String str) {
       this.name = str;
    }
 

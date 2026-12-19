@@ -5,9 +5,7 @@ import net.labymod.Converter;
 import net.labymod.RawGeoModel;
 
 public class GeoModelParser {
-
    public GeoModel loadModel(String str, String str2) {
-
       try {
          RawGeometryTree rawGeometryTree = RawGeometryTree.parseHierarchy(Converter.fromJsonString(str2), "");
          return DefaultGeoModelBuilder.getGeoBuilder(str).constructGeoModel(rawGeometryTree);
@@ -16,5 +14,4 @@ public class GeoModelParser {
          throw new RuntimeException(e);
       }
    }
-
 }

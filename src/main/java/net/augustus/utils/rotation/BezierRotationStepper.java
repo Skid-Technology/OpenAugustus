@@ -154,12 +154,6 @@ public class BezierRotationStepper implements MC {
             angularVelocity.y = 0.0;
             flag2 = true;
          }
-
-         if (this.debugEnabled) {
-         }
-      }
-
-      if (this.debugEnabled) {
       }
 
       return new RotationKinematicState(angularVelocity, progress, pitch);

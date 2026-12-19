@@ -32,7 +32,6 @@ public class AudioClipPlayer {
    }
 
    public void playUrl(URL url, float f) {
-
       try {
          if (this.clip != null && this.clip.isActive()) {
             this.clip.stop();
@@ -61,7 +60,6 @@ public class AudioClipPlayer {
    }
 
    public void playFile(File file, float f) {
-
       try {
          if (this.clip != null && this.clip.isActive()) {
             this.clip.stop();

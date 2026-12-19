@@ -8,7 +8,6 @@ public class CatmullRomRotationSmoother {
    private static final Random random = new Random();
    private float previousPitchDelta = 0.0F;
 
-
    private Rotation evaluateCatmullRom(Rotation[] rotations, float f) {
       Rotation rotation = rotations[0];
       Rotation rotation2 = rotations[1];
@@ -36,9 +35,9 @@ public class CatmullRomRotationSmoother {
          Rotation[] rotations = (Rotation[])list.subList(Math.max(0, list.size() - 4), list.size()).toArray(new Rotation[0]);
          Rotation[] rotations2 = (Rotation[])list2.subList(Math.max(0, list2.size() - 4), list2.size()).toArray(new Rotation[0]);
          return this.blendWithTarget(this.evaluateCatmullRom(rotations, 0.5F), this.evaluateCatmullRom(rotations2, 0.5F), rotation);
-      } else {
-         return rotation2;
       }
+
+      return rotation2;
    }
 
    private float randomMicroJitter() {
@@ -70,6 +69,4 @@ public class CatmullRomRotationSmoother {
    private float wrapAngleDelta(float f) {
       return (f + 180.0F) % 360.0F - 180.0F;
    }
-
-
 }

@@ -49,5 +49,4 @@ public class KarhuVelocityMode extends VelocityMode implements UpdateListener {
          }
       }
    }
-
 }

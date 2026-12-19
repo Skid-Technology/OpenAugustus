@@ -1,11 +1,9 @@
 package net.augustus.cosmetics.molang.functions;
 
-
 import net.augustus.cosmetics.molang.ast.MolangValue;
 public class ExpFunction extends MolangFunction {
-
    public ExpFunction(MolangValue[] molangValues, String str) throws Exception {
-       super(molangValues, str);
+      super(molangValues, str);
    }
 
    @Override

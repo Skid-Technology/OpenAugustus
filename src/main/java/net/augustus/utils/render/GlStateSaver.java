@@ -282,8 +282,4 @@ public class GlStateSaver {
          GL11.glDisable(2848);
       }
    }
-
-
-
-
 }

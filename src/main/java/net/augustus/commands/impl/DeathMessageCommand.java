@@ -1,12 +1,9 @@
 package net.augustus.commands.impl;
 
-
-
 import net.augustus.ClientManagers;
 import net.augustus.commands.Command;
 import net.augustus.settings.TextInputSetting;
 public class DeathMessageCommand extends Command {
-
    public void helpMessage() {
       this.sendChat("§c" + this.getCommand() + "§7 (set the death message)");
    }
@@ -33,5 +30,4 @@ public class DeathMessageCommand extends Command {
          }
       }
    }
-
 }

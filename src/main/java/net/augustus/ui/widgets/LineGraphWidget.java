@@ -13,7 +13,7 @@ import net.minecraft.client.gui.FontRenderer;
 import org.lwjgl.opengl.GL11;
 
 public class LineGraphWidget {
-   private List samples;
+   private List<Float> samples;
    private int y;
    private final int height;
    private int maxSamples;
@@ -26,7 +26,7 @@ public class LineGraphWidget {
    }
 
    public LineGraphWidget(int n, int n2) {
-      this.samples = new LinkedList();
+      this.samples = new LinkedList<>();
       this.maxSamples = 60;
       this.width = n;
       this.height = n2;
@@ -55,8 +55,8 @@ public class LineGraphWidget {
 
    public void drawGraph(int n, int n2, float f) {
       if (!this.samples.isEmpty()) {
-         float f2 = (Float)Collections.min(this.samples);
-         float f3 = (Float)Collections.max(this.samples);
+         float f2 = Collections.min(this.samples);
+         float f3 = Collections.max(this.samples);
          if (f2 == f3) {
             f2--;
             f3++;
@@ -78,7 +78,7 @@ public class LineGraphWidget {
             (double)((float)this.height - f5) + 0.25,
             Color.DARK_GRAY.getRGB()
          );
-         float f6 = (Float)this.samples.get(this.samples.size() - 1);
+         float f6 = this.samples.get(this.samples.size() - 1);
          this.glStateSaver.setTexture2D(false);
          this.glStateSaver.setLineSmooth(true);
          GL11.glHint(3154, 4354);
@@ -89,7 +89,7 @@ public class LineGraphWidget {
          GL11.glBegin(3);
 
          for (int i = 0; i < this.samples.size(); i++) {
-            float f8 = ((Float)this.samples.get(i) - f2) / (f3 - f2);
+            float f8 = (this.samples.get(i) - f2) / (f3 - f2);
             GL11.glVertex2f((float)i / (float)(this.samples.size() - 1) * (float)this.width, (float)this.height - f8 * (float)this.height);
          }
 

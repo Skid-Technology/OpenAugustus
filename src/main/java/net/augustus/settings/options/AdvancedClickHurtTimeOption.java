@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public class AdvancedClickHurtTimeOption implements SelectableOption {
    private final String name;

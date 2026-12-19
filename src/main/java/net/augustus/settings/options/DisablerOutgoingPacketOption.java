@@ -60,7 +60,7 @@ public enum DisablerOutgoingPacketOption implements SelectableOption {
    CAnimateHandPacket("CAnimateHandPacket", C0APacketSwingHand.class),
    CPacketPlayerTryUseItemOnBlock("CPacketPlayerTryUseItemOnBlock", net.minecraft.network.play.client.CPacketPlayerTryUseItemOnBlock.class);
 
-private String name;
+   private String name;
    private boolean selected;
    private Class packetClass;
    private DoubleValue intervalSetting;
@@ -69,7 +69,7 @@ private String name;
    private StringValue cancelConditionSetting;
    private RangeSetting tickRangeSetting;
    private int packetCount = 0;
-private DisablerOutgoingPacketOption(String str, Class clazz) {
+   private DisablerOutgoingPacketOption(String str, Class clazz) {
       this.name = str;
       this.packetClass = clazz;
    }

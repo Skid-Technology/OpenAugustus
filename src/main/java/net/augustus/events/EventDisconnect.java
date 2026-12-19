@@ -10,5 +10,4 @@ public class EventDisconnect extends AbstractEvent<DisconnectListener> {
    public void call(DisconnectListener listener) {
       listener.onDisconnect();
    }
-
 }

@@ -9,7 +9,6 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockAir;
 
 public class SafeWalkVelocityMode extends VelocityMode implements SafeWalkListener {
-
    public SafeWalkVelocityMode(Velocity velocity, SettingGroup doubleValue) {
       super(velocity, doubleValue, "SafeWalk");
    }
@@ -39,5 +38,4 @@ public class SafeWalkVelocityMode extends VelocityMode implements SafeWalkListen
          }
       }
    }
-
 }

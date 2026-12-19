@@ -1,7 +1,5 @@
 package net.augustus.commands.impl;
 
-
-
 import net.augustus.commands.Command;
 import net.augustus.utils.input.ClickPatternRecorder;
 public class ClickerCommand extends Command {
@@ -51,5 +49,4 @@ public class ClickerCommand extends Command {
    public ClickerCommand() {
       super("clicker");
    }
-
 }

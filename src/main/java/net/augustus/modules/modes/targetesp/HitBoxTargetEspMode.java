@@ -16,7 +16,7 @@ public class HitBoxTargetEspMode extends AbstractColoredTargetEspMode {
    private final DoubleValue hitBoxLineWidth;
 
    public HitBoxTargetEspMode(TargetESP targetESP, SettingGroup doubleValue) {
-       super(targetESP, doubleValue, "HitBox");
+      super(targetESP, doubleValue, "HitBox");
       this.hitBoxLineWidth = new DoubleValue(this.parentModule, "HitBoxLineWidth", 0.0, 0.0, 12.0, 0, this.modeSetting).named("LineWidth").visibleWhen(() -> this.isSelected());
    }
 
@@ -54,5 +54,4 @@ public class HitBoxTargetEspMode extends AbstractColoredTargetEspMode {
          RenderUtil.drawWireframeBox(f - f2, f3 - f4, f5 - f2, f + f2, f3 + f6, f5 + f2);
       }
    }
-
 }

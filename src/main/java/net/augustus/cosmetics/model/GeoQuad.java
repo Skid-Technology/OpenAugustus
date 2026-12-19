@@ -7,7 +7,7 @@ public class GeoQuad {
    public final GeoVector3f transformedNormal = new GeoVector3f(0.0F, 0.0F, 0.0F);
 
    public GeoQuad(GeoVertex[] geoVertexs, double[] doubles, double[] doubles2, float f, float f2, Boolean bool, GeoDirection geoDirection) {
-       this(geoVertexs, (float)doubles[0], (float)doubles[1], (float)doubles2[0], (float)doubles2[1], f, f2, bool, geoDirection);
+      this(geoVertexs, (float)doubles[0], (float)doubles[1], (float)doubles2[0], (float)doubles2[1], f, f2, bool, geoDirection);
    }
 
    public GeoQuad(GeoVertex[] geoVertexs, float f, float f2, float f3, float f4, float f5, float f6, Boolean bool, GeoDirection geoDirection) {

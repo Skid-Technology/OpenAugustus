@@ -24,7 +24,7 @@ import net.minecraft.util.MovingObjectPosition;
 
 public class MidClick extends Module implements ClickListener, TickListener {
    public HashSet friends = new HashSet();
-   private final HashSet partyFriends = new HashSet();
+   private final HashSet<String> partyFriends = new HashSet<>();
    private final DoubleValue midClickDistance;
    private final BooleanValue ignoreWalls;
    public final BooleanValue autoUnfriend;
@@ -34,7 +34,7 @@ public class MidClick extends Module implements ClickListener, TickListener {
    public final BooleanValue simple;
    private final ActionSetting deleteAllFriends;
    private final StringSetSetting savedFriendsSetting;
-   public final Set savedFriendsCache = new HashSet();
+   public final Set<String> savedFriendsCache = new HashSet<>();
    public boolean autoUnfriendTriggered = false;
    public boolean friendsLoaded = false;
 
@@ -117,7 +117,7 @@ public class MidClick extends Module implements ClickListener, TickListener {
             }
          }
       } else {
-         for (String name : (Iterable<String>)this.partyFriends) {
+         for (String name : this.partyFriends) {
             this.friends.remove(name);
          }
          this.partyFriends.clear();
@@ -187,7 +187,7 @@ public class MidClick extends Module implements ClickListener, TickListener {
    }
 
    private void reloadFriendsFromSetting() {
-      for (String name : (Iterable<String>)this.savedFriendsCache) {
+      for (String name : this.savedFriendsCache) {
          this.friends.remove(name);
       }
       this.friendsLoaded = false;

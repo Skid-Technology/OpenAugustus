@@ -17,8 +17,7 @@ public class SettingGroupListProperty extends AbstractConfigProperty {
    private final FeatureBase featureBase2;
 
    private void deserializeNestedSettings(SettingGroup doubleValue, ConfigSerializerProvider configSerializerProvider, JsonObject json, boolean flag, UnaryFunction unaryFunction) {
-
-      for (Setting setting : (Iterable<Setting>)(doubleValue.getChildren())) {
+      for (Setting setting : doubleValue.getChildren()) {
          setting.deserialize(configSerializerProvider, json, flag, unaryFunction);
          if (setting instanceof SettingGroup && json.has(setting.getName())) {
             JsonObject asJsonObject = json.getAsJsonObject(setting.getName());
@@ -30,7 +29,6 @@ public class SettingGroupListProperty extends AbstractConfigProperty {
    }
 
    private int extractUniqueId(String str) {
-
       try {
          String str2 = str.replace("Groupygroupy", "");
          int n = str2.lastIndexOf(95);
@@ -47,13 +45,10 @@ public class SettingGroupListProperty extends AbstractConfigProperty {
    public JsonObject serialize(ConfigSerializerProvider configSerializerProvider, JsonObject json, UnaryFunction unaryFunction) {
       super.serialize(configSerializerProvider, json, unaryFunction);
       JsonObject json2 = new JsonObject();
-      List value2 = (List)this.getValue();
+      List<Setting> value2 = (List)this.getValue();
 
       for (int i = 0; i < value2.size(); i++) {
-         Setting setting = (Setting)value2.get(i);
-         if (setting.getParentModule() instanceof Spammer) {
-            boolean flag = false;
-         }
+         Setting setting = value2.get(i);
 
          JsonObject json3 = new JsonObject();
          int n = this.extractUniqueId(setting.getName());
@@ -67,8 +62,7 @@ public class SettingGroupListProperty extends AbstractConfigProperty {
    }
 
    private void serializeNestedSettings(SettingGroup doubleValue, ConfigSerializerProvider configSerializerProvider, JsonObject json, UnaryFunction unaryFunction) {
-
-      for (Setting setting : (Iterable<Setting>)(doubleValue.getChildren())) {
+      for (Setting setting : doubleValue.getChildren()) {
          if (setting != null) {
             JsonObject json2 = new JsonObject();
 
@@ -88,8 +82,8 @@ public class SettingGroupListProperty extends AbstractConfigProperty {
    }
 
    public SettingGroupListProperty(FeatureBase featureBase3, String str, List list, IndexedSettingFactory indexedSettingFactory) {
-       super(featureBase3, str, list, (new ArrayList()));
-       ArrayList list2 = new ArrayList();
+      super(featureBase3, str, list, (new ArrayList()));
+      ArrayList list2 = new ArrayList();
       this.settingFactory = indexedSettingFactory;
       this.featureBase2 = featureBase3;
    }
@@ -154,5 +148,4 @@ public class SettingGroupListProperty extends AbstractConfigProperty {
          }
       }
    }
-
 }

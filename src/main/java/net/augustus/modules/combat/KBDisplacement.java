@@ -65,7 +65,7 @@ public class KBDisplacement extends Module implements ClickListener, AttackEntit
    private final int hudBoxBorderColor;
 
    public KBDisplacement() {
-       super("KBDisplacement", "KnockbackVerschiebung", new Color(255, 140, 0), Categorys.COMBAT);
+      super("KBDisplacement", "KnockbackVerschiebung", new Color(255, 140, 0), Categorys.COMBAT);
       BiFunction[] biFunctions = new BiFunction[]{ConstantKBDisplacementMode.factory(), DynamicKBDisplacementMode.factory()};
       this.mode = new ModeSetting(this, "Mode", "Constant", biFunctions);
       this.directionForceKeys = new DynamicSettingList(this, "DirectionForceKeys", n -> {
@@ -80,21 +80,11 @@ public class KBDisplacement extends Module implements ClickListener, AttackEntit
       this.maxHurtTime = new DoubleValue(this, "MaxHurtTime", 0.0, 0.0, 4.0, 0);
       this.hud = new SettingGroup(this, "HUD", true);
       this.showCompass = new BooleanValue(this, "ShowCompass", true, this.hud);
-      DoubleValue posXSetting = new DoubleValue(this, "PosX", 50.0, 0.0, 100.0, 2, this.hud);
-      BooleanValue showCompass2 = this.showCompass;
-      BooleanValue booleanValue = showCompass2;
-      this.posX = posXSetting.visibleWhen(() -> booleanValue.getValue());
-      DoubleValue posYSetting = new DoubleValue(this, "PosY", 50.0, 0.0, 100.0, 2, this.hud);
-      showCompass2 = this.showCompass;
-      BooleanValue booleanValue2 = showCompass2;
-      this.posY = posYSetting.visibleWhen(() -> booleanValue2.getValue());
+      this.posX = new DoubleValue(this, "PosX", 50.0, 0.0, 100.0, 2, this.hud).visibleWhen(this.showCompass::getValue);
+      this.posY = new DoubleValue(this, "PosY", 50.0, 0.0, 100.0, 2, this.hud).visibleWhen(this.showCompass::getValue);
       Color color2 = new Color(125, 211, 252, 220);
       SettingGroup hud2 = this.hud;
-      String str = "HudSelectedColor";
-      ColorSetting colorSetting = new ColorSetting(this, str, color2, hud2);
-      showCompass2 = this.showCompass;
-      BooleanValue booleanValue3 = showCompass2;
-      this.hudSelectedColor = (ColorSetting)colorSetting.withVisibility(() -> booleanValue3.getValue());
+      this.hudSelectedColor = (ColorSetting)new ColorSetting(this, "HudSelectedColor", color2, hud2).withVisibility(this.showCompass::getValue);
       this.debug = new BooleanValue(this, "Debug", false);
       this.displacementTargetBinding = null;
       this.displacing = false;
@@ -283,17 +273,15 @@ public class KBDisplacement extends Module implements ClickListener, AttackEntit
    private EntityLivingBase findTargetEntity() {
       if (this.onlyAtKillAuraTarget.getValue()) {
          return CombatTargetUtil.getActiveTarget();
-      } else {
-         if (!this.timeHelper.reached(250L)) {
-            return null;
-         } else {
-            Rotation currentRotation = ClientManagers.rotationController.getCurrentRotation();
-            double d = 0.0;
-            double d2 = 4.0;
-            MovingObjectPosition hit = RayTraceUtil.rayTraceEntity(1.0F, currentRotation, d2, d);
-            return hit != null && hit.entityHit instanceof EntityLivingBase ? CombatTargetUtil.getActiveTargetOrDefault((EntityLivingBase)hit.entityHit) : null;
-         }
       }
+
+      if (!this.timeHelper.reached(250L)) {
+         return null;
+      }
+
+      Rotation currentRotation = ClientManagers.rotationController.getCurrentRotation();
+      MovingObjectPosition hit = RayTraceUtil.rayTraceEntity(1.0F, currentRotation, 4.0, 0.0);
+      return hit != null && hit.entityHit instanceof EntityLivingBase ? CombatTargetUtil.getActiveTargetOrDefault((EntityLivingBase)hit.entityHit) : null;
    }
 
    private double getEffectiveAttackRange() {
@@ -301,5 +289,4 @@ public class KBDisplacement extends Module implements ClickListener, AttackEntit
          ? ClientManagers.moduleManager.killAura.currentRange
          : (ClientManagers.moduleManager.range.isCombatRangeActive() ? ClientManagers.moduleManager.range.getCurrentRange() : (mc.playerController.isInCreativeMode() ? 4.5 : 3.0));
    }
-
 }

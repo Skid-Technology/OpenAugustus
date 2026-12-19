@@ -1,14 +1,13 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum MoveHelperModeOption implements SelectableOption {
    COMBO_BREAKER("ComboBreaker"),
    HIT_SELECTION("HitSelection");
 
-private final String name;
+   private final String name;
    private boolean selected;
-private MoveHelperModeOption(String str) {
+   private MoveHelperModeOption(String str) {
       this.name = str;
    }
 

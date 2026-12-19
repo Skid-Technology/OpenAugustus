@@ -7,7 +7,6 @@ import java.util.List;
 import net.augustus.modules.movement.Speed;
 
 public interface JsonListPropertyCodec extends JsonPropertyCodec {
-
    @Override
    default void write(String str, Object obj, JsonObject json) {
       this.writeList(str, (List)obj, json);
@@ -39,9 +38,9 @@ public interface JsonListPropertyCodec extends JsonPropertyCodec {
          List list2 = elem.getAsJsonArray().asList();
          list2.forEach(obj -> this.collectElement(list, (JsonElement)obj));
          return list;
-      } else {
-         return list;
       }
+
+      return list;
    }
 
    default void appendElement(JsonArray array, Object obj) {

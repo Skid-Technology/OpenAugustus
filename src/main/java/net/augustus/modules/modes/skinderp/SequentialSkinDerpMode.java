@@ -13,7 +13,7 @@ public class SequentialSkinDerpMode extends SkinDerpMode implements TickListener
    private final TimeHelper timeHelper = new TimeHelper();
    private int currentPartIndex = 0;
    private boolean enablingPhase = false;
-   private List enabledParts = new ArrayList();
+   private List<EnumPlayerModelParts> enabledParts = new ArrayList<>();
 
    public SequentialSkinDerpMode(SkinDerp skinDerp, SettingGroup doubleValue) {
       super(skinDerp, doubleValue, "Sequential");
@@ -45,7 +45,7 @@ public class SequentialSkinDerpMode extends SkinDerpMode implements TickListener
             this.timeHelper.reset();
             this.refreshEnabledParts();
             if (!this.enabledParts.isEmpty()) {
-               this.setModelPartEnabled((EnumPlayerModelParts)this.enabledParts.get(this.currentPartIndex), this.enablingPhase);
+               this.setModelPartEnabled(this.enabledParts.get(this.currentPartIndex), this.enablingPhase);
                this.currentPartIndex++;
                if (this.currentPartIndex >= this.enabledParts.size()) {
                   this.currentPartIndex = 0;
@@ -72,5 +72,4 @@ public class SequentialSkinDerpMode extends SkinDerpMode implements TickListener
    public static BiFunction factory() {
       return (obj, obj2) -> new SequentialSkinDerpMode((SkinDerp)obj, (SettingGroup)obj2);
    }
-
 }

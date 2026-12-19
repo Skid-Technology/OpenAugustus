@@ -38,7 +38,7 @@ public class AutoRegister extends Module implements PacketListener, TickListener
    private final HashMap filePasswords;
 
    public AutoRegister() {
-       super("AutoRegister", "AutoRegistrieren", new Color(189, 32, 110), Categorys.MISC);
+      super("AutoRegister", "AutoRegistrieren", new Color(189, 32, 110), Categorys.MISC);
       this.passwordMode = (StringValue)(new StringValue(this, "PasswordMode", "Generated", new String[]{"Generated", "Private", "Private2", "Custom"}))
          .markVisualOnly();
       this.delay = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "Delay", 700.0, 1400.0, 0.0, 4000.0, 0)).withoutNotInARow().markAllVisualOnly();
@@ -96,16 +96,16 @@ public class AutoRegister extends Module implements PacketListener, TickListener
    private String extractMessageText(Packet packet) {
       if (packet instanceof S02PacketChat) {
          return ((S02PacketChat)packet).getChatComponent().getUnformattedText();
-      } else {
-         if (packet instanceof S45PacketTitle) {
-            S45PacketTitle packet3 = (S45PacketTitle)packet;
-            if (packet3.getMessage() != null) {
-               return packet3.getMessage().getUnformattedText();
-            }
-         }
-
-         return null;
       }
+
+      if (packet instanceof S45PacketTitle) {
+         S45PacketTitle packet3 = (S45PacketTitle)packet;
+         if (packet3.getMessage() != null) {
+            return packet3.getMessage().getUnformattedText();
+         }
+      }
+
+      return null;
    }
 
    private void scheduleAuthCommand(boolean flag) {
@@ -131,36 +131,36 @@ public class AutoRegister extends Module implements PacketListener, TickListener
       String username = mc.getSession().getUsername();
       if (flag && this.filePasswords.containsKey(username)) {
          return (String)this.filePasswords.get(username);
-      } else {
-         if (str.equalsIgnoreCase("Custom")) {
-            return this.customPassword.getValue();
-         } else {
-            byte[] bytes = username.getBytes(StandardCharsets.UTF_8);
-            if (str.equalsIgnoreCase("private2")) {
-               for (int i = 0; i < bytes.length; i++) {
-                  bytes[i] = (byte)(bytes[i] ^ 5);
-               }
-            }
+      }
 
-            if (str.equalsIgnoreCase("generated")) {
-               byte[] digest = sha256(bytes);
-               return Base64.getEncoder().encodeToString(digest).substring(0, 12);
-            } else {
-               byte[] digest = sha256(bytes);
-               int hash = Augustus.getInstance().getUsername().hashCode();
+      if (str.equalsIgnoreCase("Custom")) {
+         return this.customPassword.getValue();
+      }
 
-               for (int j = 0; j < digest.length; j++) {
-                  digest[j] = (byte)(digest[j] ^ (byte)(j ^ 267 ^ bytes[j % bytes.length]) ^ (byte)(hash >> j % 5 & 0xFF));
-               }
-
-               Random rand = str.equalsIgnoreCase("Private")
-                  ? new Random((long)hash)
-                  : new Random((long)(hash ^ username.hashCode()));
-
-               return Base64.getEncoder().encodeToString(digest).substring(0, rand.nextInt(3) + 10);
-            }
+      byte[] bytes = username.getBytes(StandardCharsets.UTF_8);
+      if (str.equalsIgnoreCase("private2")) {
+         for (int i = 0; i < bytes.length; i++) {
+            bytes[i] = (byte)(bytes[i] ^ 5);
          }
       }
+
+      if (str.equalsIgnoreCase("generated")) {
+         byte[] digest = sha256(bytes);
+         return Base64.getEncoder().encodeToString(digest).substring(0, 12);
+      }
+
+      byte[] digest = sha256(bytes);
+      int hash = Augustus.getInstance().getUsername().hashCode();
+
+      for (int j = 0; j < digest.length; j++) {
+         digest[j] = (byte)(digest[j] ^ (byte)(j ^ 267 ^ bytes[j % bytes.length]) ^ (byte)(hash >> j % 5 & 0xFF));
+      }
+
+      Random rand = str.equalsIgnoreCase("Private")
+         ? new Random((long)hash)
+         : new Random((long)(hash ^ username.hashCode()));
+
+      return Base64.getEncoder().encodeToString(digest).substring(0, rand.nextInt(3) + 10);
    }
 
    private static byte[] sha256(byte[] data) {
@@ -205,5 +205,4 @@ public class AutoRegister extends Module implements PacketListener, TickListener
    private boolean isCustomPasswordMode() {
       return this.passwordMode.getSelectedValue().equals("Custom");
    }
-
 }

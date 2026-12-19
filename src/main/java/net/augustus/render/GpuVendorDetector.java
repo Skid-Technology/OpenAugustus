@@ -22,16 +22,18 @@ public class GpuVendorDetector {
       String str = GL11.glGetString(7936);
       if (str == null) {
          return GpuVendor.UNKNOWN;
-      } else {
-         String str2 = str.toLowerCase();
-         if (str2.contains("nvidia")) {
-            return GpuVendor.NVIDIA;
-         } else if (str2.contains("amd") || str2.contains("ati") || str2.contains("rx ")) {
-            return GpuVendor.AMD;
-         } else {
-            return str2.contains("intel") ? GpuVendor.INTEL : GpuVendor.UNKNOWN;
-         }
       }
+
+      String str2 = str.toLowerCase();
+      if (str2.contains("nvidia")) {
+         return GpuVendor.NVIDIA;
+      }
+
+      if (str2.contains("amd") || str2.contains("ati") || str2.contains("rx ")) {
+         return GpuVendor.AMD;
+      }
+
+      return str2.contains("intel") ? GpuVendor.INTEL : GpuVendor.UNKNOWN;
    }
 
    public static boolean isAmd() {

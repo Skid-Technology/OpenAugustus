@@ -50,7 +50,7 @@ public class DistributionClickPatternMode extends AbstractClickPatternMode {
    private int lastClickTick;
 
    public DistributionClickPatternMode(Module module, SettingGroup doubleValue) {
-       super(module, doubleValue, "Distribution");
+      super(module, doubleValue, "Distribution");
       this.graphPointBuilder = new GraphPointBuilder();
       this.nextClickTimeMs = 0L;
       this.releaseTimeMs = 0L;
@@ -73,10 +73,8 @@ public class DistributionClickPatternMode extends AbstractClickPatternMode {
       this.buffersize = new DoubleValue(module, "Buffersize", 50.0, 4.0, 1000.0, 0, analysisGroup);
       this.averageFlawedKurtosis = new TextLabelSetting(module, analysisGroup, "Average flawed Kurtosis: -");
       this.minFlawedKurtosis = new TextLabelSetting(module, analysisGroup, "Min flawed Kurtosis: -");
-      String str = "Frap moment";
-      this.averageFlawedKurtosis.setDescription(str);
-      String str2 = "Frap moment";
-      this.minFlawedKurtosis.setDescription(str2);
+      this.averageFlawedKurtosis.setDescription("Frap moment");
+      this.minFlawedKurtosis.setDescription("Frap moment");
       this.averageKurtosis = new TextLabelSetting(module, analysisGroup, "Average Kurtosis: -");
       this.minKurtosis = new TextLabelSetting(module, analysisGroup, "Min Kurtosis: -");
       this.worstCps = new TextLabelSetting(module, analysisGroup, "Worst CPS: -");
@@ -104,7 +102,7 @@ public class DistributionClickPatternMode extends AbstractClickPatternMode {
    private void shiftGraphPoints(GraphSetting graphSetting, int n) {
       if (n > 0) {
          for (int i = 0; i < graphSetting.getPoints().size(); i++) {
-            GraphPoint graphPoint = (GraphPoint)graphSetting.getPoints().get(i);
+            GraphPoint graphPoint = graphSetting.getPoints().get(i);
             if (graphSetting.getPoints().size() > i + n) {
                graphPoint.setY(((GraphPoint)graphSetting.getPoints().get(i + n)).getY());
             } else {
@@ -113,7 +111,7 @@ public class DistributionClickPatternMode extends AbstractClickPatternMode {
          }
       } else {
          for (int j = graphSetting.getPoints().size() - 1; j >= 0; j--) {
-            GraphPoint graphPoint2 = (GraphPoint)graphSetting.getPoints().get(j);
+            GraphPoint graphPoint2 = graphSetting.getPoints().get(j);
             if (j > 0) {
                graphPoint2.setY(((GraphPoint)graphSetting.getPoints().get(j + n)).getY());
             } else {
@@ -167,36 +165,30 @@ public class DistributionClickPatternMode extends AbstractClickPatternMode {
    }
 
    public int sampleDelayFromGraph(GraphSetting graphSetting) {
-      List points = graphSetting.getPoints();
+      List<GraphPoint> points = graphSetting.getPoints();
       double d = 0.0;
 
       for (int i = 0; i < points.size(); i++) {
-         GraphPoint graphPoint = (GraphPoint)points.get(i);
+         GraphPoint graphPoint = points.get(i);
          d += graphPoint.getY();
       }
 
       if (!points.isEmpty() && d != 0.0) {
-         float f = 1.0F;
-         float f2 = 0.0F;
-         double d2 = (double)DefaultRandomGenerator.instance.nextFloat(f2, f) * d;
+         double d2 = (double)DefaultRandomGenerator.instance.nextFloat(0.0F, 1.0F) * d;
          int value = (int)this.resatimport.getValue();
 
          for (int j = 0; j < points.size(); j++) {
-            GraphPoint graphPoint2 = (GraphPoint)points.get(j);
+            GraphPoint graphPoint2 = points.get(j);
             d2 -= graphPoint2.getY();
             if (d2 <= 0.0) {
-               float f3 = 1.0F;
-               float f4 = 0.0F;
-               return (int)((double)(DefaultRandomGenerator.instance.nextFloat(f4, f3) * 200.0F / (float)value) + graphPoint2.getX());
+               return (int)((double)(DefaultRandomGenerator.instance.nextFloat(0.0F, 1.0F) * 200.0F / (float)value) + graphPoint2.getX());
             }
          }
 
-         float f5 = 1.0F;
-         float f6 = 0.0F;
-         return (int)((double)(DefaultRandomGenerator.instance.nextFloat(f6, f5) * (float)value) + ((GraphPoint)points.get(points.size() - 1)).getX());
-      } else {
-         return 50;
+         return (int)((double)(DefaultRandomGenerator.instance.nextFloat(0.0F, 1.0F) * (float)value) + points.get(points.size() - 1).getX());
       }
+
+      return 50;
    }
 
    @Override
@@ -204,26 +196,18 @@ public class DistributionClickPatternMode extends AbstractClickPatternMode {
    }
 
    public void resetAnalysisLabelsAndScale() {
-      String str = "Average CPS: -";
-      this.averageCps.setText(str);
-      String str2 = "Average DCPS: -";
-      this.averageDcps.setText(str2);
-      String str3 = "Average Kurtosis: -";
-      this.averageKurtosis.setText(str3);
-      String str4 = "Min Kurtosis: -";
-      this.minKurtosis.setText(str4);
-      String str5 = "Flawed average Kurtosis: -";
-      this.averageFlawedKurtosis.setText(str5);
-      String str6 = "Flawed min Kurtosis: -";
-      this.minFlawedKurtosis.setText(str6);
-      String str7 = "Worstcase CPS: -";
-      this.worstCps.setText(str7);
-      String str8 = "Probabilities: -";
-      this.probabilities.setText(str8);
+      this.averageCps.setText("Average CPS: -");
+      this.averageDcps.setText("Average DCPS: -");
+      this.averageKurtosis.setText("Average Kurtosis: -");
+      this.minKurtosis.setText("Min Kurtosis: -");
+      this.averageFlawedKurtosis.setText("Flawed average Kurtosis: -");
+      this.minFlawedKurtosis.setText("Flawed min Kurtosis: -");
+      this.worstCps.setText("Worstcase CPS: -");
+      this.probabilities.setText("Probabilities: -");
       int n = Math.max(10, Math.max(findMaxGraphY(this.pressedDistributionGraph), findMaxGraphY(this.unpressedDistributionGraph)) + 1);
-      double d = (double)n;
+      double d = n;
       this.pressedDistributionGraph.setMaxY(d);
-      double d2 = (double)n;
+      double d2 = n;
       this.unpressedDistributionGraph.setMaxY(d2);
    }
 
@@ -302,14 +286,14 @@ public class DistributionClickPatternMode extends AbstractClickPatternMode {
       int n9 = 1;
 
       for (int k = 0; k < this.pressedDistributionGraph.getPoints().size(); k++) {
-         GraphPoint graphPoint = (GraphPoint)this.pressedDistributionGraph.getPoints().get(k);
+         GraphPoint graphPoint = this.pressedDistributionGraph.getPoints().get(k);
          if (graphPoint.getY() != 0.0) {
             n8 = Math.max((int)graphPoint.getX(), n8);
          }
       }
 
       for (int m = 0; m < this.unpressedDistributionGraph.getPoints().size(); m++) {
-         GraphPoint graphPoint2 = (GraphPoint)this.unpressedDistributionGraph.getPoints().get(m);
+         GraphPoint graphPoint2 = this.unpressedDistributionGraph.getPoints().get(m);
          if (graphPoint2.getY() != 0.0) {
             n9 = Math.max((int)graphPoint2.getX(), n9);
          }
@@ -357,7 +341,7 @@ public class DistributionClickPatternMode extends AbstractClickPatternMode {
 
    private void populateHistogramPoints(List list, List list2, int n) {
       list.clear();
-      ArrayList list3 = new ArrayList();
+      ArrayList<ClickDelayHistogramBin> list3 = new ArrayList<>();
       HashMap map = new HashMap();
       int n2 = 200 / n;
 
@@ -382,7 +366,7 @@ public class DistributionClickPatternMode extends AbstractClickPatternMode {
       }
 
       for (int m = 0; m < list3.size(); m++) {
-         ClickDelayHistogramBin clickDelayHistogramBin3 = (ClickDelayHistogramBin)list3.get(m);
+         ClickDelayHistogramBin clickDelayHistogramBin3 = list3.get(m);
          list.add(this.graphPointBuilder.buildAt((double)(ClickDelayHistogramBin.accessMinDelay(clickDelayHistogramBin3) + ClickDelayHistogramBin.accessMaxDelay(clickDelayHistogramBin3)) / 2.0, (double)ClickDelayHistogramBin.accessSampleCount(clickDelayHistogramBin3) * 100.0 / (double)n3));
       }
    }
@@ -415,5 +399,4 @@ public class DistributionClickPatternMode extends AbstractClickPatternMode {
    private void shiftGraphLeft(GraphSetting graphSetting) {
       this.shiftGraphPoints(graphSetting, (byte)1);
    }
-
 }

@@ -67,7 +67,7 @@ public class Velocity extends Module implements MoveInputListener, PacketListene
    public boolean movingBackward;
 
    public Velocity() {
-       super("Velocity", "Rückstoß", new Color(83, 102, 109, 255), Categorys.COMBAT);
+      super("Velocity", "Rückstoß", new Color(83, 102, 109, 255), Categorys.COMBAT);
       BiFunction[] biFunctions = new BiFunction[]{
          BasicVelocityMode.factory(),
          LegitVelocityMode.factory(),
@@ -233,6 +233,4 @@ public class Velocity extends Module implements MoveInputListener, PacketListene
    private static boolean isPacketCountVisible(VelocityCancelPacketOption option) {
       return !VelocityCancelPacketOption.getCancelTypeSetting(option).getSelectedValue().equals("None");
    }
-
-
 }

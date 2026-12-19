@@ -50,7 +50,4 @@ public class BlockPlacementData {
    public void setBlockPos(BlockPos pos) {
       this.blockPos = pos;
    }
-
-
-
 }

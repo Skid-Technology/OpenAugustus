@@ -6,7 +6,6 @@ import net.augustus.settings.SettingGroup;
 import net.minecraft.entity.player.EnumPlayerModelParts;
 
 public abstract class SkinDerpMode extends AbstractSubMode {
-
    public SkinDerpMode(SkinDerp skinDerp, SettingGroup doubleValue, String str) {
       super(skinDerp, doubleValue, str);
    }
@@ -51,7 +50,6 @@ public abstract class SkinDerpMode extends AbstractSubMode {
    }
 
    public void enableAllParts() {
-
       for (EnumPlayerModelParts enumPlayerModelParts : this.getModelParts()) {
          this.setModelPartEnabled(enumPlayerModelParts, true);
       }
@@ -60,5 +58,4 @@ public abstract class SkinDerpMode extends AbstractSubMode {
    public double getDelayMs() {
       return ((SkinDerp)this.parentModule).getDelay().getValue();
    }
-
 }

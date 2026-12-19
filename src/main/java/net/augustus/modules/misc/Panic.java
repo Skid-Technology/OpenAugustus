@@ -13,7 +13,7 @@ public class Panic extends Module implements TickListener {
    public boolean pendingDisable;
 
    public Panic() {
-       super("Panic", "Panik", new Color(145, 34, 224), Categorys.MISC);
+      super("Panic", "Panik", new Color(145, 34, 224), Categorys.MISC);
       this.categoriesToDisable = (MultiOptionSetting)(new MultiOptionSetting(this, "CategoriesToDisable", PanicCategoryOption.values())).markVisualOnly();
       this.pendingDisable = false;
    }
@@ -47,5 +47,4 @@ public class Panic extends Module implements TickListener {
       this.setToggled(false);
       this.pendingDisable = false;
    }
-
 }

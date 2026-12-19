@@ -43,26 +43,10 @@ public class StealerMouseSimulationMode extends AbstractStealerMouseMode {
       this.resyncEnabled = true;
       this.resyncCount = 0;
       this.stepCount = 0;
-      IntervalNoiseSetting intervalNoiseSetting2 = new IntervalNoiseSetting(stealer, "UNoise3Aimspeed", doubleValue, true).named("Aim speed");
-      double d = 20.0;
-      double d2 = 15.0;
-      double d3 = 100.0;
-      this.uNoise3Aimspeed = intervalNoiseSetting2.withInterval(1.0, d3, d2, d, (byte)1);
-      IntervalNoiseSetting intervalNoiseSetting4 = new IntervalNoiseSetting(stealer, "UNoise3DecelerationFactorPre", doubleValue, false).named("Decelerationfactor Pre");
-      double d5 = 1.0;
-      double d6 = 1.0;
-      double d7 = 2.0;
-      this.uNoise3DecelerationFactorPre = intervalNoiseSetting4.withInterval(0.5, d7, d6, d5, (byte)2);
-      IntervalNoiseSetting intervalNoiseSetting6 = new IntervalNoiseSetting(stealer, "UNoise3DecelerationFactorPost", doubleValue, false).named("Decelerationfactor Post");
-      double d9 = 1.0;
-      double d10 = 1.0;
-      double d11 = 8.0;
-      this.uNoise3DecelerationFactorPost = intervalNoiseSetting6.withInterval(0.5, d11, d10, d9, (byte)2);
-      IntervalNoiseSetting intervalNoiseSetting8 = new IntervalNoiseSetting(stealer, "UNoise3DecelerationFactorPostHighspeed", doubleValue, false).named("Decelerationfactor Post at highspeed");
-      double d13 = 2.0;
-      double d14 = 2.0;
-      double d15 = 8.0;
-      this.uNoise3DecelerationFactorPostHighspeed = intervalNoiseSetting8.withInterval(0.5, d15, d14, d13, (byte)2);
+      this.uNoise3Aimspeed = new IntervalNoiseSetting(stealer, "UNoise3Aimspeed", doubleValue, true).named("Aim speed").withInterval(1.0, 100.0, 15.0, 20.0, (byte)1);
+      this.uNoise3DecelerationFactorPre = new IntervalNoiseSetting(stealer, "UNoise3DecelerationFactorPre", doubleValue, false).named("Decelerationfactor Pre").withInterval(0.5, 2.0, 1.0, 1.0, (byte)2);
+      this.uNoise3DecelerationFactorPost = new IntervalNoiseSetting(stealer, "UNoise3DecelerationFactorPost", doubleValue, false).named("Decelerationfactor Post").withInterval(0.5, 8.0, 1.0, 1.0, (byte)2);
+      this.uNoise3DecelerationFactorPostHighspeed = new IntervalNoiseSetting(stealer, "UNoise3DecelerationFactorPostHighspeed", doubleValue, false).named("Decelerationfactor Post at highspeed").withInterval(0.5, 8.0, 2.0, 2.0, (byte)2);
       this.uNoise3highspeed = new DoubleValue(stealer, "UNoise3highspeed", 10.0, 5.0, 20.0, 1, doubleValue).named("How many slots per second is high speed?");
       UNoise3SettingContext uNoise3SettingContext = new UNoise3SettingContext(stealer, doubleValue, () -> this.isSelected());
       this.uNoise3MouseSimulator = new UNoise3MouseSimulator(uNoise3SettingContext);
@@ -186,5 +170,4 @@ public class StealerMouseSimulationMode extends AbstractStealerMouseMode {
       this.uNoise3MouseSimulator.postHighSpeedDecelFactor = this.uNoise3DecelerationFactorPostHighspeed.sample();
       this.uNoise3MouseSimulator.highSpeedThresholdDeg = this.uNoise3highspeed.getValue() * 19.0 / 60.0;
    }
-
 }

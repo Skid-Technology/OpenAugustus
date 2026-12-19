@@ -11,7 +11,7 @@ public class Intave1473b2NoWebMode extends AbstractNoWebMode implements UpdateLi
    private final BooleanValue intave1473b2StopOnHit;
 
    public Intave1473b2NoWebMode(NoWeb noWeb, SettingGroup doubleValue) {
-       super(noWeb, doubleValue, "Intave 14.7.3-b2");
+      super(noWeb, doubleValue, "Intave 14.7.3-b2");
       BooleanValue booleanValue = new BooleanValue(this.parentModule, "Intave1473b2StopOnHit", false, this.modeSetting);
       booleanValue = (BooleanValue)booleanValue.withDisplayName("StopOnHit");
       this.intave1473b2StopOnHit = (BooleanValue)booleanValue.withVisibility(() -> this.isSelected());
@@ -45,5 +45,4 @@ public class Intave1473b2NoWebMode extends AbstractNoWebMode implements UpdateLi
          }
       }
    }
-
 }

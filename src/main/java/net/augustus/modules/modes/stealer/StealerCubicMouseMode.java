@@ -21,7 +21,7 @@ public class StealerCubicMouseMode extends AbstractStealerMouseMode {
    private final BooleanValue cubicIgnoreNeighbours;
 
    public StealerCubicMouseMode(Stealer stealer, SettingGroup doubleValue) {
-       super(stealer, doubleValue, "Cubic");
+      super(stealer, doubleValue, "Cubic");
       RandomizedRangeSettings randomizedRangeSettings = (new RandomizedRangeSettings(this.parentModule, "CubicSpeed", 4.0, 5.0, 1.0, 20.0, 0, this.modeSetting)).withoutNotInARow();
       randomizedRangeSettings = (RandomizedRangeSettings)randomizedRangeSettings.withDisplayNamePrefix("Speed");
       this.cubicSpeed = (RandomizedRangeSettings)randomizedRangeSettings.withVisibility(() -> this.isSelected());
@@ -45,24 +45,24 @@ public class StealerCubicMouseMode extends AbstractStealerMouseMode {
       double d2 = (double)slotCenterY - this.cursorY;
       if (d == 0.0 && d2 == 0.0) {
          return new Vec2d(this.cursorX, this.cursorY);
-      } else {
-         Vec2d lastCursorPos2 = InventoryUtil.getLastCursorPos();
-         Vec2d vec2d2 = new Vec2d((double)slotCenterX, (double)slotCenterY);
-         double d3 = MathHelper.clamp_double(1.0 / (lastCursorPos2.subtract(vec2d2).length() / 25.0), 1.0, 0.5);
-         double d4 = this.cubicSpeed.nextValue() * d3;
-         double d5 = Math.sqrt(d * d + d2 * d2);
-         if (d5 <= 5.0) {
-            this.cursorX = (double)slotCenterX;
-            this.cursorY = (double)slotCenterY;
-         } else {
-            double d6 = d / d5;
-            double d7 = d2 / d5;
-            this.cursorX = this.cursorX + (double)((int)Math.round(d6 * d4));
-            this.cursorY = this.cursorY + (double)((int)Math.round(d7 * d4));
-         }
-
-         return new Vec2d(this.cursorX, this.cursorY);
       }
+
+      Vec2d lastCursorPos2 = InventoryUtil.getLastCursorPos();
+      Vec2d vec2d2 = new Vec2d((double)slotCenterX, (double)slotCenterY);
+      double d3 = MathHelper.clamp_double(1.0 / (lastCursorPos2.subtract(vec2d2).length() / 25.0), 1.0, 0.5);
+      double d4 = this.cubicSpeed.nextValue() * d3;
+      double d5 = Math.sqrt(d * d + d2 * d2);
+      if (d5 <= 5.0) {
+         this.cursorX = (double)slotCenterX;
+         this.cursorY = (double)slotCenterY;
+      } else {
+         double d6 = d / d5;
+         double d7 = d2 / d5;
+         this.cursorX = this.cursorX + (double)((int)Math.round(d6 * d4));
+         this.cursorY = this.cursorY + (double)((int)Math.round(d7 * d4));
+      }
+
+      return new Vec2d(this.cursorX, this.cursorY);
    }
 
    @Override
@@ -83,5 +83,4 @@ public class StealerCubicMouseMode extends AbstractStealerMouseMode {
    @Override
    public void onDisable() {
    }
-
 }

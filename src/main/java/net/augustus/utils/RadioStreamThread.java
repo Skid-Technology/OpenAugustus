@@ -27,7 +27,6 @@ public class RadioStreamThread extends Thread {
 
    @Override
    public void run() {
-
       while (true) {
          if (this.playing.get()) {
             try {

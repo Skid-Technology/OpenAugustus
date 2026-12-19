@@ -9,12 +9,12 @@ public class DoubleSetSetting extends AbstractSetSetting {
    private final DoubleSetProperty setProperty;
 
    public DoubleSetSetting(Module module, String str) {
-       super(module, str);
+      super(module, str);
       this.setProperty = new DoubleSetProperty(this, "S", new HashSet());
    }
 
    public DoubleSetSetting(Module module, String str, Set set) {
-       super(module, str);
+      super(module, str);
       this.setProperty = new DoubleSetProperty(this, "S", new HashSet());
       this.setSet(set);
       this.setProperty.setDefaultValue(set);

@@ -32,7 +32,7 @@ public class AutoReconnect extends Module implements TickListener, DisconnectLis
    private boolean reconnectedFlag;
 
    public AutoReconnect() {
-       super("AutoReconnect", "AutoReconnect", Color.CYAN, Categorys.MISC);
+      super("AutoReconnect", "AutoReconnect", Color.CYAN, Categorys.MISC);
       this.mode = (StringValue)(new StringValue(this, "Mode", "LastServer", new String[]{"LastServer", "CustomServer"})).markVisualOnly();
       this.serverIP = (TextInputSetting)((TextInputSetting)new TextInputSetting(this, "ServerIP", "localhost:25565").withVisibility(() -> this.isCustomServerMode())).markVisualOnly();
       this.reconnectOnManualDisconnect = (BooleanValue)(new BooleanValue(this, "ReconnectOnManualDisconnect", false)).markVisualOnly();
@@ -138,5 +138,4 @@ public class AutoReconnect extends Module implements TickListener, DisconnectLis
    private boolean isCustomServerMode() {
       return this.mode.getSelectedValue().equals("CustomServer");
    }
-
 }

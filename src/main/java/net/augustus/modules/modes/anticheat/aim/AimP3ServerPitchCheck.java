@@ -25,8 +25,7 @@ public class AimP3ServerPitchCheck extends ModuleMode {
          if ((double)NumberFormatUtil.angleDistance(this.lastPitch, ClientManagers.rotationController.getPreviousRotation().pitch) > 0.5) {
             if (this.isMotionAboveThreshold(0.04)) {
                if (this.antiCheatPlayerData.getTargetEntity() != null) {
-                  double d2 = 0.04;
-                  if (this.isPlayerMovingFasterThan(this.antiCheatPlayerData, d2)) {
+                  if (this.isPlayerMovingFasterThan(this.antiCheatPlayerData, 0.04)) {
                      float f = NumberFormatUtil.angleDistance(this.antiCheatPlayerData.getServerPitchToTarget(), ClientManagers.rotationController.getPreviousRotation().pitch);
                      this.pitchDiffHistory.add(f);
 
@@ -62,6 +61,4 @@ public class AimP3ServerPitchCheck extends ModuleMode {
 
    public void onTick() {
    }
-
-
 }

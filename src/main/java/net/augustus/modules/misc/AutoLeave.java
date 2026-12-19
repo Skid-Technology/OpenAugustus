@@ -66,45 +66,26 @@ public class AutoLeave extends Module implements KeyListener, RenderListener, Lo
    private final TimeHelper staffLeaveCooldownTimer;
 
    public AutoLeave() {
-       super("AutoLeave", "AutomatischesVerlassen", new Color(50, 168, 82), Categorys.MISC);
+      super("AutoLeave", "AutomatischesVerlassen", new Color(50, 168, 82), Categorys.MISC);
       this.calculateWithHit = (BooleanValue)(new BooleanValue(this, "CalculateWithHit", true)).markVisualOnly();
-      DoubleValue timeSetting = new DoubleValue(this, "Time", 12000.0, 0.0, 20000.0, 0);
-      BooleanValue calculateWithHit2 = this.calculateWithHit;
-      BooleanValue booleanValue = calculateWithHit2;
-      this.time = (DoubleValue)timeSetting.visibleWhen(() -> booleanValue.getValue()).markVisualOnly();
+      this.time = (DoubleValue)new DoubleValue(this, "Time", 12000.0, 0.0, 20000.0, 0).visibleWhen(this.calculateWithHit::getValue).markVisualOnly();
       BooleanValue booleanValue2 = new BooleanValue(this, "DisplayTime", true);
-      calculateWithHit2 = this.calculateWithHit;
-      BooleanValue booleanValue3 = calculateWithHit2;
-      this.displayTime = (BooleanValue)((BooleanValue)booleanValue2.withVisibility(() -> booleanValue3.getValue())).markVisualOnly();
+      this.displayTime = (BooleanValue)((BooleanValue)booleanValue2.withVisibility(this.calculateWithHit::getValue)).markVisualOnly();
       this.xCoord = (DoubleValue)new DoubleValue(this, "X-Coord", 100.0, 0.0, 100.0, 2).visibleWhen(() -> this.isTimerXCoordVisible()).markVisualOnly();
       this.yCoord = (DoubleValue)new DoubleValue(this, "Y-Coord", 100.0, 0.0, 100.0, 2).visibleWhen(() -> this.isTimerYCoordVisible()).markVisualOnly();
       this.autoLeaveIfHeatsLow = (BooleanValue)((BooleanValue)new BooleanValue(this, "AutoLeaveIfHeatsLow", false).withDisplayName("AutoLeaveIfHeatsLow")).markVisualOnly();
-      DoubleValue heartsSetting = new DoubleValue(this, "Hearts", 2.0, 0.0, 20.0, 0);
-      calculateWithHit2 = this.autoLeaveIfHeatsLow;
-      BooleanValue booleanValue5 = calculateWithHit2;
-      this.hearts = (DoubleValue)heartsSetting.visibleWhen(() -> booleanValue5.getValue()).markVisualOnly();
+      this.hearts = (DoubleValue)new DoubleValue(this, "Hearts", 2.0, 0.0, 20.0, 0).visibleWhen(this.autoLeaveIfHeatsLow::getValue).markVisualOnly();
       this.leaveOnDeath = (BooleanValue)(new BooleanValue(this, "LeaveOnDeath", false)).markVisualOnly();
       this.leaveIfAfk = (BooleanValue)(new BooleanValue(this, "LeaveIfAfk", false)).markVisualOnly();
-      MultiOptionSetting multiOptionSetting = new MultiOptionSetting(this, "AfkConditions", AutoLeaveAfkConditionOption.values());
-      calculateWithHit2 = this.leaveIfAfk;
-      BooleanValue booleanValue6 = calculateWithHit2;
-      this.afkConditions = (MultiOptionSetting)multiOptionSetting.visibleWhen(() -> booleanValue6.getValue()).markVisualOnly();
-      DoubleValue afkTimerSSetting = new DoubleValue(this, "AfkTimer (s)", 30.0, 0.0, 120.0, 0);
-      calculateWithHit2 = this.leaveIfAfk;
-      BooleanValue booleanValue7 = calculateWithHit2;
-      this.afktimerS = (DoubleValue)afkTimerSSetting.visibleWhen(() -> booleanValue7.getValue()).markVisualOnly();
+      this.afkConditions = (MultiOptionSetting)new MultiOptionSetting(this, "AfkConditions", AutoLeaveAfkConditionOption.values()).visibleWhen(this.leaveIfAfk::getValue).markVisualOnly();
+      this.afktimerS = (DoubleValue)new DoubleValue(this, "AfkTimer (s)", 30.0, 0.0, 120.0, 0).visibleWhen(this.leaveIfAfk::getValue).markVisualOnly();
       BooleanValue booleanValue8 = new BooleanValue(this, "Reset AfkTimer on worldchange", false);
-      calculateWithHit2 = this.leaveIfAfk;
-      BooleanValue booleanValue9 = calculateWithHit2;
-      this.resetAfkTimerOnWorldchange = (BooleanValue)((BooleanValue)booleanValue8.withVisibility(() -> booleanValue9.getValue())).markVisualOnly();
+      this.resetAfkTimerOnWorldchange = (BooleanValue)((BooleanValue)booleanValue8.withVisibility(this.leaveIfAfk::getValue)).markVisualOnly();
       this.leaveIfStaffArrives = (BooleanValue)((BooleanValue)new BooleanValue(this, "LeaveIfStaffArrives", false).withVisibility(() -> isStaffDetectorEnabled())).markVisualOnly();
       this.leaveIfInLava = (BooleanValue)(new BooleanValue(this, "LeaveIfInLava", false)).markVisualOnly();
       this.leaveIfInWater = (BooleanValue)(new BooleanValue(this, "LeaveIfInWater", false)).markVisualOnly();
       this.leaveOnKey = (BooleanValue)(new BooleanValue(this, "LeaveOnKey", false)).markVisualOnly();
-      KeybindSetting keybindSetting = new KeybindSetting(this, "Key");
-      calculateWithHit2 = this.leaveOnKey;
-      BooleanValue booleanValue11 = calculateWithHit2;
-      this.key = (KeybindSetting)keybindSetting.visibleWhen(() -> booleanValue11.getValue()).markVisualOnly();
+      this.key = (KeybindSetting)new KeybindSetting(this, "Key").visibleWhen(this.leaveOnKey::getValue).markVisualOnly();
       this.mode = (StringValue)(new StringValue(this, "Mode", "Lobby", new String[]{"Lobby", "Server"})).markVisualOnly();
       this.movementAfkTimer = new TimeHelper();
       this.rotationAfkTimer = new TimeHelper();
@@ -293,6 +274,4 @@ public class AutoLeave extends Module implements KeyListener, RenderListener, Lo
    private boolean isTimerXCoordVisible() {
       return this.calculateWithHit.getValue() && this.displayTime.getValue();
    }
-
-
 }

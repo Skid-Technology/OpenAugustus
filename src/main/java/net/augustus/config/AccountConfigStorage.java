@@ -7,14 +7,12 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 public class AccountConfigStorage extends JsonConfigFile {
-
    public void deserializeAccounts(JsonArray array) {
       AccountManagerScreen.accounts.clear();
       array.forEach(elem -> loadAccountEntry((JsonElement)elem));
    }
 
    private static void loadAccountEntry(JsonElement elem) {
-
       try {
          JsonObject asJsonObject = elem.getAsJsonObject();
          AccountEntry accountEntry = new AccountEntry();
@@ -34,7 +32,7 @@ public class AccountConfigStorage extends JsonConfigFile {
    public JsonArray serializeAccounts() {
       JsonArray array = new JsonArray();
 
-      for (AccountEntry accountEntry : (Iterable<AccountEntry>)(AccountManagerScreen.accounts)) {
+      for (AccountEntry accountEntry : AccountManagerScreen.accounts) {
          try {
             array.add(accountEntry.toJson());
          } catch (Exception e) {
@@ -73,5 +71,4 @@ public class AccountConfigStorage extends JsonConfigFile {
    public String getName() {
       return "Accounts";
    }
-
 }

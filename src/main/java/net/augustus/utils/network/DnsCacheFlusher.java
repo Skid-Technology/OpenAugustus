@@ -6,15 +6,13 @@ import java.net.InetAddress;
 import java.util.Map;
 
 public class DnsCacheFlusher {
-
    private static void clearJvmAddressCache() {
       try {
          Field declaredField = InetAddress.class.getDeclaredField("addressCache");
          declaredField.setAccessible(true);
          Object obj = declaredField.get(null);
          synchronized (obj) {
-            Class clazz = obj.getClass();
-            Field declaredField2 = clazz.getDeclaredField("cache");
+            Field declaredField2 = obj.getClass().getDeclaredField("cache");
             declaredField2.setAccessible(true);
             ((Map)declaredField2.get(obj)).clear();
          }

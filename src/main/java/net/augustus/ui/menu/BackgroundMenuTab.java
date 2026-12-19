@@ -23,7 +23,7 @@ public class BackgroundMenuTab extends ClientMenuTab {
 
    public void mouseClickMove(int mouseX, int mouseY, int clickedMouseButton, long timeSinceLastClick) {
       super.mouseClickMove(mouseX, mouseY, clickedMouseButton, timeSinceLastClick);
-      double d = (double)mouseY;
+      double d = mouseY;
       this.scrollBar.handleMouseDrag(d);
    }
 
@@ -67,8 +67,7 @@ public class BackgroundMenuTab extends ClientMenuTab {
          String str = (currentShader == backgroundShader ? EnumChatFormatting.GREEN.toString() : EnumChatFormatting.RESET.toString()) + name;
          float f4 = f2 / 1.5F;
          float f5 = f3 / 1.5F + 2.0F;
-         float f6 = 1.5F;
-         ((AugustusGuiScreen)this).drawCenteredScaledString(str, f4, f5, f6);
+         ((AugustusGuiScreen)this).drawCenteredScaledString(str, f4, f5, 1.5F);
          n3++;
       }
 
@@ -102,14 +101,13 @@ public class BackgroundMenuTab extends ClientMenuTab {
          n++;
       }
 
-      double d = (double)mouseX;
-      double d3 = (double)mouseY;
+      double d = mouseX;
+      double d3 = mouseY;
       this.scrollBar.handleMouseClick(d, d3);
    }
 
    public BackgroundMenuTab() {
-       super("Background");
+      super("Background");
       this.scrollBar = new ScrollBar(21);
    }
-
 }

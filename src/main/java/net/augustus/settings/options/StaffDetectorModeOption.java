@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum StaffDetectorModeOption implements SelectableOption {
    NORMAL("Normal"),
@@ -9,9 +8,9 @@ public enum StaffDetectorModeOption implements SelectableOption {
    OTHER("Other"),
    LIST_BASED("ListBased");
 
-private final String name;
+   private final String name;
    private boolean selected;
-private StaffDetectorModeOption(String str) {
+   private StaffDetectorModeOption(String str) {
       this.name = str;
    }
 

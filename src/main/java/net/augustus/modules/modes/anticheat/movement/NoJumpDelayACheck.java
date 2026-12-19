@@ -32,9 +32,6 @@ public class NoJumpDelayACheck extends ModuleMode {
 
    @Override
    public void onClientPacket(Packet packet) {
-      if (packet instanceof C03PacketPlayer && !this.awaitingTeleportConfirm) {
-      }
-
       if (packet instanceof C03PacketPlayer.C06PacketPlayerPosLook && !((C03PacketPlayer.C06PacketPlayerPosLook)packet).isOnGround()) {
          this.awaitingTeleportConfirm = false;
       }
@@ -42,7 +39,7 @@ public class NoJumpDelayACheck extends ModuleMode {
 
    @Override
    public void onServerPacket(EventPacket event) {
-      if (null instanceof S08PacketPlayerPosLook) {
+      if (event.getPacket() instanceof S08PacketPlayerPosLook) {
          this.awaitingTeleportConfirm = true;
       }
    }

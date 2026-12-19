@@ -8,7 +8,6 @@ public class EventChunkLoad extends AbstractEvent<ChunkLoadListener> {
    private int chunkZ;
    private int chunkX;
 
-
    public EventChunkLoad(int n, int n2) {
       this.chunkX = n;
       this.chunkZ = n2;

@@ -6,7 +6,6 @@ import net.augustus.settings.SettingGroup;
 import net.minecraft.entity.EntityLivingBase;
 
 public abstract class AbstractLegacyClickMode extends AbstractSubMode {
-
    public AbstractLegacyClickMode(Module module, SettingGroup doubleValue, String str) {
       super(module, doubleValue, str);
    }
@@ -16,8 +15,4 @@ public abstract class AbstractLegacyClickMode extends AbstractSubMode {
    public abstract void onClickPerformed(EntityLivingBase entity);
 
    public abstract void onTickUpdate();
-
-
-
-
 }

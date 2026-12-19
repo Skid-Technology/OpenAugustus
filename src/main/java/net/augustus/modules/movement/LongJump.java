@@ -25,7 +25,7 @@ public class LongJump extends Module implements MotionListener {
    public boolean pendingJump;
 
    public LongJump() {
-       super("LongJump", "Weitsprung", new Color(243, 45, 134), Categorys.MOVEMENT);
+      super("LongJump", "Weitsprung", new Color(243, 45, 134), Categorys.MOVEMENT);
       BiFunction[] biFunctions = new BiFunction[]{
          NcpLongJumpMode.factory(),
          OldCubeCraftLongJumpMode.factory(),
@@ -75,7 +75,4 @@ public class LongJump extends Module implements MotionListener {
    private boolean isAutoDisableVisible() {
       return !this.modes.getSelectedValue().equals("IntaveBoat");
    }
-
-
-
 }

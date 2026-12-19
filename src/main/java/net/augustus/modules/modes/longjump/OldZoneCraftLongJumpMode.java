@@ -57,5 +57,4 @@ public class OldZoneCraftLongJumpMode extends AbstractLongJumpMode implements Up
          mc.thePlayer.motionY = -0.1;
       }
    }
-
 }

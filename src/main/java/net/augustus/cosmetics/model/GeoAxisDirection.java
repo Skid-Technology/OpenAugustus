@@ -6,7 +6,7 @@ public enum GeoAxisDirection {
 
    private final int offset;
    private final String description;
-public int getOffset() {
+   public int getOffset() {
       return this.offset;
    }
 

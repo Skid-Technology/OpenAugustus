@@ -10,5 +10,4 @@ public class EventNoClip extends AbstractEvent<NoClipListener> {
    public void call(NoClipListener listener) {
       listener.onNoClip();
    }
-
 }

@@ -24,7 +24,7 @@ public class ReverseVelocityMode extends VelocityMode implements UpdateListener,
    public final RangeSetting reverseStrafeEnd;
 
    public ReverseVelocityMode(Velocity velocity, SettingGroup doubleValue) {
-       super(velocity, doubleValue, "Reverse");
+      super(velocity, doubleValue, "Reverse");
       this.xzVelocityStrength = new DoubleValue(this.parentModule, "XZ-Velocity Strength", 100.0, 0.0, 100.0, 0).visibleWhen(() -> this.isSelected());
       this.yVelocityStrength = new DoubleValue(this.parentModule, "Y-Velocity Strength", 100.0, 0.0, 100.0, 0).visibleWhen(() -> this.isSelected());
       this.reverseStart = new DoubleValue(this.parentModule, "ReverseStart", 9.0, 1.0, 10.0, 0, this.modeSetting).visibleWhen(() -> this.isSelected());
@@ -105,5 +105,4 @@ public class ReverseVelocityMode extends VelocityMode implements UpdateListener,
    private boolean isReverseStrafeRangeVisible() {
       return this.isSelected() && this.reverseStrafe.getValue();
    }
-
 }

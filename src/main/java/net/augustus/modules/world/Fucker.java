@@ -78,7 +78,7 @@ public class Fucker extends RotationModule implements ClickListener, PacketDelay
    private boolean surroundingCleared;
 
    public Fucker() {
-       super("Fucker", "Ficker", new Color(161, 17, 51), Categorys.WORLD);
+      super("Fucker", "Ficker", new Color(161, 17, 51), Categorys.WORLD);
       this.block = new StringValue(this, "Block", "Bed", new String[]{"Bed", "Cake", "Custom"});
       this.action = new StringValue(this, "Action", "Break", new String[]{"Break", "Click", "Use"});
       this.delay = new DoubleValue(this, "Delay", 500.0, 0.0, 1000.0, 0);
@@ -96,9 +96,7 @@ public class Fucker extends RotationModule implements ClickListener, PacketDelay
       this.customID = new DoubleValue(this, "CustomID", 26.0, 0.0, 400.0, 0).visibleWhen(() -> false);
       this.silentSlotSwitching = new BooleanValue(this, "SilentSlotSwitching", true);
       this.bedBlink = new BooleanValue(this, "BedBlink", false);
-      DoubleValue bedBlinkTimeSetting = new DoubleValue(this, "BedBlinkTime", 10000.0, 0.0, 20000.0, 0);
-      BooleanValue bedBlink2 = this.bedBlink;
-      this.bedBlinkTime = bedBlinkTimeSetting.visibleWhen(() -> bedBlink2.getValue());
+      this.bedBlinkTime = new DoubleValue(this, "BedBlinkTime", 10000.0, 0.0, 20000.0, 0).visibleWhen(this.bedBlink::getValue);
       this.actionDelayTimer = new TimeHelper();
       this.bedBlinkTimer = new TimeHelper();
       this.postBreakTimer = new TimeHelper();
@@ -208,8 +206,7 @@ public class Fucker extends RotationModule implements ClickListener, PacketDelay
          boolean value = this.breakOnlyFreeBeds.getValue();
          if (this.breakOnlyFreeBeds.getValue()) {
             Rotation previousRotation2 = ClientManagers.rotationController.getPreviousRotation();
-            float f = 180.0F;
-            Rotation rotationsToPos = RotationUtil.getRotationsToPos(d, d2, d3, previousRotation2, 180.0F, f, false);
+            Rotation rotationsToPos = RotationUtil.getRotationsToPos(d, d2, d3, previousRotation2, 180.0F, 180.0F, false);
             MovingObjectPosition hit2 = RayCastUtil.rayCast(1.0F, rotationsToPos);
             if (hit2 != null && hit2.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK) {
                if (this.isTargetBlockPos(hit2.getBlockPos(), this.getTargetBlockId())) {
@@ -376,7 +373,6 @@ public class Fucker extends RotationModule implements ClickListener, PacketDelay
          (double)pos.getZ() + block2.getBlockBoundsMaxZ()
       );
       if (block2 instanceof BlockBed) {
-
          for (EnumFacing facing : new EnumFacing[]{EnumFacing.NORTH, EnumFacing.SOUTH, EnumFacing.WEST, EnumFacing.EAST}) {
             Block block3 = mc.theWorld.getBlockState(pos.offset(facing, 1)).getBlock();
             if (block3 instanceof BlockBed) {
@@ -448,8 +444,7 @@ public class Fucker extends RotationModule implements ClickListener, PacketDelay
          double d3 = hitVecCandidate.y;
          double d4 = hitVecCandidate.z;
          Rotation previousRotation = ClientManagers.rotationController.getPreviousRotation();
-         float f = 180.0F;
-         Rotation rotationsToPos = RotationUtil.getRotationsToPos(d2, d3, d4, previousRotation, 180.0F, f, false);
+         Rotation rotationsToPos = RotationUtil.getRotationsToPos(d2, d3, d4, previousRotation, 180.0F, 180.0F, false);
          MovingObjectPosition hit = mc.thePlayer.rayTraceCustom((double)mc.playerController.getBlockReachDistance(), 1.0F, rotationsToPos.yaw, rotationsToPos.pitch);
          if (hit != null && hit.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK) {
             if (this.isTargetBlockPos(hit.getBlockPos(), this.getTargetBlockId())) {
@@ -491,7 +486,7 @@ public class Fucker extends RotationModule implements ClickListener, PacketDelay
    private double scoreToolForBlock(ItemStack stack, MovingObjectPosition hit) {
       double d = 0.0;
       if (stack != null && (stack.getItem() instanceof ItemTool || stack.getItem() instanceof ItemSword || stack.getItem() instanceof ItemShears)) {
-         double strVsBlock = (double)stack.getItem().getStrVsBlock(stack, mc.theWorld.getBlockState(hit.getBlockPos()).getBlock());
+         double strVsBlock = stack.getItem().getStrVsBlock(stack, mc.theWorld.getBlockState(hit.getBlockPos()).getBlock());
          Item item = stack.getItem();
          if (!(item instanceof ItemAxe) && !(item instanceof ItemPickaxe) && !(stack.getItem() instanceof ItemSpade)) {
             d = strVsBlock;
@@ -503,14 +498,14 @@ public class Fucker extends RotationModule implements ClickListener, PacketDelay
          d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.silkTouch.effectId, stack) / 11.0;
          d += (double)EnchantmentHelper.getEnchantmentLevel(Enchantment.sharpness.effectId, stack) / 33.0;
          return d - (double)stack.getItemDamage() / 10000.0;
-      } else {
-         return 1.0;
       }
+
+      return 1.0;
    }
 
    private Vec3 findNearestTargetBlock() {
       BlockPos pos = new BlockPos(mc.thePlayer.posX, mc.thePlayer.posY, mc.thePlayer.posZ);
-      ArrayList list = new ArrayList();
+      ArrayList<Vec3> list = new ArrayList<>();
       int targetBlockId = this.getTargetBlockId();
       int value = (int)this.aimRange.getValue();
 
@@ -535,31 +530,31 @@ public class Fucker extends RotationModule implements ClickListener, PacketDelay
       if (list.isEmpty()) {
          this.surroundingCleared = false;
          return null;
-      } else {
-         Vec3 vec2 = (Vec3)list.get(0);
-         if (this.surrounding.getValue() && !this.surroundingCleared && vec2 != null) {
-            BlockPos pos2 = new BlockPos(vec2.xCoord, vec2.yCoord, vec2.zCoord);
-            if (this.findBestAimPoint(pos2, this.getBlockBoundingBox(pos2)) == null) {
-               ArrayList list2 = new ArrayList();
+      }
 
-               for (EnumFacing facing : EnumFacing.VALUES) {
-                  if (facing != EnumFacing.DOWN) {
-                     BlockPos pos3 = pos2.offset(facing);
-                     if (!this.isTargetBlockPos(pos3, targetBlockId) && mc.theWorld.getBlockState(pos3).getBlock().getMaterial() != Material.air) {
-                        list2.add(new Vec3((double)pos3.getX() + 0.5, (double)pos3.getY() + 0.5, (double)pos3.getZ() + 0.5));
-                     }
+      Vec3 vec2 = list.get(0);
+      if (this.surrounding.getValue() && !this.surroundingCleared && vec2 != null) {
+         BlockPos pos2 = new BlockPos(vec2.xCoord, vec2.yCoord, vec2.zCoord);
+         if (this.findBestAimPoint(pos2, this.getBlockBoundingBox(pos2)) == null) {
+            ArrayList<Vec3> list2 = new ArrayList<>();
+
+            for (EnumFacing facing : EnumFacing.VALUES) {
+               if (facing != EnumFacing.DOWN) {
+                  BlockPos pos3 = pos2.offset(facing);
+                  if (!this.isTargetBlockPos(pos3, targetBlockId) && mc.theWorld.getBlockState(pos3).getBlock().getMaterial() != Material.air) {
+                     list2.add(new Vec3((double)pos3.getX() + 0.5, (double)pos3.getY() + 0.5, (double)pos3.getZ() + 0.5));
                   }
                }
+            }
 
-               list2.sort(Comparator.comparingDouble(obj2 -> mc.thePlayer.getDistance(((Vec3)obj2).xCoord, ((Vec3)obj2).yCoord, ((Vec3)obj2).zCoord)));
-               if (!list2.isEmpty()) {
-                  return (Vec3)list2.get(0);
-               }
+            list2.sort(Comparator.comparingDouble(obj2 -> mc.thePlayer.getDistance(((Vec3)obj2).xCoord, ((Vec3)obj2).yCoord, ((Vec3)obj2).zCoord)));
+            if (!list2.isEmpty()) {
+               return list2.get(0);
             }
          }
-
-         return vec2;
       }
+
+      return vec2;
    }
 
    private int getTargetBlockId() {
@@ -588,9 +583,9 @@ public class Fucker extends RotationModule implements ClickListener, PacketDelay
          int x = pos.getX();
          int z = pos.getZ();
          return this.isTargetBlockAt(x, pos.getY(), z, n);
-      } else {
-         return false;
       }
+
+      return false;
    }
 
    private void sendInstantBreakPackets(BlockPos pos, EnumFacing facing) {
@@ -631,6 +626,4 @@ public class Fucker extends RotationModule implements ClickListener, PacketDelay
    private boolean isSurroundingSettingVisible() {
       return !this.breakOnlyFreeBeds.getValue() && this.throughWall.getValue();
    }
-
-
 }

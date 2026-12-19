@@ -12,7 +12,7 @@ public class CustomClientColor extends Module implements TimerUpdateListener {
    public final ColorSetting color2;
 
    public CustomClientColor() {
-       super("CustomClientColor", "EinstellbareKundenFarbe", new Color(145, 100, 250), Categorys.RENDER);
+      super("CustomClientColor", "EinstellbareKundenFarbe", new Color(145, 100, 250), Categorys.RENDER);
       this.color2 = new ColorSetting(this, "ColorSetting", new Color(41, 146, 222));
    }
 

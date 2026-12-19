@@ -25,7 +25,7 @@ public class CustomFontUtil implements GuiScaleListener, MC {
    }
 
    public CustomFontUtil(String str, Font font, int n) {
-       super();
+      super();
       this.fontHeight = 0.0F;
       this.scaleOverride = 2147483647;
       this.fontName = str;
@@ -33,21 +33,19 @@ public class CustomFontUtil implements GuiScaleListener, MC {
       this.awtFont = font;
       this.unicodeFontRenderer = new UnicodeFontRenderer(font, (float)this.scaleOverride);
       this.unicodeFontRenderer.loadGlyphs();
-      String str2 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqurstuvwxyz1234567890";
-      this.fontHeight = (float)this.unicodeFontRenderer.getStringHeight(str2);
+      this.fontHeight = (float)this.unicodeFontRenderer.getStringHeight("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqurstuvwxyz1234567890");
       EventManager.getEventBus().subscribe(11, this);
    }
 
    public CustomFontUtil(String str, int n, int n2) {
-       super();
+      super();
       this.fontHeight = 0.0F;
       this.scaleOverride = 2147483647;
       this.fontName = str;
       this.scaleOverride = n2;
       this.awtFont = new Font(str, 0, n);
       this.unicodeFontRenderer = new UnicodeFontRenderer(this.awtFont, (float)this.scaleOverride);
-      String str2 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqurstuvwxyz1234567890";
-      this.fontHeight = (float)this.unicodeFontRenderer.getStringHeight(str2);
+      this.fontHeight = (float)this.unicodeFontRenderer.getStringHeight("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqurstuvwxyz1234567890");
       EventManager.getEventBus().subscribe(11, this);
    }
 
@@ -55,19 +53,17 @@ public class CustomFontUtil implements GuiScaleListener, MC {
       UnicodeFontRenderer unicodeFontRenderer2 = this.unicodeFontRenderer;
       float f = (float)d;
       double d4 = d2 + d3 / 2.0;
-      String str2 = "Dj";
-      unicodeFontRenderer2.drawString(str, f, (float)(d4 - (double)((float)this.unicodeFontRenderer.getStringHeight(str2) / 2.0F)), n);
+      unicodeFontRenderer2.drawString(str, f, (float)(d4 - (double)((float)this.unicodeFontRenderer.getStringHeight("Dj") / 2.0F)), n);
    }
 
    public CustomFontUtil(String str, Font font) {
-       super();
+      super();
       this.fontHeight = 0.0F;
       this.scaleOverride = 2147483647;
       this.fontName = str;
       this.awtFont = font;
       this.unicodeFontRenderer = new UnicodeFontRenderer(font);
-      String str2 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqurstuvwxyz1234567890";
-      this.fontHeight = (float)this.unicodeFontRenderer.getStringHeight(str2);
+      this.fontHeight = (float)this.unicodeFontRenderer.getStringHeight("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqurstuvwxyz1234567890");
       EventManager.getEventBus().subscribe(11, this);
    }
 
@@ -76,14 +72,13 @@ public class CustomFontUtil implements GuiScaleListener, MC {
    }
 
    public CustomFontUtil(String str, int n) {
-       super();
+      super();
       this.fontHeight = 0.0F;
       this.scaleOverride = 2147483647;
       this.fontName = str;
       this.awtFont = new Font(str, 0, n);
       this.unicodeFontRenderer = new UnicodeFontRenderer(this.awtFont);
-      String str2 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqurstuvwxyz1234567890";
-      this.fontHeight = (float)this.unicodeFontRenderer.getStringHeight(str2);
+      this.fontHeight = (float)this.unicodeFontRenderer.getStringHeight("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqurstuvwxyz1234567890");
       EventManager.getEventBus().subscribe(11, this);
    }
 
@@ -123,8 +118,7 @@ public class CustomFontUtil implements GuiScaleListener, MC {
       if (this.scaleOverride == 2147483647) {
          this.unicodeFontRenderer = new UnicodeFontRenderer(this.awtFont);
          this.unicodeFontRenderer.loadGlyphs();
-         String str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqurstuvwxyz1234567890";
-         this.fontHeight = (float)this.unicodeFontRenderer.getStringHeight(str);
+         this.fontHeight = (float)this.unicodeFontRenderer.getStringHeight("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqurstuvwxyz1234567890");
       }
    }
 
@@ -143,8 +137,4 @@ public class CustomFontUtil implements GuiScaleListener, MC {
    public CustomFontUtil() {
       this.fontName = "";
    }
-
-
-
-
 }

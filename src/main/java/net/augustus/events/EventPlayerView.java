@@ -40,7 +40,6 @@ public class EventPlayerView extends AbstractEvent<PlayerViewListener> {
       return this.playerViewY;
    }
 
-
    public void setPlayerViewY(float f) {
       this.playerViewY = f;
    }

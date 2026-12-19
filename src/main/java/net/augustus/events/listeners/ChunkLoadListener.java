@@ -1,6 +1,5 @@
 package net.augustus.events.listeners;
 
-
 import net.augustus.events.EventChunkLoad;
 import net.augustus.events.EventManager;
 public interface ChunkLoadListener {

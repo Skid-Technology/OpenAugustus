@@ -19,25 +19,25 @@ public class BezierCurve2D {
    public Vec2d evaluate(double d) {
       if (this.stationary) {
          return Vec2d.ZERO;
-      } else {
-         ArrayList list = new ArrayList(this.controlPoints);
+      }
 
-         for (ArrayList i = new ArrayList(); list.size() > 1; i = new ArrayList()) {
-            Vec2d vec2d = null;
+      ArrayList<Vec2d> list = new ArrayList<>(this.controlPoints);
 
-            for (Vec2d vec2d2 : (Iterable<Vec2d>)(list)) {
-               if (vec2d != null) {
-                  i.add(vec2d.lerp(vec2d2, d));
-               }
+      for (ArrayList i = new ArrayList(); list.size() > 1; i = new ArrayList()) {
+         Vec2d vec2d = null;
 
-               vec2d = vec2d2;
+         for (Vec2d vec2d2 : list) {
+            if (vec2d != null) {
+               i.add(vec2d.lerp(vec2d2, d));
             }
 
-            list = i;
+            vec2d = vec2d2;
          }
 
-         return (Vec2d)list.get(0);
+         list = i;
       }
+
+      return list.get(0);
    }
 
    public void advanceProgress(double d) {

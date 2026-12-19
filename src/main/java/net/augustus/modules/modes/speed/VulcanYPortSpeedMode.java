@@ -50,7 +50,6 @@ public class VulcanYPortSpeedMode extends SpeedMode {
                      } else {
                         mc.thePlayer.motionY = -8.0;
                      }
-
                   }
                }
             }

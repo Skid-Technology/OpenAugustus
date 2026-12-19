@@ -25,7 +25,7 @@ public class Emojify extends Module implements PacketListener, AttackEntityListe
    private final EmojifyRenderer renderer;
 
    public Emojify() {
-       super("Emojify", "Emojify", new Color(66, 135, 245), Categorys.RENDER);
+      super("Emojify", "Emojify", new Color(66, 135, 245), Categorys.RENDER);
       this.modes = new StringValue(
          this, "Modes", "default1", new String[]{"default1", "default2", "default3", "angry", "pogchamp", "prettygood", "trashmeme"}
       );
@@ -83,5 +83,4 @@ public class Emojify extends Module implements PacketListener, AttackEntityListe
          renderer2.renderEmoji(player, x, event.getY(), z);
       }
    }
-
 }

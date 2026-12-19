@@ -46,8 +46,7 @@ public abstract class UNoise3AimMode implements MC {
             uNoise3SettingContext2.getModule(), uNoise3SettingContext2.getParentGroup().getName() + "_" + this.name + "hittable_surface_restriction", uNoise3SettingContext2.getParentGroup()
          );
          settingGroup = (SettingGroup)settingGroup.withDisplayName("Hittable surface restriction");
-         BooleanValue booleanValue2 = this.restrictToHittableSurface;
-         SettingGroup settingGroup2 = settingGroup.visibleWhen(() -> booleanValue2.getValue());
+         SettingGroup settingGroup2 = settingGroup.visibleWhen(this.restrictToHittableSurface::getValue);
          this.unrestrictedRotationStrength = new DoubleValue(uNoise3SettingContext2.getModule(), settingGroup2.getName() + "_unrestrictedstrength", 0.0, 0.0, 100.0, 1, settingGroup2).named("Strength of the unrestricted rotation");
          this.restrictionStrength = new DoubleValue(uNoise3SettingContext2.getModule(), settingGroup2.getName() + "_strength", 100.0, 0.0, 100.0, 1, settingGroup2).named("Strength");
          this.minSurfaceSize = new DoubleValue(uNoise3SettingContext2.getModule(), settingGroup2.getName() + "_minsurface", 1.0, 0.0, 30.0, 1, settingGroup2).named("Minimal surface size");
@@ -75,15 +74,15 @@ public abstract class UNoise3AimMode implements MC {
       double[] unoccludedAngleBounds = uNoise3AimContext.unoccludedAngleBounds;
       if (uNoise3AimContext.vertical) {
          return MathHelper.clamp_double(d, unoccludedAngleBounds[0], unoccludedAngleBounds[1]);
-      } else {
-         double normalizedYawPosition = HitboxAngleUtil.getNormalizedYawPosition(uNoise3AimContext.expandedAngleBounds[0], uNoise3AimContext.expandedAngleBounds[1], d);
-         normalizedYawPosition = MathHelper.clamp_double(normalizedYawPosition, HitboxAngleUtil.getNormalizedYawPosition(uNoise3AimContext.expandedAngleBounds[0], uNoise3AimContext.expandedAngleBounds[1], unoccludedAngleBounds[0]), HitboxAngleUtil.getNormalizedYawPosition(uNoise3AimContext.expandedAngleBounds[0], uNoise3AimContext.expandedAngleBounds[1], unoccludedAngleBounds[1]));
-         return MathHelper.wrapAngleTo180_double(HitboxAngleUtil.lerpRange(uNoise3AimContext.expandedAngleBounds, normalizedYawPosition));
       }
+
+      double normalizedYawPosition = HitboxAngleUtil.getNormalizedYawPosition(uNoise3AimContext.expandedAngleBounds[0], uNoise3AimContext.expandedAngleBounds[1], d);
+      normalizedYawPosition = MathHelper.clamp_double(normalizedYawPosition, HitboxAngleUtil.getNormalizedYawPosition(uNoise3AimContext.expandedAngleBounds[0], uNoise3AimContext.expandedAngleBounds[1], unoccludedAngleBounds[0]), HitboxAngleUtil.getNormalizedYawPosition(uNoise3AimContext.expandedAngleBounds[0], uNoise3AimContext.expandedAngleBounds[1], unoccludedAngleBounds[1]));
+      return MathHelper.wrapAngleTo180_double(HitboxAngleUtil.lerpRange(uNoise3AimContext.expandedAngleBounds, normalizedYawPosition));
    }
 
    public UNoise3AimMode(UNoise3SettingContext uNoise3SettingContext2, String str, boolean flag) {
-       this(uNoise3SettingContext2, str, UNoise3AimConstraintType.NONE, false, flag);
+      this(uNoise3SettingContext2, str, UNoise3AimConstraintType.NONE, false, flag);
    }
 
    private double[] blendRestrictedBounds(double[] doubles, double[] doubles2, double d, double d2, boolean flag) {
@@ -100,17 +99,17 @@ public abstract class UNoise3AimMode implements MC {
          }
 
          return HitboxAngleUtil.findMinMaxWithIndices(doubles3);
-      } else {
-         double[] doubles4 = new double[]{RotationUtil.lerpYaw(doubles2[0], doubles[0], d2), RotationUtil.lerpYaw(doubles2[1], doubles[1], d2)};
-         doubles4 = HitboxAngleUtil.normalizeYawInterval(doubles4[0], doubles4[1]);
-         if (HitboxAngleUtil.getShortestAngularDistance(MathHelper.wrapAngleTo180_double(doubles4[0]), MathHelper.wrapAngleTo180_double(doubles4[1])) < d) {
-            double d7 = HitboxAngleUtil.lerpRange(doubles4, 0.5);
-            doubles4[0] = d7 - d;
-            doubles4[1] = d7 + d;
-         }
-
-         return doubles4;
       }
+
+      double[] doubles4 = new double[]{RotationUtil.lerpYaw(doubles2[0], doubles[0], d2), RotationUtil.lerpYaw(doubles2[1], doubles[1], d2)};
+      doubles4 = HitboxAngleUtil.normalizeYawInterval(doubles4[0], doubles4[1]);
+      if (HitboxAngleUtil.getShortestAngularDistance(MathHelper.wrapAngleTo180_double(doubles4[0]), MathHelper.wrapAngleTo180_double(doubles4[1])) < d) {
+         double d7 = HitboxAngleUtil.lerpRange(doubles4, 0.5);
+         doubles4[0] = d7 - d;
+         doubles4[1] = d7 + d;
+      }
+
+      return doubles4;
    }
 
    public SettingGroup getSettingsGroup() {
@@ -153,9 +152,9 @@ public abstract class UNoise3AimMode implements MC {
          list.add(new Vec2d(d6, this.restrictionStrengthBlocksOnly.getValue(true) / 100.0));
          double d8 = UNoise3PointSelector.computeWeightedAngleAverage(list, !uNoise3AimContext.vertical);
          return uNoise3AimContext.vertical ? HitboxAngleUtil.findMinMaxWithIndices(new double[]{d7, d8}) : HitboxAngleUtil.normalizeYawInterval(d7, d8);
-      } else {
-         return doubles;
       }
+
+      return doubles;
    }
 
    public abstract double computeTargetAngle(UNoise3AimContext uNoise3AimContext);
@@ -182,7 +181,7 @@ public abstract class UNoise3AimMode implements MC {
    }
 
    public UNoise3AimMode(UNoise3SettingContext uNoise3SettingContext2, String str, UNoise3AimConstraintType uNoise3AimConstraintType2, boolean flag, boolean flag2) {
-       super();
+      super();
       this.vertical = false;
       if (uNoise3AimConstraintType2 != UNoise3AimConstraintType.NONE) {
          flag = true;
@@ -203,11 +202,7 @@ public abstract class UNoise3AimMode implements MC {
          this.strengthNoise = new IntervalNoiseSetting(uNoise3SettingContext2.getModule(), uNoise3SettingContext2.getParentGroup().getName() + "_" + str, uNoise3SettingContext2.getParentGroup(), false);
       }
 
-      double d = 0.0;
-      double d2 = 0.0;
-      double d3 = 100.0;
-      double d4 = 0.0;
-      this.strengthNoise.withInterval(d4, d3, d2, d, (byte)0);
+      this.strengthNoise.withInterval(0.0, 100.0, 0.0, 0.0, (byte)0);
       String str2 = str + " Strength";
       this.strengthNoise.named(str2);
       this.strengthNoise.addLayer(this.strengthNoise.newLayerBuilder().build());
@@ -216,8 +211,4 @@ public abstract class UNoise3AimMode implements MC {
 
    public void stepNoise() {
    }
-
-
-
-
 }

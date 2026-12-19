@@ -1,6 +1,5 @@
 package net.augustus.cosmetics.ui;
 
-
 import net.augustus.cosmetics.CosmeticsHttpUtil;
 public class CosmeticsColors {
    public static int WHITE = -1;

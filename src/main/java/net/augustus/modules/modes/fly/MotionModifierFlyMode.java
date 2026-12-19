@@ -14,7 +14,7 @@ public class MotionModifierFlyMode extends FlyMode {
    public final Dummy dummy;
 
    public MotionModifierFlyMode(String str, Fly fly2) {
-       super(str, fly2);
+      super(str, fly2);
       this.dummy = new Dummy();
       this.motionModifierEngine = new MotionModifierEngine(this.dummy);
       this.motionModifierEngine.initRuleSettings();

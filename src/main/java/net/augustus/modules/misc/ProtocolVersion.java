@@ -12,7 +12,7 @@ public class ProtocolVersion extends Module {
    public final DoubleValue protocolVersionVal;
 
    public ProtocolVersion() {
-       super("ProtocolVersion", "ProtokollVersion", true, Color.RED, Categorys.MISC);
+      super("ProtocolVersion", "ProtokollVersion", true, Color.RED, Categorys.MISC);
       this.protocolVersionVal = (DoubleValue)new DoubleValue(this, "ProtocolVersionVal", 47.0, 0.0, 0.0, 0).visibleWhen(() -> false).withChangeListener(() -> this.applySelectedProtocolVersion());
       this.setToggled(true);
    }
@@ -30,7 +30,6 @@ public class ProtocolVersion extends Module {
    }
 
    private void applySelectedProtocolVersion() {
-
       for (com.viaversion.viaversion.api.protocol.version.ProtocolVersion protocolVersion : com.viaversion.viaversion.api.protocol.version.ProtocolVersion.getReversedProtocols()) {
          if ((double)protocolVersion.getVersion() == this.protocolVersionVal.getValue()) {
             ViaAugustus.targetProtocolVersion = protocolVersion;
@@ -38,5 +37,4 @@ public class ProtocolVersion extends Module {
          }
       }
    }
-
 }

@@ -39,7 +39,6 @@ public class EventWebSlowDown extends AbstractEvent<WebSlowDownListener> {
       return this.horizontalFactor;
    }
 
-
    private void reset(double d, double d2, boolean flag, boolean flag2) {
       this.horizontalFactor = d;
       this.verticalFactor = d2;

@@ -8,7 +8,6 @@ public class EventPotionParticle extends CancellableEvent<PotionParticleListener
    private Entity entity;
    public static final int ID = 65;
 
-
    public static void reset(EventPotionParticle event, Entity entity2) {
       event.reset(entity2);
    }

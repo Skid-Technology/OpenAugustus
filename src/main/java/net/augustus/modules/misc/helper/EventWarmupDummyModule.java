@@ -172,7 +172,7 @@ public class EventWarmupDummyModule
    private final TimeHelper timeHelper;
 
    public EventWarmupDummyModule() {
-       super();
+      super();
       this.warmupActive = false;
       this.timeHelper = new TimeHelper();
    }

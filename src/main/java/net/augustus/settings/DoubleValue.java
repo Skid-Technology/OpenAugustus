@@ -185,14 +185,14 @@ public class DoubleValue extends Setting {
    private double roundToDecimals(double d, int n) {
       if (n == 0) {
          return (double)((int)d);
-      } else {
-         double d2 = Math.pow(10.0, (double)n);
-         return (double)Math.round(d * d2) / d2;
       }
+
+      double d2 = Math.pow(10.0, (double)n);
+      return (double)Math.round(d * d2) / d2;
    }
 
    private DoubleValue(String str, Module module, SettingGroup doubleValue, double d, double d2, double d3, int n) {
-       super(module, doubleValue, str);
+      super(module, doubleValue, str);
       this.v = new DoubleProperty(this, "V", 0.0);
       this.slider = new SliderComponent();
       this.lastArrowRepeatTimeMs = 0L;
@@ -213,7 +213,7 @@ public class DoubleValue extends Setting {
    }
 
    public DoubleValue(String str, double d, double d2, double d3, int n) {
-       this(str, null, null, d, d2, d3, n);
+      this(str, null, null, d, d2, d3, n);
    }
 
    public DoubleValue named(String str) {
@@ -222,7 +222,7 @@ public class DoubleValue extends Setting {
    }
 
    public DoubleValue(Module module, String str, double d, double d2, double d3, int n) {
-       this(str, module, null, d, d2, d3, n);
+      this(str, module, null, d, d2, d3, n);
    }
 
    @Override
@@ -317,7 +317,7 @@ public class DoubleValue extends Setting {
    }
 
    public DoubleValue(Module module, String str, double d, double d2, double d3, int n, SettingGroup doubleValue) {
-       this(str, module, doubleValue, d, d2, d3, n);
+      this(str, module, doubleValue, d, d2, d3, n);
    }
 
    @Override
@@ -344,6 +344,4 @@ public class DoubleValue extends Setting {
    public boolean isScrollAdjusted() {
       return this.scrollAdjusted;
    }
-
-
 }

@@ -44,7 +44,7 @@ public class AutoExtinguish extends Module implements TickListener, ClickListene
    private int ticksSinceWaterPlaced;
 
    public AutoExtinguish() {
-       super("AutoExtinguish", "AutomatischesLöschen", new Color(252, 152, 3), Categorys.PLAYER);
+      super("AutoExtinguish", "AutomatischesLöschen", new Color(252, 152, 3), Categorys.PLAYER);
       this.verticalSpeed = new RandomizedRangeSettings(this, "Vertical Speed", 15.0, 30.0, 0.0, 180.0, 0);
       this.randomizeYaw = new BooleanValue(this, "RandomizeYaw", true);
       this.notWhileKillAura = new BooleanValue(this, "NotWhileKillAura", false);
@@ -146,9 +146,7 @@ public class AutoExtinguish extends Module implements TickListener, ClickListene
                   Rotation previousRotation = ClientManagers.rotationController.getPreviousRotation();
                   previousRotation.pitch = f;
                   if (this.randomizeYaw.getValue() && f < 88.0F) {
-                     float f2 = 2.0F;
-                     float f3 = -2.0F;
-                     previousRotation.yaw = previousRotation.yaw + DefaultRandomGenerator.instance.nextFloat(f3, f2);
+                     previousRotation.yaw = previousRotation.yaw + DefaultRandomGenerator.instance.nextFloat(-2.0F, 2.0F);
                   }
 
                   previousRotation = RotationUtil.applyGcdFix(previousRotation, ClientManagers.rotationController.getPreviousRotation());
@@ -172,7 +170,6 @@ public class AutoExtinguish extends Module implements TickListener, ClickListene
    }
 
    private int findBucketHotbarSlot() {
-
       for (int i = 36; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
          ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
          if (stack != null && (this.waterTargetPos == null ? stack.getItem().equals(Items.water_bucket) : stack.getItem().equals(Items.bucket))) {
@@ -203,7 +200,6 @@ public class AutoExtinguish extends Module implements TickListener, ClickListene
    }
 
    private Vec3 findNearbyWaterSourcePos(int n) {
-
       for (int i = -10; i <= 10; i++) {
          for (int j = -10; j <= 10; j++) {
             IBlockState blockState2 = mc.theWorld
@@ -258,5 +254,4 @@ public class AutoExtinguish extends Module implements TickListener, ClickListene
          this.ticksSinceWaterPlaced = 0;
       }
    }
-
 }

@@ -88,5 +88,4 @@ public class CreateConfigScreen extends GuiScreen {
          button.displayString = this.unprotected ? "Protected: §cFalse" : "Protected: §aTrue";
       }
    }
-
 }

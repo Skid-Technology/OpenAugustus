@@ -38,5 +38,4 @@ public class MotionFastLadderMode extends FastLadderMode implements LadderListen
          event.setMotionY(this.motionMotionY.getValue());
       }
    }
-
 }

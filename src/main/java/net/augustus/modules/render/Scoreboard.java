@@ -28,7 +28,7 @@ public class Scoreboard extends Module implements RenderListener {
    public final BlurShadowSettings blurShadowSettings;
 
    public Scoreboard() {
-       super("Scoreboard", "Spielstandanzeige", new Color(34, 162, 162), Categorys.RENDER);
+      super("Scoreboard", "Spielstandanzeige", new Color(34, 162, 162), Categorys.RENDER);
       this.remove = new BooleanValue(this, "Remove", false);
       this.stick = (BooleanValue)new BooleanValue(this, "Stick", false).withVisibility(() -> this.isStickVisible());
       this.transparent = (BooleanValue)new BooleanValue(this, "Transparent", false).withVisibility(() -> this.isTransparentVisible());
@@ -123,5 +123,4 @@ public class Scoreboard extends Module implements RenderListener {
    private boolean isStickVisible() {
       return !this.remove.getValue();
    }
-
 }

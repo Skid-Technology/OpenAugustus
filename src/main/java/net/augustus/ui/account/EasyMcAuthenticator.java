@@ -68,7 +68,6 @@ public class EasyMcAuthenticator {
    }
 
    public static Object parseRedeemResponse(HttpsURLConnection httpsURLConnection) {
-
       try {
          InputStreamReader inputStreamReader = httpsURLConnection.getResponseCode() != 200 ? new InputStreamReader(httpsURLConnection.getErrorStream()) : new InputStreamReader(httpsURLConnection.getInputStream());
          BufferedReader reader = new BufferedReader(inputStreamReader);
@@ -80,20 +79,22 @@ public class EasyMcAuthenticator {
          }
 
          reader.close();
-         JsonElement elem = (JsonElement)GSON.fromJson(sb.toString(), JsonElement.class);
+         JsonElement elem = GSON.fromJson(sb.toString(), JsonElement.class);
          if (!elem.isJsonObject()) {
             return "Could not parse response.";
-         } else if (elem.getAsJsonObject().has("error")) {
-            return elem.getAsJsonObject().get("error").getAsString();
-         } else {
-            if (elem.getAsJsonObject().has("session") && elem.getAsJsonObject().has("uuid")) {
-               if (elem.getAsJsonObject().has("mcName")) {
-                  return elem.getAsJsonObject();
-               }
-            }
-
-            return "Response is invalid.";
          }
+
+         if (elem.getAsJsonObject().has("error")) {
+            return elem.getAsJsonObject().get("error").getAsString();
+         }
+
+         if (elem.getAsJsonObject().has("session") && elem.getAsJsonObject().has("uuid")) {
+            if (elem.getAsJsonObject().has("mcName")) {
+               return elem.getAsJsonObject();
+            }
+         }
+
+         return "Response is invalid.";
       } catch (Exception e) {
          e.printStackTrace();
          return "Error: " + e.getMessage();
@@ -123,5 +124,4 @@ public class EasyMcAuthenticator {
          return null;
       }
    }
-
 }

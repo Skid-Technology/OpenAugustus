@@ -16,7 +16,7 @@ public class BlockAnimation extends Module {
    public final DoubleValue speed;
 
    public BlockAnimation() {
-       super("BlockAnimation", "BlockAnimation", new Color(136, 29, 163), Categorys.RENDER);
+      super("BlockAnimation", "BlockAnimation", new Color(136, 29, 163), Categorys.RENDER);
       this.blockAnimations = new StringValue(
          this,
          "BlockAnimations",
@@ -25,9 +25,7 @@ public class BlockAnimation extends Module {
       );
       this.height = new DoubleValue(this, "Height", 0.1, -0.5, 1.5, 3);
       this.fakeBlock = new BooleanValue(this, "FakeBlock", false);
-      BooleanValue booleanValue = new BooleanValue(this, "OnlyWhileKillAura", false);
-      BooleanValue fakeBlock2 = this.fakeBlock;
-      this.onlyWhileKillAura = (BooleanValue)booleanValue.withVisibility(() -> fakeBlock2.getValue());
+      this.onlyWhileKillAura = (BooleanValue)new BooleanValue(this, "OnlyWhileKillAura", false).withVisibility(this.fakeBlock::getValue);
       this.speed = new DoubleValue(this, "Speed", 1.0, 0.1, 3.0, 3);
    }
 
@@ -42,5 +40,4 @@ public class BlockAnimation extends Module {
    @Override
    public void updateEventSubscriptions() {
    }
-
 }

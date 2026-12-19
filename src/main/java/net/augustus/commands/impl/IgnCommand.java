@@ -4,7 +4,6 @@ import net.augustus.commands.Command;
 import net.minecraft.client.gui.GuiScreen;
 
 public class IgnCommand extends Command {
-
    public void helpMessage() {
       this.sendChat("§c" + this.getCommand() + " §7(Copies in-game name to clipboard)");
    }
@@ -20,5 +19,4 @@ public class IgnCommand extends Command {
    public IgnCommand() {
       super("ign");
    }
-
 }

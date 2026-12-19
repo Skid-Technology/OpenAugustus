@@ -61,5 +61,4 @@ public class AutoClickerECheck extends ModuleMode {
          }
       }
    }
-
 }

@@ -9,7 +9,6 @@ import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S12PacketEntityVelocity;
 
 public class HypixelTestVelocityMode extends VelocityMode implements PacketListener {
-
    public HypixelTestVelocityMode(Velocity velocity, SettingGroup doubleValue) {
       super(velocity, doubleValue, "HypixelTest");
    }
@@ -44,5 +43,4 @@ public class HypixelTestVelocityMode extends VelocityMode implements PacketListe
          }
       }
    }
-
 }

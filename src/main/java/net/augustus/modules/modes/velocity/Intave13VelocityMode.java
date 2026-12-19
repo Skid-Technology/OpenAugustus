@@ -7,7 +7,6 @@ import net.augustus.modules.combat.Velocity;
 import net.augustus.settings.SettingGroup;
 
 public class Intave13VelocityMode extends VelocityMode implements UpdateListener {
-
    public Intave13VelocityMode(Velocity velocity, SettingGroup doubleValue) {
       super(velocity, doubleValue, "Intave13");
    }
@@ -37,5 +36,4 @@ public class Intave13VelocityMode extends VelocityMode implements UpdateListener
          }
       }
    }
-
 }

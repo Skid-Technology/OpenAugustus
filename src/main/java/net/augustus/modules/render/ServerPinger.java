@@ -31,7 +31,7 @@ public class ServerPinger extends Module {
    public final Map playerCountHistory;
 
    public ServerPinger() {
-       super("ServerPinger", "BereitstellerFürTaktischWichtigeInformationen", new Color(178, 18, 253), Categorys.RENDER);
+      super("ServerPinger", "BereitstellerFürTaktischWichtigeInformationen", new Color(178, 18, 253), Categorys.RENDER);
       this.serverWidget = (SettingGroup)(new SettingGroup(this, "ServerWidget", true)).markVisualOnly();
       this.serverWidgetEnabled = (BooleanValue)((BooleanValue)new BooleanValue(this, "ServerWidgetEnabled", true, this.serverWidget).withDisplayName("Enabled")).markVisualOnly();
       this.pingDelay = (DoubleValue)(new DoubleValue(this, "PingDelay", 5000.0, 1000.0, 50000.0, 0, this.serverWidget)).markVisualOnly();
@@ -89,5 +89,4 @@ public class ServerPinger extends Module {
    @Override
    public void updateEventSubscriptions() {
    }
-
 }

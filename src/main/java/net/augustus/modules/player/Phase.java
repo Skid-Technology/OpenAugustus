@@ -51,38 +51,20 @@ public class Phase extends Module implements NoClipListener, MoveInputListener, 
    private boolean clippedByBreaking;
 
    public Phase() {
-       super("Phase", "DurchWändeGehen", new Color(45, 196, 148), Categorys.PLAYER);
+      super("Phase", "DurchWändeGehen", new Color(45, 196, 148), Categorys.PLAYER);
       this.horizontal = new SettingGroup(this, "Horizontal");
       this.customizeHorizontalMovespeedInBlocks = new BooleanValue(this, "Customize horizontal Movespeed in blocks", false, this.horizontal);
-      BooleanValue booleanValue = new BooleanValue(this, "Use sneak motion in blocks", false, this.horizontal);
-      BooleanValue booleanValue2 = this.customizeHorizontalMovespeedInBlocks;
-      BooleanValue booleanValue3 = booleanValue2;
-      this.useSneakMotionInBlocks = (BooleanValue)booleanValue.withVisibility(() -> booleanValue3.getValue());
+      this.useSneakMotionInBlocks = (BooleanValue)new BooleanValue(this, "Use sneak motion in blocks", false, this.horizontal).withVisibility(this.customizeHorizontalMovespeedInBlocks::getValue);
       this.movespeedInBlocks = new DoubleValue(this, "Movespeed in blocks", 0.1, 1.0E-4, 1.0, 4, this.horizontal).visibleWhen(() -> this.isMovespeedInBlocksVisible());
       this.vertical = new SettingGroup(this, "Vertical");
       this.fallIfNoBlockIsUnderPlayer = new BooleanValue(this, "Fall if no block is under player", false, this.vertical);
       this.upAndDown = new BooleanValue(this, "UpAndDown", true, this.vertical);
-      DoubleValue upwardsStepsSetting = new DoubleValue(this, "UpwardsSteps", 1.0, 0.0, 2.0, 2, this.vertical);
-      booleanValue2 = this.upAndDown;
-      BooleanValue booleanValue4 = booleanValue2;
-      this.upwardsSteps = upwardsStepsSetting.visibleWhen(() -> booleanValue4.getValue());
-      DoubleValue upwardsTickDelaySetting = new DoubleValue(this, "UpwardsTickDelay", 5.0, 0.0, 20.0, 0, this.vertical);
-      booleanValue2 = this.upAndDown;
-      BooleanValue booleanValue5 = booleanValue2;
-      this.upwardsTickDelay = upwardsTickDelaySetting.visibleWhen(() -> booleanValue5.getValue());
-      DoubleValue downwardsStepsSetting = new DoubleValue(this, "DownwardsSteps", 1.0, 0.0, 2.0, 2, this.vertical);
-      booleanValue2 = this.upAndDown;
-      BooleanValue booleanValue6 = booleanValue2;
-      this.downwardsSteps = downwardsStepsSetting.visibleWhen(() -> booleanValue6.getValue());
-      DoubleValue downwardsTickDelaySetting = new DoubleValue(this, "DownwardsTickDelay", 5.0, 0.0, 20.0, 0, this.vertical);
-      booleanValue2 = this.upAndDown;
-      BooleanValue booleanValue7 = booleanValue2;
-      this.downwardsTickDelay = downwardsTickDelaySetting.visibleWhen(() -> booleanValue7.getValue());
+      this.upwardsSteps = new DoubleValue(this, "UpwardsSteps", 1.0, 0.0, 2.0, 2, this.vertical).visibleWhen(this.upAndDown::getValue);
+      this.upwardsTickDelay = new DoubleValue(this, "UpwardsTickDelay", 5.0, 0.0, 20.0, 0, this.vertical).visibleWhen(this.upAndDown::getValue);
+      this.downwardsSteps = new DoubleValue(this, "DownwardsSteps", 1.0, 0.0, 2.0, 2, this.vertical).visibleWhen(this.upAndDown::getValue);
+      this.downwardsTickDelay = new DoubleValue(this, "DownwardsTickDelay", 5.0, 0.0, 20.0, 0, this.vertical).visibleWhen(this.upAndDown::getValue);
       this.clipDownByBreaking = new BooleanValue(this, "Clip down by breaking", false, this.vertical);
-      DoubleValue packetCountSetting = new DoubleValue(this, "Packet count", 1.0, 1.0, 10.0, 0, this.vertical);
-      booleanValue2 = this.clipDownByBreaking;
-      BooleanValue booleanValue8 = booleanValue2;
-      this.packetCount = packetCountSetting.visibleWhen(() -> booleanValue8.getValue());
+      this.packetCount = new DoubleValue(this, "Packet count", 1.0, 1.0, 10.0, 0, this.vertical).visibleWhen(this.clipDownByBreaking::getValue);
       this.verticalStepTicks = 0;
       this.cachedYaw = 0.0F;
       this.clippedByBreaking = false;
@@ -164,7 +146,6 @@ public class Phase extends Module implements NoClipListener, MoveInputListener, 
    }
 
    private boolean isInsideBlock(AxisAlignedBB box) {
-
       for (AxisAlignedBB box2 : (Iterable<AxisAlignedBB>)(mc.theWorld.getCollidingBoundingBoxesCapped(mc.thePlayer, mc.thePlayer.getEntityBoundingBox()))) {
          if (box2.intersectsWith(box)) {
             return true;
@@ -237,5 +218,4 @@ public class Phase extends Module implements NoClipListener, MoveInputListener, 
    private boolean isMovespeedInBlocksVisible() {
       return this.customizeHorizontalMovespeedInBlocks.getValue() && !this.useSneakMotionInBlocks.getValue();
    }
-
 }

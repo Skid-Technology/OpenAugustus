@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum M2DItemsFilterOption implements SelectableOption {
    BRONZE("Bronze"),
@@ -10,9 +9,9 @@ public enum M2DItemsFilterOption implements SelectableOption {
    EMERALD("Emerald"),
    ALL("Other");
 
-private final String name;
+   private final String name;
    private boolean selected = true;
-private M2DItemsFilterOption(String str) {
+   private M2DItemsFilterOption(String str) {
       this.name = str;
    }
 

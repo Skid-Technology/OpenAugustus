@@ -16,7 +16,7 @@ public class IntaveNewJesusMode extends AbstractJesusMode implements TickListene
    public final BooleanValue hideSneakAnimation;
 
    public IntaveNewJesusMode(Jesus jesus, SettingGroup doubleValue) {
-       super(jesus, doubleValue, "IntaveNew");
+      super(jesus, doubleValue, "IntaveNew");
       this.hideSneakAnimation = (BooleanValue)new BooleanValue(this.parentModule, "HideSneakAnimation", true, this.modeSetting).withVisibility(() -> this.isSelected());
    }
 
@@ -66,5 +66,4 @@ public class IntaveNewJesusMode extends AbstractJesusMode implements TickListene
          event.setEyeHeight(1.62F);
       }
    }
-
 }

@@ -15,7 +15,7 @@ import org.lwjgl.input.Mouse;
 
 public class ToggleUtil {
    private static long lastFlushTime;
-   private static final Queue PENDING_TOGGLES = new LinkedList();
+   private static final Queue<Runnable> PENDING_TOGGLES = new LinkedList<>();
    public static final int MOUSE_BUTTON_OFFSET = 10000;
 
    private static boolean isScreenBlockingInput() {
@@ -27,7 +27,7 @@ public class ToggleUtil {
       lastFlushTime = System.currentTimeMillis();
 
       Runnable runnable;
-      while ((runnable = (Runnable)PENDING_TOGGLES.poll()) != null) {
+      while ((runnable = PENDING_TOGGLES.poll()) != null) {
          runnable.run();
       }
    }
@@ -62,7 +62,7 @@ public class ToggleUtil {
             if (module.getKeyCode() == n) {
                boolean flag3 = !flag && module.isToggled() && module.isToggledByKey() && ((double)(currentTimeMs - module.getLastToggleTimeMs()) > holdThresholdMs || module.isKeyHoldMode());
                if ((flag && !flag2) || flag3) {
-                  Queue queue = PENDING_TOGGLES;
+                  Queue<Runnable> queue = PENDING_TOGGLES;
                   queue.add((Runnable)() -> module.toggle());
                }
 

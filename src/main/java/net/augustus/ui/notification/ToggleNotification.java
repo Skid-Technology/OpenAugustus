@@ -62,8 +62,8 @@ public class ToggleNotification extends AbstractNotification {
       int n4 = (int)(((float)(this.currentX + this.width / 2)) - FontManager.esp32.getStringWidth(str) / 2.0F);
       CustomFontUtil esp32 = FontManager.esp32;
       String name2 = this.module.getModuleName();
-      double d = (double)n4;
-      double d2 = (double)n3;
+      double d = n4;
+      double d2 = n3;
       int rgb = Color.white.getRGB();
       esp32.drawString(name2, d, d2, rgb, false);
       CustomFontUtil esp322 = FontManager.esp32;
@@ -78,8 +78,7 @@ public class ToggleNotification extends AbstractNotification {
    }
 
    public ToggleNotification(int n, int n2, int n3, int n4, Module module2, int n5, int n6, int n7) {
-       super(n, n2, n3, n4, module2, n5, n6);
+      super(n, n2, n3, n4, module2, n5, n6);
       this.accentColor = n7;
    }
-
 }

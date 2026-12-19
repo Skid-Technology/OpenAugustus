@@ -23,7 +23,7 @@ public class FovModifier extends Module {
    public boolean wasSpeedActive;
 
    public FovModifier() {
-       super("FovModifier", "SichtfeldModifizierer", new Color(252, 186, 3), Categorys.RENDER);
+      super("FovModifier", "SichtfeldModifizierer", new Color(252, 186, 3), Categorys.RENDER);
       this.fovAnimation = new AnimationUtil(0.0F, 0.0F, 0.0F, 0.0F);
       this.ignoreDynamicFov = new BooleanValue(this, "IgnoreDynamicFov", true);
       this.defaultFov = new DoubleValue(this, "DefaultFov", 85.0, 30.0, 150.0, 0);
@@ -51,5 +51,4 @@ public class FovModifier extends Module {
    private boolean isAnimationTimeVisible() {
       return !this.animationModes.getSelectedValue().equalsIgnoreCase("None");
    }
-
 }

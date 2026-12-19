@@ -132,5 +132,4 @@ public class FormattedTextSegmentRenderer {
       GL11.glVertex2f(f3, f4);
       GL11.glVertex2f(f, f4);
    }
-
 }

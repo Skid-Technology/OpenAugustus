@@ -5619,27 +5619,27 @@ public class AltUsernameGenerator {
    private static String toAlternatingCase(String str) {
       if (str.length() <= 1) {
          return str.toUpperCase();
-      } else {
-         StringBuilder sb = new StringBuilder();
-         boolean flag = random.nextBoolean();
-
-         for (int i = 0; i < str.length(); i++) {
-            char ch = str.charAt(i);
-            if (flag) {
-               sb.append(Character.toUpperCase(ch));
-               flag = false;
-            } else {
-               sb.append(Character.toLowerCase(ch));
-               flag = random.nextInt(5) == 0;
-            }
-         }
-
-         return sb.toString();
       }
+
+      StringBuilder sb = new StringBuilder();
+      boolean flag = random.nextBoolean();
+
+      for (int i = 0; i < str.length(); i++) {
+         char ch = str.charAt(i);
+         if (flag) {
+            sb.append(Character.toUpperCase(ch));
+            flag = false;
+         } else {
+            sb.append(Character.toLowerCase(ch));
+            flag = random.nextInt(5) == 0;
+         }
+      }
+
+      return sb.toString();
    }
 
    public AltUsernameGenerator() {
-       super();
+      super();
       this.verbList = this.createVerbList();
       this.nounList = this.createNounList();
       this.prefixList = this.createPrefixList();
@@ -5690,14 +5690,13 @@ public class AltUsernameGenerator {
    }
 
    public static String generateUsername() {
-
       try {
-         ArrayList list = new ArrayList();
+         ArrayList<String> list = new ArrayList<>();
          list.add(buildTwoWordName());
          list.add(buildThreeWordName());
          list.add(buildAffixedName());
          list.add(buildMixedPartsName());
-         String str = (String)list.get(random.nextInt(list.size()));
+         String str = list.get(random.nextInt(list.size()));
          str = randomizeCase(str);
          return applyDecorations(str);
       } catch (Throwable e) {
@@ -10541,5 +10540,4 @@ public class AltUsernameGenerator {
 
       return str;
    }
-
 }

@@ -76,6 +76,4 @@ public enum CustomGuiBgScreenOption implements SelectableOption {
    public static ColorSetting getBackgroundColorSetting(CustomGuiBgScreenOption customGuiBgScreenOption) {
       return customGuiBgScreenOption.backgroundColorSetting;
    }
-
-
 }

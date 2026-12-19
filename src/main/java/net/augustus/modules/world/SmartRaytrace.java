@@ -13,9 +13,8 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.MovingObjectPosition;
 
 public class SmartRaytrace extends Module {
-
    public SmartRaytrace() {
-       super("SmartRaytrace", "SchlauerRaytrace", Color.black, Categorys.WORLD);
+      super("SmartRaytrace", "SchlauerRaytrace", Color.black, Categorys.WORLD);
    }
 
    public void onEnable() {
@@ -32,7 +31,7 @@ public class SmartRaytrace extends Module {
          ItemStack currentEquippedItem = mc.thePlayer.getCurrentEquippedItem();
          if (!PlayerUtil.canPlaceHeldItemAtMouseOver(currentEquippedItem) && (mc.objectMouseOver == null || mc.objectMouseOver.typeOfHit != MovingObjectPosition.MovingObjectType.ENTITY)) {
             boolean flag = false;
-            ArrayList list = new ArrayList();
+            ArrayList<MovingObjectPosition> list = new ArrayList<>();
             MovingObjectPosition hit = null;
 
             for (float i = 0.05F; i < 1.0F; i += 0.05F) {
@@ -51,7 +50,7 @@ public class SmartRaytrace extends Module {
             }
 
             if (flag) {
-               mc.objectMouseOver = (MovingObjectPosition)list.get(DefaultRandomGenerator.instance.nextInt((byte)0, list.size() - 1));
+               mc.objectMouseOver = list.get(DefaultRandomGenerator.instance.nextInt((byte)0, list.size() - 1));
             }
 
             if (hit != null && !flag) {
@@ -64,6 +63,4 @@ public class SmartRaytrace extends Module {
          }
       }
    }
-
-
 }

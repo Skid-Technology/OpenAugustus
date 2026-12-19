@@ -20,7 +20,6 @@ public class GeoVector3f {
       this.z = f;
    }
 
-
    public float getX() {
       return this.x;
    }
@@ -71,10 +70,8 @@ public class GeoVector3f {
    }
 
    public double distanceSq(GeoVector3f geoVector3f) {
-      double x2 = (double)geoVector3f.getX();
-      double z2 = (double)geoVector3f.getZ();
+      double x2 = geoVector3f.getX();
+      double z2 = geoVector3f.getZ();
       return this.distanceSq(x2, (double)geoVector3f.getY(), z2);
    }
-
-
 }

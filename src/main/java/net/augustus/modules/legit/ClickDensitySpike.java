@@ -10,14 +10,10 @@ public class ClickDensitySpike {
    private RandomizedRangeSettings time;
 
    public ClickDensitySpike(Module module, SettingGroup doubleValue, int n) {
-       super();
+      super();
       SettingGroup settingGroup = new SettingGroup(module, "Spike " + n, doubleValue);
       this.strength = new DoubleValue(module, "Strength" + n + doubleValue.getName(), 50.0, 0.0, 100.0, 0, settingGroup).named("Strength");
-      RandomizedRangeSettings randomizedRangeSettings = (new RandomizedRangeSettings(module, "Time" + n + doubleValue.getName(), 50.0, 100.0, 0.0, 200.0, 0, settingGroup)).withoutNotInARow();
-      double d = 2.0;
-      double d2 = 70.0;
-      double d3 = 0.2;
-      this.time = (RandomizedRangeSettings)randomizedRangeSettings.withNormalDistribution(1.0, d3, d2, d, true, true).withDisplayNamePrefix("Time");
+      this.time = (RandomizedRangeSettings)(new RandomizedRangeSettings(module, "Time" + n + doubleValue.getName(), 50.0, 100.0, 0.0, 200.0, 0, settingGroup)).withoutNotInARow().withNormalDistribution(1.0, 0.2, 70.0, 2.0, true, true).withDisplayNamePrefix("Time");
    }
 
    public double getStrength() {

@@ -7,5 +7,4 @@ public enum TickPhase {
    POST,
    PRE,
    TICK;
-
 }

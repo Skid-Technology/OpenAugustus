@@ -14,9 +14,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class RotationFeatureScaler {
-   private final List featureSpecs;
+   private final List<FeatureNormalizationSpec> featureSpecs;
    private final int version;
-   private final List targetSpecs;
+   private final List<FeatureNormalizationSpec> targetSpecs;
 
    private static float normalizeValue(FeatureNormalizationSpec featureNormalizationSpec, float f) {
       switch (featureNormalizationSpec.method) {
@@ -62,11 +62,10 @@ public final class RotationFeatureScaler {
    }
 
    public static RotationFeatureScaler fromFile(File file) throws IOException {
-
       RotationFeatureScaler rotationFeatureScaler;
       try (
          FileInputStream fileInputStream = new FileInputStream(file);
-         InputStreamReader inputStreamReader = new InputStreamReader(fileInputStream, StandardCharsets.UTF_8);
+      InputStreamReader inputStreamReader = new InputStreamReader(fileInputStream, StandardCharsets.UTF_8);
       ) {
          rotationFeatureScaler = fromJson(new JsonParser().parse(inputStreamReader));
       }
@@ -81,15 +80,14 @@ public final class RotationFeatureScaler {
    public void normalizeInPlace(float[] floats) {
       if (floats.length != this.featureSpecs.size()) {
          throw new IllegalArgumentException("feature length mismatch: got " + floats.length + ", expected " + this.featureSpecs.size());
-      } else {
-         for (int i = 0; i < floats.length; i++) {
-            floats[i] = normalizeValue((FeatureNormalizationSpec)this.featureSpecs.get(i), floats[i]);
-         }
+      }
+
+      for (int i = 0; i < floats.length; i++) {
+         floats[i] = normalizeValue(this.featureSpecs.get(i), floats[i]);
       }
    }
 
    public static RotationFeatureScaler fromResource(String str) throws IOException {
-
       RotationFeatureScaler rotationFeatureScaler;
       try (InputStream resourceAsStream = RotationFeatureScaler.class.getResourceAsStream(str)) {
          if (resourceAsStream == null) {
@@ -120,7 +118,7 @@ public final class RotationFeatureScaler {
    }
 
    public FeatureNormalizationSpec getTargetSpec(int n) {
-      return (FeatureNormalizationSpec)this.targetSpecs.get(n);
+      return this.targetSpecs.get(n);
    }
 
    private RotationFeatureScaler(int n, List list, List list2) {
@@ -130,7 +128,7 @@ public final class RotationFeatureScaler {
    }
 
    public float denormalizeTarget(int n, float f) {
-      FeatureNormalizationSpec featureNormalizationSpec = (FeatureNormalizationSpec)this.targetSpecs.get(n);
+      FeatureNormalizationSpec featureNormalizationSpec = this.targetSpecs.get(n);
       switch (featureNormalizationSpec.method) {
          case MINMAX:
             return (f + 1.0F) * 0.5F * (featureNormalizationSpec.hi - featureNormalizationSpec.lo) + featureNormalizationSpec.lo;
@@ -147,5 +145,4 @@ public final class RotationFeatureScaler {
    public int getFeatureCount() {
       return this.featureSpecs.size();
    }
-
 }

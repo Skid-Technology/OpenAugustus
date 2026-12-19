@@ -35,7 +35,7 @@ public class TimerRangeV3 extends Module implements PacketDelayListener, GameLoo
    private int connectionLagElapsedTicks;
 
    public TimerRangeV3() {
-       super("TimerRangeV3", "ZeitDistanzV3", new Color(23, 233, 123), Categorys.LATENCY);
+      super("TimerRangeV3", "ZeitDistanzV3", new Color(23, 233, 123), Categorys.LATENCY);
       this.blinkTicks = new DoubleValue(this, "BlinkTicks", 2.0, 0.0, 10.0, 0);
       this.timerTicks = new DoubleValue(this, "TimerTicks", 5.0, 0.0, 10.0, 0);
       this.maxTargetHurttime = new DoubleValue(this, "MaxTargetHurttime", 3.0, 0.0, 10.0, 0);
@@ -380,5 +380,4 @@ public class TimerRangeV3 extends Module implements PacketDelayListener, GameLoo
          && vec15.distanceTo(vec16) < d12
          && mc.thePlayer.getDistanceToEntityBox(entity) > 3.0F;
    }
-
 }

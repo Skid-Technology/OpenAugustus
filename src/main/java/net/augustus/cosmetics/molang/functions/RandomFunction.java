@@ -28,11 +28,7 @@ public class RandomFunction extends MolangFunction {
    }
 
    public RandomFunction(MolangValue[] molangValues, String str) throws Exception {
-       super(molangValues, str);
+      super(molangValues, str);
       this.random = new Random();
    }
-
-
-
-
 }

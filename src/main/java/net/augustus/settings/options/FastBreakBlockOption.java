@@ -41,9 +41,7 @@ public class FastBreakBlockOption implements SelectableOption {
 
       SettingGroup settingGroup2 = settingGroup;
       this.customInAirMultiplierSetting = (BooleanValue)new BooleanValue(this.parentModule, str + this.name + "CustomInAirMultiplier", false, settingGroup2).withDisplayName("CustomInAirMultiplier");
-      DoubleValue doubleSetting = new DoubleValue(this.parentModule, str + this.name + "InAirMultiplier", 0.2, 0.0, 1.0, 2, settingGroup2).named("InAirMultiplier");
-      BooleanValue booleanValue2 = this.customInAirMultiplierSetting;
-      this.inAirMultiplierSetting = doubleSetting.visibleWhen(() -> booleanValue2.getValue());
+      this.inAirMultiplierSetting = new DoubleValue(this.parentModule, str + this.name + "InAirMultiplier", 0.2, 0.0, 1.0, 2, settingGroup2).named("InAirMultiplier").visibleWhen(this.customInAirMultiplierSetting::getValue);
       this.multiplierSetting = new DoubleValue(this.parentModule, str + this.name + "Multiplier", 1.0, 1.0, 2.0, 2, settingGroup2).named("Multiplier");
       this.artificialHasteSetting = new DoubleValue(this.parentModule, str + this.name + "ArtificialMiningSpeedEffect", 0.0, 0.0, 3.0, 0, settingGroup2).named("ArtificialMiningSpeedEffect");
       this.instantBreakSetting = (BooleanValue)new BooleanValue(this.parentModule, str + this.name + "Instant", false, settingGroup2).withDisplayName("Instant");
@@ -95,5 +93,4 @@ public class FastBreakBlockOption implements SelectableOption {
    public static boolean isOptionSelected(FastBreakBlockOption fastBreakBlockOption) {
       return fastBreakBlockOption.selected;
    }
-
 }

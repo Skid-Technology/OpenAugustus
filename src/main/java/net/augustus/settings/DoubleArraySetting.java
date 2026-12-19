@@ -12,7 +12,7 @@ public class DoubleArraySetting extends AbstractArraySetting {
    }
 
    public DoubleArraySetting(Module module, String str, Double[] doubles) {
-       super(module, str);
+      super(module, str);
       this.a = new DoubleArrayProperty(this, "A", new Double[0]);
       this.setDoubleValues(doubles);
       this.a.setDefaultValue(doubles);
@@ -41,7 +41,7 @@ public class DoubleArraySetting extends AbstractArraySetting {
    }
 
    public DoubleArraySetting(Module module, String str) {
-       super(module, str);
+      super(module, str);
       this.a = new DoubleArrayProperty(this, "A", new Double[0]);
    }
 }

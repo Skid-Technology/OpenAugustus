@@ -25,7 +25,7 @@ public class OldNotification extends Module {
    public java.util.ArrayList activeNotifications;
 
    public OldNotification() {
-       super("OldNotification", "AlteBenachrichtigung", new Color(126, 133, 222), Categorys.RENDER);
+      super("OldNotification", "AlteBenachrichtigung", new Color(126, 133, 222), Categorys.RENDER);
       this.modes = new StringValue(this, "Modes", "Windows", new String[]{"Windows", "Basic"});
       this.side = (StringValue)new StringValue(this, "Side", "Right", new String[]{"Left", "Right"}).withVisibility(() -> this.isSideVisible());
       DoubleValue doubleSetting = new DoubleValue(this, "Y", 100.0, 0.0, 100.0, 2);
@@ -119,6 +119,4 @@ public class OldNotification extends Module {
    private boolean isSideVisible() {
       return this.modes.getSelectedValue().equals("Basic");
    }
-
-
 }

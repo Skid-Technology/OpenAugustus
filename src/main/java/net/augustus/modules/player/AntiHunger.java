@@ -7,9 +7,8 @@ import net.augustus.events.listeners.MotionListener;
 import net.augustus.events.EventMotion;
 
 public class AntiHunger extends Module implements MotionListener {
-
    public AntiHunger() {
-       super("AntiHunger", "GegenHunger", new Color(66, 135, 245), Categorys.PLAYER);
+      super("AntiHunger", "GegenHunger", new Color(66, 135, 245), Categorys.PLAYER);
    }
 
    @Override

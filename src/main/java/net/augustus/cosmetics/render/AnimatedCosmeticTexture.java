@@ -31,7 +31,6 @@ public class AnimatedCosmeticTexture {
    }
 
    public void deleteTextures() {
-
       for (CosmeticBufferedTexture cosmeticBufferedTexture : this.frames) {
          cosmeticBufferedTexture.releaseTexture();
       }

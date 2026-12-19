@@ -47,7 +47,6 @@ public class EventEntityColor extends AbstractEvent<EntityColorListener> {
       this.entity = entity2;
    }
 
-
    public void setRed(float f) {
       this.red = f;
    }

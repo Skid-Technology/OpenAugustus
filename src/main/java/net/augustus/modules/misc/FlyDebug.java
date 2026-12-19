@@ -22,7 +22,7 @@ public class FlyDebug extends Module implements ClickListener, TickListener, Mov
    private int lastWaterLevel;
 
    public FlyDebug() {
-       super("FlyDebug", "FlyDebug", Color.BLACK, Categorys.MISC);
+      super("FlyDebug", "FlyDebug", Color.BLACK, Categorys.MISC);
    }
 
    public void onEnable() {
@@ -97,5 +97,4 @@ public class FlyDebug extends Module implements ClickListener, TickListener, Mov
 
       return n7;
    }
-
 }

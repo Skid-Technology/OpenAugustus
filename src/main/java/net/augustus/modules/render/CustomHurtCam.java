@@ -11,7 +11,7 @@ public class CustomHurtCam extends Module {
    private final DoubleValue strength;
 
    public CustomHurtCam() {
-       super("CustomHurtCam", "GegenSchmerzKamera", new Color(245, 162, 54), Categorys.RENDER);
+      super("CustomHurtCam", "GegenSchmerzKamera", new Color(245, 162, 54), Categorys.RENDER);
       this.removeHurtCamAtDeath = new BooleanValue(this, "RemoveHurtCamAtDeath", true);
       this.strength = new DoubleValue(this, "Strength", 0.0, -35.0, 35.0, 1);
    }
@@ -32,5 +32,4 @@ public class CustomHurtCam extends Module {
    public float getHurtCamStrength() {
       return !this.isToggled() ? 14.0F : (float)this.strength.getValue();
    }
-
 }

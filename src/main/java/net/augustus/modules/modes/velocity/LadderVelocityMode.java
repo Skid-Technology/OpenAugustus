@@ -50,5 +50,4 @@ public class LadderVelocityMode extends VelocityMode implements PacketListener {
          }
       }
    }
-
 }

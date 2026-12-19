@@ -48,10 +48,10 @@ public class TargetESP extends Module implements RenderListener, AttackEntityLis
    private final DoubleValue bestAimPointSize;
    public final ColorSetting bestAimPointColor;
    private final DoubleValue duration;
-   private final CopyOnWriteArrayList hitMarkerPopups;
+   private final CopyOnWriteArrayList<HitMarkerPopup> hitMarkerPopups;
 
    public TargetESP() {
-       super("TargetESP", "ZielAußersinnlicheWahrnehmung", new Color(212, 133, 76), Categorys.RENDER);
+      super("TargetESP", "ZielAußersinnlicheWahrnehmung", new Color(212, 133, 76), Categorys.RENDER);
       this.modules = new MultiOptionSetting(this, "Modules", TargetEspModuleOption.values());
       BiFunction[] biFunctions = new BiFunction[]{
          (obj, obj2) -> new NoneTargetEspMode((TargetESP)obj, (SettingGroup)obj2),
@@ -62,24 +62,12 @@ public class TargetESP extends Module implements RenderListener, AttackEntityLis
       this.mode = new ModeSetting(this, "Mode", "Box", biFunctions);
       this.blurShadowSettings = ((BlurShadowSettings)new BlurShadowSettings(this).withCustomShadowColor(Color.black).withVisibility(() -> this.isBlurShadowVisible())).disableBlurByDefault();
       this.critVisualizer = new BooleanValue(this, "CritVisualizer", true);
-      ColorSetting colorSetting3 = new ColorSetting(this, "CritVisualizerColor", new Color(255, 164, 75)).withRainbowDefault(true).withDefaultRainbowSpeed((byte)50);
-      BooleanValue critVisualizer2 = this.critVisualizer;
-      BooleanValue booleanValue = critVisualizer2;
-      this.critVisualizerColor = (ColorSetting)colorSetting3.withVisibility(() -> booleanValue.getValue());
+      this.critVisualizerColor = (ColorSetting)new ColorSetting(this, "CritVisualizerColor", new Color(255, 164, 75)).withRainbowDefault(true).withDefaultRainbowSpeed((byte)50).withVisibility(this.critVisualizer::getValue);
       this.bestAimPoint = new BooleanValue(this, "BestAimPoint", false);
-      DoubleValue bestAimPointSizeSetting = new DoubleValue(this, "BestAimPointSize", 0.3, 0.01, 1.0, 2);
-      critVisualizer2 = this.bestAimPoint;
-      BooleanValue booleanValue2 = critVisualizer2;
-      this.bestAimPointSize = bestAimPointSizeSetting.visibleWhen(() -> booleanValue2.getValue());
-      ColorSetting colorSetting4 = new ColorSetting(this, "bestAimPointColor", new Color(41, 146, 222));
-      critVisualizer2 = this.bestAimPoint;
-      BooleanValue booleanValue3 = critVisualizer2;
-      this.bestAimPointColor = (ColorSetting)colorSetting4.withVisibility(() -> booleanValue3.getValue());
-      DoubleValue durationSetting = new DoubleValue(this, "Duration", 1000.0, 100.0, 4000.0, 0);
-      critVisualizer2 = this.critVisualizer;
-      BooleanValue booleanValue4 = critVisualizer2;
-      this.duration = durationSetting.visibleWhen(() -> booleanValue4.getValue());
-      this.hitMarkerPopups = new CopyOnWriteArrayList();
+      this.bestAimPointSize = new DoubleValue(this, "BestAimPointSize", 0.3, 0.01, 1.0, 2).visibleWhen(this.bestAimPoint::getValue);
+      this.bestAimPointColor = (ColorSetting)new ColorSetting(this, "bestAimPointColor", new Color(41, 146, 222)).withVisibility(this.bestAimPoint::getValue);
+      this.duration = new DoubleValue(this, "Duration", 1000.0, 100.0, 4000.0, 0).visibleWhen(this.critVisualizer::getValue);
+      this.hitMarkerPopups = new CopyOnWriteArrayList<>();
    }
 
    @Override
@@ -124,7 +112,7 @@ public class TargetESP extends Module implements RenderListener, AttackEntityLis
          GL11.glPolygonOffset(1.0F, -1100000.0F);
 
          for (int i = 0; i < this.hitMarkerPopups.size(); i++) {
-            HitMarkerPopup hitMarkerPopup = (HitMarkerPopup)this.hitMarkerPopups.get(i);
+            HitMarkerPopup hitMarkerPopup = this.hitMarkerPopups.get(i);
             int colorInt = this.critVisualizerColor.getColorInt(i);
             if ((double)HitMarkerPopup.getCreatedAtMs(hitMarkerPopup) + this.duration.getValue() < (double)System.currentTimeMillis()) {
                this.hitMarkerPopups.remove(hitMarkerPopup);
@@ -196,22 +184,18 @@ public class TargetESP extends Module implements RenderListener, AttackEntityLis
    private EntityLivingBase getCrosshairTarget() {
       if (!TargetEspModuleOption.LEGIT.isSelected()) {
          return null;
-      } else {
-         Rotation rotation = new Rotation(mc.thePlayer.rotationYaw, mc.thePlayer.rotationPitch);
-         double d = 0.5;
-         double d2 = 6.0;
-         MovingObjectPosition hit = RayTraceUtil.rayTraceEntity(1.0F, rotation, d2, d);
-         return hit == null
-               || !(hit.entityHit instanceof EntityLivingBase)
-               || hit.entityHit instanceof EntityPlayer && CombatTargetUtil.hasProtectionEffect((EntityPlayer)hit.entityHit)
-            ? null
-            : (EntityLivingBase)hit.entityHit;
       }
+
+      Rotation rotation = new Rotation(mc.thePlayer.rotationYaw, mc.thePlayer.rotationPitch);
+      MovingObjectPosition hit = RayTraceUtil.rayTraceEntity(1.0F, rotation, 6.0, 0.5);
+      return hit == null
+            || !(hit.entityHit instanceof EntityLivingBase)
+            || hit.entityHit instanceof EntityPlayer && CombatTargetUtil.hasProtectionEffect((EntityPlayer)hit.entityHit)
+         ? null
+         : (EntityLivingBase)hit.entityHit;
    }
 
    private boolean isBlurShadowVisible() {
       return !this.mode.getSelectedValue().equals("None");
    }
-
-
 }

@@ -17,7 +17,7 @@ import java.util.function.Supplier;
 import net.augustus.modules.Module;
 
 public class MultiModeSetting extends Setting implements ModuleToggleListener {
-   private final List modeProperties;
+   private final List<BooleanProperty> modeProperties;
    private int dragToggleState;
    private final ConcurrentHashMap modeWidthCache;
    private final boolean[] enabledStates;
@@ -25,7 +25,7 @@ public class MultiModeSetting extends Setting implements ModuleToggleListener {
    private static final int SEPARATOR_WIDTH;
    private final Module ownerModule;
    private int renderedHeight;
-   private final List subModes;
+   private final List<AbstractSubMode> subModes;
 
    @Override
    public int getHeight() {
@@ -33,9 +33,9 @@ public class MultiModeSetting extends Setting implements ModuleToggleListener {
    }
 
    public MultiModeSetting(Module module, String str, BiFunction[] biFunctions) {
-       super(module, null, str);
-      this.modeProperties = new ArrayList();
-      this.subModes = new ArrayList();
+      super(module, null, str);
+      this.modeProperties = new ArrayList<>();
+      this.subModes = new ArrayList<>();
       this.labelWidth = -1;
       this.modeWidthCache = new ConcurrentHashMap();
       this.dragToggleState = 0;
@@ -51,7 +51,7 @@ public class MultiModeSetting extends Setting implements ModuleToggleListener {
          AbstractSubMode subMode = (AbstractSubMode)biFunctions[i].apply(module, settingGroup);
          subMode.setVisibilitySupplier(() -> this.enabledStates[n]);
          this.subModes.add(subMode);
-         List modeProperties2 = this.modeProperties;
+         List<BooleanProperty> modeProperties2 = this.modeProperties;
          BooleanProperty booleanProperty2 = (BooleanProperty)new BooleanProperty(this, subMode.getName(), false).withValueSupplier(() -> this.enabledStates[n]);
          Consumer consumer = obj -> {
             this.enabledStates[n] = (Boolean)(obj);
@@ -60,16 +60,16 @@ public class MultiModeSetting extends Setting implements ModuleToggleListener {
                subMode.setEnabled(flag);
             }
          };
-         modeProperties2.add(booleanProperty2.withOnValueApplied(consumer));
+         modeProperties2.add((BooleanProperty)booleanProperty2.withOnValueApplied(consumer));
       }
 
       module.getToggleListeners().add(this);
    }
 
    public MultiModeSetting(Module module, String str, SettingGroup doubleValue, BiFunction[] biFunctions) {
-       super(module, doubleValue, str);
-      this.modeProperties = new ArrayList();
-      this.subModes = new ArrayList();
+      super(module, doubleValue, str);
+      this.modeProperties = new ArrayList<>();
+      this.subModes = new ArrayList<>();
       this.labelWidth = -1;
       this.modeWidthCache = new ConcurrentHashMap();
       this.dragToggleState = 0;
@@ -85,7 +85,7 @@ public class MultiModeSetting extends Setting implements ModuleToggleListener {
          AbstractSubMode subMode = (AbstractSubMode)biFunctions[i].apply(module, settingGroup);
          subMode.setVisibilitySupplier(() -> this.enabledStates[n]);
          this.subModes.add(subMode);
-         List modeProperties2 = this.modeProperties;
+         List<BooleanProperty> modeProperties2 = this.modeProperties;
          BooleanProperty booleanProperty2 = (BooleanProperty)new BooleanProperty(this, subMode.getName(), false).withValueSupplier(() -> this.enabledStates[n]);
          Consumer consumer = obj -> {
             this.enabledStates[n] = (Boolean)(obj);
@@ -94,7 +94,7 @@ public class MultiModeSetting extends Setting implements ModuleToggleListener {
                subMode.setEnabled(flag);
             }
          };
-         modeProperties2.add(booleanProperty2.withOnValueApplied(consumer));
+         modeProperties2.add((BooleanProperty)booleanProperty2.withOnValueApplied(consumer));
       }
 
       module.getToggleListeners().add(this);
@@ -113,13 +113,13 @@ public class MultiModeSetting extends Setting implements ModuleToggleListener {
          String str = this.getDisplayName() + ": ";
          int colorInt = ClientManagers.moduleManager.clickGui.textColor.getColorInt((byte)0);
          int colorInt2 = ClientManagers.moduleManager.clickGui.hoverTextColor.getColorInt((byte)0);
-         double d = (double)n3;
+         double d = n3;
          customFontUtil.drawString(str, d, (double)n4, colorInt);
          if (this.consumeLabelDirty(this.labelWidth == -1)) {
             this.labelWidth = (int)customFontUtil.getStringWidth(str);
             this.modeWidthCache.clear();
 
-            for (AbstractSubMode subMode : (Iterable<AbstractSubMode>)(this.subModes)) {
+            for (AbstractSubMode subMode : this.subModes) {
                this.modeWidthCache.put(subMode.getName(), (int)customFontUtil.getStringWidth(subMode.getName()));
             }
          }
@@ -128,7 +128,7 @@ public class MultiModeSetting extends Setting implements ModuleToggleListener {
          int n8 = n4;
 
          for (int i = 0; i < this.subModes.size(); i++) {
-            String name3 = ((AbstractSubMode)this.subModes.get(i)).getName();
+            String name3 = this.subModes.get(i).getName();
             if (!name3.isEmpty()) {
                Integer num = (Integer)this.modeWidthCache.get(name3);
                if (num != null) {
@@ -145,7 +145,7 @@ public class MultiModeSetting extends Setting implements ModuleToggleListener {
                   n7 += num;
                   if (i < this.subModes.size() - 1) {
                      d = (double)n7;
-                     double d6 = (double)n8;
+                     double d6 = n8;
                      double d7 = d;
                      customFontUtil.drawString(", ", d7, d6, colorInt);
                      n7 += SEPARATOR_WIDTH;
@@ -172,12 +172,12 @@ public class MultiModeSetting extends Setting implements ModuleToggleListener {
       boolean flag = false;
       if (mouseButton == 0 || mouseButton == 1) {
          String str = this.getDisplayName() + ": ";
-         float renderX2 = (float)this.renderX;
+         float renderX2 = this.renderX;
          int n = (int)(renderX2 + this.renderFont.getStringWidth(str));
          int renderY2 = this.renderY;
 
          for (int i = 0; i < this.subModes.size(); i++) {
-            AbstractSubMode subMode = (AbstractSubMode)this.subModes.get(i);
+            AbstractSubMode subMode = this.subModes.get(i);
             String name = subMode.getName();
             if (!name.isEmpty()) {
                int stringWidth = (int)this.renderFont.getStringWidth(name);
@@ -212,8 +212,7 @@ public class MultiModeSetting extends Setting implements ModuleToggleListener {
 
                n += (int)this.renderFont.getStringWidth(name);
                if (i < this.subModes.size() - 1) {
-                  String str4 = ", ";
-                  n += (int)this.renderFont.getStringWidth(str4);
+                  n += (int)this.renderFont.getStringWidth(", ");
                }
             }
          }
@@ -229,10 +228,9 @@ public class MultiModeSetting extends Setting implements ModuleToggleListener {
 
    @Override
    public void onModuleToggled(boolean flag) {
-
       for (int i = 0; i < this.subModes.size(); i++) {
          if (this.enabledStates[i]) {
-            ((AbstractSubMode)this.subModes.get(i)).setEnabled(flag);
+            this.subModes.get(i).setEnabled(flag);
          }
       }
    }
@@ -248,8 +246,7 @@ public class MultiModeSetting extends Setting implements ModuleToggleListener {
 
    @Override
    public void resetToDefault() {
-
-      for (BooleanProperty booleanProperty : (Iterable<BooleanProperty>)(this.modeProperties)) {
+      for (BooleanProperty booleanProperty : this.modeProperties) {
          booleanProperty.resetToDefault();
       }
    }
@@ -268,7 +265,7 @@ public class MultiModeSetting extends Setting implements ModuleToggleListener {
       return this.visibleWhen(condition);
    }
 
-   public List getSubModes() {
+   public List<AbstractSubMode> getSubModes() {
       return this.subModes;
    }
 
@@ -277,12 +274,12 @@ public class MultiModeSetting extends Setting implements ModuleToggleListener {
       if (this.dragToggleState != 0) {
          if (clickedMouseButton == 0 || clickedMouseButton == 1) {
             String str = this.getDisplayName() + ": ";
-            float renderX2 = (float)this.renderX;
+            float renderX2 = this.renderX;
             int n = (int)(renderX2 + this.renderFont.getStringWidth(str));
             int renderY2 = this.renderY;
 
             for (int i = 0; i < this.subModes.size(); i++) {
-               AbstractSubMode subMode = (AbstractSubMode)this.subModes.get(i);
+               AbstractSubMode subMode = this.subModes.get(i);
                String name = subMode.getName();
                if (!name.isEmpty()) {
                   int stringWidth = (int)this.renderFont.getStringWidth(name);
@@ -316,8 +313,7 @@ public class MultiModeSetting extends Setting implements ModuleToggleListener {
 
                   n += (int)this.renderFont.getStringWidth(name);
                   if (i < this.subModes.size() - 1) {
-                     String str4 = ", ";
-                     n += (int)this.renderFont.getStringWidth(str4);
+                     n += (int)this.renderFont.getStringWidth(", ");
                   }
                }
             }
@@ -334,5 +330,4 @@ public class MultiModeSetting extends Setting implements ModuleToggleListener {
       this.visibilityCondition = condition;
       return this;
    }
-
 }

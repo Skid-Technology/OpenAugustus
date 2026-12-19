@@ -47,7 +47,4 @@ public class GeoAnimationData {
    public void setBoneSnapshotCollection(HashMap map) {
       this.boneSnapshotCollection = map;
    }
-
-
-
 }

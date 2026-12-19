@@ -16,7 +16,7 @@ import java.util.function.Supplier;
 import net.augustus.modules.Module;
 
 public class MultiOptionSetting extends Setting {
-   private final List optionProperties;
+   private final List<BooleanProperty> optionProperties;
    private final ConcurrentHashMap optionWidthCache;
    private static final int SEPARATOR_WIDTH;
    private int renderedHeight;
@@ -30,7 +30,7 @@ public class MultiOptionSetting extends Setting {
       boolean flag = false;
       if (mouseButton == 0 || mouseButton == 1) {
          String str = this.getDisplayName() + ": ";
-         float renderX2 = (float)this.renderX;
+         float renderX2 = this.renderX;
          int n = (int)(renderX2 + this.renderFont.getStringWidth(str));
          int renderY2 = this.renderY;
 
@@ -66,8 +66,7 @@ public class MultiOptionSetting extends Setting {
 
                   n += (int)this.renderFont.getStringWidth(name);
                   if (i < this.options.length - 1) {
-                     String str4 = ", ";
-                     n += (int)this.renderFont.getStringWidth(str4);
+                     n += (int)this.renderFont.getStringWidth(", ");
                   }
                }
             }
@@ -98,8 +97,7 @@ public class MultiOptionSetting extends Setting {
 
    @Override
    public void resetToDefault() {
-
-      for (BooleanProperty booleanProperty : (Iterable<BooleanProperty>)(this.optionProperties)) {
+      for (BooleanProperty booleanProperty : this.optionProperties) {
          booleanProperty.resetToDefault();
       }
    }
@@ -122,7 +120,7 @@ public class MultiOptionSetting extends Setting {
       if (this.dragToggleState != 0) {
          if (clickedMouseButton == 0 || clickedMouseButton == 1) {
             String str = this.getDisplayName() + ": ";
-            float renderX2 = (float)this.renderX;
+            float renderX2 = this.renderX;
             int n = (int)(renderX2 + this.renderFont.getStringWidth(str));
             int renderY2 = this.renderY;
 
@@ -157,8 +155,7 @@ public class MultiOptionSetting extends Setting {
 
                      n += (int)this.renderFont.getStringWidth(name);
                      if (i < this.options.length - 1) {
-                        String str4 = ", ";
-                        n += (int)this.renderFont.getStringWidth(str4);
+                        n += (int)this.renderFont.getStringWidth(", ");
                      }
                   }
                }
@@ -168,8 +165,8 @@ public class MultiOptionSetting extends Setting {
    }
 
    private MultiOptionSetting(String str, Module module, SettingGroup doubleValue, SelectableOption[] selectableOptions) {
-       super(module, doubleValue, str);
-      this.optionProperties = new ArrayList();
+      super(module, doubleValue, str);
+      this.optionProperties = new ArrayList<>();
       this.labelWidth = -1;
       this.optionWidthCache = new ConcurrentHashMap();
       this.dragToggleState = 0;
@@ -177,19 +174,19 @@ public class MultiOptionSetting extends Setting {
       this.options = selectableOptions;
 
       for (SelectableOption selectableOption : this.options) {
-         List optionProperties2 = this.optionProperties;
+         List<BooleanProperty> optionProperties2 = this.optionProperties;
          BooleanProperty booleanProperty2 = (BooleanProperty)new BooleanProperty(this, selectableOption.getName(), selectableOption.isSelected()).withValueSupplier(() -> this.readOptionEnabled(selectableOptions, selectableOption));
          Consumer consumer = obj -> {
             SelectableOption selectableOption2 = this.findOptionByName(selectableOptions, selectableOption.getName());
             boolean flag = (Boolean)(obj);
             selectableOption2.setSelected(flag);
          };
-         optionProperties2.add(booleanProperty2.withOnValueApplied(consumer));
+         optionProperties2.add((BooleanProperty)booleanProperty2.withOnValueApplied(consumer));
       }
    }
 
    public MultiOptionSetting(Module module, String str, SelectableOption[] selectableOptions) {
-       this(str, module, null, selectableOptions);
+      this(str, module, null, selectableOptions);
    }
 
    @Override
@@ -208,7 +205,7 @@ public class MultiOptionSetting extends Setting {
    }
 
    public MultiOptionSetting(Module module, String str, SelectableOption[] selectableOptions, SettingGroup doubleValue) {
-       this(str, module, doubleValue, selectableOptions);
+      this(str, module, doubleValue, selectableOptions);
    }
 
    @Override
@@ -219,7 +216,7 @@ public class MultiOptionSetting extends Setting {
          String str = this.getDisplayName() + ": ";
          int colorInt = ClientManagers.moduleManager.clickGui.textColor.getColorInt((byte)0);
          int colorInt2 = ClientManagers.moduleManager.clickGui.hoverTextColor.getColorInt((byte)0);
-         double d = (double)n3;
+         double d = n3;
          customFontUtil.drawString(str, d, (double)n4, colorInt);
          if (this.consumeLabelDirty(this.labelWidth == -1)) {
             this.labelWidth = (int)customFontUtil.getStringWidth(str);
@@ -253,7 +250,7 @@ public class MultiOptionSetting extends Setting {
                      n7 += num;
                      if (i < this.options.length - 1) {
                         d = (double)n7;
-                        double d6 = (double)n8;
+                        double d6 = n8;
                         double d7 = d;
                         customFontUtil.drawString(", ", d7, d6, colorInt);
                         n7 += SEPARATOR_WIDTH;
@@ -275,5 +272,4 @@ public class MultiOptionSetting extends Setting {
       this.setDisplayName(str);
       return this;
    }
-
 }

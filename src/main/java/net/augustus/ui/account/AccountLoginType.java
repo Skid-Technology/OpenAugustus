@@ -9,7 +9,7 @@ public enum AccountLoginType {
    MICROSOFT_DEVICE_CODE("Device code"),
    THE_ALTENING("TheAltening");
 
-private final String displayName;
+   private final String displayName;
 
    public String getDisplayName() {
       return this.displayName;

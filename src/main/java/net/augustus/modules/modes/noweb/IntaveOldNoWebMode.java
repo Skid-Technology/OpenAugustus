@@ -72,5 +72,4 @@ public class IntaveOldNoWebMode extends AbstractNoWebMode implements UpdateListe
          event.setEyeHeight(1.62F);
       }
    }
-
 }

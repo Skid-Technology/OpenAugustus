@@ -51,7 +51,7 @@ public class BlockMarker extends Module implements RenderListener {
    private final HashMap blockOptions;
 
    public BlockMarker() {
-       super("BlockMarker", "Block Markierer", new Color(121, 242, 236), Categorys.RENDER);
+      super("BlockMarker", "Block Markierer", new Color(121, 242, 236), Categorys.RENDER);
       StringValue setting = new StringValue(this, "Scripts", "", new String[0]);
       SettingChangeListener listener = () -> {
          String selectedValue = this.scripts.getSelectedValue();
@@ -111,16 +111,15 @@ public class BlockMarker extends Module implements RenderListener {
    }
 
    private void renderActiveProfilePass(ShaderRenderPass shaderRenderPass) {
-      List blockGroups = BlockMarkerProfile.getBlockGroups(this.blockMarkerProfile);
+      List<MarkedBlockGroup> blockGroups = BlockMarkerProfile.getBlockGroups(this.blockMarkerProfile);
       int n = 0;
 
       for (int i = 0; i < blockGroups.size(); i++) {
-         n = this.renderMarkedBlockGroup((MarkedBlockGroup)blockGroups.get(i), n);
+         n = this.renderMarkedBlockGroup(blockGroups.get(i), n);
       }
    }
 
    private void populateBlockOptions(HashMap map) {
-
       for (ResourceLocation location : (Iterable<ResourceLocation>)(Block.blockRegistry.getKeys())) {
          String resourcePath = location.getResourcePath();
          Block blockFromName = Block.getBlockFromName(resourcePath);
@@ -165,11 +164,11 @@ public class BlockMarker extends Module implements RenderListener {
       Block block2 = mc.theWorld.getBlockState2(MarkedBlockCoord.getX(markedBlockCoord), MarkedBlockCoord.getY(markedBlockCoord), MarkedBlockCoord.getZ(markedBlockCoord)).getBlock();
       if (block2.equals(block) && BlockMarkerRenderOption.SAME_BLOCK.isSelected()) {
          return true;
-      } else {
-         return !block2.equals(block) && BlockMarkerRenderOption.NOT_SAME_AIR.isSelected() && block2.equals(Blocks.air)
-            ? true
-            : !block2.equals(block) && BlockMarkerRenderOption.NOT_SAME_NOT_AIR.isSelected() && !block2.equals(Blocks.air);
       }
+
+      return !block2.equals(block) && BlockMarkerRenderOption.NOT_SAME_AIR.isSelected() && block2.equals(Blocks.air)
+         ? true
+         : !block2.equals(block) && BlockMarkerRenderOption.NOT_SAME_NOT_AIR.isSelected() && !block2.equals(Blocks.air);
    }
 
    private void refreshProfileList() {
@@ -223,10 +222,10 @@ public class BlockMarker extends Module implements RenderListener {
    private BlockMarkerProfile appendWorldBlocksToActiveProfile() {
       if (this.blockMarkerProfile == null) {
          return null;
-      } else {
-         this.scanAndMergeIntoProfile(this.blockMarkerProfile, (int)Math.max(0.0, this.radiusToFill.getValue()));
-         return this.blockMarkerProfile;
       }
+
+      this.scanAndMergeIntoProfile(this.blockMarkerProfile, (int)Math.max(0.0, this.radiusToFill.getValue()));
+      return this.blockMarkerProfile;
    }
 
    private void scanAndMergeIntoProfile(BlockMarkerProfile blockMarkerProfile2, int n) {
@@ -328,11 +327,11 @@ public class BlockMarker extends Module implements RenderListener {
       File file = new File(PROFILES_DIR);
       if (!file.exists()) {
          return null;
-      } else {
-         return file.listFiles(file2 -> {
-            return file2.isFile() && file2.exists() && file2.getName().endsWith(".json");
-         });
       }
+
+      return file.listFiles(file2 -> {
+         return file2.isFile() && file2.exists() && file2.getName().endsWith(".json");
+      });
    }
 
    private void deleteSelectedProfile() {
@@ -370,5 +369,4 @@ public class BlockMarker extends Module implements RenderListener {
    private static void openProfilesFolder() {
       ClientFileUtil.openFolder(PROFILES_DIR);
    }
-
 }

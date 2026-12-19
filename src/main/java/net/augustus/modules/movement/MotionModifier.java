@@ -18,7 +18,7 @@ public class MotionModifier extends Module implements MoveEntityListener, Update
    private final MotionModifierEngine motionModifierEngine;
 
    public MotionModifier() {
-       super("MotionModifier", "BewegungsModifizierer", new Color(50, 168, 82), Categorys.MOVEMENT);
+      super("MotionModifier", "BewegungsModifizierer", new Color(50, 168, 82), Categorys.MOVEMENT);
       this.motionModifierEngine = new MotionModifierEngine(this);
       this.motionModifierEngine.initRuleSettings();
    }

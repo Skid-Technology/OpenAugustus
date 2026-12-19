@@ -13,8 +13,4 @@ public class PlaceIngredientStep implements CraftingStep {
    public boolean execute(CraftingInventoryActions craftingInventoryActions, GuiCrafting guiCrafting) {
       return craftingInventoryActions.placeOneInSlot(guiCrafting, this.craftingSlot);
    }
-
-
-
-
 }

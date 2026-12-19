@@ -5,7 +5,6 @@ import net.augustus.events.listeners.WindowResizeListener;
 import net.minecraft.client.shader.Framebuffer;
 
 public class ResizableFramebuffer extends Framebuffer implements WindowResizeListener {
-
    @Override
    public void onWindowResize(int width, int height) {
       this.resizeFramebuffer(width, height);
@@ -15,7 +14,4 @@ public class ResizableFramebuffer extends Framebuffer implements WindowResizeLis
       super(n, n2, flag);
       EventManager.getEventBus().subscribe(47, (WindowResizeListener)this::resizeFramebuffer);
    }
-
-
-
 }

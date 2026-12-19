@@ -39,11 +39,9 @@ public class AutoDisable extends Module implements TickListener, LoadWorldListen
    private final HashSet disabledModules;
 
    public AutoDisable() {
-       super("AutoDisable", "AutoAusschalten", new Color(169, 224, 81), Categorys.MISC);
+      super("AutoDisable", "AutoAusschalten", new Color(169, 224, 81), Categorys.MISC);
       this.disableOnTeleport = (BooleanValue)(new BooleanValue(this, "Disable on Teleport", false)).markVisualOnly();
-      DoubleValue minTeleportDistanceSetting = new DoubleValue(this, "Min teleport distance", 50.0, 0.0, 1000.0, 1);
-      BooleanValue disableOnTeleport2 = this.disableOnTeleport;
-      this.minTeleportDistance = (DoubleValue)minTeleportDistanceSetting.visibleWhen(() -> disableOnTeleport2.getValue()).markVisualOnly();
+      this.minTeleportDistance = (DoubleValue)new DoubleValue(this, "Min teleport distance", 50.0, 0.0, 1000.0, 1).visibleWhen(this.disableOnTeleport::getValue).markVisualOnly();
       this.mode = (StringValue)(new StringValue(this, "Mode", "Simple", new String[]{"Simple", "Expert"})).markVisualOnly();
       this.forcedisableModulesForXMs = (DoubleValue)new DoubleValue(this, "Forcedisable modules for x ms", 0.0, 0.0, 5000.0, 0).visibleWhen(() -> this.isSimpleForceDisableDelayVisible()).markVisualOnly();
       this.retoggleModulesAfterXMs = (DoubleValue)new DoubleValue(this, "Retoggle modules after x ms", 0.0, 0.0, 5000.0, 0).visibleWhen(() -> this.isSimpleRetoggleDelayVisible()).markVisualOnly();
@@ -72,8 +70,7 @@ public class AutoDisable extends Module implements TickListener, LoadWorldListen
                            this, module.getName() + "Retoggle modules after x ms", 0.0, 0.0, 5000.0, 0, settingGroup2
                         ))
                         .markVisualOnly();
-                     String str2 = "Retoggle modules after x ms";
-                     moduleDisableSettings2.put(module, new TupleTriple(booleanValue, setting, doubleSetting.named(str2)));
+                     moduleDisableSettings2.put(module, new TupleTriple(booleanValue, setting, doubleSetting.named("Retoggle modules after x ms")));
                   }
                }
             }
@@ -105,17 +102,17 @@ public class AutoDisable extends Module implements TickListener, LoadWorldListen
    public void onPreTick() {
       if (this.hasPendingRetoggles && mc.thePlayer != null && mc.theWorld != null && !this.disabledModules.isEmpty()) {
          boolean flag = false;
-         Iterator it = this.disabledModules.iterator();
+         Iterator<Module> it = this.disabledModules.iterator();
 
          while (it.hasNext()) {
-            Module module = (Module)it.next();
+            Module module = it.next();
             int forceDisableDelayMs = this.getForceDisableDelayMs(module);
             int retoggleDelayMs = this.getRetoggleDelayMs(module);
             boolean flag2 = forceDisableDelayMs > 0;
             boolean flag3 = retoggleDelayMs > 0;
-            long l = (long)forceDisableDelayMs;
+            long l = forceDisableDelayMs;
             boolean flag4 = this.forceDisableTimer.reached(l);
-            long l2 = (long)retoggleDelayMs;
+            long l2 = retoggleDelayMs;
             boolean flag5 = this.retoggleTimer.reached(l2);
             if (flag2 && flag4) {
                module.setToggleLocked(false);
@@ -182,17 +179,17 @@ public class AutoDisable extends Module implements TickListener, LoadWorldListen
    private int getForceDisableDelayMs(Module module) {
       if (this.mode.getSelectedValue().equals("Simple")) {
          return (int)this.forcedisableModulesForXMs.getValue(true);
-      } else {
-         return (int)((DoubleValue)((TupleTriple)this.moduleDisableSettings.get(module)).second).getValue(true);
       }
+
+      return (int)((DoubleValue)((TupleTriple)this.moduleDisableSettings.get(module)).second).getValue(true);
    }
 
    private int getRetoggleDelayMs(Module module) {
       if (this.mode.getSelectedValue().equals("Simple")) {
          return (int)this.retoggleModulesAfterXMs.getValue(true);
-      } else {
-         return (int)((DoubleValue)((TupleTriple)this.moduleDisableSettings.get(module)).third).getValue(true);
       }
+
+      return (int)((DoubleValue)((TupleTriple)this.moduleDisableSettings.get(module)).third).getValue(true);
    }
 
    private void handleTeleportPacket(EventPacket event) {
@@ -217,5 +214,4 @@ public class AutoDisable extends Module implements TickListener, LoadWorldListen
    private boolean isSimpleForceDisableDelayVisible() {
       return this.mode.getSelectedValue().equals("Simple");
    }
-
 }

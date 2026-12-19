@@ -12,7 +12,6 @@ public class EventSwing extends AbstractEvent<SwingListener> {
       this.cancelServerSwing = flag;
    }
 
-
    public static void reset(EventSwing event) {
       event.reset();
    }

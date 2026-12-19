@@ -6,9 +6,8 @@ import com.google.gson.JsonObject;
 import net.augustus.modules.FeatureBase;
 
 public class FloatProperty extends AbstractConfigProperty {
-
    public FloatProperty(FeatureBase featureBase2, String str, Float f) {
-       super(featureBase2, str, f);
+      super(featureBase2, str, f);
    }
 
    @Override
@@ -19,7 +18,7 @@ public class FloatProperty extends AbstractConfigProperty {
    }
 
    public FloatProperty(FeatureBase featureBase2, String str, Float f, Float f2) {
-       super(featureBase2, str, f, f2);
+      super(featureBase2, str, f, f2);
    }
 
    public void deserialize(ConfigSerializerProvider configSerializerProvider, JsonObject json, boolean flag, UnaryFunction unaryFunction) {

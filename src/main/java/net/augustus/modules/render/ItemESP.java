@@ -30,13 +30,12 @@ public class ItemESP extends Module implements RenderListener, TickListener {
    private static HashMap ITEM_OPTIONS = new HashMap();
 
    public ItemESP() {
-       super("ItemESP", "ArtikelDurchWandSehen", Color.RED, Categorys.RENDER);
+      super("ItemESP", "ArtikelDurchWandSehen", Color.RED, Categorys.RENDER);
       this.mode = new StringValue(this, "Mode", "Box", new String[]{"Box", "Vanilla"});
       this.boxColor = new ColorSetting(this, "BoxColor", new Color(71, 151, 255, 100));
       this.renderCustomItemnames = new BooleanValue(this, "Render custom itemnames", false);
       BooleanValue booleanValue = new BooleanValue(this, "Apply nametags rendering", false);
-      BooleanValue renderCustomItemnames2 = this.renderCustomItemnames;
-      this.applyNametagsRendering = (BooleanValue)booleanValue.withVisibility(() -> renderCustomItemnames2.getValue());
+      this.applyNametagsRendering = (BooleanValue)booleanValue.withVisibility(this.renderCustomItemnames::getValue);
       onlyShowWhitelistedItems = new BooleanValue(this, "Only show whitelisted items", false);
       HashSet set = new HashSet();
 
@@ -95,11 +94,9 @@ public class ItemESP extends Module implements RenderListener, TickListener {
    public static boolean isItemWhitelisted(Item item) {
       if (!onlyShowWhitelistedItems.getValue()) {
          return true;
-      } else {
-         ItemEspItemOption itemEspItemOption = (ItemEspItemOption)ITEM_OPTIONS.get(item);
-         return itemEspItemOption != null && itemEspItemOption.selected;
       }
+
+      ItemEspItemOption itemEspItemOption = (ItemEspItemOption)ITEM_OPTIONS.get(item);
+      return itemEspItemOption != null && itemEspItemOption.selected;
    }
-
-
 }

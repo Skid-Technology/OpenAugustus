@@ -1,6 +1,5 @@
 package net.augustus.clickgui.graph;
 
-
 import net.augustus.settings.graph.GraphPoint;
 public class GraphPointBuilder {
    private Runnable onChangeCallback;

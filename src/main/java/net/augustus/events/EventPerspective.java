@@ -12,7 +12,6 @@ public class EventPerspective extends AbstractEvent<PerspectiveListener> {
       this.aspectRatio = f;
    }
 
-
    public boolean isHandPass() {
       return this.handPass;
    }

@@ -8,7 +8,6 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 
 public final class AiRotationFeatureExtractor {
-
    private AiRotationFeatureExtractor() {
    }
 
@@ -120,5 +119,4 @@ public final class AiRotationFeatureExtractor {
       aiRotationFeatureState.update(player, entity, str);
       return floats;
    }
-
 }

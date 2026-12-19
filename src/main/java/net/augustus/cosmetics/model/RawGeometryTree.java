@@ -22,7 +22,7 @@ public class RawGeometryTree {
       RawGeometryTree rawGeometryTree = new RawGeometryTree();
       MinecraftGeometry minecraftGeometry = rawGeoModel.getMinecraftGeometry()[0];
       rawGeometryTree.properties = minecraftGeometry.getProperties();
-      ArrayList list = new ArrayList<>(Arrays.asList(minecraftGeometry.getBones()));
+      ArrayList<Bone> list = new ArrayList<>(Arrays.asList(minecraftGeometry.getBones()));
       int n = list.size() - 1;
       int n2 = 0;
 
@@ -33,7 +33,7 @@ public class RawGeometryTree {
             break;
          }
 
-         Bone bone = (Bone)list.get(n);
+         Bone bone = list.get(n);
          if (!hasParent(bone)) {
             rawGeometryTree.topLevelBones.put(bone.getName(), new RawBoneGroup(bone));
             list.remove(bone);
@@ -61,7 +61,6 @@ public class RawGeometryTree {
    }
 
    public static void indexBoneChildren(HashMap map, RawBoneGroup rawBoneGroup) {
-
       for (RawBoneGroup rawBoneGroup2 : (Iterable<RawBoneGroup>)(rawBoneGroup.children.values())) {
          map.put(rawBoneGroup2.selfBone.getName(), rawBoneGroup2);
          indexBoneChildren(map, rawBoneGroup2);
@@ -78,9 +77,4 @@ public class RawGeometryTree {
 
       return (RawBoneGroup)map.get(str);
    }
-
-
-
-
-
 }

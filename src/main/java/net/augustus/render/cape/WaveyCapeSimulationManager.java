@@ -20,9 +20,9 @@ public class WaveyCapeSimulationManager {
          double d = player.prevPosX - player.posX;
          double d2 = player.prevPosZ - player.posZ;
          float f = player.prevRenderYawOffset + player.renderYawOffset - player.prevRenderYawOffset;
-         double d3 = Math.sin((double)(f * (float) (Math.PI / 180.0)));
-         double d4 = -Math.cos((double)(f * (float) (Math.PI / 180.0)));
-         float heightMultiplier = (float)this.config.heightMultiplier;
+         double d3 = Math.sin((double)(f * (float)(Math.PI / 180.0)));
+         double d4 = -Math.cos((double)(f * (float)(Math.PI / 180.0)));
+         float heightMultiplier = this.config.heightMultiplier;
          double d5 = clamp((double)((StickPoint)stickSimulation.points.get(0)).position.y - player.posY * (double)heightMultiplier, 0.0, 1.0);
          CapeVector2f position2 = ((StickPoint)stickSimulation.points.get(0)).position;
          position2.x = (float)((double)position2.x + d * d3 + d2 * d4 + d5);

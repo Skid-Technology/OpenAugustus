@@ -15,13 +15,12 @@ public class NoMiningTrace extends Module {
    public final WeaponFilterSettings excludedWeapons;
 
    public NoMiningTrace() {
-       super("NoMiningTrace", "KeineBergbauspuren", new Color(66, 135, 245), Categorys.WORLD);
+      super("NoMiningTrace", "KeineBergbauspuren", new Color(66, 135, 245), Categorys.WORLD);
       this.alwaysAtRightClicking = (BooleanValue)(new BooleanValue(this, "AlwaysAtRightClicking", true)).markVisualOnly();
       this.alwaysAfterBlockBreakStarted = (BooleanValue)(new BooleanValue(this, "AlwaysAfterBlockBreakStarted", true)).markVisualOnly();
       this.onlypickaxesWhenLeftclicking = (BooleanValue)(new BooleanValue(this, "OnlyPickaxes when leftclicking", false)).markVisualOnly();
       this.excludedWeapons = (WeaponFilterSettings)(new WeaponFilterSettings(this, "Excluded weapons")).markAllVisualOnly();
-      String str = "Rest";
-      this.excludedWeapons.setOptionEnabled(str, false);
+      this.excludedWeapons.setOptionEnabled("Rest", false);
    }
 
    public void onEnable() {
@@ -43,6 +42,4 @@ public class NoMiningTrace extends Module {
 
       return false;
    }
-
-
 }

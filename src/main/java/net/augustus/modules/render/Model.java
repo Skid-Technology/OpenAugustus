@@ -26,7 +26,7 @@ public class Model extends Module implements RenderListener, TickListener {
    private float previousYaw;
 
    public Model() {
-       super("Model", "Model", new Color(252, 186, 3), Categorys.RENDER);
+      super("Model", "Model", new Color(252, 186, 3), Categorys.RENDER);
       this.xCoord = new DoubleValue(this, "X-Coord", 1.0, 0.0, 100.0, 2);
       this.yCoord = new DoubleValue(this, "Y-Coord", 8.0, 0.0, 100.0, 2);
       this.scale = new DoubleValue(this, "Scale", 30.0, 10.0, 100.0, 0);
@@ -56,8 +56,7 @@ public class Model extends Module implements RenderListener, TickListener {
       int n2 = (int)(2.0 * this.scale.getValue() + ((double)sr.getScaledHeight() - 2.0 * this.scale.getValue()) / 100.0 * this.yCoord.getValue());
       int value = (int)this.scale.getValue();
       EntityPlayerSP thePlayer = mc.thePlayer;
-      float f2 = 0.0F;
-      this.renderPlayerModel(n, n2, value, 0.0F, f2, thePlayer);
+      this.renderPlayerModel(n, n2, value, 0.0F, 0.0F, thePlayer);
       RenderUtil.resetGlColorState();
    }
 
@@ -109,5 +108,4 @@ public class Model extends Module implements RenderListener, TickListener {
       GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit);
       GlStateManager.popMatrix();
    }
-
 }

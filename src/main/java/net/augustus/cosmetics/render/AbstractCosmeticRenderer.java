@@ -9,13 +9,10 @@ public abstract class AbstractCosmeticRenderer {
    public HashMap playerRenderLayers;
 
    public AbstractCosmeticRenderer() {
-       super();
+      super();
       this.modelLoader = MoreCosmeticsCore.getInstance().getModelLoader();
       this.playerRenderLayers = new HashMap();
    }
 
    public abstract void registerRenderLayers();
-
-
-
 }

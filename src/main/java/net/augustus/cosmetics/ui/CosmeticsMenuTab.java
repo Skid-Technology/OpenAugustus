@@ -67,7 +67,4 @@ public class CosmeticsMenuTab {
       this.name = str;
       this.icon = str2;
    }
-
-
-
 }

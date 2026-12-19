@@ -9,7 +9,7 @@ public class SolidJesusMode extends AbstractJesusMode {
    public final BooleanValue userWaterBlockBounds;
 
    public SolidJesusMode(Jesus jesus, SettingGroup doubleValue) {
-       super(jesus, doubleValue, "Solid");
+      super(jesus, doubleValue, "Solid");
       this.userWaterBlockBounds = (BooleanValue)new BooleanValue(this.parentModule, "UserWaterBlockBounds", false, this.modeSetting).withVisibility(() -> this.isSelected());
    }
 
@@ -24,5 +24,4 @@ public class SolidJesusMode extends AbstractJesusMode {
    @Override
    public void onDisable() {
    }
-
 }

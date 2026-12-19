@@ -137,6 +137,4 @@ public class EntityTargetSelector implements MC {
       this.entities = list;
       this.filter = obj -> true;
    }
-
-
 }

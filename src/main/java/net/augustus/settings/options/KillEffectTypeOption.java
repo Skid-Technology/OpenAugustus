@@ -1,15 +1,14 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum KillEffectTypeOption implements SelectableOption {
    FLASH("Flash"),
    ENDER_DRAGON_DEATH_SOUND("DragonDeathSound"),
    FIRE("Fire");
 
-private final String name;
+   private final String name;
    private boolean selected;
-private KillEffectTypeOption(String str) {
+   private KillEffectTypeOption(String str) {
       this.name = str;
    }
 

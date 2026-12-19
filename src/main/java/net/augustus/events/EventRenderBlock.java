@@ -16,7 +16,6 @@ public class EventRenderBlock extends AbstractEvent<RenderBlockListener> {
       return event.blockState = state;
    }
 
-
    public static BlockPosM setMutablePos(EventRenderBlock event, BlockPosM blockPosM) {
       return event.mutablePos = blockPosM;
    }

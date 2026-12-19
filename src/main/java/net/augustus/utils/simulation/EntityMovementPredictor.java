@@ -20,16 +20,15 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 
 public class EntityMovementPredictor implements MC {
-
    public static ArrayList predictTrajectoryFromSnapshot(EntityLivingBase entity, EntityMotionSnapshot entityMotionSnapshot, int n, double d, double d2, double d3, boolean flag) {
       if (hasInvalidPositionHistory(entity)) {
          ArrayList list = new ArrayList();
          list.add(new Vec3(entity.posX, entity.posY, entity.posZ));
          return list;
-      } else {
-         int[] ints = estimateStrafeForwardFromSnapshot(entity, entityMotionSnapshot);
-         return simulateTrajectoryFromSnapshot(entity, entityMotionSnapshot, ints[0], ints[1], n, false, d, d2, d3, flag);
       }
+
+      int[] ints = estimateStrafeForwardFromSnapshot(entity, entityMotionSnapshot);
+      return simulateTrajectoryFromSnapshot(entity, entityMotionSnapshot, ints[0], ints[1], n, false, d, d2, d3, flag);
    }
 
    private static double[] simulateStateFromServerPos(EntityLivingBase entity, int n, int n2, int n3) {
@@ -43,8 +42,8 @@ public class EntityMovementPredictor implements MC {
       double prevPosY = entity.prevPosY;
       double prevPosZ = entity.prevPosZ;
       boolean onGround = entity.onGround;
-      float f = (float)n2;
-      float f2 = (float)n;
+      float f = n2;
+      float f2 = n;
       float f3 = entity.width / 2.0F;
       AxisAlignedBB box = new AxisAlignedBB(
          realPosX - (double)f3, realPosY, realPosZ - (double)f3, realPosX + (double)f3, realPosY + (double)entity.height, realPosZ + (double)f3
@@ -190,23 +189,23 @@ public class EntityMovementPredictor implements MC {
             }
          }
 
-         List list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d4, d2, d6));
+         List<AxisAlignedBB> list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d4, d2, d6));
          AxisAlignedBB box3 = box2;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box4 : list) {
             d5 = box4.calculateYOffset(box2, d5);
          }
 
          box2 = box2.offset(0.0, d5, 0.0);
          boolean flag2 = onGround || d2 != d5 && d2 < 0.0;
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box5 : list) {
             d4 = box5.calculateXOffset(box2, d4);
          }
 
          box2 = box2.offset(d4, 0.0, 0.0);
 
-         for (AxisAlignedBB box6 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box6 : list) {
             d6 = box6.calculateZOffset(box2, d6);
          }
 
@@ -217,25 +216,25 @@ public class EntityMovementPredictor implements MC {
             double d12 = d6;
             AxisAlignedBB box7 = box2;
             d5 = (double)entity.stepHeight;
-            List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box3.addCoord(d7, d5, d8));
+            List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box3.addCoord(d7, d5, d8));
             AxisAlignedBB box8 = box3.addCoord(d7, 0.0, d8);
             double d13 = d5;
 
-            for (AxisAlignedBB box9 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box9 : list2) {
                d13 = box9.calculateYOffset(box8, d13);
             }
 
             AxisAlignedBB box10 = box3.offset(0.0, d13, 0.0);
             double d14 = d7;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box11 : list2) {
                d14 = box11.calculateXOffset(box10, d14);
             }
 
             box10 = box10.offset(d14, 0.0, 0.0);
             double d15 = d8;
 
-            for (AxisAlignedBB box12 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box12 : list2) {
                d15 = box12.calculateZOffset(box10, d15);
             }
 
@@ -243,21 +242,21 @@ public class EntityMovementPredictor implements MC {
             AxisAlignedBB box13 = box3;
             double d16 = d5;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box14 : list2) {
                d16 = box14.calculateYOffset(box13, d16);
             }
 
             box13 = box13.offset(0.0, d16, 0.0);
             double d17 = d7;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box15 : list2) {
                d17 = box15.calculateXOffset(box13, d17);
             }
 
             box13 = box13.offset(d17, 0.0, 0.0);
             double d18 = d8;
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box16 : list2) {
                d18 = box16.calculateZOffset(box13, d18);
             }
 
@@ -274,7 +273,7 @@ public class EntityMovementPredictor implements MC {
                box2 = box13;
             }
 
-            for (AxisAlignedBB box17 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box17 : list2) {
                d5 = box17.calculateYOffset(box2, d5);
             }
 
@@ -293,10 +292,6 @@ public class EntityMovementPredictor implements MC {
          isCollidedHorizontally = d7 != d4 || d8 != d6;
          isCollidedVertically = d2 != d5;
          onGround = isCollidedVertically && d2 < 0.0;
-         if (!isCollidedHorizontally && !isCollidedVertically) {
-            boolean flag3 = false;
-         } else {
-         }
 
          int n4 = MathHelper.floor_double(realPosX);
          int n5 = MathHelper.floor_double(realPosY - 0.20000000298023224);
@@ -356,10 +351,10 @@ public class EntityMovementPredictor implements MC {
    public static Vec3 predictConstantHorizontalPosition(EntityLivingBase entity, int n) {
       if (hasInvalidPositionHistory(entity)) {
          return new Vec3(entity.posX, entity.posY, entity.posZ);
-      } else {
-         int[] ints = estimateStrafeForwardFromHistory(entity);
-         return simulateConstantHorizontalFromHistory(entity, ints[0], ints[1], n, false);
       }
+
+      int[] ints = estimateStrafeForwardFromHistory(entity);
+      return simulateConstantHorizontalFromHistory(entity, ints[0], ints[1], n, false);
    }
 
    public static int[] estimateStrafeForwardFromHistory(EntityLivingBase entity) {
@@ -412,10 +407,10 @@ public class EntityMovementPredictor implements MC {
    public static ArrayList predictTrajectoryFromClientPos(EntityLivingBase entity, int n) {
       if (hasInvalidPositionHistory(entity)) {
          return new ArrayList();
-      } else {
-         int[] ints = estimateStrafeForwardFromServerPos(entity);
-         return simulateTrajectoryFromClientPos(entity, ints[0], ints[1], n);
       }
+
+      int[] ints = estimateStrafeForwardFromServerPos(entity);
+      return simulateTrajectoryFromClientPos(entity, ints[0], ints[1], n);
    }
 
    private static Vec3 simulateFromSnapshot(EntityLivingBase entity, EntityMotionSnapshot entityMotionSnapshot, int n, int n2, int n3, boolean flag) {
@@ -428,8 +423,8 @@ public class EntityMovementPredictor implements MC {
       double d2 = vec.yCoord - vec2.yCoord;
       double d3 = vec.zCoord - vec2.zCoord;
       boolean onGround = entityMotionSnapshot.onGround;
-      float f = (float)n2;
-      float f2 = (float)n;
+      float f = n2;
+      float f2 = n;
       float f3 = entity.width / 2.0F;
       AxisAlignedBB box = new AxisAlignedBB(
          xCoord - (double)f3, yCoord, zCoord - (double)f3, xCoord + (double)f3, yCoord + (double)entity.height, zCoord + (double)f3
@@ -544,23 +539,23 @@ public class EntityMovementPredictor implements MC {
             }
          }
 
-         List list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d4, d2, d6));
+         List<AxisAlignedBB> list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d4, d2, d6));
          AxisAlignedBB box3 = box2;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box4 : list) {
             d5 = box4.calculateYOffset(box2, d5);
          }
 
          box2 = box2.offset(0.0, d5, 0.0);
          boolean flag3 = onGround || d2 != d5 && d2 < 0.0;
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box5 : list) {
             d4 = box5.calculateXOffset(box2, d4);
          }
 
          box2 = box2.offset(d4, 0.0, 0.0);
 
-         for (AxisAlignedBB box6 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box6 : list) {
             d6 = box6.calculateZOffset(box2, d6);
          }
 
@@ -571,25 +566,25 @@ public class EntityMovementPredictor implements MC {
             double d12 = d6;
             AxisAlignedBB box7 = box2;
             d5 = (double)entity.stepHeight;
-            List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box3.addCoord(d7, d5, d8));
+            List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box3.addCoord(d7, d5, d8));
             AxisAlignedBB box8 = box3.addCoord(d7, 0.0, d8);
             double d13 = d5;
 
-            for (AxisAlignedBB box9 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box9 : list2) {
                d13 = box9.calculateYOffset(box8, d13);
             }
 
             AxisAlignedBB box10 = box3.offset(0.0, d13, 0.0);
             double d14 = d7;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box11 : list2) {
                d14 = box11.calculateXOffset(box10, d14);
             }
 
             box10 = box10.offset(d14, 0.0, 0.0);
             double d15 = d8;
 
-            for (AxisAlignedBB box12 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box12 : list2) {
                d15 = box12.calculateZOffset(box10, d15);
             }
 
@@ -597,21 +592,21 @@ public class EntityMovementPredictor implements MC {
             AxisAlignedBB box13 = box3;
             double d16 = d5;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box14 : list2) {
                d16 = box14.calculateYOffset(box13, d16);
             }
 
             box13 = box13.offset(0.0, d16, 0.0);
             double d17 = d7;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box15 : list2) {
                d17 = box15.calculateXOffset(box13, d17);
             }
 
             box13 = box13.offset(d17, 0.0, 0.0);
             double d18 = d8;
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box16 : list2) {
                d18 = box16.calculateZOffset(box13, d18);
             }
 
@@ -628,7 +623,7 @@ public class EntityMovementPredictor implements MC {
                box2 = box13;
             }
 
-            for (AxisAlignedBB box17 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box17 : list2) {
                d5 = box17.calculateYOffset(box2, d5);
             }
 
@@ -647,10 +642,6 @@ public class EntityMovementPredictor implements MC {
          isCollidedHorizontally = d7 != d4 || d8 != d6;
          isCollidedVertically = d2 != d5;
          onGround = isCollidedVertically && d2 < 0.0;
-         if (!isCollidedHorizontally && !isCollidedVertically) {
-            boolean flag4 = false;
-         } else {
-         }
 
          int n4 = MathHelper.floor_double(xCoord);
          int n5 = MathHelper.floor_double(yCoord - 0.20000000298023224);
@@ -736,20 +727,20 @@ public class EntityMovementPredictor implements MC {
    public static Vec3 predictPositionFromSnapshot(EntityLivingBase entity, EntityMotionSnapshot entityMotionSnapshot, int n) {
       if (hasInvalidPositionHistory(entity)) {
          return new Vec3(entity.posX, entity.posY, entity.posZ);
-      } else {
-         int[] ints = estimateStrafeForwardFromSnapshot(entity, entityMotionSnapshot);
-         return simulateFromSnapshot(entity, entityMotionSnapshot, ints[0], ints[1], n, false);
       }
+
+      int[] ints = estimateStrafeForwardFromSnapshot(entity, entityMotionSnapshot);
+      return simulateFromSnapshot(entity, entityMotionSnapshot, ints[0], ints[1], n, false);
    }
 
    public static Vec3 predictPositionFromServerPos(EntityLivingBase entity, int n) {
       if (hasInvalidPositionHistory(entity)) {
          return new Vec3(entity.posX, entity.posY, entity.posZ);
-      } else {
-         int[] ints = estimateStrafeForwardFromServerPos(entity);
-         double[] doubles = simulateStateFromServerPos(entity, ints[0], ints[1], n);
-         return new Vec3(doubles[0], doubles[1], doubles[2]);
       }
+
+      int[] ints = estimateStrafeForwardFromServerPos(entity);
+      double[] doubles = simulateStateFromServerPos(entity, ints[0], ints[1], n);
+      return new Vec3(doubles[0], doubles[1], doubles[2]);
    }
 
    private static Vec3 simulateFromHistory(EntityLivingBase entity, int n, int n2, int n3, boolean flag) {
@@ -764,8 +755,8 @@ public class EntityMovementPredictor implements MC {
       double d2 = fromEnd.yCoord - fromEnd2.yCoord;
       double d3 = fromEnd.zCoord - fromEnd2.zCoord;
       boolean onGround = entity.onGround;
-      float f = (float)n2;
-      float f2 = (float)n;
+      float f = n2;
+      float f2 = n;
       float f3 = entity.width / 2.0F;
       AxisAlignedBB box = new AxisAlignedBB(
          xCoord - (double)f3, yCoord, zCoord - (double)f3, xCoord + (double)f3, yCoord + (double)entity.height, zCoord + (double)f3
@@ -894,23 +885,23 @@ public class EntityMovementPredictor implements MC {
             }
          }
 
-         List list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d4, d2, d6));
+         List<AxisAlignedBB> list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d4, d2, d6));
          AxisAlignedBB box3 = box2;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box4 : list) {
             d5 = box4.calculateYOffset(box2, d5);
          }
 
          box2 = box2.offset(0.0, d5, 0.0);
          boolean flag3 = onGround || d2 != d5 && d2 < 0.0;
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box5 : list) {
             d4 = box5.calculateXOffset(box2, d4);
          }
 
          box2 = box2.offset(d4, 0.0, 0.0);
 
-         for (AxisAlignedBB box6 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box6 : list) {
             d6 = box6.calculateZOffset(box2, d6);
          }
 
@@ -921,25 +912,25 @@ public class EntityMovementPredictor implements MC {
             double d12 = d6;
             AxisAlignedBB box7 = box2;
             d5 = (double)entity.stepHeight;
-            List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box3.addCoord(d7, d5, d8));
+            List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box3.addCoord(d7, d5, d8));
             AxisAlignedBB box8 = box3.addCoord(d7, 0.0, d8);
             double d13 = d5;
 
-            for (AxisAlignedBB box9 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box9 : list2) {
                d13 = box9.calculateYOffset(box8, d13);
             }
 
             AxisAlignedBB box10 = box3.offset(0.0, d13, 0.0);
             double d14 = d7;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box11 : list2) {
                d14 = box11.calculateXOffset(box10, d14);
             }
 
             box10 = box10.offset(d14, 0.0, 0.0);
             double d15 = d8;
 
-            for (AxisAlignedBB box12 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box12 : list2) {
                d15 = box12.calculateZOffset(box10, d15);
             }
 
@@ -947,21 +938,21 @@ public class EntityMovementPredictor implements MC {
             AxisAlignedBB box13 = box3;
             double d16 = d5;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box14 : list2) {
                d16 = box14.calculateYOffset(box13, d16);
             }
 
             box13 = box13.offset(0.0, d16, 0.0);
             double d17 = d7;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box15 : list2) {
                d17 = box15.calculateXOffset(box13, d17);
             }
 
             box13 = box13.offset(d17, 0.0, 0.0);
             double d18 = d8;
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box16 : list2) {
                d18 = box16.calculateZOffset(box13, d18);
             }
 
@@ -978,7 +969,7 @@ public class EntityMovementPredictor implements MC {
                box2 = box13;
             }
 
-            for (AxisAlignedBB box17 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box17 : list2) {
                d5 = box17.calculateYOffset(box2, d5);
             }
 
@@ -997,10 +988,6 @@ public class EntityMovementPredictor implements MC {
          isCollidedHorizontally = d7 != d4 || d8 != d6;
          isCollidedVertically = d2 != d5;
          onGround = isCollidedVertically && d2 < 0.0;
-         if (!isCollidedHorizontally && !isCollidedVertically) {
-            boolean flag4 = false;
-         } else {
-         }
 
          int n6 = MathHelper.floor_double(xCoord);
          int n7 = MathHelper.floor_double(yCoord - 0.20000000298023224);
@@ -1069,8 +1056,8 @@ public class EntityMovementPredictor implements MC {
       double d2 = fromEnd.yCoord - fromEnd2.yCoord;
       double d3 = fromEnd.zCoord - fromEnd2.zCoord;
       boolean onGround = entity.onGround;
-      float f = (float)n2;
-      float f2 = (float)n;
+      float f = n2;
+      float f2 = n;
       float f3 = entity.width / 2.0F;
       AxisAlignedBB box = new AxisAlignedBB(
          xCoord - (double)f3, yCoord, zCoord - (double)f3, xCoord + (double)f3, yCoord + (double)entity.height, zCoord + (double)f3
@@ -1201,23 +1188,23 @@ public class EntityMovementPredictor implements MC {
             }
          }
 
-         List list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d4, d2, d6));
+         List<AxisAlignedBB> list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d4, d2, d6));
          AxisAlignedBB box3 = box2;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box4 : list) {
             d5 = box4.calculateYOffset(box2, d5);
          }
 
          box2 = box2.offset(0.0, d5, 0.0);
          boolean flag3 = onGround || d2 != d5 && d2 < 0.0;
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box5 : list) {
             d4 = box5.calculateXOffset(box2, d4);
          }
 
          box2 = box2.offset(d4, 0.0, 0.0);
 
-         for (AxisAlignedBB box6 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box6 : list) {
             d6 = box6.calculateZOffset(box2, d6);
          }
 
@@ -1228,25 +1215,25 @@ public class EntityMovementPredictor implements MC {
             double d12 = d6;
             AxisAlignedBB box7 = box2;
             d5 = (double)entity.stepHeight;
-            List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box3.addCoord(d7, d5, d8));
+            List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box3.addCoord(d7, d5, d8));
             AxisAlignedBB box8 = box3.addCoord(d7, 0.0, d8);
             double d13 = d5;
 
-            for (AxisAlignedBB box9 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box9 : list2) {
                d13 = box9.calculateYOffset(box8, d13);
             }
 
             AxisAlignedBB box10 = box3.offset(0.0, d13, 0.0);
             double d14 = d7;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box11 : list2) {
                d14 = box11.calculateXOffset(box10, d14);
             }
 
             box10 = box10.offset(d14, 0.0, 0.0);
             double d15 = d8;
 
-            for (AxisAlignedBB box12 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box12 : list2) {
                d15 = box12.calculateZOffset(box10, d15);
             }
 
@@ -1254,21 +1241,21 @@ public class EntityMovementPredictor implements MC {
             AxisAlignedBB box13 = box3;
             double d16 = d5;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box14 : list2) {
                d16 = box14.calculateYOffset(box13, d16);
             }
 
             box13 = box13.offset(0.0, d16, 0.0);
             double d17 = d7;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box15 : list2) {
                d17 = box15.calculateXOffset(box13, d17);
             }
 
             box13 = box13.offset(d17, 0.0, 0.0);
             double d18 = d8;
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box16 : list2) {
                d18 = box16.calculateZOffset(box13, d18);
             }
 
@@ -1285,7 +1272,7 @@ public class EntityMovementPredictor implements MC {
                box2 = box13;
             }
 
-            for (AxisAlignedBB box17 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box17 : list2) {
                d5 = box17.calculateYOffset(box2, d5);
             }
 
@@ -1304,10 +1291,6 @@ public class EntityMovementPredictor implements MC {
          isCollidedHorizontally = d7 != d4 || d8 != d6;
          isCollidedVertically = d2 != d5;
          onGround = isCollidedVertically && d2 < 0.0;
-         if (!isCollidedHorizontally && !isCollidedVertically) {
-            boolean flag4 = false;
-         } else {
-         }
 
          int n6 = MathHelper.floor_double(xCoord);
          int n7 = MathHelper.floor_double(yCoord - 0.20000000298023224);
@@ -1367,10 +1350,10 @@ public class EntityMovementPredictor implements MC {
    public static Vec3 predictPositionFromHistory(EntityLivingBase entity, int n) {
       if (hasInvalidPositionHistory(entity)) {
          return new Vec3(entity.posX, entity.posY, entity.posZ);
-      } else {
-         int[] ints = estimateStrafeForwardFromHistory(entity);
-         return simulateFromHistory(entity, ints[0], ints[1], n, false);
       }
+
+      int[] ints = estimateStrafeForwardFromHistory(entity);
+      return simulateFromHistory(entity, ints[0], ints[1], n, false);
    }
 
    public static boolean hasInvalidPositionHistory(EntityLivingBase entity) {
@@ -1389,27 +1372,27 @@ public class EntityMovementPredictor implements MC {
    public static Vec3 extrapolateLinearHorizontal(EntityLivingBase entity, int n) {
       if (entity == null) {
          return new Vec3(0.0, 0.0, 0.0);
-      } else {
-         double[] doubles = MoveUtil.calculateMotion(0.15, 0.0F, 1.0F, entity.rotationYaw);
-         double d2 = entity.posX + (entity.posX - entity.lastTickPosX);
-         double d3 = entity.posZ + (entity.posZ - entity.lastTickPosZ);
-
-         for (int i = 0; i < n; i++) {
-            d2 += doubles[0];
-            d3 += doubles[1];
-         }
-
-         return new Vec3(d2, entity.posY, d3);
       }
+
+      double[] doubles = MoveUtil.calculateMotion(0.15, 0.0F, 1.0F, entity.rotationYaw);
+      double d2 = entity.posX + (entity.posX - entity.lastTickPosX);
+      double d3 = entity.posZ + (entity.posZ - entity.lastTickPosZ);
+
+      for (int i = 0; i < n; i++) {
+         d2 += doubles[0];
+         d3 += doubles[1];
+      }
+
+      return new Vec3(d2, entity.posY, d3);
    }
 
    public static ArrayList predictTrajectoryFromServerPos(EntityLivingBase entity, int n) {
       if (hasInvalidPositionHistory(entity)) {
          return new ArrayList();
-      } else {
-         int[] ints = estimateStrafeForwardFromServerPos(entity);
-         return simulateTrajectoryFromServerPos(entity, ints[0], ints[1], n);
       }
+
+      int[] ints = estimateStrafeForwardFromServerPos(entity);
+      return simulateTrajectoryFromServerPos(entity, ints[0], ints[1], n);
    }
 
    public static int[] estimateStrafeForwardFromSnapshot(EntityLivingBase entity, EntityMotionSnapshot entityMotionSnapshot) {
@@ -1450,8 +1433,8 @@ public class EntityMovementPredictor implements MC {
       double d2 = posY - lastTickPosY;
       double d3 = posZ - lastTickPosZ;
       boolean onGround = entity.onGround;
-      float f = (float)n2;
-      float f2 = (float)n;
+      float f = n2;
+      float f2 = n;
       float f3 = entity.width / 2.0F;
       AxisAlignedBB box = new AxisAlignedBB(
          posX - (double)f3, posY, posZ - (double)f3, posX + (double)f3, posY + (double)entity.height, posZ + (double)f3
@@ -1607,23 +1590,23 @@ public class EntityMovementPredictor implements MC {
             }
          }
 
-         List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d4, d2, d6));
+         List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d4, d2, d6));
          AxisAlignedBB box3 = box2;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box4 : list2) {
             d5 = box4.calculateYOffset(box2, d5);
          }
 
          box2 = box2.offset(0.0, d5, 0.0);
          boolean flag2 = onGround || d2 != d5 && d2 < 0.0;
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box5 : list2) {
             d4 = box5.calculateXOffset(box2, d4);
          }
 
          box2 = box2.offset(d4, 0.0, 0.0);
 
-         for (AxisAlignedBB box6 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box6 : list2) {
             d6 = box6.calculateZOffset(box2, d6);
          }
 
@@ -1634,25 +1617,25 @@ public class EntityMovementPredictor implements MC {
             double d12 = d6;
             AxisAlignedBB box7 = box2;
             d5 = (double)entity.stepHeight;
-            List list3 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box3.addCoord(d7, d5, d8));
+            List<AxisAlignedBB> list3 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box3.addCoord(d7, d5, d8));
             AxisAlignedBB box8 = box3.addCoord(d7, 0.0, d8);
             double d13 = d5;
 
-            for (AxisAlignedBB box9 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box9 : list3) {
                d13 = box9.calculateYOffset(box8, d13);
             }
 
             AxisAlignedBB box10 = box3.offset(0.0, d13, 0.0);
             double d14 = d7;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box11 : list3) {
                d14 = box11.calculateXOffset(box10, d14);
             }
 
             box10 = box10.offset(d14, 0.0, 0.0);
             double d15 = d8;
 
-            for (AxisAlignedBB box12 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box12 : list3) {
                d15 = box12.calculateZOffset(box10, d15);
             }
 
@@ -1660,21 +1643,21 @@ public class EntityMovementPredictor implements MC {
             AxisAlignedBB box13 = box3;
             double d16 = d5;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box14 : list3) {
                d16 = box14.calculateYOffset(box13, d16);
             }
 
             box13 = box13.offset(0.0, d16, 0.0);
             double d17 = d7;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box15 : list3) {
                d17 = box15.calculateXOffset(box13, d17);
             }
 
             box13 = box13.offset(d17, 0.0, 0.0);
             double d18 = d8;
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box16 : list3) {
                d18 = box16.calculateZOffset(box13, d18);
             }
 
@@ -1691,7 +1674,7 @@ public class EntityMovementPredictor implements MC {
                box2 = box13;
             }
 
-            for (AxisAlignedBB box17 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box17 : list3) {
                d5 = box17.calculateYOffset(box2, d5);
             }
 
@@ -1710,10 +1693,6 @@ public class EntityMovementPredictor implements MC {
          isCollidedHorizontally = d7 != d4 || d8 != d6;
          isCollidedVertically = d2 != d5;
          onGround = isCollidedVertically && d2 < 0.0;
-         if (!isCollidedHorizontally && !isCollidedVertically) {
-            boolean flag3 = false;
-         } else {
-         }
 
          int n4 = MathHelper.floor_double(posX);
          int n5 = MathHelper.floor_double(posY - 0.20000000298023224);
@@ -1789,8 +1768,8 @@ public class EntityMovementPredictor implements MC {
       double d5 = d2;
       double d6 = vec.zCoord - vec2.zCoord;
       boolean onGround = entityMotionSnapshot.onGround;
-      float f = (float)n2;
-      float f2 = (float)n;
+      float f = n2;
+      float f2 = n;
       float f3 = entity.width / 2.0F;
       AxisAlignedBB box = new AxisAlignedBB(
          xCoord - (double)f3, yCoord, zCoord - (double)f3, xCoord + (double)f3, yCoord + (double)entity.height, zCoord + (double)f3
@@ -1907,23 +1886,23 @@ public class EntityMovementPredictor implements MC {
             }
          }
 
-         List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d7, d5, d9));
+         List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d7, d5, d9));
          AxisAlignedBB box3 = box2;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box4 : list2) {
             d8 = box4.calculateYOffset(box2, d8);
          }
 
          box2 = box2.offset(0.0, d8, 0.0);
          boolean flag4 = onGround || d5 != d8 && d5 < 0.0;
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box5 : list2) {
             d7 = box5.calculateXOffset(box2, d7);
          }
 
          box2 = box2.offset(d7, 0.0, 0.0);
 
-         for (AxisAlignedBB box6 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box6 : list2) {
             d9 = box6.calculateZOffset(box2, d9);
          }
 
@@ -1934,25 +1913,25 @@ public class EntityMovementPredictor implements MC {
             double d15 = d9;
             AxisAlignedBB box7 = box2;
             d8 = (double)entity.stepHeight;
-            List list3 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box3.addCoord(d10, d8, d11));
+            List<AxisAlignedBB> list3 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box3.addCoord(d10, d8, d11));
             AxisAlignedBB box8 = box3.addCoord(d10, 0.0, d11);
             double d16 = d8;
 
-            for (AxisAlignedBB box9 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box9 : list3) {
                d16 = box9.calculateYOffset(box8, d16);
             }
 
             AxisAlignedBB box10 = box3.offset(0.0, d16, 0.0);
             double d17 = d10;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box11 : list3) {
                d17 = box11.calculateXOffset(box10, d17);
             }
 
             box10 = box10.offset(d17, 0.0, 0.0);
             double d18 = d11;
 
-            for (AxisAlignedBB box12 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box12 : list3) {
                d18 = box12.calculateZOffset(box10, d18);
             }
 
@@ -1960,21 +1939,21 @@ public class EntityMovementPredictor implements MC {
             AxisAlignedBB box13 = box3;
             double d19 = d8;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box14 : list3) {
                d19 = box14.calculateYOffset(box13, d19);
             }
 
             box13 = box13.offset(0.0, d19, 0.0);
             double d20 = d10;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box15 : list3) {
                d20 = box15.calculateXOffset(box13, d20);
             }
 
             box13 = box13.offset(d20, 0.0, 0.0);
             double d21 = d11;
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box16 : list3) {
                d21 = box16.calculateZOffset(box13, d21);
             }
 
@@ -1991,7 +1970,7 @@ public class EntityMovementPredictor implements MC {
                box2 = box13;
             }
 
-            for (AxisAlignedBB box17 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box17 : list3) {
                d8 = box17.calculateYOffset(box2, d8);
             }
 
@@ -2010,10 +1989,6 @@ public class EntityMovementPredictor implements MC {
          isCollidedHorizontally = d10 != d7 || d11 != d9;
          isCollidedVertically = d5 != d8;
          onGround = isCollidedVertically && d5 < 0.0;
-         if (!isCollidedHorizontally && !isCollidedVertically) {
-            boolean flag5 = false;
-         } else {
-         }
 
          int n4 = MathHelper.floor_double(xCoord);
          int n5 = MathHelper.floor_double(yCoord - 0.20000000298023224);
@@ -2072,7 +2047,6 @@ public class EntityMovementPredictor implements MC {
    }
 
    public static boolean isOnGroundAtBox(EntityPlayerSP player, AxisAlignedBB box) {
-
       for (AxisAlignedBB box2 : (Iterable<AxisAlignedBB>)(mc.theWorld.getCollidingBoundingBoxesCapped(player, box))) {
          if (box2.calculateYOffset(box, -0.078) != -0.078) {
             return true;
@@ -2095,8 +2069,8 @@ public class EntityMovementPredictor implements MC {
       double d5 = (entity.realPosY - entity.predictedPosY) / 2.0;
       double d6 = (entity.realPosZ - entity.predictedPosZ) / 2.0;
       boolean onGround = entity.onGround;
-      float f = (float)n2;
-      float f2 = (float)n;
+      float f = n2;
+      float f2 = n;
       float f3 = entity.width / 2.0F;
       AxisAlignedBB box = new AxisAlignedBB(
          d - (double)f3, d2, d3 - (double)f3, d + (double)f3, d2 + (double)entity.height, d3 + (double)f3
@@ -2250,23 +2224,23 @@ public class EntityMovementPredictor implements MC {
             }
          }
 
-         List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d7, d5, d9));
+         List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d7, d5, d9));
          AxisAlignedBB box3 = box2;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box4 : list2) {
             d8 = box4.calculateYOffset(box2, d8);
          }
 
          box2 = box2.offset(0.0, d8, 0.0);
          boolean flag2 = onGround || d5 != d8 && d5 < 0.0;
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box5 : list2) {
             d7 = box5.calculateXOffset(box2, d7);
          }
 
          box2 = box2.offset(d7, 0.0, 0.0);
 
-         for (AxisAlignedBB box6 : (Iterable<AxisAlignedBB>)(list2)) {
+         for (AxisAlignedBB box6 : list2) {
             d9 = box6.calculateZOffset(box2, d9);
          }
 
@@ -2277,25 +2251,25 @@ public class EntityMovementPredictor implements MC {
             double d15 = d9;
             AxisAlignedBB box7 = box2;
             d8 = (double)entity.stepHeight;
-            List list3 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box3.addCoord(d10, d8, d11));
+            List<AxisAlignedBB> list3 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box3.addCoord(d10, d8, d11));
             AxisAlignedBB box8 = box3.addCoord(d10, 0.0, d11);
             double d16 = d8;
 
-            for (AxisAlignedBB box9 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box9 : list3) {
                d16 = box9.calculateYOffset(box8, d16);
             }
 
             AxisAlignedBB box10 = box3.offset(0.0, d16, 0.0);
             double d17 = d10;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box11 : list3) {
                d17 = box11.calculateXOffset(box10, d17);
             }
 
             box10 = box10.offset(d17, 0.0, 0.0);
             double d18 = d11;
 
-            for (AxisAlignedBB box12 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box12 : list3) {
                d18 = box12.calculateZOffset(box10, d18);
             }
 
@@ -2303,21 +2277,21 @@ public class EntityMovementPredictor implements MC {
             AxisAlignedBB box13 = box3;
             double d19 = d8;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box14 : list3) {
                d19 = box14.calculateYOffset(box13, d19);
             }
 
             box13 = box13.offset(0.0, d19, 0.0);
             double d20 = d10;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box15 : list3) {
                d20 = box15.calculateXOffset(box13, d20);
             }
 
             box13 = box13.offset(d20, 0.0, 0.0);
             double d21 = d11;
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box16 : list3) {
                d21 = box16.calculateZOffset(box13, d21);
             }
 
@@ -2334,7 +2308,7 @@ public class EntityMovementPredictor implements MC {
                box2 = box13;
             }
 
-            for (AxisAlignedBB box17 : (Iterable<AxisAlignedBB>)(list3)) {
+            for (AxisAlignedBB box17 : list3) {
                d8 = box17.calculateYOffset(box2, d8);
             }
 
@@ -2353,10 +2327,6 @@ public class EntityMovementPredictor implements MC {
          isCollidedHorizontally = d10 != d7 || d11 != d9;
          isCollidedVertically = d5 != d8;
          onGround = isCollidedVertically && d5 < 0.0;
-         if (!isCollidedHorizontally && !isCollidedVertically) {
-            boolean flag3 = false;
-         } else {
-         }
 
          int n4 = MathHelper.floor_double(d);
          int n5 = MathHelper.floor_double(d2 - 0.20000000298023224);
@@ -2422,8 +2392,8 @@ public class EntityMovementPredictor implements MC {
       double d2 = MathHelper.clamp_double((entity.predictedPosY - entity.trackedPosY) / 2.0, -10.0, 10.0);
       double d3 = MathHelper.clamp_double((entity.predictedPosZ - entity.trackedPosZ) / 2.0, -10.0, 10.0);
       boolean onGround = entity.onGround;
-      float f = (float)n2;
-      float f2 = (float)n;
+      float f = n2;
+      float f2 = n;
       float f3 = entity.width / 2.0F;
       AxisAlignedBB box = new AxisAlignedBB(
          predictedPosX - (double)f3, predictedPosY, predictedPosZ - (double)f3, predictedPosX + (double)f3, predictedPosY + (double)entity.height, predictedPosZ + (double)f3
@@ -2552,23 +2522,23 @@ public class EntityMovementPredictor implements MC {
             }
          }
 
-         List list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d4, d2, d6));
+         List<AxisAlignedBB> list = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box2.addCoord(d4, d2, d6));
          AxisAlignedBB box3 = box2;
 
-         for (AxisAlignedBB box4 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box4 : list) {
             d5 = box4.calculateYOffset(box2, d5);
          }
 
          box2 = box2.offset(0.0, d5, 0.0);
          boolean flag2 = onGround || d2 != d5 && d2 < 0.0;
 
-         for (AxisAlignedBB box5 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box5 : list) {
             d4 = box5.calculateXOffset(box2, d4);
          }
 
          box2 = box2.offset(d4, 0.0, 0.0);
 
-         for (AxisAlignedBB box6 : (Iterable<AxisAlignedBB>)(list)) {
+         for (AxisAlignedBB box6 : list) {
             d6 = box6.calculateZOffset(box2, d6);
          }
 
@@ -2579,25 +2549,25 @@ public class EntityMovementPredictor implements MC {
             double d12 = d6;
             AxisAlignedBB box7 = box2;
             d5 = (double)entity.stepHeight;
-            List list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box3.addCoord(d7, d5, d8));
+            List<AxisAlignedBB> list2 = mc.theWorld.getCollidingBoundingBoxesCapped(entity, box3.addCoord(d7, d5, d8));
             AxisAlignedBB box8 = box3.addCoord(d7, 0.0, d8);
             double d13 = d5;
 
-            for (AxisAlignedBB box9 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box9 : list2) {
                d13 = box9.calculateYOffset(box8, d13);
             }
 
             AxisAlignedBB box10 = box3.offset(0.0, d13, 0.0);
             double d14 = d7;
 
-            for (AxisAlignedBB box11 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box11 : list2) {
                d14 = box11.calculateXOffset(box10, d14);
             }
 
             box10 = box10.offset(d14, 0.0, 0.0);
             double d15 = d8;
 
-            for (AxisAlignedBB box12 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box12 : list2) {
                d15 = box12.calculateZOffset(box10, d15);
             }
 
@@ -2605,21 +2575,21 @@ public class EntityMovementPredictor implements MC {
             AxisAlignedBB box13 = box3;
             double d16 = d5;
 
-            for (AxisAlignedBB box14 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box14 : list2) {
                d16 = box14.calculateYOffset(box13, d16);
             }
 
             box13 = box13.offset(0.0, d16, 0.0);
             double d17 = d7;
 
-            for (AxisAlignedBB box15 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box15 : list2) {
                d17 = box15.calculateXOffset(box13, d17);
             }
 
             box13 = box13.offset(d17, 0.0, 0.0);
             double d18 = d8;
 
-            for (AxisAlignedBB box16 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box16 : list2) {
                d18 = box16.calculateZOffset(box13, d18);
             }
 
@@ -2636,7 +2606,7 @@ public class EntityMovementPredictor implements MC {
                box2 = box13;
             }
 
-            for (AxisAlignedBB box17 : (Iterable<AxisAlignedBB>)(list2)) {
+            for (AxisAlignedBB box17 : list2) {
                d5 = box17.calculateYOffset(box2, d5);
             }
 
@@ -2655,10 +2625,6 @@ public class EntityMovementPredictor implements MC {
          isCollidedHorizontally = d7 != d4 || d8 != d6;
          isCollidedVertically = d2 != d5;
          onGround = isCollidedVertically && d2 < 0.0;
-         if (!isCollidedHorizontally && !isCollidedVertically) {
-            boolean flag3 = false;
-         } else {
-         }
 
          int n4 = MathHelper.floor_double(predictedPosX);
          int n5 = MathHelper.floor_double(predictedPosY - 0.20000000298023224);
@@ -2714,8 +2680,4 @@ public class EntityMovementPredictor implements MC {
 
       return new Vec3(predictedPosX, predictedPosY, predictedPosZ);
    }
-
-
-
-
 }

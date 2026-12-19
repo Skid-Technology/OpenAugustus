@@ -38,7 +38,7 @@ public class AutoGapple extends Module implements ClickListener, PacketListener,
    private int gappleSlot;
 
    public AutoGapple() {
-       super("AutoGapple", "AutoApfel", new Color(100, 217, 203), Categorys.COMBAT);
+      super("AutoGapple", "AutoApfel", new Color(100, 217, 203), Categorys.COMBAT);
       this.health = (new RandomizedRangeSettings(this, "Health", 13.0, 15.0, 0.0, 20.0, 0)).withoutNotInARow();
       this.considerTargetHealth = new BooleanValue(this, "ConsiderTargetHealth", false);
       this.notWhileKillAura = new BooleanValue(this, "NotWhileKillAura", false);
@@ -139,6 +139,4 @@ public class AutoGapple extends Module implements ClickListener, PacketListener,
          SilentSlotManager.requestSlot(this, (byte)3, this.gappleSlot, this.silentSlotSwitching.getValue());
       }
    }
-
-
 }

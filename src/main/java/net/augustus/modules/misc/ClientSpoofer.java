@@ -30,7 +30,7 @@ public class ClientSpoofer extends Module implements PacketListener {
    private C15PacketClientSettings cachedClientSettingsPacket;
 
    public ClientSpoofer() {
-       super("ClientSpoofer", "KundenVernebler", new Color(163, 240, 223), Categorys.MISC);
+      super("ClientSpoofer", "KundenVernebler", new Color(163, 240, 223), Categorys.MISC);
       this.clients = (StringValue)(new StringValue(
             this, "Clients", "Default", new String[]{"Default", "LabyMod", "CheatBreaker", "PvPLounge", "Lunar", "Badlion", "Custom", "CancelPacket"}
          ))
@@ -38,13 +38,9 @@ public class ClientSpoofer extends Module implements PacketListener {
       this.customSpoofString = (TextInputSetting)((TextInputSetting)new TextInputSetting(this, "Custom spoof string", "Example Text").withVisibility(() -> this.isCustomClientMode())).markVisualOnly();
       this.randomizeClientSettings = (BooleanValue)(new BooleanValue(this, "RandomizeClientSettings", false)).markVisualOnly();
       BooleanValue booleanValue = new BooleanValue(this, "GenerateNewRandomizationOnlyAfterAccountchange", false);
-      BooleanValue booleanValue2 = this.randomizeClientSettings;
-      BooleanValue booleanValue3 = booleanValue2;
-      this.generateNewRandomizationOnlyAfterAccountchange = (BooleanValue)((BooleanValue)booleanValue.withVisibility(() -> booleanValue3.getValue())).markVisualOnly();
+      this.generateNewRandomizationOnlyAfterAccountchange = (BooleanValue)((BooleanValue)booleanValue.withVisibility(this.randomizeClientSettings::getValue)).markVisualOnly();
       RandomizedRangeSettings randomizedRangeSettings = new RandomizedRangeSettings(this, "RandomViewDistance", 10.0, 12.0, 2.0, 16.0, 0);
-      booleanValue2 = this.randomizeClientSettings;
-      BooleanValue booleanValue4 = booleanValue2;
-      this.randomViewDistance = (RandomizedRangeSettings)((RandomizedRangeSettings)randomizedRangeSettings.withVisibility(() -> booleanValue4.getValue())).markAllVisualOnly();
+      this.randomViewDistance = (RandomizedRangeSettings)((RandomizedRangeSettings)randomizedRangeSettings.withVisibility(this.randomizeClientSettings::getValue)).markAllVisualOnly();
       this.lastPlayerUuid = "";
       this.cachedClientSettingsPacket = null;
    }
@@ -132,5 +128,4 @@ public class ClientSpoofer extends Module implements PacketListener {
    private boolean isCustomClientMode() {
       return this.clients.getSelectedValue().equals("Custom");
    }
-
 }

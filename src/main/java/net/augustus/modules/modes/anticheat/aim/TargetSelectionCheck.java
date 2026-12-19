@@ -19,8 +19,8 @@ import net.minecraft.network.Packet;
 import net.minecraft.network.play.client.C02PacketUseEntity;
 
 public class TargetSelectionCheck extends ModuleMode implements MC {
-   private ArrayList matchRateWindows;
-   private ArrayList sortModes;
+   private ArrayList<DoubleSampleWindow> matchRateWindows;
+   private ArrayList<TargetSortMode> sortModes;
 
    @Override
    public void onTick() {
@@ -37,33 +37,32 @@ public class TargetSelectionCheck extends ModuleMode implements MC {
          }
 
          int entityId = ((C02PacketUseEntity)packet).getEntityId();
-         List sortedTargets = ClientManagers.moduleManager.killAura.getSortedTargets();
-         if (sortedTargets.size() == 1 && ((Entity)sortedTargets.get(0)).getEntityId() == entityId) {
+         List<Entity> sortedTargets = ClientManagers.moduleManager.killAura.getSortedTargets();
+         if (sortedTargets.size() == 1 && sortedTargets.get(0).getEntityId() == entityId) {
             return;
          }
 
-
          for (int i = 0; i < this.sortModes.size(); i++) {
-            TargetSortMode targetSortMode2 = (TargetSortMode)this.sortModes.get(i);
+            TargetSortMode targetSortMode2 = this.sortModes.get(i);
             ToDoubleFunction toDoubleFunction = ClientManagers.moduleManager.killAura.targetSelection
                .createTargetComparatorKey(targetSortMode2, ClientManagers.moduleManager.killAura.getEffectiveRotation(), ClientManagers.moduleManager.killAura.currentRange);
             Optional optional = EntityTargetSelector.of(sortedTargets).sortBy(toDoubleFunction).findBest();
             if (optional.isPresent()) {
                if (((Entity)optional.get()).getEntityId() == entityId) {
-                  ((DoubleSampleWindow)this.matchRateWindows.get(i)).add(1.0);
+                  this.matchRateWindows.get(i).add(1.0);
                } else {
-                  ((DoubleSampleWindow)this.matchRateWindows.get(i)).add(0.0);
+                  this.matchRateWindows.get(i).add(0.0);
                }
             } else {
-               ((DoubleSampleWindow)this.matchRateWindows.get(i)).add(0.0);
+               this.matchRateWindows.get(i).add(0.0);
             }
          }
 
          StringBuilder sb = new StringBuilder();
 
          for (int j = 0; j < this.sortModes.size(); j++) {
-            double d = ((DoubleSampleWindow)this.matchRateWindows.get(j)).mean();
-            sb.append(((TargetSortMode)this.sortModes.get(j)).getDisplayName())
+            double d = this.matchRateWindows.get(j).mean();
+            sb.append(this.sortModes.get(j).getDisplayName())
                .append(" - ")
                .append(MathStatisticsUtil.roundToDecimalPlaces(d * 100.0, 1))
                .append(" ");
@@ -75,7 +74,7 @@ public class TargetSelectionCheck extends ModuleMode implements MC {
 
    public TargetSelectionCheck(String str, AntiCheatPlayerData antiCheatPlayerData2) {
       super(str, antiCheatPlayerData2);
-      this.matchRateWindows = new ArrayList();
-      this.sortModes = new ArrayList();
+      this.matchRateWindows = new ArrayList<>();
+      this.sortModes = new ArrayList<>();
    }
 }

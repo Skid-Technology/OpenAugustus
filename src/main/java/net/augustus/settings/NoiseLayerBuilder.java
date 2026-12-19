@@ -73,9 +73,4 @@ public class NoiseLayerBuilder {
       this.rateOfChange = d;
       return this;
    }
-
-
-
-
-
 }

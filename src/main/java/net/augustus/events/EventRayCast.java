@@ -10,5 +10,4 @@ public class EventRayCast extends AbstractEvent<RayCastListener> {
    public void call(RayCastListener listener) {
       listener.onRayCast();
    }
-
 }

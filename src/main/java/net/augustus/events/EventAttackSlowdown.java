@@ -11,7 +11,6 @@ public class EventAttackSlowdown extends AbstractEvent<AttackSlowdownListener> {
    private double slowDownFactor;
    private boolean applySecondStage = false;
 
-
    public static void reset(EventAttackSlowdown event, AttackSlowdownStage attackSlowdownStage) {
       event.reset(attackSlowdownStage);
    }

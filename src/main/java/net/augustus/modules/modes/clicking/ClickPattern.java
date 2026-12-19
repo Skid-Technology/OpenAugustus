@@ -7,13 +7,13 @@ public class ClickPattern {
    private int rotationIndex;
    private int delayIndex;
    public ArrayList recordedRotations;
-   public final ArrayList unpressedDelays;
+   public final ArrayList<Integer> unpressedDelays;
    public final Integer[] allDelays;
    public final String name;
-   public final ArrayList pressedDelays = new ArrayList();
+   public final ArrayList<Integer> pressedDelays = new ArrayList<>();
 
    public ClickPattern(String str, Integer[] nums, ArrayList list) {
-      this.unpressedDelays = new ArrayList();
+      this.unpressedDelays = new ArrayList<>();
       this.recordedRotations = new ArrayList();
       this.delayIndex = 0;
       this.rotationIndex = 0;
@@ -28,7 +28,7 @@ public class ClickPattern {
    }
 
    public int getRandomUnpressedDelay() {
-      return (Integer)this.unpressedDelays.get(ThreadLocalRandom.current().nextInt(this.unpressedDelays.size()));
+      return this.unpressedDelays.get(ThreadLocalRandom.current().nextInt(this.unpressedDelays.size()));
    }
 
    public void resetDelayIndex() {
@@ -38,18 +38,18 @@ public class ClickPattern {
    public float[] getCurrentRotation() {
       if (this.recordedRotations.isEmpty()) {
          return new float[2];
-      } else {
-         int rotationIndex2 = this.rotationIndex;
-         if (rotationIndex2 >= this.recordedRotations.size()) {
-            rotationIndex2 = this.recordedRotations.size() - 1;
-         }
-
-         return (float[])this.recordedRotations.get(rotationIndex2);
       }
+
+      int rotationIndex2 = this.rotationIndex;
+      if (rotationIndex2 >= this.recordedRotations.size()) {
+         rotationIndex2 = this.recordedRotations.size() - 1;
+      }
+
+      return (float[])this.recordedRotations.get(rotationIndex2);
    }
 
    public int getRandomPressedDelay() {
-      return (Integer)this.pressedDelays.get(ThreadLocalRandom.current().nextInt(this.pressedDelays.size()));
+      return this.pressedDelays.get(ThreadLocalRandom.current().nextInt(this.pressedDelays.size()));
    }
 
    public void alignToEvenDelayIndex(int n, int n2, int n3) {
@@ -79,7 +79,4 @@ public class ClickPattern {
    public void advanceRotationIndex() {
       this.rotationIndex++;
    }
-
-
-
 }

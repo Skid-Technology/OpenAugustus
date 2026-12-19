@@ -20,7 +20,7 @@ public class SigmaTargetEspMode extends AbstractColoredTargetEspMode {
    private final DoubleValue additionalRadius;
 
    public SigmaTargetEspMode(TargetESP targetESP, SettingGroup doubleValue) {
-       super(targetESP, doubleValue, "Sigma");
+      super(targetESP, doubleValue, "Sigma");
       this.speed = new DoubleValue(this.parentModule, "Speed", 1.0, 0.0, 2.0, 2, this.modeSetting).visibleWhen(() -> this.isSelected());
       this.length = new DoubleValue(this.parentModule, "Length", 1.0, 0.0, 2.0, 2, this.modeSetting).visibleWhen(() -> this.isSelected());
       this.additionalRadius = new DoubleValue(this.parentModule, "AdditionalRadius", 0.0, -1.0, 2.0, 2, this.modeSetting).visibleWhen(() -> this.isSelected());
@@ -101,5 +101,4 @@ public class SigmaTargetEspMode extends AbstractColoredTargetEspMode {
       int targetColor = this.getTargetColor(entity);
       RenderUtil.setGlColor(((TargetESP)this.parentModule).blurShadowSettings.resolvePassColor(shaderRenderPass, ColorUtil.resolvePassColor(shaderRenderPass, targetColor)));
    }
-
 }

@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum NotificationCategoryOption implements SelectableOption {
    MODULE_TOGGLES("ModuleToggles", false),
@@ -9,9 +8,9 @@ public enum NotificationCategoryOption implements SelectableOption {
    ENDER_PEARL_NOTIFICATION("EnderPearlNotification", true),
    VANISH_NOTIFICATION("VanishNotification", true);
 
-private final String name;
+   private final String name;
    private boolean selected;
-private NotificationCategoryOption(String str, boolean flag) {
+   private NotificationCategoryOption(String str, boolean flag) {
       this.name = str;
       this.selected = flag;
    }

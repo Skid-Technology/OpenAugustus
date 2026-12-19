@@ -6,7 +6,7 @@ public enum CosmeticAxis {
 
    X(1, 1, 0, 0);
 
-public final int x;
+   public final int x;
    public final int z;
    private final int id;
    public final int y;
@@ -19,7 +19,6 @@ public final int x;
    }
 
    public static CosmeticAxis byId(int n) {
-
       for (CosmeticAxis cosmeticAxis : values()) {
          if (cosmeticAxis.getId() == n) {
             return cosmeticAxis;

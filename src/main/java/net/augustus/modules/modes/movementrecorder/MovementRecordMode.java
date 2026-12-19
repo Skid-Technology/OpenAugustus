@@ -25,16 +25,16 @@ import net.minecraft.util.Vec3;
 public class MovementRecordMode extends AbstractMovementRecorderMode implements TickListener, PacketListener, UpdateListener {
    private final BooleanValue recordDebug;
    private final DoubleValue minTeleportDistanceToResetRecording;
-   private final ArrayList recordedInputs;
+   private final ArrayList<RecordedMovementInput> recordedInputs;
    private RecordedMovementInput recordedMovementInput;
    private boolean recordingStarted;
    private JsonObject recordingJson;
 
    public MovementRecordMode(MovementRecorder movementRecorder, SettingGroup doubleValue) {
-       super(movementRecorder, doubleValue, "Record");
+      super(movementRecorder, doubleValue, "Record");
       this.recordDebug = (BooleanValue)((BooleanValue)((BooleanValue)new BooleanValue(this.parentModule, "RecordDebug", true, this.modeSetting).withDisplayName("Debug")).withVisibility(() -> this.isSelected())).markVisualOnly();
       this.minTeleportDistanceToResetRecording = (DoubleValue)new DoubleValue(this.parentModule, "Min teleport distance to reset recording", 0.0, 0.0, 1.0, 2).visibleWhen(() -> this.isSelected()).markVisualOnly();
-      this.recordedInputs = new ArrayList();
+      this.recordedInputs = new ArrayList<>();
       this.recordedMovementInput = null;
       this.recordingStarted = false;
       this.recordingJson = null;
@@ -66,7 +66,7 @@ public class MovementRecordMode extends AbstractMovementRecorderMode implements 
       } else {
          JsonArray array = new JsonArray();
 
-         for (RecordedMovementInput recordedMovementInput2 : (Iterable<RecordedMovementInput>)(this.recordedInputs)) {
+         for (RecordedMovementInput recordedMovementInput2 : this.recordedInputs) {
             array.add(recordedMovementInput2.toJson());
          }
 
@@ -141,5 +141,4 @@ public class MovementRecordMode extends AbstractMovementRecorderMode implements 
       JsonCodecRegistryHolder.GSON_SERIALIZER_PROVIDER.getBooleanListCodec().writeList("Blocks", list, json);
       return json;
    }
-
 }

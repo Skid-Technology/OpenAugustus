@@ -445,29 +445,27 @@ public class AccountEntry implements MC {
    public HashMap deserializeServerMap(JsonArray array) {
       if (array == null) {
          return new HashMap();
-      } else {
-         HashMap map = new HashMap();
+      }
 
-         for (JsonElement elem : array) {
-            if (elem instanceof JsonObject) {
-               try {
-                  JsonObject json = (JsonObject)elem;
-                  JsonPropertyCodec stringCodec = JsonCodecRegistryHolder.GSON_SERIALIZER_PROVIDER.getStringCodec();
-                  String str = "";
-                  String str3 = (String)stringCodec.read("Key", str, json);
-                  stringCodec = JsonCodecRegistryHolder.GSON_SERIALIZER_PROVIDER.getLongCodec();
-                  Long minvalue = Long.MIN_VALUE;
-                  Long val2 = (Long)stringCodec.read("Value", minvalue, json);
-                  if (!str3.isEmpty() && val2 != Long.MIN_VALUE) {
-                     map.put(str3, val2);
-                  }
-               } catch (Exception e) {
+      HashMap map = new HashMap();
+
+      for (JsonElement elem : array) {
+         if (elem instanceof JsonObject) {
+            try {
+               JsonObject json = (JsonObject)elem;
+               JsonPropertyCodec stringCodec = JsonCodecRegistryHolder.GSON_SERIALIZER_PROVIDER.getStringCodec();
+               String str3 = (String)stringCodec.read("Key", "", json);
+               stringCodec = JsonCodecRegistryHolder.GSON_SERIALIZER_PROVIDER.getLongCodec();
+               Long minvalue = Long.MIN_VALUE;
+               Long val2 = (Long)stringCodec.read("Value", minvalue, json);
+               if (!str3.isEmpty() && val2 != Long.MIN_VALUE) {
+                  map.put(str3, val2);
                }
+            } catch (Exception e) {
             }
          }
-
-         return map;
       }
-   }
 
+      return map;
+   }
 }

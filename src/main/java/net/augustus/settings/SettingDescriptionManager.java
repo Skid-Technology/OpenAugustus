@@ -79,15 +79,15 @@ public class SettingDescriptionManager {
    public String resolveValidOption(String str, String[] strings) {
       if (strings.length < 1) {
          return "";
-      } else {
-         for (String str2 : strings) {
-            if (str2.equals(str)) {
-               return str;
-            }
-         }
-
-         return strings[0];
       }
+
+      for (String str2 : strings) {
+         if (str2.equals(str)) {
+            return str;
+         }
+      }
+
+      return strings[0];
    }
 
    public void initialize() {
@@ -116,5 +116,4 @@ public class SettingDescriptionManager {
       directoryWatcher = directoryWatcher.onModify(consumer2);
       directoryWatcher.onDelete(obj3 -> onDescriptionFileDeleted(descriptions, (Path)obj3)).register();
    }
-
 }

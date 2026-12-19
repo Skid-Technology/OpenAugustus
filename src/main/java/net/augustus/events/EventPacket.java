@@ -49,12 +49,10 @@ public class EventPacket extends CancellableEvent<PacketListener> {
       return this.direction;
    }
 
-
    public EventPacket(Packet packet2, PacketStage packetStage) {
       this.packet = packet2;
       this.stage = packetStage;
       this.netHandler = null;
       this.direction = null;
    }
-
 }

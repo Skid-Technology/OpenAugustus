@@ -22,7 +22,7 @@ public class HitBox extends Module implements RayCastListener {
    public final BooleanValue optifineHitbox;
 
    public HitBox() {
-       super("HitBox", "SchlagBox", new Color(180, 207, 130), Categorys.LEGIT);
+      super("HitBox", "SchlagBox", new Color(180, 207, 130), Categorys.LEGIT);
       this.expandXZ = new DoubleValue(this, "ExpandXZ", 0.0, 0.0, 1.0, 2);
       this.expandY = new DoubleValue(this, "ExpandY", 0.0, 0.0, 1.0, 2);
       this.serverHitBox = new BooleanValue(this, "ServerHitBox", false);
@@ -75,7 +75,4 @@ public class HitBox extends Module implements RayCastListener {
 
       return entityBoundingBox.expand((double)f2, (double)f3, (double)f2);
    }
-
-
-
 }

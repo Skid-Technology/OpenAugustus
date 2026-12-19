@@ -5,7 +5,7 @@ import java.util.List;
 import net.minecraft.client.gui.inventory.GuiCrafting;
 
 public class CraftingStepExecutor {
-   private List steps = new ArrayList();
+   private List<CraftingStep> steps = new ArrayList<>();
    private int currentStepIndex = -1;
 
    public void setSteps(List list) {
@@ -20,18 +20,18 @@ public class CraftingStepExecutor {
    public boolean executeNextStep(CraftingInventoryActions craftingInventoryActions, GuiCrafting guiCrafting) {
       if (this.isFinished()) {
          return false;
-      } else {
-         boolean flag = ((CraftingStep)this.steps.get(this.currentStepIndex)).execute(craftingInventoryActions, guiCrafting);
-         if (flag) {
-            this.currentStepIndex++;
-         }
-
-         return flag;
       }
+
+      boolean flag = this.steps.get(this.currentStepIndex).execute(craftingInventoryActions, guiCrafting);
+      if (flag) {
+         this.currentStepIndex++;
+      }
+
+      return flag;
    }
 
    public void reset() {
-      this.steps = new ArrayList();
+      this.steps = new ArrayList<>();
       this.currentStepIndex = -1;
    }
 }

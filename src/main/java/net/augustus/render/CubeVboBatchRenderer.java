@@ -20,7 +20,7 @@ public class CubeVboBatchRenderer {
    private static final int VERTICES_PER_CUBE = 36;
    private static final int VERTEX_STRIDE_BYTES = 28;
    private int capacityCubes;
-   private final LinkedList freeSlotIndices;
+   private final LinkedList<Integer> freeSlotIndices;
    private final int initialCapacity;
 
    public void uploadCubeData(VboCubeEntry vboCubeEntry, boolean flag) {
@@ -51,7 +51,7 @@ public class CubeVboBatchRenderer {
          this.resizeBuffer((int)((float)this.capacityCubes * 1.5F));
       }
 
-      int n2 = (Integer)this.freeSlotIndices.poll();
+      int n2 = this.freeSlotIndices.poll();
       vboCubeEntry.attachToRenderer(this);
       vboCubeEntry.setSlotIndex(n2);
       this.updateCube(vboCubeEntry);
@@ -84,7 +84,6 @@ public class CubeVboBatchRenderer {
    }
 
    private void enqueueSlotRange(int n, int n2) {
-
       for (int i = n; i < n2; i++) {
          this.freeSlotIndices.add(i);
       }
@@ -147,8 +146,8 @@ public class CubeVboBatchRenderer {
    }
 
    public CubeVboBatchRenderer(int n) {
-       super();
-      this.freeSlotIndices = new LinkedList();
+      super();
+      this.freeSlotIndices = new LinkedList<>();
       this.vboId = 0;
       this.glStateSnapshot = new GlStateSnapshot();
       this.vertexBuffer = null;
@@ -161,7 +160,4 @@ public class CubeVboBatchRenderer {
    public void updateCube(VboCubeEntry vboCubeEntry) {
       this.uploadCubeData(vboCubeEntry, false);
    }
-
-
-
 }

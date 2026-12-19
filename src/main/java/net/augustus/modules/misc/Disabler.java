@@ -127,7 +127,7 @@ public class Disabler extends Module implements UpdateListener, RenderListener, 
    private boolean unusedStateFlag;
 
    public Disabler() {
-       super("Disabler", "Deaktivierer", new Color(73, 127, 163), Categorys.MISC);
+      super("Disabler", "Deaktivierer", new Color(73, 127, 163), Categorys.MISC);
       this.customPacketCanceling = new SettingGroup(this, "CustomPacketCanceling");
       this.incomingPackets = new SettingGroup(this, "IncomingPackets", this.customPacketCanceling);
       this.incomingPacketsToCancel = new DisablerIncomingPacketCancelSetting(this, this, "IncomingPacketsToCancel", DisablerIncomingPacketOption.values(), this.incomingPackets);
@@ -137,54 +137,36 @@ public class Disabler extends Module implements UpdateListener, RenderListener, 
       this.entityActionsToCancel = new MultiOptionSetting(this, "EntityActionsToCancel", DisablerEntityActionOption.values(), this.detailedPackets);
       this.diggingPacket = new MultiOptionSetting(this, "DiggingPacket", DisablerDiggingActionOption.values(), this.detailedPackets);
       this.pingSpoof = new BooleanValue(this, "PingSpoof", false);
-      MultiOptionSetting multiOptionSetting = new MultiOptionSetting(this, "PingSpoofPackets", DisablerPingSpoofPacketOption.values());
-      BooleanValue pingSpoof2 = this.pingSpoof;
-      BooleanValue booleanValue = pingSpoof2;
-      this.pingSpoofPackets = multiOptionSetting.visibleWhen(() -> booleanValue.getValue());
-      RangeSetting rangeSetting = new RangeSetting(this, "Delay", 1000.0, 1500.0, 1.0, 10000.0, 0);
-      pingSpoof2 = this.pingSpoof;
-      BooleanValue booleanValue2 = pingSpoof2;
-      this.delay = rangeSetting.visibleWhen(() -> booleanValue2.getValue());
+      this.pingSpoofPackets = new MultiOptionSetting(this, "PingSpoofPackets", DisablerPingSpoofPacketOption.values()).visibleWhen(this.pingSpoof::getValue);
+      this.delay = new RangeSetting(this, "Delay", 1000.0, 1500.0, 1.0, 10000.0, 0).visibleWhen(this.pingSpoof::getValue);
       this.place = new SettingGroup(this, "Place");
       this.place1 = new BooleanValue(this, "Place1", false, this.place);
       BooleanValue booleanValue4 = (BooleanValue)new BooleanValue(this, "NotWhileAttack1", true, this.place).withDisplayName("NotWhileAttack");
-      BooleanValue place12 = this.place1;
-      this.notWhileAttack1 = (BooleanValue)booleanValue4.withVisibility(() -> place12.getValue());
+      this.notWhileAttack1 = (BooleanValue)booleanValue4.withVisibility(this.place1::getValue);
       BooleanValue booleanValue7 = (BooleanValue)new BooleanValue(this, "NotWhileScaffold1", true, this.place).withDisplayName("NotWhileScaffold");
-      BooleanValue place13 = this.place1;
-      this.notWhileScaffold1 = (BooleanValue)booleanValue7.withVisibility(() -> place13.getValue());
+      this.notWhileScaffold1 = (BooleanValue)booleanValue7.withVisibility(this.place1::getValue);
       BooleanValue booleanValue10 = (BooleanValue)new BooleanValue(this, "OnlyWhileMove1", true, this.place).withDisplayName("OnlyWhileMove");
-      BooleanValue place14 = this.place1;
-      this.onlyWhileMove1 = (BooleanValue)booleanValue10.withVisibility(() -> place14.getValue());
+      this.onlyWhileMove1 = (BooleanValue)booleanValue10.withVisibility(this.place1::getValue);
       BooleanValue booleanValue13 = (BooleanValue)new BooleanValue(this, "OnlyWhileSpeedModule1", true, this.place).withDisplayName("OnlyWhileSpeedModule");
-      BooleanValue place15 = this.place1;
-      this.onlyWhileSpeedModule1 = (BooleanValue)booleanValue13.withVisibility(() -> place15.getValue());
+      this.onlyWhileSpeedModule1 = (BooleanValue)booleanValue13.withVisibility(this.place1::getValue);
       this.place2 = new BooleanValue(this, "Place2", false, this.place);
       BooleanValue booleanValue16 = (BooleanValue)new BooleanValue(this, "NotWhileAttack2", true, this.place).withDisplayName("NotWhileAttack");
-      BooleanValue place22 = this.place2;
-      this.notWhileAttack2 = (BooleanValue)booleanValue16.withVisibility(() -> place22.getValue());
+      this.notWhileAttack2 = (BooleanValue)booleanValue16.withVisibility(this.place2::getValue);
       BooleanValue booleanValue19 = (BooleanValue)new BooleanValue(this, "NotWhileScaffold2", true, this.place).withDisplayName("NotWhileScaffold");
-      BooleanValue place23 = this.place2;
-      this.notWhileScaffold2 = (BooleanValue)booleanValue19.withVisibility(() -> place23.getValue());
+      this.notWhileScaffold2 = (BooleanValue)booleanValue19.withVisibility(this.place2::getValue);
       BooleanValue booleanValue22 = (BooleanValue)new BooleanValue(this, "OnlyWhileMove2", true, this.place).withDisplayName("OnlyWhileMove");
-      BooleanValue place24 = this.place2;
-      this.onlyWhileMove2 = (BooleanValue)booleanValue22.withVisibility(() -> place24.getValue());
+      this.onlyWhileMove2 = (BooleanValue)booleanValue22.withVisibility(this.place2::getValue);
       BooleanValue booleanValue25 = (BooleanValue)new BooleanValue(this, "OnlyWhileSpeedModule2", true, this.place).withDisplayName("OnlyWhileSpeedModule");
-      BooleanValue place25 = this.place2;
-      this.onlyWhileSpeedModule2 = (BooleanValue)booleanValue25.withVisibility(() -> place25.getValue());
+      this.onlyWhileSpeedModule2 = (BooleanValue)booleanValue25.withVisibility(this.place2::getValue);
       this.place3 = new BooleanValue(this, "Place3", false, this.place);
       BooleanValue booleanValue28 = (BooleanValue)new BooleanValue(this, "NotWhileAttack3", true, this.place).withDisplayName("NotWhileAttack");
-      BooleanValue place32 = this.place3;
-      this.notWhileAttack3 = (BooleanValue)booleanValue28.withVisibility(() -> place32.getValue());
+      this.notWhileAttack3 = (BooleanValue)booleanValue28.withVisibility(this.place3::getValue);
       BooleanValue booleanValue31 = (BooleanValue)new BooleanValue(this, "NotWhileScaffold3", true, this.place).withDisplayName("NotWhileScaffold");
-      BooleanValue place33 = this.place3;
-      this.notWhileScaffold3 = (BooleanValue)booleanValue31.withVisibility(() -> place33.getValue());
+      this.notWhileScaffold3 = (BooleanValue)booleanValue31.withVisibility(this.place3::getValue);
       BooleanValue booleanValue34 = (BooleanValue)new BooleanValue(this, "OnlyWhileMove3", true, this.place).withDisplayName("OnlyWhileMove");
-      BooleanValue place34 = this.place3;
-      this.onlyWhileMove3 = (BooleanValue)booleanValue34.withVisibility(() -> place34.getValue());
+      this.onlyWhileMove3 = (BooleanValue)booleanValue34.withVisibility(this.place3::getValue);
       BooleanValue booleanValue37 = (BooleanValue)new BooleanValue(this, "OnlyWhileSpeedModule3", true, this.place).withDisplayName("OnlyWhileSpeedModule");
-      BooleanValue place35 = this.place3;
-      this.onlyWhileSpeedModule3 = (BooleanValue)booleanValue37.withVisibility(() -> place35.getValue());
+      this.onlyWhileSpeedModule3 = (BooleanValue)booleanValue37.withVisibility(this.place3::getValue);
       this.royalPixels = new BooleanValue(this, "RoyalPixels", false);
       this.spectate = new BooleanValue(this, "Spectate", false);
       this.ride = new BooleanValue(this, "Ride", false);
@@ -192,30 +174,18 @@ public class Disabler extends Module implements UpdateListener, RenderListener, 
       this.mmcReachSemi = new BooleanValue(this, "MMCReachSemi", false);
       this.onGroundTrue = new BooleanValue(this, "OnGroundTrue", false);
       this.tp = new BooleanValue(this, "Tp", false);
-      RandomizedRangeSettings randomizedRangeSettings = (new RandomizedRangeSettings(this, "TPDelay", 1000.0, 1500.0, 1.0, 10000.0, 0)).withoutNotInARow();
-      BooleanValue tp2 = this.tp;
-      this.tpDelay = (RandomizedRangeSettings)randomizedRangeSettings.withVisibility(() -> tp2.getValue());
-      RandomizedRangeSettings randomizedRangeSettings2 = (new RandomizedRangeSettings(this, "TPY", 1024.0, 2048.0, 1024.0, 2048.0, 0)).withoutNotInARow();
-      BooleanValue tp3 = this.tp;
-      this.tpy = (RandomizedRangeSettings)randomizedRangeSettings2.withVisibility(() -> tp3.getValue());
-      RandomizedRangeSettings randomizedRangeSettings3 = (new RandomizedRangeSettings(this, "TPXZ", 1024.0, 2048.0, 1024.0, 2048.0, 0)).withoutNotInARow();
-      BooleanValue tp4 = this.tp;
-      this.tpxz = (RandomizedRangeSettings)randomizedRangeSettings3.withVisibility(() -> tp4.getValue());
+      this.tpDelay = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "TPDelay", 1000.0, 1500.0, 1.0, 10000.0, 0)).withoutNotInARow().withVisibility(this.tp::getValue);
+      this.tpy = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "TPY", 1024.0, 2048.0, 1024.0, 2048.0, 0)).withoutNotInARow().withVisibility(this.tp::getValue);
+      this.tpxz = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "TPXZ", 1024.0, 2048.0, 1024.0, 2048.0, 0)).withoutNotInARow().withVisibility(this.tp::getValue);
       this.test = new BooleanValue(this, "Test", false);
       this.resourcePack = new BooleanValue(this, "ResourcePack", false);
       this.hover = new BooleanValue(this, "Hover", false);
       this.grimSpec = new BooleanValue(this, "GrimSpec", false);
-      BooleanValue booleanValue42 = new BooleanValue(this, "grimSpecAlways", false);
-      BooleanValue grimSpec2 = this.grimSpec;
-      this.grimSpecAlways = (BooleanValue)booleanValue42.withVisibility(() -> grimSpec2.getValue());
+      this.grimSpecAlways = (BooleanValue)new BooleanValue(this, "grimSpecAlways", false).withVisibility(this.grimSpec::getValue);
       this.minibloxMoveFix = new BooleanValue(this, "MinibloxMoveFix", false);
       this.sneak = new BooleanValue(this, "Sneak", false);
-      StringValue setting = new StringValue(this, "SneakType", "StartStop", new String[]{"StartStop", "Start", "Stop"});
-      BooleanValue sneak2 = this.sneak;
-      this.sneakType = (StringValue)setting.withVisibility(() -> sneak2.getValue());
-      DoubleValue sneakDelaySetting = new DoubleValue(this, "SneakDelay", 10.0, 1.0, 40.0, 0);
-      BooleanValue sneak3 = this.sneak;
-      this.sneakDelay = sneakDelaySetting.visibleWhen(() -> sneak3.getValue());
+      this.sneakType = (StringValue)new StringValue(this, "SneakType", "StartStop", new String[]{"StartStop", "Start", "Stop"}).withVisibility(this.sneak::getValue);
+      this.sneakDelay = new DoubleValue(this, "SneakDelay", 10.0, 1.0, 40.0, 0).visibleWhen(this.sneak::getValue);
       this.spoofedPackets = new CopyOnWriteArrayList();
       this.spoofedPacketTimestamps = new HashMap();
       this.transactionCounter = 0;
@@ -238,8 +208,7 @@ public class Disabler extends Module implements UpdateListener, RenderListener, 
          RangeSetting rangeSetting2 = new RangeSetting(
             this, DisablerIncomingPacketOption.getOptionName(option) + "StartTick", DisablerIncomingPacketOption.getOptionName(option) + "EndTick", 0.0, 100.0, 0.0, 100.0, 0, settingGroup
          );
-         String str16 = "EndTick";
-         DisablerIncomingPacketOption.setTickRangeSetting(option, rangeSetting2.withBoundNames("StartTick", str16).visibleWhen(() -> isIncomingTickRangeVisible(option)));
+         DisablerIncomingPacketOption.setTickRangeSetting(option, rangeSetting2.withBoundNames("StartTick", "EndTick").visibleWhen(() -> isIncomingTickRangeVisible(option)));
          StringValue setting2 = (StringValue)new StringValue(
             this, DisablerIncomingPacketOption.getOptionName(option) + "CancelCondition", "Always", new String[]{"Always", "OnlyOnGround", "OnlyInAir"}, settingGroup
          ).withDisplayName("CancelCondition");
@@ -254,8 +223,7 @@ public class Disabler extends Module implements UpdateListener, RenderListener, 
          RangeSetting rangeSetting5 = new RangeSetting(
             this, DisablerOutgoingPacketOption.getOptionName(option4) + "StartTick", DisablerOutgoingPacketOption.getOptionName(option4) + "EndTick", 0.0, 100.0, 0.0, 100.0, 0, settingGroup2
          );
-         String str22 = "EndTick";
-         DisablerOutgoingPacketOption.setTickRangeSetting(option4, rangeSetting5.withBoundNames("StartTick", str22).visibleWhen(() -> isOutgoingTickRangeVisible(option4)));
+         DisablerOutgoingPacketOption.setTickRangeSetting(option4, rangeSetting5.withBoundNames("StartTick", "EndTick").visibleWhen(() -> isOutgoingTickRangeVisible(option4)));
          StringValue setting3 = (StringValue)new StringValue(
             this, DisablerOutgoingPacketOption.getOptionName(option4) + "CancelCondition", "Always", new String[]{"Always", "OnlyOnGround", "OnlyInAir"}, settingGroup2
          ).withDisplayName("CancelCondition");
@@ -270,8 +238,7 @@ public class Disabler extends Module implements UpdateListener, RenderListener, 
          RangeSetting rangeSetting8 = new RangeSetting(
             this, DisablerEntityActionOption.getOptionName(option7) + "StartTick", DisablerEntityActionOption.getOptionName(option7) + "EndTick", 0.0, 100.0, 0.0, 100.0, 0, settingGroup3
          );
-         String str28 = "EndTick";
-         DisablerEntityActionOption.setTickRangeSetting(option7, rangeSetting8.withBoundNames("StartTick", str28).visibleWhen(() -> isEntityActionTickRangeVisible(option7)));
+         DisablerEntityActionOption.setTickRangeSetting(option7, rangeSetting8.withBoundNames("StartTick", "EndTick").visibleWhen(() -> isEntityActionTickRangeVisible(option7)));
          StringValue setting4 = (StringValue)new StringValue(
             this, DisablerEntityActionOption.getOptionName(option7) + "CancelCondition", "Always", new String[]{"Always", "OnlyOnGround", "OnlyInAir"}, settingGroup3
          ).withDisplayName("CancelCondition");
@@ -286,8 +253,7 @@ public class Disabler extends Module implements UpdateListener, RenderListener, 
          RangeSetting rangeSetting11 = new RangeSetting(
             this, DisablerDiggingActionOption.getOptionName(option8) + "StartTick", DisablerDiggingActionOption.getOptionName(option8) + "EndTick", 0.0, 100.0, 0.0, 100.0, 0, settingGroup4
          );
-         String str34 = "EndTick";
-         DisablerDiggingActionOption.setTickRangeSetting(option8, rangeSetting11.withBoundNames("StartTick", str34).visibleWhen(() -> isDiggingTickRangeVisible(option8)));
+         DisablerDiggingActionOption.setTickRangeSetting(option8, rangeSetting11.withBoundNames("StartTick", "EndTick").visibleWhen(() -> isDiggingTickRangeVisible(option8)));
          StringValue setting5 = (StringValue)new StringValue(
             this, DisablerDiggingActionOption.getOptionName(option8) + "CancelCondition", "Always", new String[]{"Always", "OnlyOnGround", "OnlyInAir"}, settingGroup4
          ).withDisplayName("CancelCondition");
@@ -312,10 +278,10 @@ public class Disabler extends Module implements UpdateListener, RenderListener, 
    @Override
    public void onDisable() {
       if (this.pingSpoof.getValue() && mc.thePlayer != null && mc.theWorld != null && !this.spoofedPackets.isEmpty()) {
-         Iterator it = this.spoofedPackets.iterator();
+         Iterator<Packet> it = this.spoofedPackets.iterator();
 
          while (it.hasNext()) {
-            Packet packet = (Packet)it.next();
+            Packet packet = it.next();
 
             try {
                mc.thePlayer.sendQueue.addToSendQueueUnchecked(packet);
@@ -685,37 +651,37 @@ public class Disabler extends Module implements UpdateListener, RenderListener, 
    public boolean shouldCancelIncomingPacket(Packet packet) {
       if (mc.thePlayer == null) {
          return false;
-      } else {
-         Class clazz = packet.getClass();
+      }
 
-         for (DisablerIncomingPacketOption option : DisablerIncomingPacketOption.values()) {
-            if (clazz.equals(DisablerIncomingPacketOption.getPacketClass(option))) {
-               DisablerIncomingPacketOption.incrementPacketCount(option);
-               if (DisablerIncomingPacketOption.isOptionSelected(option)
-                  && (
-                     DisablerIncomingPacketOption.getCancelConditionSetting(option).getSelectedValue().equals("Always")
-                        || DisablerIncomingPacketOption.getCancelConditionSetting(option).getSelectedValue().equals("OnlyOnGround") && mc.thePlayer.onGround
-                        || DisablerIncomingPacketOption.getCancelConditionSetting(option).getSelectedValue().equals("OnlyInAir") && !mc.thePlayer.onGround
-                  )) {
-                  if (this.matchesCancelModulo(DisablerIncomingPacketOption.getIntervalSetting(option), DisablerIncomingPacketOption.getInvertIntervalSetting(option), DisablerIncomingPacketOption.getPacketCount(option))) {
-                     if (DisablerIncomingPacketOption.getAlwaysSetting(option).getValue()) {
+      Class clazz = packet.getClass();
+
+      for (DisablerIncomingPacketOption option : DisablerIncomingPacketOption.values()) {
+         if (clazz.equals(DisablerIncomingPacketOption.getPacketClass(option))) {
+            DisablerIncomingPacketOption.incrementPacketCount(option);
+            if (DisablerIncomingPacketOption.isOptionSelected(option)
+               && (
+                  DisablerIncomingPacketOption.getCancelConditionSetting(option).getSelectedValue().equals("Always")
+                     || DisablerIncomingPacketOption.getCancelConditionSetting(option).getSelectedValue().equals("OnlyOnGround") && mc.thePlayer.onGround
+                     || DisablerIncomingPacketOption.getCancelConditionSetting(option).getSelectedValue().equals("OnlyInAir") && !mc.thePlayer.onGround
+               )) {
+               if (this.matchesCancelModulo(DisablerIncomingPacketOption.getIntervalSetting(option), DisablerIncomingPacketOption.getInvertIntervalSetting(option), DisablerIncomingPacketOption.getPacketCount(option))) {
+                  if (DisablerIncomingPacketOption.getAlwaysSetting(option).getValue()) {
+                     return true;
+                  }
+
+                  if ((double)mc.thePlayer.ticksExisted > DisablerIncomingPacketOption.getTickRangeSetting(option).getMinValue()) {
+                     if (((double)mc.thePlayer.ticksExisted) < DisablerIncomingPacketOption.getTickRangeSetting(option).getMaxValue()) {
                         return true;
-                     }
-
-                     if ((double)mc.thePlayer.ticksExisted > DisablerIncomingPacketOption.getTickRangeSetting(option).getMinValue()) {
-                        if (((double)mc.thePlayer.ticksExisted) < DisablerIncomingPacketOption.getTickRangeSetting(option).getMaxValue()) {
-                           return true;
-                        }
                      }
                   }
                }
-
-               return false;
             }
-         }
 
-         return false;
+            return false;
+         }
       }
+
+      return false;
    }
 
    public boolean shouldCancelOutgoingPacket(Packet packet) {
@@ -754,12 +720,12 @@ public class Disabler extends Module implements UpdateListener, RenderListener, 
    public void onRender3D(float partialTicks) {
       if (this.pingSpoof.getValue()) {
          if (!this.spoofedPackets.isEmpty()) {
-            Iterator it = this.spoofedPackets.iterator();
+            Iterator<Packet> it = this.spoofedPackets.iterator();
             long l = DefaultRandomGenerator.instance.nextLong(this.delay.getMinValue(), this.delay.getMaxValue());
             long currentTimeMs = System.currentTimeMillis();
 
             while (it.hasNext()) {
-               Packet packet = (Packet)it.next();
+               Packet packet = it.next();
 
                try {
                   long l3 = (Long)this.spoofedPacketTimestamps.get(packet);
@@ -799,5 +765,4 @@ public class Disabler extends Module implements UpdateListener, RenderListener, 
    private static boolean isIncomingTickRangeVisible(DisablerIncomingPacketOption option) {
       return !DisablerIncomingPacketOption.getAlwaysSetting(option).getValue();
    }
-
 }

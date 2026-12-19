@@ -11,7 +11,7 @@ public class VerusFastLadderMode extends FastLadderMode implements LadderListene
    public final DoubleValue verusMotionY;
 
    public VerusFastLadderMode(FastLadder fastLadder, SettingGroup doubleValue) {
-       super(fastLadder, doubleValue, "Verus");
+      super(fastLadder, doubleValue, "Verus");
       this.verusMotionY = new DoubleValue(this.parentModule, "VerusMotionY", 0.5, 0.2, 2.0, 3, this.modeSetting).named("MotionY").visibleWhen(() -> this.isSelected());
    }
 
@@ -34,5 +34,4 @@ public class VerusFastLadderMode extends FastLadderMode implements LadderListene
          event.setMotionY(this.verusMotionY.getValue());
       }
    }
-
 }

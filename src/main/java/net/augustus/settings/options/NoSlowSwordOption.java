@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum NoSlowSwordOption implements SelectableOption {
    SLOWDOWN("Slowdown"),
@@ -20,9 +19,9 @@ public enum NoSlowSwordOption implements SelectableOption {
    INVALID_PACKET("InvalidPacket"),
    INVALID_DELAY("InvalidDelay");
 
-private final String name;
+   private final String name;
    private boolean selected;
-private NoSlowSwordOption(String str) {
+   private NoSlowSwordOption(String str) {
       this.name = str;
    }
 

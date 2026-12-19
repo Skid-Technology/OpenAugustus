@@ -18,7 +18,7 @@ public class PacketEditCriticalsMode extends PacketCriticalsModeBase implements 
    private final RangeSetting yadd;
 
    public PacketEditCriticalsMode(Criticals criticals, SettingGroup doubleValue) {
-       super(criticals, doubleValue, "PacketEdit");
+      super(criticals, doubleValue, "PacketEdit");
       this.setOnGroundToFalse = (BooleanValue)new BooleanValue(this.parentModule, "SetOnGroundToFalse", false, this.modeSetting).withVisibility(() -> this.isSelected());
       this.yadd = new RangeSetting(this.parentModule, "Yadd", 1.0E-6, 2.0E-5, 0.0, 1.0, 12, this.modeSetting).visibleWhen(() -> this.isSelected());
    }
@@ -49,5 +49,4 @@ public class PacketEditCriticalsMode extends PacketCriticalsModeBase implements 
          packet2.setPositionY(packet2.getPositionY() + DefaultRandomGenerator.instance.nextDouble(this.yadd.getMinValue(), this.yadd.getMaxValue()));
       }
    }
-
 }

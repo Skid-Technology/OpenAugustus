@@ -8,7 +8,6 @@ import net.minecraft.init.Blocks;
 import net.minecraft.util.MathHelper;
 
 public abstract class FastLadderMode extends AbstractSubMode {
-
    public FastLadderMode(FastLadder fastLadder, SettingGroup doubleValue, String str) {
       super(fastLadder, doubleValue, str);
    }
@@ -20,7 +19,4 @@ public abstract class FastLadderMode extends AbstractSubMode {
       Block block = mc.thePlayer.entityWorld.getBlockState2(n, n2, n3).getBlock();
       return block == Blocks.ladder || block == Blocks.vine && ((FastLadder)this.parentModule).vines.getValue();
    }
-
-
-
 }

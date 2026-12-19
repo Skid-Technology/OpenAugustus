@@ -24,12 +24,10 @@ public class SilentMurder extends Module implements AttackEntityListener, GameLo
    private boolean usedTimerBoost;
 
    public SilentMurder() {
-       super("SilentMurder", "LautloserMord", new Color(209, 140, 171), Categorys.COMBAT);
+      super("SilentMurder", "LautloserMord", new Color(209, 140, 171), Categorys.COMBAT);
       this.tickDelay = new DoubleValue(this, "TickDelay", 10.0, 0.0, 20.0, 0);
       this.timer = new BooleanValue(this, "Timer", false);
-      BooleanValue booleanValue = new BooleanValue(this, "Bypass balance checks", true);
-      BooleanValue timer2 = this.timer;
-      this.bypassBalanceChecks = (BooleanValue)booleanValue.withVisibility(() -> timer2.getValue());
+      this.bypassBalanceChecks = (BooleanValue)new BooleanValue(this, "Bypass balance checks", true).withVisibility(this.timer::getValue);
       this.lastAttackTick = 0;
       this.previousHotbarSlot = -1;
       this.pendingBalanceSkip = false;
@@ -102,5 +100,4 @@ public class SilentMurder extends Module implements AttackEntityListener, GameLo
          this.pendingBalanceSkip = false;
       }
    }
-
 }

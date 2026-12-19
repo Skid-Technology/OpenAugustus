@@ -34,34 +34,30 @@ public class RotationOvershootController {
       if (this.suppressionTicks > 0) {
          this.suppressionTicks--;
          return 1.0;
-      } else {
-         double d2 = this.missstrength.sample() + 1.0;
-         double d4 = (d - (d2 * d)) * 0.15;
-         this.missDeltaBuffer.add(d4);
-         if ((this.applymisscalccorrectly.getValue() ? Math.abs(this.missDeltaBuffer.sum()) : this.missDeltaBuffer.sum()) >= this.maxmissdegrees.getLastValue()) {
-            this.missDeltaBuffer.clear();
-            this.maxmissdegrees.nextValue(true);
-            this.suppressionTicks = this.suppressiontime.nextInt(true);
-            if (this.suppressionTicks > 0) {
-               return 1.0;
-            }
-         }
-
-         return d2;
       }
+
+      double d2 = this.missstrength.sample() + 1.0;
+      double d4 = (d - (d2 * d)) * 0.15;
+      this.missDeltaBuffer.add(d4);
+      if ((this.applymisscalccorrectly.getValue() ? Math.abs(this.missDeltaBuffer.sum()) : this.missDeltaBuffer.sum()) >= this.maxmissdegrees.getLastValue()) {
+         this.missDeltaBuffer.clear();
+         this.maxmissdegrees.nextValue(true);
+         this.suppressionTicks = this.suppressiontime.nextInt(true);
+         if (this.suppressionTicks > 0) {
+            return 1.0;
+         }
+      }
+
+      return d2;
    }
 
    public RotationOvershootController(UNoise3SettingContext uNoise3SettingContext, String str) {
-       super();
+      super();
       SettingGroup settingGroup = (SettingGroup)new SettingGroup(uNoise3SettingContext.getModule(), uNoise3SettingContext.getParentGroup().getName() + "_" + str, uNoise3SettingContext.getParentGroup()).withDisplayName("Over / Undershoot " + str);
       settingGroup.visibleWhen(uNoise3SettingContext.getVisibilityCondition());
       uNoise3SettingContext = uNoise3SettingContext.withParentGroup(settingGroup);
       this.missstrength = new IntervalNoiseSetting(uNoise3SettingContext.getModule(), settingGroup.getName() + "_missstrength", settingGroup, false).named("Miss Strength");
-      double d = 0.0;
-      double d2 = 0.0;
-      double d3 = 1.0;
-      double d4 = -1.0;
-      this.missstrength.withInterval(d4, d3, d2, d, (byte)2);
+      this.missstrength.withInterval(-1.0, 1.0, 0.0, 0.0, (byte)2);
       this.missstrength.addLayer(this.missstrength.newLayerBuilder().withStepDeltaMs(16.6F).build());
       this.missstrength.addLayer(this.missstrength.newLayerBuilder().withStepDeltaMs(16.6F).build());
       this.missstrength.enableSharpness((byte)1);
@@ -73,8 +69,4 @@ public class RotationOvershootController {
       this.applymisscalccorrectly = (BooleanValue)new BooleanValue(uNoise3SettingContext.getModule(), settingGroup.getName() + "_applymisscalccorrectly", false, settingGroup).withDisplayName("Apply misscalculation as intended");
       this.applyovershoottomousespeed = (BooleanValue)new BooleanValue(uNoise3SettingContext.getModule(), settingGroup.getName() + "_applyovershoottomousespeed", false, settingGroup).withDisplayName("Apply overshoot to mousespeed");
    }
-
-
-
-
 }

@@ -20,5 +20,4 @@ public class EventSilentSlot extends AbstractEvent<SilentSlotListener> {
          listener.onPostSilentSlot();
       }
    }
-
 }

@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum NoScreenClosingScreenOption implements SelectableOption {
    CLICK_GUI("ClickGui", true),
@@ -9,9 +8,9 @@ public enum NoScreenClosingScreenOption implements SelectableOption {
    CHEST("Chest", false),
    OTHERS("Others", false);
 
-private final String name;
+   private final String name;
    private boolean selected;
-private NoScreenClosingScreenOption(String str, boolean flag) {
+   private NoScreenClosingScreenOption(String str, boolean flag) {
       this.name = str;
       this.selected = flag;
    }

@@ -16,7 +16,6 @@ import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
 
 public class CombatTargetUtil {
-
    public static EntityLivingBase getActiveTargetOrDefault(EntityLivingBase entity) {
       return ClientManagers.moduleManager.killAura.isToggled() && ClientManagers.moduleManager.killAura.target != null
          ? ClientManagers.moduleManager.killAura.target
@@ -79,40 +78,39 @@ public class CombatTargetUtil {
    ) {
       if (!(entity instanceof EntityLivingBase)) {
          return false;
-      } else {
-         EntityLivingBase entity2 = (EntityLivingBase)entity;
-         String name = entity.getName();
-         boolean validBase = (flag6 || !entity2.isInvisible())
-            && (flag11 || entity2.deathTime <= n && entity2.ticksExisted > 1)
-            && (!flag10 || !entity.isDead)
-            && (!flag12
-               || !name.equals("§aShop")
-                  && !name.equals("§e§lITEM SHOP")
-                  && !name.equals("SHOP")
-                  && !name.equals("UPGRADES")
-                  && !name.contains("§lUpgrades")
-                  && !name.contains("§lShop"));
-         boolean matchesCategory =
-            (entity2 instanceof EntityPlayer
-               && flag
-               && (flag14 || !entity2.isPlayerSleeping())
-               && (!flag7 || !ClientManagers.moduleManager.teams.isTeammate(entity2))
-               && (!flag8 || ClientManagers.moduleManager.midClick.autoUnfriendTriggered || !ClientManagers.moduleManager.midClick.isFriend(entity2)))
-            || (flag15 && Augustus.getInstance().getCommandManager().alertCommand.hasAlert(entity2.getName()))
-            || ((entity2 instanceof EntityMob || entity2 instanceof EntityIronGolem || entity2 instanceof EntitySnowman || entity2 instanceof EntitySquid)
-               && !(entity2 instanceof EntityWither)
-               && flag2)
-            || (entity2 instanceof EntityAnimal && flag3)
-            || (entity2 instanceof EntityVillager && flag4)
-            || (entity2 instanceof EntityArmorStand && flag5);
-         boolean flag16 = validBase
-            && matchesCategory
-            && !(flag9 && ClientManagers.moduleManager.antiBot.isBot(entity))
-            && (!flag13 || !ClientManagers.moduleManager.targetArea.isToggled() || ClientManagers.moduleManager.targetArea.isEntityInArea(entity));
-
-         boolean flag17 = flag16;
-         return flag17 && entity2 instanceof EntityPlayer && hasProtectionEffect((EntityPlayer)entity2) ? false : flag17;
       }
-   }
 
+      EntityLivingBase entity2 = (EntityLivingBase)entity;
+      String name = entity.getName();
+      boolean validBase = (flag6 || !entity2.isInvisible())
+         && (flag11 || entity2.deathTime <= n && entity2.ticksExisted > 1)
+         && (!flag10 || !entity.isDead)
+         && (!flag12
+            || !name.equals("§aShop")
+               && !name.equals("§e§lITEM SHOP")
+               && !name.equals("SHOP")
+               && !name.equals("UPGRADES")
+               && !name.contains("§lUpgrades")
+               && !name.contains("§lShop"));
+      boolean matchesCategory =
+         (entity2 instanceof EntityPlayer
+            && flag
+            && (flag14 || !entity2.isPlayerSleeping())
+            && (!flag7 || !ClientManagers.moduleManager.teams.isTeammate(entity2))
+            && (!flag8 || ClientManagers.moduleManager.midClick.autoUnfriendTriggered || !ClientManagers.moduleManager.midClick.isFriend(entity2)))
+         || (flag15 && Augustus.getInstance().getCommandManager().alertCommand.hasAlert(entity2.getName()))
+         || ((entity2 instanceof EntityMob || entity2 instanceof EntityIronGolem || entity2 instanceof EntitySnowman || entity2 instanceof EntitySquid)
+            && !(entity2 instanceof EntityWither)
+            && flag2)
+         || (entity2 instanceof EntityAnimal && flag3)
+         || (entity2 instanceof EntityVillager && flag4)
+         || (entity2 instanceof EntityArmorStand && flag5);
+      boolean flag16 = validBase
+         && matchesCategory
+         && !(flag9 && ClientManagers.moduleManager.antiBot.isBot(entity))
+         && (!flag13 || !ClientManagers.moduleManager.targetArea.isToggled() || ClientManagers.moduleManager.targetArea.isEntityInArea(entity));
+
+      boolean flag17 = flag16;
+      return flag17 && entity2 instanceof EntityPlayer && hasProtectionEffect((EntityPlayer)entity2) ? false : flag17;
+   }
 }

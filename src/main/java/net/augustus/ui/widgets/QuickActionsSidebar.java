@@ -17,7 +17,7 @@ import org.lwjgl.input.Mouse;
 
 public final class QuickActionsSidebar implements MC {
    private ScrollBar scrollBar;
-   private final List menuItems;
+   private final List<ContextMenuItem> menuItems;
    private static final int BACKGROUND_COLOR = -939524096;
    private static final int HORIZONTAL_PADDING = 20;
    private boolean expanded;
@@ -34,11 +34,11 @@ public final class QuickActionsSidebar implements MC {
       ScaledResolution sr = new ScaledResolution(mc);
       this.scrollBar = new ScrollBar(mc.fontRendererObj.FONT_HEIGHT + 1);
       this.scrollBar.setBounds(sr.getScaledWidth() - 4, (byte)0, sr.getScaledWidth() - 2, sr.getScaledHeight());
-      List list = this.collectDisplayLines();
+      List<String> list = this.collectDisplayLines();
       this.scrollBar.setItemCount(list.size());
       this.sidebarWidth = 0;
 
-      for (String str : (Iterable<String>)(list)) {
+      for (String str : list) {
          this.sidebarWidth = 20 + Math.max(this.sidebarWidth - 20, mc.fontRendererObj.getStringWidth(str));
       }
 
@@ -80,8 +80,7 @@ public final class QuickActionsSidebar implements MC {
    }
 
    private ContextMenuItem findItemByText(String str) {
-
-      for (ContextMenuItem contextMenuItem : (Iterable<ContextMenuItem>)(this.menuItems)) {
+      for (ContextMenuItem contextMenuItem : this.menuItems) {
          String displayText = contextMenuItem.getDisplayText();
          if (displayText != null && displayText.equals(str)) {
             return contextMenuItem;
@@ -97,39 +96,39 @@ public final class QuickActionsSidebar implements MC {
    }
 
    public void mouseClickMove(int n, int n2) {
-      double d = (double)n2;
+      double d = n2;
       this.scrollBar.handleMouseDrag(d);
    }
 
    public boolean mouseClicked(int mouseX, int mouseY, int mouseButton) {
       if (!this.visible) {
          return false;
-      } else {
-         double d = (double)mouseX;
-         double d3 = (double)mouseY;
-         this.scrollBar.handleMouseClick(d, d3);
-         ScaledResolution sr = new ScaledResolution(mc);
-         int clampedScrollOffset = (int)this.scrollBar.getClampedScrollOffset();
+      }
 
-         for (String str : (Iterable<String>)(this.collectDisplayLines())) {
-            boolean flag = mouseX >= sr.getScaledWidth() - this.sidebarWidth - 2
-               && mouseX < sr.getScaledWidth() - 4
-               && mouseY >= clampedScrollOffset - 1
-               && mouseY <= clampedScrollOffset + mc.fontRendererObj.FONT_HEIGHT - 1;
-            if (flag) {
-               ContextMenuItem contextMenuItem = this.findItemByText(str);
-               if (contextMenuItem != null) {
-                  ClientSettings.playButtonClickSound();
-                  contextMenuItem.onClick(str);
-                  return true;
-               }
+      double d = mouseX;
+      double d3 = mouseY;
+      this.scrollBar.handleMouseClick(d, d3);
+      ScaledResolution sr = new ScaledResolution(mc);
+      int clampedScrollOffset = (int)this.scrollBar.getClampedScrollOffset();
+
+      for (String str : (Iterable<String>)(this.collectDisplayLines())) {
+         boolean flag = mouseX >= sr.getScaledWidth() - this.sidebarWidth - 2
+            && mouseX < sr.getScaledWidth() - 4
+            && mouseY >= clampedScrollOffset - 1
+            && mouseY <= clampedScrollOffset + mc.fontRendererObj.FONT_HEIGHT - 1;
+         if (flag) {
+            ContextMenuItem contextMenuItem = this.findItemByText(str);
+            if (contextMenuItem != null) {
+               ClientSettings.playButtonClickSound();
+               contextMenuItem.onClick(str);
+               return true;
             }
-
-            clampedScrollOffset += mc.fontRendererObj.FONT_HEIGHT + 1;
          }
 
-         return false;
+         clampedScrollOffset += mc.fontRendererObj.FONT_HEIGHT + 1;
       }
+
+      return false;
    }
 
    public void drawSidebar(int n, int n2, float f) {
@@ -172,7 +171,7 @@ public final class QuickActionsSidebar implements MC {
    private List collectDisplayLines() {
       LinkedList list = new LinkedList();
 
-      for (ContextMenuItem contextMenuItem : (Iterable<ContextMenuItem>)(this.menuItems)) {
+      for (ContextMenuItem contextMenuItem : this.menuItems) {
          Set displayOptions = contextMenuItem.getDisplayOptions();
          if (displayOptions != null) {
             list.addAll(displayOptions);
@@ -183,5 +182,4 @@ public final class QuickActionsSidebar implements MC {
 
       return list;
    }
-
 }

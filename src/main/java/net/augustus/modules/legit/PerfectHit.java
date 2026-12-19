@@ -31,7 +31,7 @@ public class PerfectHit extends Module implements ClickListener {
    private final TickCounter dcpsRecalculateCounter;
 
    public PerfectHit() {
-       super("PerfectHit", "PerfekterSchlag", new Color(240, 115, 186), Categorys.LEGIT);
+      super("PerfectHit", "PerfekterSchlag", new Color(240, 115, 186), Categorys.LEGIT);
       this.maxDelaySinceLastHit = new DoubleValue(this, "MaxDelaySinceLastHit", 300.0, 100.0, 1000.0, 0);
       this.cps = new RandomizedRangeSettings(this, "CPS", 20.0, 20.0, 0.0, 20.0, 0);
       this.cpsRecalculateDelay = (new RandomizedRangeSettings(this, "CPSRecalculateDelay", 3.0, 8.0, 0.0, 60.0, 0)).withoutNotInARow();
@@ -115,22 +115,20 @@ public class PerfectHit extends Module implements ClickListener {
       if (this.reduceCPSIfYouCanNotHitATarget.getValue() && mc.objectMouseOver != null && mc.objectMouseOver.entityHit instanceof EntityBlaze) {
          EntityLivingBase entityHit = (EntityLivingBase)mc.objectMouseOver.entityHit;
          return entityHit.hurtTime == 0 && System.currentTimeMillis() - entityHit.lastDamageAttackTime > 75L && System.currentTimeMillis() - entityHit.lastDamageAttackTime < 225L;
-      } else {
-         return false;
       }
+
+      return false;
    }
 
    private int adjustClickCount(int n) {
       if (!this.shouldReduceCpsForTarget()) {
          return n;
-      } else {
-         if (ClientManagers.moduleManager.debug.devToggleF != null && ClientManagers.moduleManager.debug.devToggleF.getValue() && ClientManagers.moduleManager.debug.isToggled()) {
-            String str = "Reduce hits";
-            ClientManagers.moduleManager.debug.sendChatMessage(str);
-         }
-
-         return 0;
       }
-   }
 
+      if (ClientManagers.moduleManager.debug.devToggleF != null && ClientManagers.moduleManager.debug.devToggleF.getValue() && ClientManagers.moduleManager.debug.isToggled()) {
+         ClientManagers.moduleManager.debug.sendChatMessage("Reduce hits");
+      }
+
+      return 0;
+   }
 }

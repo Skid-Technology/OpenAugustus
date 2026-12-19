@@ -26,11 +26,9 @@ public class CustomGlint extends Module implements ItemGlintListener, RenderList
    private int glintColorIndex;
 
    public CustomGlint() {
-       super("CustomGlint", "KundenspezifischesGlitzern", new Color(128, 64, 204), Categorys.RENDER);
+      super("CustomGlint", "KundenspezifischesGlitzern", new Color(128, 64, 204), Categorys.RENDER);
       this.remove = new BooleanValue(this, "Remove", false);
-      MultiOptionSetting multiOptionSetting = new MultiOptionSetting(this, "ItemsToRemove", CustomGlintRemoveItemOption.values());
-      BooleanValue remove2 = this.remove;
-      this.itemsToRemove = multiOptionSetting.visibleWhen(() -> remove2.getValue());
+      this.itemsToRemove = new MultiOptionSetting(this, "ItemsToRemove", CustomGlintRemoveItemOption.values()).visibleWhen(this.remove::getValue);
       BooleanValue booleanValue2 = new BooleanValue(this, "BrighterEnchantments", false);
       SettingVisibilityCondition condition2 = () -> {
          return !this.remove.getValue() || Arrays.stream(CustomGlintRemoveItemOption.values()).anyMatch(option -> {
@@ -100,6 +98,4 @@ public class CustomGlint extends Module implements ItemGlintListener, RenderList
    private boolean isColorSettingVisible() {
       return this.customColor.getValue() && this.customColor.isVisible();
    }
-
-
 }

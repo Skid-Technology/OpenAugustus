@@ -88,5 +88,4 @@ public class DiscoSkinDerpMode extends SkinDerpMode implements TickListener {
    public static BiFunction factory() {
       return (obj, obj2) -> new DiscoSkinDerpMode((SkinDerp)obj, (SettingGroup)obj2);
    }
-
 }

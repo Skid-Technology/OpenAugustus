@@ -73,5 +73,4 @@ public class GlitchSkinDerpMode extends SkinDerpMode implements TickListener {
    public static BiFunction factory() {
       return (obj, obj2) -> new GlitchSkinDerpMode((SkinDerp)obj, (SettingGroup)obj2);
    }
-
 }

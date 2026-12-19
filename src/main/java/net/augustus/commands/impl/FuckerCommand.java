@@ -1,11 +1,8 @@
 package net.augustus.commands.impl;
 
-
-
 import net.augustus.ClientManagers;
 import net.augustus.commands.Command;
 public class FuckerCommand extends Command {
-
    public void commandAction(String[] args, String rawMessage) {
       if (args.length > 1) {
          if (args[1].equalsIgnoreCase("set") && args.length >= 3) {
@@ -18,7 +15,7 @@ public class FuckerCommand extends Command {
             }
 
             if (n != -1) {
-               double d = (double)n;
+               double d = n;
                ClientManagers.moduleManager.fucker.customID.setValue(d);
                this.sendChat("Set Fucker ID to §2" + (int)ClientManagers.moduleManager.fucker.customID.getValue());
                return;
@@ -43,5 +40,4 @@ public class FuckerCommand extends Command {
    public void helpMessage() {
       this.sendChat("§c" + this.getCommand() + "§7 (Get or set the blockID for custom mode)");
    }
-
 }

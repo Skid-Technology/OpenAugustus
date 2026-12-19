@@ -17,7 +17,7 @@ public class Protector extends Module {
    private int fakeHour;
 
    public Protector() {
-       super("Protector", "Versicherung", Color.yellow, Categorys.RENDER);
+      super("Protector", "Versicherung", Color.yellow, Categorys.RENDER);
       this.time = new BooleanValue(this, "Time", true);
       this.nameGeneration = new StringValue(this, "NameGeneration", "List", new String[]{"List", "Esound", "Generated"});
    }
@@ -62,5 +62,4 @@ public class Protector extends Module {
    public int getFakeHour() {
       return this.fakeHour;
    }
-
 }

@@ -95,6 +95,4 @@ public class AutoClickerP6Check extends ModuleMode {
       this.tickSwingSamples.clear();
       this.meanHistory.clear();
    }
-
-
 }

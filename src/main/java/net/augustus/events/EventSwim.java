@@ -23,7 +23,6 @@ public class EventSwim extends CancellableEvent<SwimListener> {
       this.setCancelled(false);
    }
 
-
    public float getForward() {
       return this.forward;
    }

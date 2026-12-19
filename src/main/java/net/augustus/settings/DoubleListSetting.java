@@ -9,7 +9,7 @@ public class DoubleListSetting extends AbstractListSetting {
    private final DoubleListProperty l;
 
    public DoubleListSetting(Module module, String str, List list) {
-       super(module, str);
+      super(module, str);
       this.l = new DoubleListProperty(this, "L", Lists.newArrayList());
       this.setList(list);
       this.l.setDefaultValue(list);
@@ -21,7 +21,7 @@ public class DoubleListSetting extends AbstractListSetting {
    }
 
    public DoubleListSetting(Module module, String str) {
-       super(module, str);
+      super(module, str);
       this.l = new DoubleListProperty(this, "L", Lists.newArrayList());
    }
 

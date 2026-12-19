@@ -7,7 +7,6 @@ import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 
 public class BindsCommand extends Command {
-
    public BindsCommand() {
       super("binds");
    }
@@ -17,7 +16,6 @@ public class BindsCommand extends Command {
    }
 
    public void commandAction(String[] args, String rawMessage) {
-
       for (Module module : (Iterable<Module>)(ClientManagers.moduleManager.getModules())) {
          if (module.getKeyCode() > 0) {
             StringBuilder sb = new StringBuilder().append("§c").append(module.getModuleName()).append("§7 bound to §2");
@@ -32,5 +30,4 @@ public class BindsCommand extends Command {
          }
       }
    }
-
 }

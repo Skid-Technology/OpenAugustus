@@ -64,8 +64,7 @@ public class ModuleSettingsPanel {
          for (Setting setting2 : (Iterable<Setting>)(this.currentModule.getSettings())) {
             setting2.setCachedVisible(setting2.isVisible());
             if (setting2.isVisible() && setting2.isCachedVisible()) {
-               if (!setting2.isVisualOnly() && this.currentModule.isLoadFromConfig() && !Augustus.getInstance().isConfigEditingEnabled()) {
-               } else {
+               if (setting2.isVisualOnly() || !this.currentModule.isLoadFromConfig() || Augustus.getInstance().isConfigEditingEnabled()) {
                   int n2 = n + this.currentModule.getScrollOffsetY();
                   if (n2 + setting2.getHeight() > -20 && n2 < this.panelHeight + 20) {
                      if (setting2.mouseClicked(mouseX, mouseY, mouseButton)) {
@@ -93,13 +92,11 @@ public class ModuleSettingsPanel {
       CustomFontUtil headerFont2 = this.headerFont;
       String str = module.getModuleName() + ":";
       int colorInt = ClientManagers.moduleManager.clickGui.hoverTextColor.getColorInt((byte)0);
-      double d = 6.0;
-      headerFont2.drawString(str, 0.0, d, colorInt);
+      headerFont2.drawString(str, 0.0, 6.0, colorInt);
       headerFont2 = this.settingFont;
       double d3 = (double)(n3 - 60);
       int hoveredColor = RenderUtil.getHoveredColor(ClientManagers.moduleManager.clickGui.textColor.getColorInt((byte)0), 0.2, n, n2, n3 - 60, 4, 40, 17);
-      double d4 = 4.0;
-      headerFont2.drawString("Reset", d3, d4, hoveredColor);
+      headerFont2.drawString("Reset", d3, 4.0, hoveredColor);
       int n10 = module.renderSettingsHeader((byte)0, (int)(this.headerFont.getFontHeight() + 10.0F), n, n2, this.settingFont, flag);
       int n11 = (int)(this.headerFont.getFontHeight() + 7.0F + this.settingFont.getFontHeight() + 9.0F);
       RenderUtil.scissorRectScaled(
@@ -161,7 +158,6 @@ public class ModuleSettingsPanel {
    }
 
    public void mouseClickMove(int mouseX, int mouseY, int clickedMouseButton, long timeSinceLastClick) {
-
       for (Setting setting : (Iterable<Setting>)(this.currentModule.getSettings())) {
          if (setting.isVisible() && setting.isCachedVisible()) {
             setting.mouseClickMove(mouseX, mouseY, clickedMouseButton, timeSinceLastClick);
@@ -172,8 +168,7 @@ public class ModuleSettingsPanel {
    public void keyTyped(char typedChar, int keyCode) throws IOException {
       this.currentModule.handleSettingsKeyTyped(typedChar, keyCode);
       if (this.currentModule != null && KeyboardInputUtil.isCtrlKeyCombo(keyCode) && Display.isActive()) {
-         if (!Augustus.getInstance().isConfigEditingEnabled()) {
-         } else if (!TextFieldComponent.anyFieldFocused) {
+         if (Augustus.getInstance().isConfigEditingEnabled() && !TextFieldComponent.anyFieldFocused) {
             switch (keyCode) {
                case 45:
                case 46:
@@ -208,7 +203,6 @@ public class ModuleSettingsPanel {
    }
 
    public void onClose() {
-
       for (Setting setting : (Iterable<Setting>)(this.currentModule.getSettings())) {
          if (setting.isVisible() && setting.isCachedVisible()) {
             setting.onGuiClosed();
@@ -217,7 +211,6 @@ public class ModuleSettingsPanel {
    }
 
    private void checkFocusedSettings(List list) {
-
       for (Setting setting : (Iterable<Setting>)(list)) {
          if (this.anySettingFocused) {
             return;
@@ -239,5 +232,4 @@ public class ModuleSettingsPanel {
          }
       }
    }
-
 }

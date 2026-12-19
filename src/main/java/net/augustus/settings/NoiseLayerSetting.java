@@ -31,9 +31,9 @@ public class NoiseLayerSetting extends Setting {
    public double getEffectiveStrength() {
       if (!this.strength.isVisible()) {
          return 1.0;
-      } else {
-         return this.strength.getValue(true);
       }
+
+      return this.strength.getValue(true);
    }
 
    private boolean isSinusModeSelected() {
@@ -101,7 +101,7 @@ public class NoiseLayerSetting extends Setting {
    }
 
    public NoiseLayerSetting(Module module, SettingGroup doubleValue, String str, SettingVisibilityCondition condition, int n, boolean flag) {
-       super(module, doubleValue, str, false);
+      super(module, doubleValue, str, false);
       this.phaseOffset = (float)ThreadLocalRandom.current().nextDouble();
       SettingGroup settingGroup = (SettingGroup)new SettingGroup(module, str + "_layer_" + n, doubleValue).withDisplayName("Layer " + n);
       this.type = (StringValue)new StringValue(module, str + "_type", "Noise", new String[]{"Noise", "Sinus"}, settingGroup).withDisplayName("Type");
@@ -109,16 +109,8 @@ public class NoiseLayerSetting extends Setting {
       if (flag) {
          this.rateofchange = new IntervalNoiseSetting(module, str + "_rateofchange", settingGroup, false).named("Rate of change");
          this.frequency = new IntervalNoiseSetting(module, str + "_frequency", settingGroup, false).named("Frequency");
-         double d = 1.0;
-         double d2 = 1.0;
-         double d3 = 25.0;
-         double d4 = 0.1;
-         this.frequency.withInterval(d4, d3, d2, d, (byte)2);
-         double d5 = 1.0;
-         double d6 = 1.0;
-         double d7 = 25.0;
-         double d8 = 0.1;
-         this.rateofchange.withInterval(d8, d7, d6, d5, (byte)2);
+         this.frequency.withInterval(0.1, 25.0, 1.0, 1.0, (byte)2);
+         this.rateofchange.withInterval(0.1, 25.0, 1.0, 1.0, (byte)2);
          this.rateofchange.addDefaultLayer();
          this.frequency.addDefaultLayer();
          IntervalNoiseSetting rateofchange2 = this.rateofchange;
@@ -167,6 +159,4 @@ public class NoiseLayerSetting extends Setting {
    private boolean isDynamicSinusModeSelected() {
       return this.type.getSelectedValue().equals("Sinus");
    }
-
-
 }

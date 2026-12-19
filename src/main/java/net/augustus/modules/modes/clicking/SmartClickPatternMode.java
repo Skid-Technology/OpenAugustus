@@ -55,7 +55,7 @@ public class SmartClickPatternMode extends AbstractClickPatternMode {
    private int lastTargetHurtTime;
 
    public SmartClickPatternMode(Module module, SettingGroup doubleValue) {
-       super(module, doubleValue, "Smart");
+      super(module, doubleValue, "Smart");
       this.hurtTimeRecalcCounters = new TickCounter[22];
       this.separateRateAccumulators = new ActionRateAccumulator[28];
       this.hurtTimeRangeSettings = new RandomizedRangeSettings[44];
@@ -311,7 +311,6 @@ public class SmartClickPatternMode extends AbstractClickPatternMode {
    }
 
    private void initHurtTimeSettings(Module module) {
-
       for (int i = 0; i < this.hurtTimeRecalcCounters.length; i++) {
          this.hurtTimeRecalcCounters[i] = new TickCounter();
       }
@@ -388,5 +387,4 @@ public class SmartClickPatternMode extends AbstractClickPatternMode {
    private boolean isFirstHitDcpsVisible() {
       return this.isSelected() && this.smartMode.getSelectedValue().equals("Overengineered");
    }
-
 }

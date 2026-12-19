@@ -31,26 +31,26 @@ public final class GeoColor {
       int n = (int)(1.0 / (1.0 - 1.0 / d));
       if (red == 0 && green == 0 && blue == 0) {
          return ofRGBA(n, n, n, this.getAlpha());
-      } else {
-         if (red > 0 && red < n) {
-            red = n;
-         }
-
-         if (green > 0 && green < n) {
-            green = n;
-         }
-
-         if (blue > 0 && blue < n) {
-            blue = n;
-         }
-
-         return ofRGBA(
-            Math.min((int)((double)red / (1.0 / d)), 255),
-            Math.min((int)((double)green / (1.0 / d)), 255),
-            Math.min((int)((double)blue / (1.0 / d)), 255),
-            this.getAlpha()
-         );
       }
+
+      if (red > 0 && red < n) {
+         red = n;
+      }
+
+      if (green > 0 && green < n) {
+         green = n;
+      }
+
+      if (blue > 0 && blue < n) {
+         blue = n;
+      }
+
+      return ofRGBA(
+         Math.min((int)((double)red / (1.0 / d)), 255),
+         Math.min((int)((double)green / (1.0 / d)), 255),
+         Math.min((int)((double)blue / (1.0 / d)), 255),
+         this.getAlpha()
+      );
    }
 
    public static GeoColor ofRGB(int n, int n2, int n3) {
@@ -69,9 +69,9 @@ public final class GeoColor {
    public boolean equals(Object obj) {
       if (this == obj) {
          return true;
-      } else {
-         return obj != null && this.getClass() == obj.getClass() ? this.color == ((GeoColor)obj).color : false;
       }
+
+      return obj != null && this.getClass() == obj.getClass() ? this.color == ((GeoColor)obj).color : false;
    }
 
    public int getGreen() {

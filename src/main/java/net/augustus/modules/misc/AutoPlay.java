@@ -61,7 +61,7 @@ public class AutoPlay extends Module implements LoadWorldListener, ClickListener
    private final HashMap gamsterPlayCommands;
 
    public AutoPlay() {
-       super("AutoPlay", "AutoSpielen", Color.green, Categorys.MISC);
+      super("AutoPlay", "AutoSpielen", Color.green, Categorys.MISC);
       this.mode = (StringValue)(new StringValue(
             this,
             "Mode",
@@ -98,13 +98,8 @@ public class AutoPlay extends Module implements LoadWorldListener, ClickListener
       this.chestslot = (DoubleValue)new DoubleValue(this, "Chestslot", 0.0, 0.0, 54.0, 0).visibleWhen(() -> this.isChestSlotVisible()).markVisualOnly();
       this.setSlotAfterRespawn = (BooleanValue)(new BooleanValue(this, "SetSlotAfterRespawn", false)).markVisualOnly();
       RandomizedRangeSettings randomizedRangeSettings = (new RandomizedRangeSettings(this, "DelayToSetSlowAfterRespawn", 5.0, 10.0, 0.0, 20.0, 0)).withoutNotInARow();
-      BooleanValue setSlotAfterRespawn2 = this.setSlotAfterRespawn;
-      BooleanValue booleanValue = setSlotAfterRespawn2;
-      this.delayToSetSlowAfterRespawn = (RandomizedRangeSettings)((RandomizedRangeSettings)randomizedRangeSettings.withVisibility(() -> booleanValue.getValue())).markAllVisualOnly();
-      DoubleValue slotToSetAfterRespawnSetting = new DoubleValue(this, "SlotToSetAfterRespawn", 0.0, 0.0, 8.0, 0);
-      setSlotAfterRespawn2 = this.setSlotAfterRespawn;
-      BooleanValue booleanValue2 = setSlotAfterRespawn2;
-      this.slotToSetAfterRespawn = (DoubleValue)slotToSetAfterRespawnSetting.visibleWhen(() -> booleanValue2.getValue()).markVisualOnly();
+      this.delayToSetSlowAfterRespawn = (RandomizedRangeSettings)((RandomizedRangeSettings)randomizedRangeSettings.withVisibility(this.setSlotAfterRespawn::getValue)).markAllVisualOnly();
+      this.slotToSetAfterRespawn = (DoubleValue)new DoubleValue(this, "SlotToSetAfterRespawn", 0.0, 0.0, 8.0, 0).visibleWhen(this.setSlotAfterRespawn::getValue).markVisualOnly();
       this.chestClickTimer = new TimeHelper();
       this.pikaPlayAgainTimer = new TimeHelper();
       this.itemUseTimer = new TimeHelper();
@@ -464,5 +459,4 @@ public class AutoPlay extends Module implements LoadWorldListener, ClickListener
    private boolean isMinemenModeSelected() {
       return this.mode.getSelectedValue().equals("MinemenUnranked") || this.mode.getSelectedValue().equals("MinemenRanked");
    }
-
 }

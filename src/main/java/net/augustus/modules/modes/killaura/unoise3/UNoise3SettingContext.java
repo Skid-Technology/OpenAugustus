@@ -54,7 +54,4 @@ public class UNoise3SettingContext {
    public UNoise3SettingContext withParentGroup(SettingGroup parentGroup2) {
       return new UNoise3SettingContext(this.module, parentGroup2, this.uNoise3PointSelector, this.visibilityCondition);
    }
-
-
-
 }

@@ -5,9 +5,8 @@ import net.augustus.modules.Categorys;
 import net.augustus.modules.Module;
 
 public class CameraNoClip extends Module {
-
    public CameraNoClip() {
-       super("CameraNoClip", "KameraNichtKlip", new Color(179, 157, 80), Categorys.RENDER);
+      super("CameraNoClip", "KameraNichtKlip", new Color(179, 157, 80), Categorys.RENDER);
    }
 
    @Override

@@ -11,21 +11,16 @@ public class UNoise3NoiseAimMode extends UNoise3AimMode {
 
    @Override
    public double computeTargetAngle(UNoise3AimContext uNoise3AimContext) {
-      double d = 0.5;
-      double d2 = 0.5;
-      double d3 = this.noise.sampleWithVariance(d2, d);
+      double d3 = this.noise.sampleWithVariance(0.5, 0.5);
       return HitboxAngleUtil.lerpRange(this.getEffectiveAngleBounds(uNoise3AimContext, true), d3);
    }
 
    public UNoise3NoiseAimMode(UNoise3SettingContext uNoise3SettingContext2, boolean flag) {
-       super(uNoise3SettingContext2, "Noise", UNoise3AimConstraintType.SURFACE_LIMITER, true, flag);
+      super(uNoise3SettingContext2, "Noise", UNoise3AimConstraintType.SURFACE_LIMITER, true, flag);
       SettingGroup settingsGroup2 = this.getSettingsGroup();
       this.noise = new VarianceNoiseSetting(uNoise3SettingContext2.withParentGroup(settingsGroup2), true).named("Noise");
       this.noise.addLayer(this.noise.newLayerBuilder().withDynamicIntervals(true).build());
-      double d = 100.0;
-      double d2 = 1.0;
-      double d3 = 100.0;
-      this.noise.withVariance(d3, d2, d);
+      this.noise.withVariance(100.0, 1.0, 100.0);
    }
 
    @Override

@@ -17,7 +17,7 @@ public class AnimatedGifSequence {
    private int width;
    private int height;
    private ResourceLocation soundLocation;
-   private final ArrayList frames;
+   private final ArrayList<ResourceLocation> frames;
    private int currentFrameIndex;
    private final int frameCount;
    private final String resourceFolder;
@@ -61,10 +61,10 @@ public class AnimatedGifSequence {
 
          this.lastFrameTimeMs = currentTimeMs;
          this.advanceFrame();
-         this.currentFrameLocation = (ResourceLocation)this.frames.get(this.currentFrameIndex);
+         this.currentFrameLocation = this.frames.get(this.currentFrameIndex);
       } else if (currentTimeMs - this.lastFrameTimeMs > (long)n) {
          this.lastFrameTimeMs = currentTimeMs;
-         this.currentFrameLocation = (ResourceLocation)this.frames.get(this.currentFrameIndex);
+         this.currentFrameLocation = this.frames.get(this.currentFrameIndex);
          this.advanceFrame();
       }
 
@@ -76,7 +76,7 @@ public class AnimatedGifSequence {
    }
 
    public AnimatedGifSequence(String str, int n) {
-      this.frames = new ArrayList();
+      this.frames = new ArrayList<>();
       this.currentFrameIndex = -1;
       this.lastFrameTimeMs = 0L;
       this.soundLocation = null;
@@ -85,11 +85,11 @@ public class AnimatedGifSequence {
          : 36;
       this.frameDelayMs = n;
       this.resourceFolder = str;
-      ArrayList list = JarResourceListingUtil.listResourceEntries(str);
+      ArrayList<String> list = JarResourceListingUtil.listResourceEntries(str);
       Collections.sort(list);
-      String str2 = (String)list.get(0);
+      String str2 = list.get(0);
       if (str2.endsWith(".ogg")) {
-         str2 = (String)list.get(1);
+         str2 = list.get(1);
       }
 
       try {
@@ -101,13 +101,13 @@ public class AnimatedGifSequence {
          this.height = 0;
       }
 
-      for (String str3 : (Iterable<String>)(list)) {
+      for (String str3 : list) {
          if (str3.endsWith(".ogg")) {
             String str4 = "mlg/gif/" + str.substring(9) + "/";
             String str5 = "sounds/" + str4;
-            ArrayList list2 = JarResourceListingUtil.listResourceEntries(str5);
+            ArrayList<String> list2 = JarResourceListingUtil.listResourceEntries(str5);
             if (!list2.isEmpty() && Minecraft.getMinecraft() != null && Minecraft.getMinecraft().getSoundHandler() != null) {
-               String str6 = (String)list2.get(0);
+               String str6 = list2.get(0);
                this.soundLocation = new ResourceLocation("augustus", str5 + str6);
                Minecraft.getMinecraft().getSoundHandler().registerAugustusSound(this.soundLocation, str4 + str6.substring(0, str6.length() - 4));
             }
@@ -122,5 +122,4 @@ public class AnimatedGifSequence {
    public int getElapsedFrameTimeMs() {
       return (int)(System.currentTimeMillis() - this.lastFrameTimeMs);
    }
-
 }

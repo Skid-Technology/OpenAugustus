@@ -102,9 +102,4 @@ public class Intave14InventoryDistanceCheck extends ModuleMode {
       this.distanceSamples.clear();
       this.timeDiffSamples.clear();
    }
-
-
-
-
-
 }

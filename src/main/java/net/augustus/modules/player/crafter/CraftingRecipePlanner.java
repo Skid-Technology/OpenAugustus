@@ -12,9 +12,7 @@ import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.ShapedRecipes;
 
 public class CraftingRecipePlanner {
-
    public static CraftingRecipePlan findRecipePlan(Item item) {
-
       for (Object obj : CraftingManager.getInstance().getRecipeList()) {
          if (obj instanceof ShapedRecipes) {
             ShapedRecipes shapedRecipes = (ShapedRecipes)obj;
@@ -33,67 +31,67 @@ public class CraftingRecipePlanner {
       ArrayList list = new ArrayList();
       if (!resolveCraftRecursive(item, inventory, list, new HashSet())) {
          return null;
-      } else {
-         CraftingRecipePlan craftingRecipePlan = findRecipePlan(item);
-         if (craftingRecipePlan != null) {
-            if (!inventory.canFitItem(item, craftingRecipePlan.output.stackSize)) {
-               return null;
-            }
-         }
-
-         return list;
       }
+
+      CraftingRecipePlan craftingRecipePlan = findRecipePlan(item);
+      if (craftingRecipePlan != null) {
+         if (!inventory.canFitItem(item, craftingRecipePlan.output.stackSize)) {
+            return null;
+         }
+      }
+
+      return list;
    }
 
    private static boolean resolveCraftRecursive(Item item, SimulatedCraftingInventory inventory, List list, Set set) {
       if (set.contains(item)) {
          return false;
-      } else {
-         set.add(item);
-         CraftingRecipePlan craftingRecipePlan = findRecipePlan(item);
-         if (craftingRecipePlan == null) {
-            set.remove(item);
-            return false;
-         } else {
-            LinkedHashMap map = new LinkedHashMap();
-
-            for (RecipeIngredientSlot recipeIngredientSlot : (Iterable<RecipeIngredientSlot>)(craftingRecipePlan.ingredientSlots)) {
-               map.merge(recipeIngredientSlot.item, 1, (obj, obj2) -> Integer.sum((Integer)obj, (Integer)obj2));
-            }
-
-            for (Entry entry : (Iterable<Entry>)(map.entrySet())) {
-               Item key = (Item)entry.getKey();
-               int value = (Integer)entry.getValue();
-
-               while (inventory.getItemCount(key) < value) {
-                  CraftingRecipePlan craftingRecipePlan2 = findRecipePlan(key);
-                  if (craftingRecipePlan2 == null) {
-                     set.remove(item);
-                     return false;
-                  }
-
-                  int stackSize = craftingRecipePlan2.output.stackSize;
-                  if (!resolveCraftRecursive(key, inventory, list, new HashSet(set))) {
-                     set.remove(item);
-                     return false;
-                  }
-
-                  if (!inventory.canFitItem(key, stackSize)) {
-                     set.remove(item);
-                     return false;
-                  }
-
-                  inventory.addItem(key, stackSize);
-               }
-
-               inventory.consumeItem(key, value);
-            }
-
-            list.addAll(buildStepsForRecipe(craftingRecipePlan));
-            set.remove(item);
-            return true;
-         }
       }
+
+      set.add(item);
+      CraftingRecipePlan craftingRecipePlan = findRecipePlan(item);
+      if (craftingRecipePlan == null) {
+         set.remove(item);
+         return false;
+      }
+
+      LinkedHashMap map = new LinkedHashMap();
+
+      for (RecipeIngredientSlot recipeIngredientSlot : (Iterable<RecipeIngredientSlot>)(craftingRecipePlan.ingredientSlots)) {
+         map.merge(recipeIngredientSlot.item, 1, (obj, obj2) -> Integer.sum((Integer)obj, (Integer)obj2));
+      }
+
+      for (Entry entry : (Iterable<Entry>)(map.entrySet())) {
+         Item key = (Item)entry.getKey();
+         int value = (Integer)entry.getValue();
+
+         while (inventory.getItemCount(key) < value) {
+            CraftingRecipePlan craftingRecipePlan2 = findRecipePlan(key);
+            if (craftingRecipePlan2 == null) {
+               set.remove(item);
+               return false;
+            }
+
+            int stackSize = craftingRecipePlan2.output.stackSize;
+            if (!resolveCraftRecursive(key, inventory, list, new HashSet(set))) {
+               set.remove(item);
+               return false;
+            }
+
+            if (!inventory.canFitItem(key, stackSize)) {
+               set.remove(item);
+               return false;
+            }
+
+            inventory.addItem(key, stackSize);
+         }
+
+         inventory.consumeItem(key, value);
+      }
+
+      list.addAll(buildStepsForRecipe(craftingRecipePlan));
+      set.remove(item);
+      return true;
    }
 
    public static List buildStepsForRecipe(CraftingRecipePlan craftingRecipePlan) {
@@ -105,10 +103,10 @@ public class CraftingRecipePlanner {
       }
 
       for (Entry entry : (Iterable<Entry>)(map.entrySet())) {
-         List list2 = orderSlotsByNearestNeighbor((List)entry.getValue());
+         List<Integer> list2 = orderSlotsByNearestNeighbor((List)entry.getValue());
          list.add(new PickupIngredientStep((Item)entry.getKey(), list2.size()));
 
-         for (int n : (Iterable<Integer>)(list2)) {
+         for (int n : list2) {
             list.add(new PlaceIngredientStep(n));
          }
 
@@ -122,31 +120,31 @@ public class CraftingRecipePlanner {
    private static List orderSlotsByNearestNeighbor(List list) {
       if (list.size() <= 1) {
          return list;
-      } else {
-         ArrayList list2 = new ArrayList(list);
-         ArrayList list3 = new ArrayList(list.size());
-         int n = (Integer)list2.remove(0);
-         list3.add(n);
+      }
 
-         while (!list2.isEmpty()) {
-            int n2 = -1;
-            double maxvalue = Double.MAX_VALUE;
+      ArrayList<Integer> list2 = new ArrayList<>(list);
+      ArrayList list3 = new ArrayList(list.size());
+      int n = list2.remove(0);
+      list3.add(n);
 
-            for (int n3 : (Iterable<Integer>)(list2)) {
-               double d = gridSlotDistance(n, n3);
-               if (d < maxvalue) {
-                  maxvalue = d;
-                  n2 = n3;
-               }
+      while (!list2.isEmpty()) {
+         int n2 = -1;
+         double maxvalue = Double.MAX_VALUE;
+
+         for (int n3 : list2) {
+            double d = gridSlotDistance(n, n3);
+            if (d < maxvalue) {
+               maxvalue = d;
+               n2 = n3;
             }
-
-            list2.remove(Integer.valueOf(n2));
-            list3.add(n2);
-            n = n2;
          }
 
-         return list3;
+         list2.remove(Integer.valueOf(n2));
+         list3.add(n2);
+         n = n2;
       }
+
+      return list3;
    }
 
    private static double gridSlotDistance(int n, int n2) {

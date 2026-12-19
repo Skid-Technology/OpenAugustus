@@ -1,7 +1,6 @@
 package net.augustus.cosmetics.molang;
 
 public class MolangInterpolations {
-
    public static double lerp(double start, double end, double progress) {
       return start + (end - start) * progress;
    }
@@ -16,16 +15,13 @@ public class MolangInterpolations {
       double d3 = d - d2;
       if (!(d3 > 180.0) && !(d3 < -180.0)) {
          return d2;
-      } else {
-         d3 = Math.copySign(360.0 - Math.abs(d3), d3);
-         return d + d3;
       }
+
+      d3 = Math.copySign(360.0 - Math.abs(d3), d3);
+      return d + d3;
    }
 
    public static float lerp(float start, float end, float progress) {
       return start + (end - start) * progress;
    }
-
-
-
 }

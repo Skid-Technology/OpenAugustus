@@ -1,6 +1,5 @@
 package net.augustus.cosmetics.molang.ast;
 
-
 public class TernaryExpression implements MolangValue {
    public MolangValue ifFalse;
    public MolangValue condition;
@@ -20,5 +19,4 @@ public class TernaryExpression implements MolangValue {
    public double get() {
       return this.condition.get() != 0.0 ? this.ifTrue.get() : this.ifFalse.get();
    }
-
 }

@@ -59,31 +59,22 @@ public class AutoEnderPearl extends Module implements ClickListener, TickListene
    private boolean pendingAirStuck;
    private final TimeHelper keyPressTimer;
    private final TimeHelper throwTimer;
-   private final LinkedList recentSafePositions;
+   private final LinkedList<BlockPos> recentSafePositions;
 
    public AutoEnderPearl() {
-       super("AutoEnderPearl", "AutomatischeEnderperle", new Color(155, 66, 245), Categorys.PLAYER);
+      super("AutoEnderPearl", "AutomatischeEnderperle", new Color(155, 66, 245), Categorys.PLAYER);
       this.pearlOnKeyPressed = new BooleanValue(this, "Pearl on key pressed", true);
-      KeybindSetting keybindSetting = new KeybindSetting(this, "Key to throw pearl");
-      BooleanValue pearlOnKeyPressed2 = this.pearlOnKeyPressed;
-      BooleanValue booleanValue = pearlOnKeyPressed2;
-      this.keyToThrowPearl = keybindSetting.visibleWhen(() -> booleanValue.getValue());
+      this.keyToThrowPearl = new KeybindSetting(this, "Key to throw pearl").visibleWhen(this.pearlOnKeyPressed::getValue);
       BooleanValue booleanValue2 = new BooleanValue(this, "Auto disable", true);
       SettingVisibilityCondition condition2 = () -> {
          return !this.pearlOnKeyPressed.getValue();
       };
       this.autoDisable = (BooleanValue)booleanValue2.withVisibility(condition2);
       this.autoAirstuck = new BooleanValue(this, "Auto airstuck", true);
-      BooleanValue booleanValue3 = new BooleanValue(this, "Unstuck if combatPearl didn't land", true);
-      pearlOnKeyPressed2 = this.autoAirstuck;
-      BooleanValue booleanValue4 = pearlOnKeyPressed2;
-      this.unstuckIfCombatPearlDidnTLand = (BooleanValue)booleanValue3.withVisibility(() -> booleanValue4.getValue());
+      this.unstuckIfCombatPearlDidnTLand = (BooleanValue)new BooleanValue(this, "Unstuck if combatPearl didn't land", true).withVisibility(this.autoAirstuck::getValue);
       this.onlyIfPlayerIsFallingIntoTheVoid = new BooleanValue(this, "Only if player is falling into the void", true);
       this.avoidLandingNearOtherPlayers = new BooleanValue(this, "Avoid landing near other players", true);
-      DoubleValue minFallDistanceIntoVoid2 = new DoubleValue(this, "Min fall distance into void", 3.0, 0.0, 10.0, 1);
-      pearlOnKeyPressed2 = this.onlyIfPlayerIsFallingIntoTheVoid;
-      BooleanValue booleanValue5 = pearlOnKeyPressed2;
-      this.minFallDistanceIntoVoid = minFallDistanceIntoVoid2.visibleWhen(() -> booleanValue5.getValue());
+      this.minFallDistanceIntoVoid = new DoubleValue(this, "Min fall distance into void", 3.0, 0.0, 10.0, 1).visibleWhen(this.onlyIfPlayerIsFallingIntoTheVoid::getValue);
       this.silentSlotSwitching = new BooleanValue(this, "Silent slot switching", true);
       this.pearlHotbarSlot = -1;
       this.readyToThrow = false;
@@ -94,7 +85,7 @@ public class AutoEnderPearl extends Module implements ClickListener, TickListene
       this.pendingAirStuck = false;
       this.keyPressTimer = new TimeHelper();
       this.throwTimer = new TimeHelper();
-      this.recentSafePositions = new LinkedList();
+      this.recentSafePositions = new LinkedList<>();
    }
 
    @Override
@@ -167,7 +158,7 @@ public class AutoEnderPearl extends Module implements ClickListener, TickListene
             double d3 = mc.thePlayer.posZ + (mc.thePlayer.prevPosZ - mc.thePlayer.posZ);
 
             for (int i = this.recentSafePositions.size() - 1; i >= 0; i--) {
-               BlockPos pos = (BlockPos)this.recentSafePositions.get(i);
+               BlockPos pos = this.recentSafePositions.get(i);
                if (this.isSafeLandingPlatform(pos.getX(), pos.getY(), pos.getZ())) {
                   if (this.avoidLandingNearOtherPlayers.getValue()) {
                      Stream stream = mc.theWorld.playerEntities.stream();
@@ -184,7 +175,7 @@ public class AutoEnderPearl extends Module implements ClickListener, TickListene
 
                   for (int j = -90; j < 90; j++) {
                      ProjectileSimulator projectileSimulator = new ProjectileSimulator();
-                     float f2 = (float)j;
+                     float f2 = j;
                      projectileSimulator.initFromPosAndAngles(mc.thePlayer, stack, f, f2, d, d2, d3);
                      projectileSimulator.stepThrowableTicks((short)200);
                      MovingObjectPosition hitResult = projectileSimulator.getHitResult();
@@ -206,8 +197,8 @@ public class AutoEnderPearl extends Module implements ClickListener, TickListene
             for (int k = -180; k < 180; k++) {
                for (int m = -90; m < 90; m++) {
                   ProjectileSimulator projectileSimulator2 = new ProjectileSimulator();
-                  float f3 = (float)k;
-                  float f4 = (float)m;
+                  float f3 = k;
+                  float f4 = m;
                   projectileSimulator2.initFromPosAndAngles(mc.thePlayer, stack, f3, f4, d, d2, d3);
                   projectileSimulator2.stepThrowableTicks((short)200);
                   MovingObjectPosition hitResult2 = projectileSimulator2.getHitResult();
@@ -283,7 +274,6 @@ public class AutoEnderPearl extends Module implements ClickListener, TickListene
    }
 
    public int findPearlHotbarSlot() {
-
       for (int i = 36; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
          ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
          if (stack != null && stack.getItem() instanceof ItemEnderPearl) {
@@ -295,7 +285,6 @@ public class AutoEnderPearl extends Module implements ClickListener, TickListene
    }
 
    public boolean hasPearlInInventory() {
-
       for (int i = 9; i < mc.thePlayer.inventoryContainer.inventorySlots.size(); i++) {
          ItemStack stack = mc.thePlayer.inventoryContainer.getSlot(i).getStack();
          if (stack != null && stack.getItem() instanceof ItemEnderPearl) {
@@ -323,24 +312,24 @@ public class AutoEnderPearl extends Module implements ClickListener, TickListene
 
    private boolean shouldThrowPearl() {
       if (this.onlyIfPlayerIsFallingIntoTheVoid.getValue()) {
-if (mc.thePlayer.onGround) {
-               return false;
-            }
+         if (mc.thePlayer.onGround) {
+            return false;
+         }
 
-            if ((double)mc.thePlayer.fallDistance < this.minFallDistanceIntoVoid.getValue()) {
-               return false;
-            }
+         if ((double)mc.thePlayer.fallDistance < this.minFallDistanceIntoVoid.getValue()) {
+            return false;
+         }
 
-            MovingObjectPosition hit = mc.theWorld
-               .rayTraceBlocks(mc.thePlayer.posX, mc.thePlayer.posY, mc.thePlayer.posZ, mc.thePlayer.posX, Math.min(0.0, mc.thePlayer.posY - 50.0), mc.thePlayer.posZ, true);
-if (!(hit != null && hit.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK)) {
-if (!PlayerUtil.willEntityLandOnGround(mc.thePlayer, (byte)50)) {
-return true;
-}
-}
-} else {
-return true;
-}
+         MovingObjectPosition hit = mc.theWorld
+            .rayTraceBlocks(mc.thePlayer.posX, mc.thePlayer.posY, mc.thePlayer.posZ, mc.thePlayer.posX, Math.min(0.0, mc.thePlayer.posY - 50.0), mc.thePlayer.posZ, true);
+         if (!(hit != null && hit.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK)) {
+            if (!PlayerUtil.willEntityLandOnGround(mc.thePlayer, (byte)50)) {
+               return true;
+            }
+         }
+      } else {
+         return true;
+      }
 
       this.pearlHotbarSlot = -1;
       return false;
@@ -385,5 +374,4 @@ return true;
    public void onLoadWorld(EventLoadWorld event) {
       this.recentSafePositions.clear();
    }
-
 }

@@ -476,8 +476,7 @@ public class KillAura
          };
       SettingGroup randomize2 = this.randomize;
       String str4 = "OnlyRotation";
-      String str5 = "Randomize";
-      this.randomizeMode = new StringValue(this, str5, str4, strings, randomize2);
+      this.randomizeMode = new StringValue(this, "Randomize", str4, strings, randomize2);
       DoubleValue randomStrengthSetting = new DoubleValue(this, "RandomStrength", 1.25, 0.01, 5.0, 2, this.randomize);
       SettingVisibilityCondition condition26 = () -> {
          return this.randomizeMode.getSelectedValue().equals("Basic")
@@ -626,13 +625,9 @@ public class KillAura
       this.aiModel = (StringValue)new StringValue(this, "AIModel", "None", new String[]{"None"}, this.aiSettingsGroup).withDisplayName("Model");
       this.aiRefreshModels = (ActionSetting)new ActionSetting(this, "AIRefreshModels", () -> this.refreshAiModels(), this.aiSettingsGroup).withDisplayName("Refresh Models");
       this.smartAim = new BooleanValue(this, "SmartAim", true, this.rotations);
-      BooleanValue booleanValue12 = new BooleanValue(this, "SmartAimEntityCheck", true, this.rotations);
-      BooleanValue smartAim2 = this.smartAim;
-      this.smartAimEntityCheck = (BooleanValue)booleanValue12.withVisibility(() -> smartAim2.getValue());
+      this.smartAimEntityCheck = (BooleanValue)new BooleanValue(this, "SmartAimEntityCheck", true, this.rotations).withVisibility(this.smartAim::getValue);
       this.advancedRots = new BooleanValue(this, "AdvancedRots", true, this.rotations);
-      BooleanValue booleanValue14 = new BooleanValue(this, "AdvancedRotsNotAtTarget", false, this.rotations);
-      BooleanValue advancedRots2 = this.advancedRots;
-      this.advancedRotsNotAtTarget = (BooleanValue)booleanValue14.withVisibility(() -> advancedRots2.getValue());
+      this.advancedRotsNotAtTarget = (BooleanValue)new BooleanValue(this, "AdvancedRotsNotAtTarget", false, this.rotations).withVisibility(this.advancedRots::getValue);
       this.timerRangeV2Fix = new BooleanValue(this, "TimerRangeV2Fix", false, this.rotations);
       this.interpolation = new BooleanValue(this, "Interpolation", false, this.rotations);
       this.lockView = new BooleanValue(this, "LockView", false, this.rotations);
@@ -712,9 +707,7 @@ public class KillAura
       this.onlyWhileHurt = (BooleanValue)new BooleanValue(this, "OnlyWhileHurt", false, this.interactions).withVisibility(() -> this.isOnlyWhileHurtVisible());
       this.unblockAAC = new DoubleValue(this, "UnblockAAC", 4.0, 0.0, 10.0, 0, this.interactions).visibleWhen(() -> this.isUnblockAacVisible());
       this.preHit = new BooleanValue(this, "PreHit", true, this.clicking);
-      BooleanValue booleanValue22 = new BooleanValue(this, "SmartPreHit", false, this.clicking);
-      BooleanValue preHit2 = this.preHit;
-      this.smartPreHit = (BooleanValue)booleanValue22.withVisibility(() -> preHit2.getValue());
+      this.smartPreHit = (BooleanValue)new BooleanValue(this, "SmartPreHit", false, this.clicking).withVisibility(this.preHit::getValue);
       this.prediction = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "Prediction", 3.0, 5.0, 1.0, 10.0, 0, this.clicking)).withoutNotInARow().withVisibility(() -> this.isPreHitPredictionVisible());
       this.loseDelay = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "LoseDelay", 3.0, 5.0, 1.0, 10.0, 0, this.clicking)).withoutNotInARow().withVisibility(() -> this.isPreHitLoseDelayVisible());
       this.endurance = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "Endurance", 90.0, 110.0, 1.0, 400.0, 0, this.clicking)).withoutNotInARow().withVisibility(() -> this.isPreHitEnduranceVisible());
@@ -723,19 +716,11 @@ public class KillAura
          return this.smartPreHit.getValue() && this.smartPreHit.isVisible();
       };
       this.enduranceReduction = (RandomizedRangeSettings)randomizedRangeSettings19.withVisibility(condition98);
-      RandomizedRangeSettings randomizedRangeSettings20 = (new RandomizedRangeSettings(this, "PreHitRange", 6.0, 6.0, 3.0, 8.0, 2, this.clicking)).withoutNotInARow();
-      BooleanValue preHit3 = this.preHit;
-      this.preHitRange = (RandomizedRangeSettings)randomizedRangeSettings20.withVisibility(() -> preHit3.getValue());
-      RandomizedRangeSettings randomizedRangeSettings21 = (new RandomizedRangeSettings(this, "PreHitFovYaw", 50.0, 60.0, 0.0, 180.0, 0, this.clicking)).withoutNotInARow();
-      BooleanValue preHit4 = this.preHit;
-      this.preHitFovYaw = (RandomizedRangeSettings)randomizedRangeSettings21.withVisibility(() -> preHit4.getValue());
-      RandomizedRangeSettings randomizedRangeSettings22 = (new RandomizedRangeSettings(this, "PreHitFovPitch", 50.0, 60.0, 0.0, 180.0, 0, this.clicking)).withoutNotInARow();
-      BooleanValue preHit5 = this.preHit;
-      this.preHitFovPitch = (RandomizedRangeSettings)randomizedRangeSettings22.withVisibility(() -> preHit5.getValue());
+      this.preHitRange = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "PreHitRange", 6.0, 6.0, 3.0, 8.0, 2, this.clicking)).withoutNotInARow().withVisibility(this.preHit::getValue);
+      this.preHitFovYaw = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "PreHitFovYaw", 50.0, 60.0, 0.0, 180.0, 0, this.clicking)).withoutNotInARow().withVisibility(this.preHit::getValue);
+      this.preHitFovPitch = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "PreHitFovPitch", 50.0, 60.0, 0.0, 180.0, 0, this.clicking)).withoutNotInARow().withVisibility(this.preHit::getValue);
       this.missClick = new BooleanValue(this, "MissClick", false, this.clicking);
-      DoubleValue missClickPercentageSetting = new DoubleValue(this, "MissClickPercentage", 5.0, 0.0, 100.0, 0, this.clicking);
-      BooleanValue missClick2 = this.missClick;
-      this.missClickPercentage = missClickPercentageSetting.visibleWhen(() -> missClick2.getValue());
+      this.missClickPercentage = new DoubleValue(this, "MissClickPercentage", 5.0, 0.0, 100.0, 0, this.clicking).visibleWhen(this.missClick::getValue);
       this.perfectHit = new BooleanValue(this, "PerfectHit", true, this.clicking);
       BooleanValue booleanValue28 = new BooleanValue(this, "LongClick", false, this.clicking);
       SettingVisibilityCondition condition103 = () -> {
@@ -743,12 +728,8 @@ public class KillAura
       };
       this.longClick = (BooleanValue)booleanValue28.withVisibility(condition103);
       this.critFix = new BooleanValue(this, "CritFix", true, this.clicking);
-      BooleanValue booleanValue29 = new BooleanValue(this, "CritFixPacketCheck", true, this.clicking);
-      BooleanValue critFix2 = this.critFix;
-      this.critFixPacketCheck = (BooleanValue)booleanValue29.withVisibility(() -> critFix2.getValue());
-      DoubleValue critFixChanceSetting = new DoubleValue(this, "CritFixChance", 100.0, 0.0, 100.0, 1, this.clicking);
-      BooleanValue critFix3 = this.critFix;
-      this.critFixChance = critFixChanceSetting.visibleWhen(() -> critFix3.getValue());
+      this.critFixPacketCheck = (BooleanValue)new BooleanValue(this, "CritFixPacketCheck", true, this.clicking).withVisibility(this.critFix::getValue);
+      this.critFixChance = new DoubleValue(this, "CritFixChance", 100.0, 0.0, 100.0, 1, this.clicking).visibleWhen(this.critFix::getValue);
       this.noLoopHit = new BooleanValue(this, "NoLoopHit", true, this.clicking);
       this.fixBeta = new BooleanValue(this, "Fix (Beta)", false, this.clicking);
       this.breakBlocks = new BooleanValue(this, "BreakBlocks", false, this.clicking);
@@ -798,18 +779,14 @@ public class KillAura
       this.delayClicksAfterRespawn = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "DelayClicksAfterRespawn", 4.0, 6.0, 1.0, 20.0, 0, this.miscellaneous)).withoutNotInARow().withVisibility(() -> this.isDelayClicksAfterRespawnVisible());
       this.visuals = (SettingGroup)(new SettingGroup(this, "Visuals")).markVisualOnly();
       this.dot = (BooleanValue)(new BooleanValue(this, "Dot", false, this.visuals)).markVisualOnly();
-      DoubleValue dotSizeSetting = new DoubleValue(this, "DotSize", 0.3, 0.01, 1.0, 2, this.visuals);
-      BooleanValue dot2 = this.dot;
-      this.dotSize = (DoubleValue)dotSizeSetting.visibleWhen(() -> dot2.getValue()).markVisualOnly();
+      this.dotSize = (DoubleValue)new DoubleValue(this, "DotSize", 0.3, 0.01, 1.0, 2, this.visuals).visibleWhen(this.dot::getValue).markVisualOnly();
       Color color2 = new Color(41, 146, 222);
       randomize2 = this.visuals;
       str4 = "DotColor";
       ColorSetting colorSetting = new ColorSetting(this, str4, color2, randomize2);
-      BooleanValue dot3 = this.dot;
-      this.dotColor = (ColorSetting)((ColorSetting)colorSetting.withVisibility(() -> dot3.getValue())).markVisualOnly();
+      this.dotColor = (ColorSetting)((ColorSetting)colorSetting.withVisibility(this.dot::getValue)).markVisualOnly();
       BlurShadowSettings blurShadowSettings = new BlurShadowSettings(this, this.visuals);
-      BooleanValue dot4 = this.dot;
-      this.dotShadowSettings = (BlurShadowSettings)((BlurShadowSettings)blurShadowSettings.withVisibility(() -> dot4.getValue())).disableBlurByDefault().withCustomShadowColor(Color.black).markAllVisualOnly();
+      this.dotShadowSettings = (BlurShadowSettings)((BlurShadowSettings)blurShadowSettings.withVisibility(this.dot::getValue)).disableBlurByDefault().withCustomShadowColor(Color.black).markAllVisualOnly();
       this.targetSwitchTimer = new TimeHelper();
       this.lastAttackTimer = new TimeHelper();
       this.clickCycleTimer = new TimeHelper();
@@ -1143,7 +1120,7 @@ public class KillAura
          this.lastValidTarget = second;
          if (second != null && this.target != null) {
             if (!(mc.getTicksWithoutScreen() > this.delayRotationsAfterClosingGuiScreen.getLastIntValue() && !this.isRespawnDelayActive(this.delayRotationsAfterRespawn))) {
-if (!this.inInv.getValue()) {
+               if (!this.inInv.getValue()) {
                   this.currentRotation = ClientManagers.rotationController.getPreviousRotation();
                   if (!this.noRotation.getValue()) {
                      ClientManagers.rotationController.requestRotation(this.currentRotation, this.getRotationPriority(), this);
@@ -1151,7 +1128,7 @@ if (!this.inInv.getValue()) {
 
                   return;
                }
-}
+            }
 
             this.rotationUtil.noiseMinAimSpeed = this.additionalMinAimspeed.getValue();
             this.rotationUtil.noiseDynamicSpeed = this.additionalDynamicSpeed.getValue();
@@ -1359,7 +1336,7 @@ if (!this.inInv.getValue()) {
    }
 
    private TuplePair selectTargetAndHitVec(List list) {
-      List list2 = EntityTargetSelector.of(list).maxDistance(this.preAimRangeTracker.getCurrentThreshold()).toList();
+      List<EntityLivingBase> list2 = EntityTargetSelector.of(list).maxDistance(this.preAimRangeTracker.getCurrentThreshold()).toList();
       this.targetHitVec = null;
       if (this.smartAim.getValue() && !this.throughWallsMode.getSelectedValue().equals("AllBlocks")) {
          Vec3 vec = this.findVisibleHitVec(list2);
@@ -1377,7 +1354,7 @@ if (!this.inInv.getValue()) {
 
       if (this.canAimThroughWalls() || !this.smartAim.getValue()) {
          if (!list2.isEmpty()) {
-            this.target = (EntityLivingBase)list2.get(0);
+            this.target = list2.get(0);
             return new TuplePair(null, this.target);
          }
 
@@ -1414,8 +1391,7 @@ if (!this.inInv.getValue()) {
                (float)(-(MathHelper.atan2(d2, (double)MathHelper.sqrt_double(d * d + d3 * d3)) * 180.0 / Math.PI))
             );
             double d4 = Math.max(this.preAimRange.getMaxValue(), this.preHitRange.getMaxValue()) + 3.0;
-            double d5 = 0.0;
-            MovingObjectPosition hit = RayTraceUtil.rayTraceEntity(1.0F, rotation2, d4, d5);
+            MovingObjectPosition hit = RayTraceUtil.rayTraceEntity(1.0F, rotation2, d4, 0.0);
             if (hit != null
                && hit.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY
                && hit.entityHit != null
@@ -1425,13 +1401,13 @@ if (!this.inInv.getValue()) {
             }
 
             float collisionBorderSize = entity2.getCollisionBorderSize();
-            List list2 = MathStatisticsUtil.sampleBoxSurfacePoints(entity2.getEntityBoundingBox().expand((double)collisionBorderSize, (double)collisionBorderSize, (double)collisionBorderSize), new HitVecCandidate(
+            List<HitVecCandidate> list2 = MathStatisticsUtil.sampleBoxSurfacePoints(entity2.getEntityBoundingBox().expand((double)collisionBorderSize, (double)collisionBorderSize, (double)collisionBorderSize), new HitVecCandidate(
                entity2.posX - mc.thePlayer.posX, mc.thePlayer.posY + (double)mc.thePlayer.getEyeHeight(), entity2.posZ - mc.thePlayer.posZ
             ));
             boolean flag2 = false;
             byte b = 1;
 
-            for (HitVecCandidate hitVecCandidate2 : (Iterable<HitVecCandidate>)(list2)) {
+            for (HitVecCandidate hitVecCandidate2 : list2) {
                double d7 = hitVecCandidate2.z;
                double d8 = hitVecCandidate2.y;
                hitVecCandidate2.visibilityFlags = this.evaluateHitVecVisibility(hitVecCandidate2.x, d8, d7, entity2);
@@ -1467,9 +1443,9 @@ if (!this.inInv.getValue()) {
          && (n != 8 || KillAuraActiveSlotOption.SLOT8.isSelected())
          && (n != 9 || KillAuraActiveSlotOption.SLOT9.isSelected())) {
          return this.weaponFilter.isHeldItemAllowed() && !this.lookDownDisable.shouldDisable() ? entity : null;
-      } else {
-         return null;
       }
+
+      return null;
    }
 
    @Override
@@ -1561,18 +1537,18 @@ if (!this.inInv.getValue()) {
       this.attackedThisTick = false;
       if ((this.hasRotationControl() || this.noRotation.getValue()) && (!ClientManagers.moduleManager.autoGapple.isToggled() || ClientManagers.moduleManager.autoGapple.getGappleSlot() == -1) && this.canOperate()) {
          if (this.target != null && (mc.getTicksWithoutScreen() > this.delayClicksAfterClosingGuiScreen.getLastIntValue() && mc.currentScreen == null || this.inInv.getValue()) && (!this.isRespawnDelayActive(this.delayClicksAfterRespawn) || this.inInv.getValue())) {
-if (this.needsClickPatternReset) {
-                     this.resetClickPattern();
-                     this.needsClickPatternReset = false;
-                  }
+            if (this.needsClickPatternReset) {
+               this.resetClickPattern();
+               this.needsClickPatternReset = false;
+            }
 
-                  this.handleCombatClick(event);
-} else {
-this.decayPreHitEndurance();
+            this.handleCombatClick(event);
+         } else {
+            this.decayPreHitEndurance();
             this.needsClickPatternReset = true;
             this.resetClickPattern();
             this.firstHitReady = true;
-}
+         }
 
          switch (this.rangeMode.getSelectedValue()) {
             case "HazeRange":
@@ -1794,9 +1770,8 @@ this.decayPreHitEndurance();
             (float)(MathHelper.atan2(d6, d4) * 180.0 / Math.PI - 90.0),
             (float)(-(MathHelper.atan2(d5, (double)MathHelper.sqrt_double(d4 * d4 + d6 * d6)) * 180.0 / Math.PI))
          );
-         double d7 = 0.0;
          double currentRange2 = this.currentRange;
-         MovingObjectPosition hit = RayTraceUtil.rayTraceEntity(1.0F, rotation, currentRange2, d7);
+         MovingObjectPosition hit = RayTraceUtil.rayTraceEntity(1.0F, rotation, currentRange2, 0.0);
          if (hit == null
             || hit.typeOfHit == MovingObjectPosition.MovingObjectType.MISS
             || hit.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && hit.entityHit.getEntityId() == entity.getEntityId()) {
@@ -2041,10 +2016,10 @@ this.decayPreHitEndurance();
          }
 
          return mc.currentScreen == null && mc.inGameHasFocus;
-      } else {
-         this.tickCounter.reset();
-         return false;
       }
+
+      this.tickCounter.reset();
+      return false;
    }
 
    private int computeClickCount(boolean flag) {
@@ -2091,9 +2066,9 @@ this.decayPreHitEndurance();
          }
 
          return n;
-      } else {
-         return -1337;
       }
+
+      return -1337;
    }
 
    private int sampleClickPattern() {
@@ -2114,28 +2089,27 @@ this.decayPreHitEndurance();
 
       if (this.intave13.getValue() && ClientManagers.moduleManager.timerRange.isToggled() && ClientManagers.moduleManager.timerRange.fastAttackScore >= 4) {
          return 0;
-      } else {
-         AbstractClickPatternMode abstractSubMode = (AbstractClickPatternMode)this.clickMode.getAbstractSubMode();
-         if (abstractSubMode != null) {
-            return abstractSubMode.computeClicks((EventClick)null);
-         } else {
-            return 0;
-         }
       }
+
+      AbstractClickPatternMode abstractSubMode = (AbstractClickPatternMode)this.clickMode.getAbstractSubMode();
+      if (abstractSubMode != null) {
+         return abstractSubMode.computeClicks((EventClick)null);
+      }
+
+      return 0;
    }
 
    @Override
    public int applyHitReduction(int n) {
       if (!this.shouldReduceHits()) {
          return n;
-      } else {
-         if (ClientManagers.moduleManager.debug.devToggleF != null && ClientManagers.moduleManager.debug.devToggleF.getValue() && ClientManagers.moduleManager.debug.isToggled()) {
-            String str = "Reduce hits";
-            ClientManagers.moduleManager.debug.sendChatMessage(str);
-         }
-
-         return 0;
       }
+
+      if (ClientManagers.moduleManager.debug.devToggleF != null && ClientManagers.moduleManager.debug.devToggleF.getValue() && ClientManagers.moduleManager.debug.isToggled()) {
+         ClientManagers.moduleManager.debug.sendChatMessage("Reduce hits");
+      }
+
+      return 0;
    }
 
    private boolean shouldReduceHits() {
@@ -2149,18 +2123,22 @@ this.decayPreHitEndurance();
    private boolean canAutoBlock() {
       if (this.onlyRightClickBlock.getValue() && !mc.gameSettings.keyBindUseItem.isKeyDown()) {
          return false;
-      } else if (this.onlyWhileSwingInProgress.getValue() && !mc.thePlayer.isSwingInProgress) {
-         return false;
-      } else if (this.onlyWhileHurt.getValue() && mc.thePlayer.hurtTime == 0) {
-         return false;
-      } else {
-         return !this.smartBlock.getValue()
-            ? true
-            : this.target != null
-               && RotationUtil.getEntityLookAngleToPlayer(this.target) < 100.0F
-               && this.target.getHeldItem() != null
-               && (this.target.getHeldItem().getItem() instanceof ItemSword || this.target.getHeldItem().getItem() instanceof ItemTool);
       }
+
+      if (this.onlyWhileSwingInProgress.getValue() && !mc.thePlayer.isSwingInProgress) {
+         return false;
+      }
+
+      if (this.onlyWhileHurt.getValue() && mc.thePlayer.hurtTime == 0) {
+         return false;
+      }
+
+      return !this.smartBlock.getValue()
+         ? true
+         : this.target != null
+            && RotationUtil.getEntityLookAngleToPlayer(this.target) < 100.0F
+            && this.target.getHeldItem() != null
+            && (this.target.getHeldItem().getItem() instanceof ItemSword || this.target.getHeldItem().getItem() instanceof ItemTool);
    }
 
    private void blockSword() {
@@ -2225,42 +2203,46 @@ this.decayPreHitEndurance();
 
       if (this.noLoopHit.getValue() && mc.remainingTicksInFrame != 0) {
          return false;
-      } else if (!(mc.thePlayer.getDistanceToEntity(this.target) < 6.0F) && this.currentRange > 5.0) {
+      }
+
+      if (!(mc.thePlayer.getDistanceToEntity(this.target) < 6.0F) && this.currentRange > 5.0) {
          return false;
-      } else if (mc.objectMouseOver != null && mc.objectMouseOver.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY) {
+      }
+
+      if (mc.objectMouseOver != null && mc.objectMouseOver.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY) {
          return true;
+      }
+
+      if (!this.preHit.getValue()) {
+         if (mc.objectMouseOver == null || mc.objectMouseOver.typeOfHit != MovingObjectPosition.MovingObjectType.ENTITY) {
+            return false;
+         }
       } else {
-         if (!this.preHit.getValue()) {
-            if (mc.objectMouseOver == null || mc.objectMouseOver.typeOfHit != MovingObjectPosition.MovingObjectType.ENTITY) {
-               return false;
-            }
-         } else {
-            if ((double)mc.thePlayer.getDistanceToEntityBox(this.target) > this.preHitRangeTracker.getCurrentThreshold()) {
-               this.decayPreHitEndurance();
-               return false;
-            }
+         if ((double)mc.thePlayer.getDistanceToEntityBox(this.target) > this.preHitRangeTracker.getCurrentThreshold()) {
+            this.decayPreHitEndurance();
+            return false;
+         }
 
-            AxisAlignedBB expandedEntityBox = RotationUtil.getExpandedEntityBox(this.target);
-            Vec3 positionEyes = mc.thePlayer.getPositionEyes(1.0F);
-            double normalizedPitchInBox = HitboxAngleUtil.getNormalizedPitchInBox(expandedEntityBox, positionEyes, (double)mc.thePlayer.rotationPitch);
-            double normalizedYawInBox = HitboxAngleUtil.getNormalizedYawInBox(expandedEntityBox, positionEyes, (double)mc.thePlayer.rotationYaw);
-            if (normalizedPitchInBox < 0.0 || normalizedPitchInBox > 1.0 || normalizedYawInBox < 0.0 || normalizedYawInBox > 1.0) {
-               float rotationPitch2 = mc.thePlayer.rotationPitch;
-               float rotationYaw2 = mc.thePlayer.rotationYaw;
-               float[] floats = RotationUtil.getAngleDiffToEntityNearestPoint(this.target, rotationYaw2, rotationPitch2);
-               if ((double)Math.abs(floats[0]) > this.preHitFovYawTracker.getCurrentThreshold() || (double)Math.abs(floats[1]) > this.preHitFovPitchTracker.getCurrentThreshold()) {
-                  return false;
-               }
-            }
-
-            int lastIntValue = this.prediction.getLastIntValue();
-            if (!this.checkSmartPreHit(3.0, lastIntValue)) {
+         AxisAlignedBB expandedEntityBox = RotationUtil.getExpandedEntityBox(this.target);
+         Vec3 positionEyes = mc.thePlayer.getPositionEyes(1.0F);
+         double normalizedPitchInBox = HitboxAngleUtil.getNormalizedPitchInBox(expandedEntityBox, positionEyes, (double)mc.thePlayer.rotationPitch);
+         double normalizedYawInBox = HitboxAngleUtil.getNormalizedYawInBox(expandedEntityBox, positionEyes, (double)mc.thePlayer.rotationYaw);
+         if (normalizedPitchInBox < 0.0 || normalizedPitchInBox > 1.0 || normalizedYawInBox < 0.0 || normalizedYawInBox > 1.0) {
+            float rotationPitch2 = mc.thePlayer.rotationPitch;
+            float rotationYaw2 = mc.thePlayer.rotationYaw;
+            float[] floats = RotationUtil.getAngleDiffToEntityNearestPoint(this.target, rotationYaw2, rotationPitch2);
+            if ((double)Math.abs(floats[0]) > this.preHitFovYawTracker.getCurrentThreshold() || (double)Math.abs(floats[1]) > this.preHitFovPitchTracker.getCurrentThreshold()) {
                return false;
             }
          }
 
-         return true;
+         int lastIntValue = this.prediction.getLastIntValue();
+         if (!this.checkSmartPreHit(3.0, lastIntValue)) {
+            return false;
+         }
       }
+
+      return true;
    }
 
    private void decayPreHitEndurance() {
@@ -2273,7 +2255,9 @@ this.decayPreHitEndurance();
    private boolean checkSmartPreHit(double d, int n) {
       if (!this.smartPreHit.getValue()) {
          return true;
-      } else if (this.preHitEnduranceUsed <= this.endurance.getLastIntValue() && !this.preHitEnduranceExhausted) {
+      }
+
+      if (this.preHitEnduranceUsed <= this.endurance.getLastIntValue() && !this.preHitEnduranceExhausted) {
          if (mc.ticksLookingAtEntity == 1) {
             this.loseDelay.nextValue();
             this.prediction.nextValue();
@@ -2282,53 +2266,53 @@ this.decayPreHitEndurance();
          if ((mc.objectMouseOver == null || mc.objectMouseOver.typeOfHit != MovingObjectPosition.MovingObjectType.ENTITY) && mc.ticksNotLookingAtEntity > this.loseDelay.getLastIntValue()) {
             if (this.preHitEnduranceUsed > this.endurance.getLastIntValue() / 2) {
                return false;
-            } else {
-               MovingObjectPosition hit = RayTraceUtil.rayTrace(
-                  1.0F, mc.thePlayer.rotationYaw, mc.thePlayer.rotationPitch, 10.0, 6.0, 1.0
-               );
-               if (hit != null && hit.entityHit instanceof EntityLivingBase) {
-                  EntityLivingBase entityHit = (EntityLivingBase)hit.entityHit;
-                  int ticksExisted = mc.thePlayer.ticksExisted;
-
-                  for (int i = 1; i < n; i++) {
-                     EntityLivingBase entityHit2 = (EntityLivingBase)hit.entityHit;
-                     int n2 = ticksExisted + i;
-                     AxisAlignedBB box = RotationUtil.createEntityBoxAt(entityHit, TrajectoryPredictionUtil.getClampedPosition(TrajectoryPredictionUtil.predictTargetPositions(mc.thePlayer, entityHit2, ticksExisted, n2), 99999));
-                     double[] doubles = PlayerUtil.predictPlayerPosition(i - 1, mc.thePlayer);
-                     Vec3 vec = new Vec3(doubles[0], doubles[1] + (double)mc.thePlayer.getEyeHeight(), doubles[2]);
-                     if (vec.distanceTo(RotationUtil.clampPointToBox(vec, box)) < d) {
-                        return true;
-                     }
-                  }
-
-                  return false;
-               } else {
-                  return false;
-               }
             }
-         } else {
-            return true;
-         }
-      } else {
-         if (!this.preHitEnduranceExhausted) {
-            this.endurance.nextValue();
+
+            MovingObjectPosition hit = RayTraceUtil.rayTrace(
+               1.0F, mc.thePlayer.rotationYaw, mc.thePlayer.rotationPitch, 10.0, 6.0, 1.0
+            );
+            if (hit != null && hit.entityHit instanceof EntityLivingBase) {
+               EntityLivingBase entityHit = (EntityLivingBase)hit.entityHit;
+               int ticksExisted = mc.thePlayer.ticksExisted;
+
+               for (int i = 1; i < n; i++) {
+                  EntityLivingBase entityHit2 = (EntityLivingBase)hit.entityHit;
+                  int n2 = ticksExisted + i;
+                  AxisAlignedBB box = RotationUtil.createEntityBoxAt(entityHit, TrajectoryPredictionUtil.getClampedPosition(TrajectoryPredictionUtil.predictTargetPositions(mc.thePlayer, entityHit2, ticksExisted, n2), 99999));
+                  double[] doubles = PlayerUtil.predictPlayerPosition(i - 1, mc.thePlayer);
+                  Vec3 vec = new Vec3(doubles[0], doubles[1] + (double)mc.thePlayer.getEyeHeight(), doubles[2]);
+                  if (vec.distanceTo(RotationUtil.clampPointToBox(vec, box)) < d) {
+                     return true;
+                  }
+               }
+
+               return false;
+            }
+
+            return false;
          }
 
-         this.preHitEnduranceExhausted = true;
-         return false;
+         return true;
       }
+
+      if (!this.preHitEnduranceExhausted) {
+         this.endurance.nextValue();
+      }
+
+      this.preHitEnduranceExhausted = true;
+      return false;
    }
 
    private void performAttacks(int n, EventClick event) {
       if (this.activeAttackMode.equals("Multi")) {
          if (n > 0) {
-            List list = this.findTargetsInRange(this.preAimRangeTracker.getCurrentThreshold());
+            List<Entity> list = this.findTargetsInRange(this.preAimRangeTracker.getCurrentThreshold());
             if (!list.isEmpty()) {
                mc.thePlayer.swingItem();
             }
 
             for (int i = 0; i < list.size(); i++) {
-               Entity entity = (Entity)list.get(i);
+               Entity entity = list.get(i);
                if ((double)i < this.maxTargets.getValue() && !ProtectedPlayerCheck.isProtectedPlayer(entity)) {
                   if (!ClientManagers.moduleManager.antiBot.isBot(entity) && (double)mc.thePlayer.getDistanceToEntityBox(entity) <= this.currentRange) {
                      mc.playerController.attackEntity(mc.thePlayer, entity);
@@ -2339,14 +2323,14 @@ this.decayPreHitEndurance();
       } else {
          boolean flag;
          if (this.missClick.getValue()) {
-if (this.shouldMissClick()) {
-flag = true;
-} else {
-flag = false;
-}
-} else {
-flag = false;
-}
+            if (this.shouldMissClick()) {
+               flag = true;
+            } else {
+               flag = false;
+            }
+         } else {
+            flag = false;
+         }
 
          boolean flag2 = flag;
          if (this.coolDown.getValue()) {
@@ -2366,13 +2350,13 @@ flag = false;
          } else {
             if (mc.objectMouseOver != null && mc.objectMouseOver.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY) {
                if (this.doubleClickFirstHit.getValue()) {
-if (!(!this.firstHitReady && !this.doubleClickFirstHitTimer.reached(1500L))) {
-if (!this.clickMode.getSelectedValue().equals("Smart")) {
-                     this.dispatchAttackClick(event, flag2);
-                     this.firstHitReady = false;
+                  if (!(!this.firstHitReady && !this.doubleClickFirstHitTimer.reached(1500L))) {
+                     if (!this.clickMode.getSelectedValue().equals("Smart")) {
+                        this.dispatchAttackClick(event, flag2);
+                        this.firstHitReady = false;
+                     }
                   }
-}
-}
+               }
 
                this.doubleClickFirstHitTimer.reset();
             }
@@ -2464,8 +2448,7 @@ if (!this.clickMode.getSelectedValue().equals("Smart")) {
          && ClientManagers.moduleManager.debug.isToggled()
          && mc.objectMouseOver != null
          && mc.objectMouseOver.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY) {
-         String str = "Lost Hit";
-         ClientManagers.moduleManager.debug.sendChatMessage(str);
+         ClientManagers.moduleManager.debug.sendChatMessage("Lost Hit");
       }
 
       if (mc.leftClickCounter <= 0) {
@@ -2529,7 +2512,7 @@ if (!this.clickMode.getSelectedValue().equals("Smart")) {
       Entity renderViewEntity = mc.getRenderViewEntity();
       if (renderViewEntity != null && mc.theWorld != null) {
          mc.pointedEntity = (Entity)null;
-         double blockReachDistance = (double)mc.playerController.getBlockReachDistance();
+         double blockReachDistance = mc.playerController.getBlockReachDistance();
          blockReachDistance = Math.max(blockReachDistance, this.currentRange);
          if (this.throughWallsMode.getSelectedValue().equals("NoneFullBlocks")) {
             FullBlockRaytraceFilter.INSTANCE.enable();
@@ -2562,7 +2545,7 @@ if (!this.clickMode.getSelectedValue().equals("Smart")) {
          mc.entityRenderer.pointedEntity = null;
          Vec3 vec2 = null;
          float f2 = 1.0F;
-         List list = mc.theWorld
+         List<Entity> list = mc.theWorld
             .getEntitiesInAABBexcluding(
                renderViewEntity,
                renderViewEntity.getEntityBoundingBox()
@@ -2603,7 +2586,7 @@ if (!this.clickMode.getSelectedValue().equals("Smart")) {
             }
          } else {
             for (int i = 0; i < list.size(); i++) {
-               Entity entity = (Entity)list.get(i);
+               Entity entity = list.get(i);
                float collisionBorderSize2 = entity.getCollisionBorderSize();
                AxisAlignedBB entityBoundingBox2 = entity.getEntityBoundingBox();
                if (ClientManagers.moduleManager.hitBox.isToggled()) {
@@ -2689,8 +2672,8 @@ if (!this.clickMode.getSelectedValue().equals("Smart")) {
             float rotationPitch = mc.thePlayer.rotationPitch;
             float yaw = this.getEffectiveRotation().yaw;
             float pitch = this.getEffectiveRotation().pitch;
-            double d = (double)Math.abs(yaw - rotationYaw);
-            double d2 = (double)Math.abs(pitch - rotationPitch);
+            double d = Math.abs(yaw - rotationYaw);
+            double d2 = Math.abs(pitch - rotationPitch);
             double d3 = Math.abs(d) + Math.abs(d2);
             long time = this.lastSwingPacketTimer.getTime();
             if (d3 > 8.0 && time < 4000L) {
@@ -2807,10 +2790,10 @@ if (!this.clickMode.getSelectedValue().equals("Smart")) {
    private boolean isRespawnDelayActive(RandomizedRangeSettings randomizedRangeSettings) {
       if (mc.thePlayer.ticksExisted - 5 >= randomizedRangeSettings.getLastIntValue() && this.ticksSinceTeleport >= randomizedRangeSettings.getLastIntValue()) {
          return false;
-      } else {
-         this.ticksSinceTeleport++;
-         return true;
       }
+
+      this.ticksSinceTeleport++;
+      return true;
    }
 
    private void rerollRespawnDelays() {
@@ -3171,5 +3154,4 @@ if (!this.clickMode.getSelectedValue().equals("Smart")) {
    private boolean isHazeMaxVisible() {
       return this.rangeMode.getSelectedValue().equals("HazeRange");
    }
-
 }

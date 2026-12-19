@@ -38,7 +38,7 @@ public class XRay extends Module implements NightVisionListener, TickListener {
    private boolean reloadRenderersPending;
 
    public XRay() {
-       super("XRay", "Röntgenstrahl", Color.BLUE, Categorys.RENDER);
+      super("XRay", "Röntgenstrahl", Color.BLUE, Categorys.RENDER);
       this.reloadRenderersPending = false;
 
       for (ResourceLocation location : (Iterable<ResourceLocation>)(Block.blockRegistry.getKeys())) {
@@ -84,42 +84,45 @@ public class XRay extends Module implements NightVisionListener, TickListener {
       XRayBlockOption xRayBlockOption = (XRayBlockOption)blockOptions.get(block);
       if (xRayBlockOption == null) {
          return XRayRenderMode.HIDE;
-      } else if (!xRayBlockOption.selected) {
+      }
+
+      if (!xRayBlockOption.selected) {
          return XRayRenderMode.HIDE;
-      } else if (antiXray.getValue()) {
+      }
+
+      if (antiXray.getValue()) {
          if (simple.getValue()) {
             return XRayRenderMode.NOTHING;
-         } else {
-            int value = (int)minimumFreeSpace.getValue();
-            if (hasTranslucentExposure(pos, EnumFacing.UP, value)) {
-               return XRayRenderMode.FORCE_VISIBLE;
-            } else {
-               if (hasTranslucentExposure(pos, EnumFacing.DOWN, value)) {
-                  return XRayRenderMode.FORCE_VISIBLE;
-               } else {
-                  if (hasTranslucentExposure(pos, EnumFacing.EAST, value)) {
-                     return XRayRenderMode.FORCE_VISIBLE;
-                  } else {
-                     if (hasTranslucentExposure(pos, EnumFacing.WEST, value)) {
-                        return XRayRenderMode.FORCE_VISIBLE;
-                     } else {
-                        if (hasTranslucentExposure(pos, EnumFacing.NORTH, value)) {
-                           return XRayRenderMode.FORCE_VISIBLE;
-                        } else {
-                           return hasTranslucentExposure(pos, EnumFacing.SOUTH, value) ? XRayRenderMode.FORCE_VISIBLE : XRayRenderMode.HIDE;
-                        }
-                     }
-                  }
-               }
-            }
          }
-      } else {
-         return XRayRenderMode.FORCE_VISIBLE;
+
+         int value = (int)minimumFreeSpace.getValue();
+         if (hasTranslucentExposure(pos, EnumFacing.UP, value)) {
+            return XRayRenderMode.FORCE_VISIBLE;
+         }
+
+         if (hasTranslucentExposure(pos, EnumFacing.DOWN, value)) {
+            return XRayRenderMode.FORCE_VISIBLE;
+         }
+
+         if (hasTranslucentExposure(pos, EnumFacing.EAST, value)) {
+            return XRayRenderMode.FORCE_VISIBLE;
+         }
+
+         if (hasTranslucentExposure(pos, EnumFacing.WEST, value)) {
+            return XRayRenderMode.FORCE_VISIBLE;
+         }
+
+         if (hasTranslucentExposure(pos, EnumFacing.NORTH, value)) {
+            return XRayRenderMode.FORCE_VISIBLE;
+         }
+
+         return hasTranslucentExposure(pos, EnumFacing.SOUTH, value) ? XRayRenderMode.FORCE_VISIBLE : XRayRenderMode.HIDE;
       }
+
+      return XRayRenderMode.FORCE_VISIBLE;
    }
 
    private static boolean hasTranslucentExposure(BlockPos pos, EnumFacing facing, int n) {
-
       for (int i = 1; i <= n; i++) {
          int n2 = pos.getY() + i * facing.getFrontOffsetY();
          if (n2 < 0 || n2 > 255) {
@@ -177,6 +180,4 @@ public class XRay extends Module implements NightVisionListener, TickListener {
    public static boolean setReloadRenderersPending(XRay xRay, boolean flag) {
       return xRay.reloadRenderersPending = flag;
    }
-
-
 }

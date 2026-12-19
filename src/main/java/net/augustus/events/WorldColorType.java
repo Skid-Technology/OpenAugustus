@@ -4,5 +4,4 @@ public enum WorldColorType {
    FOG_COLOR,
 
    WORLD_COLOR;
-
 }

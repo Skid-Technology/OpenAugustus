@@ -22,7 +22,6 @@ public class DiscordRpcCallbackThread extends Thread {
 
    @Override
    public void run() {
-
       while (true) {
          if (!DiscordRpcManager.isConnected(this.discordRpcManager)) {
             if (DiscordRpcManager.getConnectTimer(this.discordRpcManager).reached(10000L)) {
@@ -39,5 +38,4 @@ public class DiscordRpcCallbackThread extends Thread {
          }
       }
    }
-
 }

@@ -1,11 +1,9 @@
 package net.augustus.utils.combat;
 
-
 import net.augustus.settings.options.EntityTargetFilterOption;
 import net.augustus.utils.target.TargetConditionOperator;
 import net.augustus.utils.target.TargetFilterPreset;
 public class TargetFilterPresets {
-
    public static EntityTargetFilter createRenderFilter() {
       EntityTargetFilterOption[] entityTargetFilterOptions = new EntityTargetFilterOption[11];
       entityTargetFilterOptions[0] = TargetFilterPreset.MYSELF.createOption(false);
@@ -72,5 +70,4 @@ public class TargetFilterPresets {
       entityTargetFilterOptions[12] = TargetFilterPreset.DEAD.createOption(true);
       return createFilter(entityTargetFilterOptions);
    }
-
 }

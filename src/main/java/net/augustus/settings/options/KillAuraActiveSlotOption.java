@@ -1,6 +1,5 @@
 package net.augustus.settings.options;
 
-
 import net.augustus.settings.SelectableOption;
 public enum KillAuraActiveSlotOption implements SelectableOption {
    SLOT1("Slot1"),
@@ -13,9 +12,9 @@ public enum KillAuraActiveSlotOption implements SelectableOption {
    SLOT8("Slot8"),
    SLOT9("Slot9");
 
-private final String name;
+   private final String name;
    private boolean selected;
-private KillAuraActiveSlotOption(String str) {
+   private KillAuraActiveSlotOption(String str) {
       this.name = str;
       this.selected = true;
    }

@@ -60,5 +60,4 @@ public class Polar1NoWebMode extends AbstractNoWebMode implements UpdateListener
          }
       }
    }
-
 }

@@ -33,5 +33,4 @@ public class BooleanSidebarItem implements ContextMenuItem {
       this.valueGetter = supplier;
       this.valueSetter = consumer;
    }
-
 }

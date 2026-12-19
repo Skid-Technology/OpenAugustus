@@ -283,5 +283,4 @@ public final class BlurShadowManager {
          shadowState = 1;
       }
    }
-
 }

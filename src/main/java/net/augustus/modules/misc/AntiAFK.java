@@ -26,23 +26,16 @@ public class AntiAFK extends Module implements MoveInputListener {
    private boolean isMoving;
 
    public AntiAFK() {
-       super("AntiAFK", "NichtAbwesend", new Color(50, 168, 149), Categorys.MISC);
+      super("AntiAFK", "NichtAbwesend", new Color(50, 168, 149), Categorys.MISC);
       this.afkDelay = (RandomizedRangeSettings)(new RandomizedRangeSettings(this, "AFKDelay", 10000.0, 15000.0, 0.0, 20000.0, 0)).withoutNotInARow().markAllVisualOnly();
       this.move = (BooleanValue)(new BooleanValue(this, "Move", true)).markVisualOnly();
       RandomizedRangeSettings randomizedRangeSettings = (new RandomizedRangeSettings(this, "MoveDelay", 4000.0, 6000.0, 0.0, 20000.0, 0)).withoutNotInARow();
-      BooleanValue move2 = this.move;
-      BooleanValue booleanValue = move2;
-      this.moveDelay = (RandomizedRangeSettings)((RandomizedRangeSettings)randomizedRangeSettings.withVisibility(() -> booleanValue.getValue())).markAllVisualOnly();
+      this.moveDelay = (RandomizedRangeSettings)((RandomizedRangeSettings)randomizedRangeSettings.withVisibility(this.move::getValue)).markAllVisualOnly();
       RandomizedRangeSettings randomizedRangeSettings2 = (new RandomizedRangeSettings(this, "MoveDuration", 200.0, 400.0, 0.0, 1000.0, 0)).withoutNotInARow();
-      move2 = this.move;
-      BooleanValue booleanValue2 = move2;
-      this.moveDuration = (RandomizedRangeSettings)((RandomizedRangeSettings)randomizedRangeSettings2.withVisibility(() -> booleanValue2.getValue())).markAllVisualOnly();
+      this.moveDuration = (RandomizedRangeSettings)((RandomizedRangeSettings)randomizedRangeSettings2.withVisibility(this.move::getValue)).markAllVisualOnly();
       this.inInv = (BooleanValue)(new BooleanValue(this, "InInv", false)).markVisualOnly();
       this.onlyIfAfk = (BooleanValue)(new BooleanValue(this, "OnlyIfAfk", false)).markVisualOnly();
-      DoubleValue doubleSetting = new DoubleValue(this, "DelayToStartAntiAfkAfterBeingAFK", 10000.0, 0.0, 20000.0, 0);
-      move2 = this.onlyIfAfk;
-      BooleanValue booleanValue3 = move2;
-      this.delayToStartAntiAfkAfterBeingAFK = (DoubleValue)doubleSetting.visibleWhen(() -> booleanValue3.getValue()).markVisualOnly();
+      this.delayToStartAntiAfkAfterBeingAFK = (DoubleValue)new DoubleValue(this, "DelayToStartAntiAfkAfterBeingAFK", 10000.0, 0.0, 20000.0, 0).visibleWhen(this.onlyIfAfk::getValue).markVisualOnly();
       this.jumpTimer = new TimeHelper();
       this.moveTimer = new TimeHelper();
       this.activityTimer = new TimeHelper();
@@ -119,6 +112,4 @@ public class AntiAFK extends Module implements MoveInputListener {
 
       return !this.activityTimer.reached(this.delayToStartAntiAfkAfterBeingAFK.getValue());
    }
-
-
 }

@@ -57,9 +57,9 @@ public class TextFormatUtil {
          }
 
          return list.isEmpty() && str.length() >= n;
-      } else {
-         return false;
       }
+
+      return false;
    }
 
    static {
@@ -140,5 +140,4 @@ public class TextFormatUtil {
    public static String selectLongerString(String str, String str2) {
       return str.length() > str2.length() ? str : str2;
    }
-
 }

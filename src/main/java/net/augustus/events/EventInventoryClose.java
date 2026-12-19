@@ -31,7 +31,6 @@ public class EventInventoryClose extends AbstractEvent<InventoryCloseListener> {
       return event.timeHelper;
    }
 
-
    public boolean canCloseAfterDelay(double d) {
       boolean flag = this.timeHelper.reached(d) && Minecraft.getMinecraft().currentScreen != null;
       if (flag) {
