@@ -1,6 +1,6 @@
 <h2 align="center">this isn't a reconstruction nor a remake.</h2>
 
-<p align="center">https://skid.solutions/</p>
+<p align="center">https://discord.gg/skid-solutions/</p>
 
 <p align="center">
   <sub>Credits to <a href="https://github.com/yxzeroo/openaugustus">https://github.com/yxzeroo/openaugustus</a>, all features, issues and bugs fixed on this version with our b4.20.3 internal deobfuscated version. Just compare everything.</sub>
@@ -11,7 +11,7 @@
 <p align="center">
   <img src="assets/ss.png" alt="Skid Solutions Banner" width="350" />
   <br><br>
-  <a href="https://discord.gg/skidsolutions">
+  <a href="https://discord.gg/skid-solutions/">
     <img src="https://img.shields.io/badge/Discord-Skid%20Solutions-18181b?style=for-the-badge&logo=discord&logoColor=ffffff&labelColor=09090b" alt="Discord" />
   </a>
   <img src="https://img.shields.io/badge/Version-b4.23.3-27272a?style=for-the-badge&labelColor=09090b" alt="Version b4.23.3" />
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://discord.gg/skidsolutions">https://discord.gg/skidsolutions</a>
+  <a href="https://discord.gg/skid-solutions/">https://discord.gg/skid-solutions/</a>
 </p>
 
 <p align="center">
